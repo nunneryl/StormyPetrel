@@ -412,6 +412,39 @@ def rescore(row, spot):
 
 
 BIG_MOVE = 1.5                 # a spot is flagged when any hour moves by more than this
+# A window PR's per-spot detail: every hour of a moved spot that LOSES more than this (the Lovers
+# Point lesson of run 81: a wider window can let a partition from outside the old window take
+# over and pull the stars down), and the hours whose rated swell comes from the W-NW band,
+# called out apart (the Santa Barbara Channel windows of 2026-11-29 open that band).
+WINDOW_LOSS_FLAG = 0.5
+WNW_BAND = (250.0, 330.0)
+
+
+def in_band(d, band=WNW_BAND):
+    return d is not None and band[0] <= float(d) % 360.0 <= band[1]
+
+
+def window_spot_detail(hours):
+    """One moved spot's hours [(valid_time, before, after, delta)] (before/after are rescore's
+    results) -> ups, downs, the biggest change each way, every hour losing more than
+    WINDOW_LOSS_FLAG, and the same counts for the hours rated on W-NW swell (either side)."""
+    def one(t, b, a, d):
+        return {"valid_time": t, "dir_before": b["dir"], "dir_after": a["dir"],
+                "stars_before": b["stars"], "stars_after": a["stars"], "delta": d,
+                "cause": change_cause(b, a)}
+    moved = [h for h in hours if h[3]]
+    ups = [h for h in moved if h[3] > 0]
+    downs = [h for h in moved if h[3] < 0]
+    wnw = [h for h in hours if in_band(h[1]["dir"]) or in_band(h[2]["dir"])]
+    return {
+        "hours": len(hours), "ups": len(ups), "downs": len(downs),
+        "biggest_up": one(*max(ups, key=lambda h: h[3])) if ups else None,
+        "biggest_down": one(*min(downs, key=lambda h: h[3])) if downs else None,
+        "losses_over_0_5": [one(*h) for h in downs if h[3] < -WINDOW_LOSS_FLAG],
+        "wnw_hours": len(wnw),
+        "wnw_ups": sum(h[3] > 0 for h in wnw), "wnw_downs": sum(h[3] < 0 for h in wnw),
+        "wnw_delta": dict(sorted(Counter(h[3] for h in wnw).items())),
+    }
 
 
 def window_changes(before, after):
@@ -458,6 +491,7 @@ def compare(rows, before_spots, after_spots, names, row_after=None, rescore_afte
     by_state = defaultdict(Counter)
     moved = window_changes(before_spots, after_spots)
     by_moved_spot = {n: defaultdict(Counter) for n in moved}
+    moved_hours = {n: [] for n in moved}
     for row in rows:
         name, state = names.get(row["spot_id"], (None, None))
         b, a = before_spots.get(name), after_spots.get(name)
@@ -484,6 +518,7 @@ def compare(rows, before_spots, after_spots, names, row_after=None, rescore_afte
         by_state[state][delta] += 1
         if name in by_moved_spot:
             by_moved_spot[name][grp][delta] += 1
+            moved_hours[name].append((row["valid_time"], rb, ra, delta))
         if delta:
             change = {"spot": name, "state": state, "valid_time": row["valid_time"],
                       "group": grp, "dir_before": rb["dir"], "dir_after": ra["dir"],
@@ -525,7 +560,8 @@ def compare(rows, before_spots, after_spots, names, row_after=None, rescore_afte
         "window_changed_spots": {
             n: {**moved[n],
                 "hours": sum(sum(c.values()) for c in by_moved_spot[n].values()),
-                "by_source": {g: dict(sorted(c.items())) for g, c in sorted(by_moved_spot[n].items())}}
+                "by_source": {g: dict(sorted(c.items())) for g, c in sorted(by_moved_spot[n].items())},
+                **window_spot_detail(moved_hours[n])}
             for n in sorted(moved)},
         "top20": [{"spot": s, "changed_hours": len(cs),
                    # the largest change; the earliest such hour, since rows come in time order
@@ -2541,6 +2577,16 @@ def _print(rep, since):
             print(f"  {n}: window {_fmt_arcs(w['swell_window_arcs'][0])} -> "
                   f"{_fmt_arcs(w['swell_window_arcs'][1])}, optimal {w['optimal_swell_dir'][0]} -> "
                   f"{w['optimal_swell_dir'][1]}; {w['hours']} hours: {w['by_source']}")
+            print(f"    up {w['ups']}, down {w['downs']}; W-NW ({WNW_BAND[0]:.0f}-{WNW_BAND[1]:.0f}) hours "
+                  f"{w['wnw_hours']} (up {w['wnw_ups']}, down {w['wnw_downs']}): {w['wnw_delta']}")
+            for k in ("biggest_up", "biggest_down"):
+                if w[k]:
+                    e = w[k]
+                    print(f"    {k}: {e['valid_time']} dir {e['dir_before']}->{e['dir_after']} "
+                          f"stars {e['stars_before']}->{e['stars_after']} [{e['cause']}]")
+            for e in w["losses_over_0_5"]:
+                print(f"    LOSS > {WINDOW_LOSS_FLAG}: {e['valid_time']} dir {e['dir_before']}->"
+                      f"{e['dir_after']} stars {e['stars_before']}->{e['stars_after']} [{e['cause']}]")
     big = rep["spots_moving_over_1_5"]
     print(f"spots with an hour moving by more than {BIG_MOVE} stars: {len(big)}")
     for b in big:

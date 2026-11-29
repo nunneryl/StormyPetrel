@@ -42,7 +42,43 @@ WSW 247.5, W 270, WNW 292.5, NW 315.
   - **American Surf Magazine** (https://www.americansurfmagazine.com/article/rincon-surf-guide): "works best with a northwest swell direction".
   - **venturacountycoast.com**: "West, Northwest", "Fall through Winter".
 
-## The others: proposed, NOT changed yet
+## The other 17: changed in this PR (decided 2026-11-29)
+
+**What changes for each spot:**
+- The best direction moves to the proposed value in the table below.
+- Only the west arc is extended on the W/NW side, to the proposed window's upper limit.
+- The cast arcs are kept by their true sector edges, so every Channel Island gap to the south stays as it is.
+- Each spot is held in `spot_swell_window_holds.json` with its sources.
+
+**The new windows:**
+
+| Spot | Best | Window before → after |
+|---|---|---|
+| El Capitan SB | 204 → 270 | 121–136, 164–176, 200–259 → 119–138, 162–178, 198–300 |
+| Refugio SB | 200 → 260 | 121–136, 160–176, 200–259 → 119–138, 158–178, 198–295 |
+| Devereux | 216 → 265 | 125–144, 180–192, 216–267 → 123–146, 178–194, 214–295 |
+| Campus Point | 196 → 265 | 125–152, 184–196, 220–263 → 123–154, 182–198, 218–295 |
+| Mesa Lane | 208 → 250 | 129–160, 200–267 → 127–162, 198–280 |
+| Leadbetter | 204 → 265 | 129–164, 204–243 → 127–166, 202–290 |
+| Sandspit | 164 → 265 | 129–164, 204–227 → 127–166, 202–290 |
+| Hammonds | 172 → 265 | 133–172, 208–243 → 131–174, 206–290 |
+| Miramar | 172 → 260 | 137–172, 208–243 → 135–174, 206–280 |
+| Carpinteria SB | 184 → 265 | 141–184, 224–263 → 139–186, 222–295 |
+| Mussel Shoals | 196 → 280 | 145–196, 232–271 → 143–198, 230–300 |
+| Pitas Point | 204 → 280 | 149–208, 240–271 → 147–210, 238–300 |
+| Mondos | 204 → 270 | 149–208, 240–271 → 147–210, 238–295 |
+| Ventura Point | 212 → 275 | 157–224, 248–275 → 155–226, 246–300 |
+| C Street | 212 → 275 | 165–224, 248–267 → 163–226, 246–300 |
+| Silver Strand | 204 → 280 | 133–248, 260–283 → 131–250, 258–300 (its 250–258 gap kept: Santa Cruz Island) |
+| Port Hueneme | 208 → 280 | 133–283 → 131–300 |
+
+**Oxnard Beach is held.**
+- Its gap runs from 242 to 258 (the cast arcs 165–240 and 260–283 with their 2° pad).
+- Seen from the spot (34.178, -119.240), Santa Cruz Island spans **237.5°** (San Pedro Point) to **258.4°** (Fraser Point).
+- So the gap is exactly Santa Cruz Island's shadow, one of the confirmed island shadows, and it stays.
+
+## The review: every spot as found
+
 
 | Spot | Stored best / arcs | Guides | Verdict | Proposed best / window |
 |---|---|---|---|---|
