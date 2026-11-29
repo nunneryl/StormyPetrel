@@ -1,9 +1,10 @@
 """What a spot description says, how it is written, and the signature that says when it is stale.
 
-ONE BUILDER, TWO USERS. pipeline/generate_descriptions.py renders description_payload() through the
-template below and stamps the text with description_signature() of that same payload.
-pipeline/db_import.py rebuilds the payload from the roster on every run and blanks a description whose
-stored signature no longer matches. Both call the functions below, so they cannot disagree about what a
+ONE BUILDER, TWO USERS. pipeline/db_import.py renders description_payload() through the template below
+on every pipeline run and writes the text with description_signature() of that same payload, so the
+pages follow the template and the roster with no manual step. pipeline/generate_descriptions.py renders
+the same thing for dry runs and for the committed cache (pipeline/data/spot_descriptions.json, which
+CI holds to the template). Both call the functions below, so they cannot disagree about what a
 description asserts.
 
 TEMPLATE t4 (descriptions v2): SAY WHAT THE PAGE'S CARDS DO NOT. The Optimal conditions card already
@@ -39,8 +40,8 @@ WHY THE SIGNATURE HASHES THE PAYLOAD. The signature is 'v2:' + a hash of TEMPLAT
 payload, so any change to anything a description states (a field, its source crossing the stated line,
 a renamed station, a moved buoy, a new neighbour) or to the template marks it stale.
 
-    v2:<16 hex>    written ONLY by generate_descriptions, alongside the text it describes
-    anything else  a version-1 (or missing) signature: db_import leaves that text alone
+    v2:<16 hex>    written with the text it describes, by db_import (every run) or generate_descriptions
+    anything else  a version-1 (or missing) signature: replaced by the next run's text
 
 Change the template's wording and you must bump TEMPLATE_VERSION; pipeline/tests/test_descriptions.py
 pins both.

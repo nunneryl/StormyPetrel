@@ -176,7 +176,9 @@ WORKFLOWS = {
         "pipeline.warm_pages",
         # writes forecast_leads and model_at_buoys after the push (migration 030); reads
         # ratings.json, ww3.json, the GRIB cache and the spots table; never a report
-        "pipeline.accuracy_capture"},
+        "pipeline.accuracy_capture",
+        # the tide cache's CI key and save decision; reads tides_run.json, imports only config
+        "pipeline.tide_cache"},
     ".github/workflows/daily-report.yml": {"pipeline.daily_report", "pipeline.revalidate"},
     ".github/workflows/ecmwf-wam.yml": {"pipeline.ecmwf_wam"},
 }

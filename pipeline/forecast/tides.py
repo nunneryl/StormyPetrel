@@ -48,6 +48,7 @@ from ..config import (
     TIDE_CACHE_HORIZON_MIN_HOURS,
     TIDE_CACHE_REFETCH_WITHIN_HOURS,
     TIDE_FETCH_MAX_CONSECUTIVE_FAILURES,
+    TIDE_FULL_REFETCH_WARN_SHARE,
     TIDE_KNOWN_BAD_PROBE_HOURS,
     TIDE_KNOWN_BAD_TTL_DAYS,
     TIDE_PREDICTION_RANGE_HOURS,
@@ -55,6 +56,7 @@ from ..config import (
     TIDE_TIME_ZONE,
     TIDES_CACHE_DIR,
     TIDES_FORECAST_FILE,
+    TIDES_RUN_FILE,
 )
 from ..enrichment.geodata import load_tide_stations
 from ..http import get_once
@@ -220,6 +222,21 @@ def _load_cache(station_id: str) -> dict | None:
     if not isinstance(entry, dict) or entry.get("time_zone") != TIDE_TIME_ZONE:
         return None
     return entry
+
+
+def _refetch_reason(station_id: str, cache: dict | None) -> str:
+    """Why a station needs a live fetch this run: 'no cache' (no file: a cold runner, or the CI
+    cache entry was lost), 'another format' (a file _load_cache refused, e.g. the local-time caches
+    before the GMT change) or 'expiring' (a usable cache with under a week left: the normal case)."""
+    if cache is not None:
+        return "expiring"
+    return "another format" if _station_cache_path(station_id).exists() else "no cache"
+
+
+def full_refetch(live: int, active: int) -> bool:
+    """True when a run fetched so many stations live that the cache it started from was cold or
+    rejected: at least TIDE_FULL_REFETCH_WARN_SHARE of the active stations, and more than a handful."""
+    return active >= 20 and live >= TIDE_FULL_REFETCH_WARN_SHARE * active
 
 
 def _save_cache(station_id: str, entry: dict) -> None:
@@ -631,6 +648,9 @@ class _Partition:
             self.double_assigned.append(f"{sid}:{prev}->{bucket}")
         self._of[sid] = bucket
 
+    def bucket_of(self, station_id: str) -> str | None:
+        return self._of.get(str(station_id))
+
     def uncounted(self) -> list[str]:
         """Roster ids no branch claimed. MUST be empty; when it is not, these are the names."""
         return [sid for sid in self._all if sid not in self._of]
@@ -710,6 +730,10 @@ def fetch(spots: list[dict], use_cache: bool = True,
         if sid in known_bad:
             part.put(sid, "known-bad-skipped")
 
+    # Why each live-fetched station needed fetching (see _refetch_reason), for the run file and
+    # the full-refetch warning.
+    reasons: dict[str, str] = {}
+
     # {station_id: covers_until (or None when there was no cache at all)} for stations that
     # ended the run with nothing publishable. Named in a WARNING below — see _no_data_entry.
     no_data: dict[str, str | None] = {}
@@ -764,6 +788,7 @@ def fetch(spots: list[dict], use_cache: bool = True,
             # deterministic per-station jitter (25-30 days) so a cold-started fleet doesn't all expire
             # on one day — the covers_until below inherits it.
             horizon_h = _station_horizon_hours(sid)
+            reasons[sid] = _refetch_reason(sid, cache) if use_cache else "cache off"
             skip_hourly = bool(cache and cache.get("hilo_only"))   # subordinate: skip the always-empty hourly
             try:
                 hilo, hourly = _fetch_station(sid, begin_yyyymmdd, horizon_h, pacer, skip_hourly)  # (C) single attempt, paced
@@ -882,6 +907,33 @@ def fetch(spots: list[dict], use_cache: bool = True,
              "known-bad-skipped); hilo-only %d of live; breaker %s",
              part.render(), len(out), TIDES_FORECAST_FILE, len(station_ids) - len(out),
              n_hilo_only, "OPEN" if breaker_open else "closed")
+
+    # ---- A FULL REFETCH, SAID ONCE, AND THE RUN FILE THE CACHE SAVE READS -------------- #
+    # A full refetch takes ~12 minutes of the fetch step (2026-11-25: 235 stations, 20:16-20:28)
+    # and on that day was the first sign that the CI cache was being restored but never saved.
+    counts = part.counts()
+    live_reasons: dict[str, int] = {}
+    for sid, why in reasons.items():
+        if part.bucket_of(sid) == "live":
+            live_reasons[why] = live_reasons.get(why, 0) + 1
+    why_text = ", ".join(f"{n} {why}" for why, n in sorted(live_reasons.items(), key=lambda kv: -kv[1]))
+    is_full = full_refetch(counts["live"], len(active_ids))
+    if is_full:
+        line = (f"tides: FULL REFETCH — {counts['live']} of {len(active_ids)} active stations fetched "
+                f"live ({why_text or 'no reason recorded'}); the cache this run started from was cold "
+                f"or rejected. Expect ~12 min in this stage; the CI cache is saved under a new key "
+                f"so the next run starts warm (pipeline/tide_cache.py).")
+        log.warning(line)
+        print(f"::warning title=tides full refetch::{line}", flush=True)
+    try:
+        TIDES_RUN_FILE.parent.mkdir(parents=True, exist_ok=True)
+        TIDES_RUN_FILE.write_text(json.dumps({
+            "stations": len(station_ids), "active": len(active_ids), "counts": counts,
+            "live_reasons": live_reasons, "full_refetch": is_full,
+            "breaker_open": breaker_open,
+        }, indent=1) + "\n")
+    except OSError as e:                                          # never take the stage down
+        log.warning("tides: could not write %s (%s)", TIDES_RUN_FILE, e)
 
     # THE LINE THAT WOULD HAVE MADE THE MISSING STATION VISIBLE. A bare `assert` is wrong here
     # twice over: this stage's contract is that it NEVER raises (see the module docstring), and
