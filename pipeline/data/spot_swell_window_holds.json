@@ -1,6 +1,6 @@
 {
   "_comment": "Swell windows HELD at their stored arcs and optimal_swell_dir: the ray-cast does not write these spots. Applied by pipeline/sw1_raycast.py (_apply_raycast_result, mode=full) and by pipeline/enrich.py (Algo 2a, after the ray-cast or the carried-forward arcs), so neither a full ray-cast nor a re-enrich moves them. Two kinds of entry. The twenty-one SE Florida entries are the windows those spots carried on main when they were held (main 7839cc0), copied verbatim, not authored. The four added on 2026-11-17 (kanaha-beach, ho-okipa, lovers-point, monterey-beach) and rincon plus 17 Santa Barbara Channel and Ventura spots (2026-11-29) are HAND-SET from cited surf guides, each with its sources in its own `source` field: the straight-ray cast cannot see swell that wraps around a headland or coast (sw1-raycast run 80), and a full run must not overwrite what the guides say.\n\nWHY THE TWENTY-ONE SE FLORIDA SPOTS. Ten were held on 2026-10-19, Hillsboro Beach to Hobe Beach. The R1-R3 island rules (pipeline/enrichment/swell_window.py) judge each island on its own run of rays, so the Bimini group (1-23 km2 at 90-114 km) no longer borrows Cuba's run 600-700 km behind it, and on the land data alone every one of these spots would open its south-east gap (run 18: Hillsboro Beach [17-127, 145-175] -> [17-175]). The land data is not the whole obstacle here: the Great Bahama Bank is a shallow platform a few metres deep that breaks and refracts swell long before it reaches the islands GSHHG draws, so it shelters south-east Florida more than its islands do. Until that sheltering is measured (NWPS or the answer key), these spots keep the windows they had. Eleven more were held on 2026-10-20 after full run 24 showed the same south-east gaps reshuffling around the Bahamas on either side of the first ten: South Beach Miami, Haulover Inlet, Sunny Isles, Spoils, Fort Lauderdale Beach, Commercial Pier, Boca Raton Inlet, Palmetto Pavilion, Palm Beach, Ocean Reef Park and Bathtub Beach. Spoils also carries a hand-set optimal_swell_dir in spot_swell_windows.json (40); its held optimal is that same value.\n\nTO RELEASE A SPOT, delete its entry; the next full ray-cast writes its R1-R3 window. Keys are slugs as pipeline/db_import._slugify makes them; `name` is for the reader and is checked against the roster by pipeline/tests/test_swell_window_holds.py.",
-  "note": "SE Florida, South Beach Miami to Bathtub Beach: the Great Bahama Bank's shallow water shelters more than the land data shows. Kanaha Beach, Ho\u02bbokipa, Lovers Point and Monterey Beach: hand-set windows from cited guides (2026-11-17). Rincon and 17 Santa Barbara Channel and Ventura spots: hand-set windows and optimals from cited guides (2026-11-29). South Beach Miami's optimal: revised to 45 from cited guides (2026-11-29), its window unchanged.",
+  "note": "SE Florida, South Beach Miami to Bathtub Beach: the Great Bahama Bank's shallow water shelters more than the land data shows. Kanaha Beach, Ho\u02bbokipa, Lovers Point and Monterey Beach: hand-set windows from cited guides (2026-11-17). Rincon and 17 Santa Barbara Channel and Ventura spots: hand-set windows and optimals from cited guides (2026-11-29). South Beach Miami's optimal: revised to 45 from cited guides (2026-11-29), its window unchanged. Thirteen California wrap spots (Santa Cruz, Moss Landing, Morro Rock, Pismo) and El Porto: hand-set windows and optimals from cited guides (2026-11-29).",
   "holds": {
     "hillsboro-beach": {
       "name": "Hillsboro Beach",
@@ -692,6 +692,174 @@
       ],
       "optimal_swell_dir": 280,
       "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Port-Hueneme-Beach-Park \"the optimum swell angle is from the west northwest\", winter; surfnerd.com/surf-forecast/port-hueneme-beach-park \"Best from W\", S - NW; thesurfatlas.com \"better rights if it's W-NW\". Optimal 208 -> 280. Window: the cast arcs (133-283) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "steamer-lane": {
+      "name": "Steamer Lane",
+      "swell_window_arcs": [
+        {
+          "min": 179,
+          "max": 315,
+          "span": 136
+        }
+      ],
+      "optimal_swell_dir": 270,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surfnerd.com/surf-forecast/steamer-lane-the-slot \"SW - NW (Best from W)\", -the-point and -indicators \"S - NW (Best from W)\", -middle-peak \"S - NW (Best from NW)\"; surf-forecast.com/breaks/Steamer-Lane-The-Slot \"the ideal swell direction is from the west\", -Middle-Peak \"from the northwest\"; worldbeachguide.com Steamer Lane \"NW being better for Middle Peak and Indicators, W for the slot\". 270 for the complex (Middle Peak alone would be 315). Optimal 216 -> 270. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "cowell-s-beach-children-s-surfing-area": {
+      "name": "Cowell's Beach Children's Surfing Area",
+      "swell_window_arcs": [
+        {
+          "min": 179,
+          "max": 315,
+          "span": 136
+        }
+      ],
+      "optimal_swell_dir": 270,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/Cowells-Cove \"the best swell direction is from the west\" (its stats line says SSW); surfnerd.com/surf-forecast/cowells \"S - NW (Best from W)\"; americansurfmagazine.com Santa Cruz \"does like a south or west swell\". Optimal 204 -> 270. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "mitchell-s-cove": {
+      "name": "Mitchell's Cove",
+      "swell_window_arcs": [
+        {
+          "min": 179,
+          "max": 335,
+          "span": 156
+        }
+      ],
+      "optimal_swell_dir": 290,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/Mitchells-Cove \"the best swell direction is from the northwest\", winter; surfnerd.com/surf-forecast/mitchells-cove \"S - N (Best from W)\"; quiversurf.app Santa Cruz \"W and NW swells\". 290, between W and NW; the window to NNW (surfnerd's workable range runs to N). Optimal 216 -> 290. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 335, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "natural-bridges": {
+      "name": "Natural Bridges",
+      "swell_window_arcs": [
+        {
+          "min": 175,
+          "max": 345,
+          "span": 170
+        }
+      ],
+      "optimal_swell_dir": 315,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/Natural-Bridges-State-Beach \"the ideal swell angle is from the northwest\", winter; surfnerd.com/surf-forecast/natural-bridges-state-beach \"W - N (Best from NW)\", \"a winter-leaning wave\"; thesurfatlas.com Santa Cruz \"On fall W swells it will kick into the shoreline\". Optimal 224 -> 315. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 345, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "pleasure-point": {
+      "name": "Pleasure Point",
+      "swell_window_arcs": [
+        {
+          "min": 187,
+          "max": 315,
+          "span": 128
+        }
+      ],
+      "optimal_swell_dir": 224,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): Best kept (surf-forecast.com/breaks/Pleasure-Point-First-Peak \"the ideal swell direction is from the southwest\"; surfnerd.com/surf-forecast/pleasure-point \"S - NW (Best from SW)\"). Window to NW: surfnerd \"S - NW\"; thesurfatlas.com \"Perfectly situated to grab any W and NW swells that come in from September to March\"; americansurfmagazine.com \"Northwest swells are great for Pleasure Point\". Optimal 224 kept. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "sewer-peak": {
+      "name": "Sewer Peak",
+      "swell_window_arcs": [
+        {
+          "min": 187,
+          "max": 315,
+          "span": 128
+        }
+      ],
+      "optimal_swell_dir": 224,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): Best kept (surf-forecast.com/breaks/Sewer-Peak \"the best swell direction is from the southwest\"). Window to NW: surfnerd.com/surf-forecast/pleasure-point \"S - NW\", \"Sewer Peak\u2026 best on south and west swells\"; thesurfatlas.com Pleasure Point \"any W and NW swells\". Optimal 224 kept. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "first-peak": {
+      "name": "First Peak",
+      "swell_window_arcs": [
+        {
+          "min": 187,
+          "max": 315,
+          "span": 128
+        }
+      ],
+      "optimal_swell_dir": 220,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): Best kept (surf-forecast.com/breaks/Pleasure-Point-First-Peak \"the ideal swell direction is from the southwest\"). Window to NW: surfnerd.com/surf-forecast/pleasure-point \"S - NW\", First Peak \"holds a variety of swell angles\"; thesurfatlas.com Pleasure Point \"any W and NW swells\". Optimal 220 kept. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "second-peak": {
+      "name": "Second Peak",
+      "swell_window_arcs": [
+        {
+          "min": 187,
+          "max": 315,
+          "span": 128
+        }
+      ],
+      "optimal_swell_dir": 220,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): Best kept (surf-forecast.com/breaks/Pleasure-Point-Second-Peak \"the best swell direction is from the southwest\"). Window to NW: surfnerd.com/surf-forecast/pleasure-point \"S - NW\"; thesurfatlas.com Pleasure Point \"any W and NW swells\". Optimal 220 kept. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "38th-avenue": {
+      "name": "38th Avenue",
+      "swell_window_arcs": [
+        {
+          "min": 187,
+          "max": 315,
+          "span": 128
+        }
+      ],
+      "optimal_swell_dir": 220,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): Best kept (surf-forecast.com/breaks/Insides \"the ideal swell angle is from the southwest\"; quiversurf.app \"38th Avenue, also called Jack's\u2026 handles south and west swells\"). Window to NW: thesurfatlas.com Santa Cruz, Jack's \"smaller fall W and NW wrap ins\"; surfnerd.com/surf-forecast/pleasure-point \"S - NW\". Optimal 220 kept. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "the-hook": {
+      "name": "The Hook",
+      "swell_window_arcs": [
+        {
+          "min": 187,
+          "max": 315,
+          "span": 128
+        }
+      ],
+      "optimal_swell_dir": 220,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): Best kept (surf-forecast.com/breaks/Santa-Cruz-41st-Privates \"the best swell direction is from the south southwest\"; surfnerd.com/surf-forecast/the-hook-sharks-cove \"S - NW (Best from SW)\"). Window to NW: surfnerd \"S - NW\"; thesurfatlas.com The Hook \"Works with the usuall big NW pulse, but sometimes on S swells too\". Optimal 220 kept. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point Santa Cruz and A\u00f1o Nuevo that the straight-ray cast cannot see."
+    },
+    "moss-landing": {
+      "name": "Moss Landing",
+      "swell_window_arcs": [
+        {
+          "min": 219,
+          "max": 335,
+          "span": 116
+        }
+      ],
+      "optimal_swell_dir": 290,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/Moss-Landing \"the ideal swell direction is from the northwest\", winter; surfnerd.com/surf-forecast/moss-landing-state-beach \"S - N (Best from W)\"; thesurfatlas.com Monterey \"gnarly with winter NWerlies\". 290, between the two; the window to NNW. Optimal 256 -> 290. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 335, where swell wraps round Point A\u00f1o Nuevo into Monterey Bay that the straight-ray cast cannot see."
+    },
+    "morro-rock": {
+      "name": "Morro Rock",
+      "swell_window_arcs": [
+        {
+          "min": 199,
+          "max": 330,
+          "span": 131
+        }
+      ],
+      "optimal_swell_dir": 315,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/Morro-Rock \"the ideal swell angle is from the northwest\", autumn and winter; surfnerd.com/surf-forecast/morro-rock \"S - N (Best from NW)\"; mustangnews.net SLO County \"the best swells come from the west\" (Morro Bay). Optimal 248 -> 315. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 330, where swell wraps round Point Estero into Estero Bay that the straight-ray cast cannot see."
+    },
+    "pismo-beach-pier": {
+      "name": "Pismo Beach Pier",
+      "swell_window_arcs": [
+        {
+          "min": 191,
+          "max": 315,
+          "span": 124
+        }
+      ],
+      "optimal_swell_dir": 232,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): Best kept (surfnerd.com/surf-forecast/pismo-beach-pier \"S - NW (Best from SW)\"; mustangnews.net \"the best swell direction from the southwest\"). Window to NW: surfnerd \"S - NW\"; surf-forecast.com/breaks/Pismo-Beach-Pier \"the best swell direction is from the west northwest\", winter. Optimal 232 kept. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 315, where swell wraps round Point San Luis into San Luis Obispo Bay that the straight-ray cast cannot see."
+    },
+    "el-porto": {
+      "name": "El Porto",
+      "swell_window_arcs": [
+        {
+          "min": 187,
+          "max": 310,
+          "span": 123
+        }
+      ],
+      "optimal_swell_dir": 290,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/El-Porto-Beach \"The best swell directions are from the NW to WNW\u2026 SW swells get mostly blocked by Palos Verdes Peninsula and the southern Channel Islands\" (its stats line says SW); surfnerd.com/surf-forecast/el-porto-beach \"El Porto is a northwest swell magnet\", S - NW; easyreadernews.com (2012) \"Everything from a 180 degree south to a 300 degree Northwest can get in here\". 290 (WNW); the window to 310. Optimal 232 -> 290. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 310, where swell wraps round Point Dume and through the Channel Islands gap that the straight-ray cast cannot see."
     }
   }
 }

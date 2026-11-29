@@ -193,7 +193,9 @@ def test_the_stamp_does_not_clobber_the_tier():
 
 
 def test_a_spot_not_in_the_file_is_untouched():
-    out = _enriched("Steamer Lane", optimal_swell_dir=244, orientation_deg=128.0)
+    # Bolinas: in neither the override file nor the holds (Steamer Lane served here until its
+    # window was hand-set on 2026-11-29; a held spot takes its held window and optimal in enrich).
+    out = _enriched("Bolinas", optimal_swell_dir=244, orientation_deg=128.0)
     assert out["optimal_swell_dir"] == 244, out["optimal_swell_dir"]
     assert "swell_window_source_override" not in out, out.get("swell_window_source_override")
 
@@ -535,11 +537,11 @@ def test_a_spot_with_no_override_keeps_every_arc():
     with its window byte-identical, however far its arcs sit from its optimal."""
     far = [{"min": 100, "max": 140, "span": 44}, {"min": 200, "max": 240, "span": 44}]
     out = E._enrich_one(
-        _spot("Steamer Lane", swell_window_arcs=far, optimal_swell_dir=244,
+        _spot("Bolinas", swell_window_arcs=far, optimal_swell_dir=244,
               orientation_deg=128.0),
         skip_raycast=True,
-        prior_arcs={"Steamer Lane": {"swell_window_arcs": far, "optimal_swell_dir": 244,
-                                     "swell_window_source": "nwps"}})
+        prior_arcs={"Bolinas": {"swell_window_arcs": far, "optimal_swell_dir": 244,
+                                "swell_window_source": "nwps"}})
     assert out["swell_window_arcs"] == far, out["swell_window_arcs"]
     assert "swell_window_source_override" not in out
 

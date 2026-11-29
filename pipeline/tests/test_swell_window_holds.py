@@ -87,15 +87,32 @@ HAND_SET = {
     "c-street-ventura": ("C Street Ventura", _arcs((163, 226, 63), (246, 300, 54)), 275),
     "silver-strand": ("Silver Strand", _arcs((131, 250, 119), (258, 300, 42)), 280),
     "port-hueneme": ("Port Hueneme", _arcs((131, 300, 169)), 280),
+    # California wrap spots (docs/swell_window_review_california.md): the cast arc by its true
+    # edges (pad 2), the south edge unchanged, the W/NW side extended where swell wraps round the
+    # headland; the best moved where the guides disagree, kept where they agree.
+    "steamer-lane": ("Steamer Lane", _arcs((179, 315, 136)), 270),
+    "cowell-s-beach-children-s-surfing-area": ("Cowell's Beach Children's Surfing Area", _arcs((179, 315, 136)), 270),
+    "mitchell-s-cove": ("Mitchell's Cove", _arcs((179, 335, 156)), 290),
+    "natural-bridges": ("Natural Bridges", _arcs((175, 345, 170)), 315),
+    "pleasure-point": ("Pleasure Point", _arcs((187, 315, 128)), 224),
+    "sewer-peak": ("Sewer Peak", _arcs((187, 315, 128)), 224),
+    "first-peak": ("First Peak", _arcs((187, 315, 128)), 220),
+    "second-peak": ("Second Peak", _arcs((187, 315, 128)), 220),
+    "38th-avenue": ("38th Avenue", _arcs((187, 315, 128)), 220),
+    "the-hook": ("The Hook", _arcs((187, 315, 128)), 220),
+    "moss-landing": ("Moss Landing", _arcs((219, 335, 116)), 290),
+    "morro-rock": ("Morro Rock", _arcs((199, 330, 131)), 315),
+    "pismo-beach-pier": ("Pismo Beach Pier", _arcs((191, 315, 124)), 232),
+    "el-porto": ("El Porto", _arcs((187, 310, 123)), 290),
 }
 
 # What R1–R3 would give Hillsboro Beach on run 18's rays: the south-east gap open.
 OPENED = _arcs((17, 175, 162))
 
 
-def test_the_forty_three_held_spots_and_their_windows():
+def test_the_fifty_seven_held_spots_and_their_windows():
     holds = load_holds()
-    assert len(holds) == 43
+    assert len(holds) == 57
     assert {k: (v["name"], v["swell_window_arcs"], v["optimal_swell_dir"]) for k, v in holds.items()} \
         == {**HELD, **HAND_SET}
 
@@ -105,7 +122,9 @@ def test_every_hand_set_window_cites_its_guides():
     for key in HAND_SET:
         src = holds[key]["source"]
         guides = [d for d in ("surfnerd.com", "surf-forecast.com", "thesurfatlas.com", "socalforecast",
-                              "wikipedia.org", "santabarbaraca.com", "venturacountycoast.com") if d in src]
+                              "wikipedia.org", "santabarbaraca.com", "venturacountycoast.com",
+                              "worldbeachguide.com", "americansurfmagazine.com", "quiversurf.app",
+                              "mustangnews.net", "easyreadernews.com") if d in src]
         assert src.startswith("Hand-set 2026-11-") and len(guides) >= 2, (key, guides)
     assert "PROXY" in holds["monterey-beach"]["source"]
     assert "Del Monte Beach" in holds["monterey-beach"]["source"]
@@ -145,7 +164,9 @@ def test_the_note_says_why():
                            "from cited guides (2026-11-17). Rincon and 17 Santa Barbara Channel "
                            "and Ventura spots: hand-set windows and optimals from cited guides "
                            "(2026-11-29). South Beach Miami's optimal: revised to 45 from cited "
-                           "guides (2026-11-29), its window unchanged.")
+                           "guides (2026-11-29), its window unchanged. Thirteen California wrap "
+                           "spots (Santa Cruz, Moss Landing, Morro Rock, Pismo) and El Porto: "
+                           "hand-set windows and optimals from cited guides (2026-11-29).")
     assert "Eleven more were held on 2026-10-20 after full run 24" in doc["_comment"]
     assert "HAND-SET from cited surf guides" in doc["_comment"]
     assert "copied verbatim, not authored" in doc["_comment"]
@@ -161,7 +182,8 @@ def test_a_full_raycast_does_not_write_a_held_spot():
 
 
 def test_a_full_raycast_still_writes_a_spot_not_held():
-    spot = {"name": "Steamer Lane", "swell_window_source": "nwps",
+    # Bolinas: not held (Steamer Lane served here until its window was hand-set on 2026-11-29)
+    spot = {"name": "Bolinas", "swell_window_source": "nwps",
             "swell_window_arcs": _arcs((181, 251, 74)), "optimal_swell_dir": 244}
     r = {"swell_window_arcs": _arcs((175, 255, 84)), "optimal_swell_dir": 230}
     assert _apply_raycast_result(spot, r, load_holds()) == "raycast"

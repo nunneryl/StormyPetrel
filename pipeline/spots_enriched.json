@@ -128,9 +128,9 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 189,
-        "max": 251,
-        "span": 66
+        "min": 187,
+        "max": 315,
+        "span": 128
       }
     ],
     "optimal_swell_dir": 220,
@@ -1782,12 +1782,12 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 181,
-        "max": 231,
-        "span": 54
+        "min": 179,
+        "max": 315,
+        "span": 136
       }
     ],
-    "optimal_swell_dir": 204,
+    "optimal_swell_dir": 270,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9413745",
     "nearest_tide_station_dist_km": 0.67,
@@ -2649,12 +2649,12 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 189,
-        "max": 279,
-        "span": 94
+        "min": 187,
+        "max": 310,
+        "span": 123
       }
     ],
-    "optimal_swell_dir": 232,
+    "optimal_swell_dir": 290,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9410777",
     "nearest_tide_station_dist_km": 1.45,
@@ -2775,9 +2775,9 @@
     "orientation_flipped": false,
     "swell_window_arcs": [
       {
-        "min": 189,
-        "max": 255,
-        "span": 70
+        "min": 187,
+        "max": 315,
+        "span": 128
       }
     ],
     "optimal_swell_dir": 220,
@@ -5410,12 +5410,12 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 201,
-        "max": 299,
-        "span": 102
+        "min": 199,
+        "max": 330,
+        "span": 131
       }
     ],
-    "optimal_swell_dir": 248,
+    "optimal_swell_dir": 315,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9412110",
     "nearest_tide_station_dist_km": 24.59,
@@ -5488,12 +5488,12 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 221,
-        "max": 295,
-        "span": 78
+        "min": 219,
+        "max": 335,
+        "span": 116
       }
     ],
-    "optimal_swell_dir": 256,
+    "optimal_swell_dir": 290,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9413623",
     "nearest_tide_station_dist_km": 0.73,
@@ -5567,12 +5567,12 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 177,
-        "max": 271,
-        "span": 98
+        "min": 175,
+        "max": 345,
+        "span": 170
       }
     ],
-    "optimal_swell_dir": 224,
+    "optimal_swell_dir": 315,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9413745",
     "nearest_tide_station_dist_km": 3.66,
@@ -6384,9 +6384,9 @@
     "orientation_flipped": true,
     "swell_window_arcs": [
       {
-        "min": 193,
-        "max": 275,
-        "span": 86
+        "min": 191,
+        "max": 315,
+        "span": 124
       }
     ],
     "optimal_swell_dir": 232,
@@ -6497,9 +6497,9 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 189,
-        "max": 259,
-        "span": 74
+        "min": 187,
+        "max": 315,
+        "span": 128
       }
     ],
     "optimal_swell_dir": 224,
@@ -8219,9 +8219,9 @@
     "orientation_flipped": false,
     "swell_window_arcs": [
       {
-        "min": 189,
-        "max": 255,
-        "span": 70
+        "min": 187,
+        "max": 315,
+        "span": 128
       }
     ],
     "optimal_swell_dir": 220,
@@ -8296,9 +8296,9 @@
     "orientation_flipped": false,
     "swell_window_arcs": [
       {
-        "min": 189,
-        "max": 259,
-        "span": 74
+        "min": 187,
+        "max": 315,
+        "span": 128
       }
     ],
     "optimal_swell_dir": 224,
@@ -8720,12 +8720,12 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 181,
-        "max": 251,
-        "span": 74
+        "min": 179,
+        "max": 315,
+        "span": 136
       }
     ],
-    "optimal_swell_dir": 216,
+    "optimal_swell_dir": 270,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9413745",
     "nearest_tide_station_dist_km": 1.03,
@@ -9710,9 +9710,9 @@
     "orientation_flipped": true,
     "swell_window_arcs": [
       {
-        "min": 189,
-        "max": 251,
-        "span": 66
+        "min": 187,
+        "max": 315,
+        "span": 128
       }
     ],
     "optimal_swell_dir": 220,
@@ -34751,12 +34751,12 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 181,
-        "max": 251,
-        "span": 74
+        "min": 179,
+        "max": 335,
+        "span": 156
       }
     ],
-    "optimal_swell_dir": 216,
+    "optimal_swell_dir": 290,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9413745",
     "nearest_tide_station_dist_km": 2.13,
