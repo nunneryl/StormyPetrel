@@ -118,7 +118,9 @@ jobs:
           (github.event.schedule == '5 2,14 * * *' || github.event.schedule == '35 8,20 * * *')) ||
         (github.event_name == 'workflow_dispatch' && inputs.job == 'full-pipeline'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # 75 = the 50-min fetch step below + ~15 min for interpret, the upload, the revalidation, the
+    # page loads and the accuracy capture, with room to spare. Was 60 with a 35-min fetch step.
+    timeout-minutes: 75
     # contents:read for the checkout. Nothing in this job writes to issues: the
     # failure-issue job at the end of this file reports a failure.
     permissions:
@@ -192,23 +194,21 @@ jobs:
 
       # Tide cache persists across runs. Harmonic predictions are DETERMINISTIC, so a warm 30-day
       # cache means a run refetches only the handful of stations whose horizon is expiring — not all
-      # ~230 (on a cold CI runner every run is a full 232-station refetch, since pipeline/cache is
-      # gitignored + ephemeral). Same restore/save shape as reverify-trust-accumulate.yml.
+      # ~235 (on a cold CI runner every run is a full refetch, since pipeline/cache is gitignored +
+      # ephemeral). Cache contents are NOT committed to the repo.
       #
-      # KEY IS PER-DATE, NOT PER-RUN. A per-run key (github.run_id) minted a fresh ~8 MiB cache entry
-      # on EVERY run — 4 full-pipeline runs/day, forever. Those entries compete under GitHub's 10 GB
-      # per-repo LRU cap with the nwps-trust-history cache, and trust history is IRREPLACEABLE (NOMADS
-      # retains ~5 days; a lost direction event cannot be backfilled) while this tide cache is fully
-      # regenerable — so we must not churn disposable entries that could evict the irreplaceable one.
-      # A per-UTC-date key mints at most ONE entry/day: each later run that day restores it on an
-      # exact-key hit and its save no-ops ("cache already exists"). Freezing the day's entry at the
-      # first run's state is harmless — the 30-day horizon only needs a refetch ~every 23 days per
-      # station, so a few un-persisted intra-day refreshes cost only repeat fetches, never correctness.
-      # (The GITHUB_OUTPUT step exists because the Actions expression language has no date function.)
-      # Cache contents are NOT committed to the repo.
-      - name: Compute tide cache key (per UTC date)
+      # ONE KEY PER RUN, RESTORED BY PREFIX, SAVED ONLY WHEN THE RUN REFETCHED (pipeline/tide_cache.py).
+      # The key is the format prefix (time zone + cache format) + date + run id, so the restore never
+      # hits it exactly and takes the NEWEST entry in this format. It replaced a per-UTC-date key,
+      # which could not be overwritten: on 2026-11-25 the day's entry held the old local-time caches,
+      # every run threw them away, refetched all 235 stations (12 min) and could not save, and two of
+      # them timed out the fetch step. A new entry is saved only when the tide stage fetched at least
+      # TIDE_CACHE_SAVE_MIN_LIVE stations, so an all-cached run mints nothing: the churn worry that
+      # led to the per-date key (entries competing with the irreplaceable nwps-trust-history cache
+      # under GitHub's 10 GB cap) stays answered. A superseded entry is evicted after 7 days unused.
+      - name: Compute tide cache key
         id: tide-cache-key
-        run: echo "key=tide-cache-$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+        run: python -m pipeline.tide_cache key
 
       - name: Restore tide prediction cache
         uses: actions/cache/restore@v6
@@ -216,24 +216,32 @@ jobs:
           path: pipeline/cache/tides
           key: ${{ steps.tide-cache-key.outputs.key }}
           restore-keys: |
-            tide-cache-
+            ${{ steps.tide-cache-key.outputs.prefix }}
 
       - name: Fetch all forecast / observation sources
-        # STEP-level timeout inside the 60-min JOB backstop. This is the load-bearing distinction: a
+        # STEP-level timeout inside the 75-min JOB backstop. This is the load-bearing distinction: a
         # STEP timeout is a step FAILURE that the !cancelled() steps below survive, whereas a JOB
         # timeout CANCELS the job and !cancelled() does NOT run. Bounds any hung fetcher (not just
         # tides, which is already self-bounded) so db_import still ships.
-        timeout-minutes: 35
+        # 50 MINUTES: room for a full tide refetch day. The other fetchers take 15-25 min
+        # (26-29 Nov), and a full tide refetch adds ~12 min (its own deadline is 20), so a
+        # full-refetch run can need ~45. The cold 2026-11-26 01:45 run took 31; at 35 the two runs
+        # of 25 Nov timed out with HRRR (and once WW3) unfetched.
+        timeout-minutes: 50
         run: python -m pipeline.forecast.fetch_all
 
+      - name: Decide whether to save the tide cache
+        id: tide-cache-save
+        if: always()
+        continue-on-error: true
+        run: python -m pipeline.tide_cache should-save
+
       - name: Save tide prediction cache
-        if: always()   # persist new/refreshed cache entries even if a later fetcher failed / timed out
+        # always(): persist the refetched stations even if a later fetcher failed or timed out.
+        if: always() && steps.tide-cache-save.outputs.save == 'true'
         uses: actions/cache/save@v6
         with:
           path: pipeline/cache/tides
-          # Per-date key: the first run of the day creates it; a later run the same day hits the
-          # exact key on restore and this save is a harmless no-op ("cache already exists", not a
-          # failure — so if: always() stays green).
           key: ${{ steps.tide-cache-key.outputs.key }}
 
       - name: Interpret (compute ratings)

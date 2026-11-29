@@ -602,7 +602,7 @@ TIDE_STAGE_DEADLINE_S = 1200.0         # whole-stage wall-clock budget (20 min);
                                        #   slow-but-ALIVE backend — a true outage trips the breaker in
                                        #   ~48s (8 failures x 6s). A cold start (all ~230 stations, ~2
                                        #   requests each) legitimately needs > 10 min; 20 min still sits
-                                       #   well inside the 35-min fetch step + 60-min job timeouts.
+                                       #   well inside the 50-min fetch step + 75-min job timeouts.
 # Long cache (Fix B) — harmonic predictions are DETERMINISTIC, so cache a wide horizon and reuse it:
 TIDE_CACHE_HORIZON_HOURS = 720         # MAX fetch/cache horizon per station (30 days), persisted
 TIDE_CACHE_HORIZON_MIN_HOURS = 600     # MIN horizon (25 days). Each station's ACTUAL horizon is a
@@ -612,6 +612,19 @@ TIDE_CACHE_HORIZON_MIN_HOURS = 600     # MIN horizon (25 days). Each station's A
                                        #   refetch in one thundering-herd run; the jitter spreads the
                                        #   refetch day across a ~5-6 day window (~40 stations/day).
 TIDE_CACHE_REFETCH_WITHIN_HOURS = 168  # only refetch a station when < 7 days of its cache remain
+# The CI cache entry that carries pipeline/cache/tides between runs (forecast-pipeline.yml,
+# pipeline/tide_cache.py). The key names the format, so an entry written in another format (the
+# local-time caches before #367) is never restored, and ends in the run id, so a run that refetched
+# can always save: a per-date key could not be overwritten, and on 2026-11-25 every run that day
+# restored the same rejected entry, refetched all 235 stations and timed out the fetch step.
+TIDE_CACHE_FORMAT = "v1"               # bump when a cache entry's shape or meaning changes
+TIDE_CACHE_KEY_PREFIX = f"tide-cache-{TIDE_TIME_ZONE}-{TIDE_CACHE_FORMAT}-"
+TIDE_CACHE_SAVE_MIN_LIVE = 3           # save a new entry only when the run fetched at least this many
+                                       #   stations: one station retried every run (8665111 on
+                                       #   26 Nov) costs a second a run, not an 8 MiB entry a run
+TIDE_FULL_REFETCH_WARN_SHARE = 0.5     # a run fetching at least this share of the active stations
+                                       #   live is a FULL REFETCH and says so at WARNING (tides.py)
+TIDES_RUN_FILE = FORECAST_DATA_DIR / "tides_run.json"   # this run's tide counts, for the save step
 
 # NWPS — Nearshore Wave Prediction System forecasts
 NWPS_NOMADS_BASE = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/nwps/prod"

@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .cleanup_spots import load_excluded_names
-from .descriptions import description_payload, description_signature, is_v2
+from .descriptions import description_payload, description_signature, is_v2, render
 from .config import (
     BUOYS_FORECAST_FILE,
     COORD_DERIVED_DIST_TOLERANCE_KM,
@@ -337,6 +337,22 @@ def _coords_changed(rec: dict, base: dict) -> bool:
         return False
 
 
+def description_columns(rec: dict) -> tuple[str, str, list[str]]:
+    """(text, signature, problems): the description template t4 gives *rec*, its v2 signature, and
+    every way the text fails generate_descriptions' output check ([] passes).
+
+    THE PIPELINE WRITES THE DESCRIPTIONS. They are template text from committed facts only (no
+    model), so import_spots renders and writes them on every run, with their signature: a change to
+    the template or to anything a description states reaches the pages on the next run, and nothing
+    is left blank waiting for a manual step. `rec` is the roster's record before the database fills
+    it, the same view pipeline/generate_descriptions.py renders from, so the two always agree (and
+    tests/test_descriptions_current.py holds the committed spot_descriptions.json to it)."""
+    from .generate_descriptions import check_description     # lazily: it imports this module
+    payload = description_payload(rec)
+    text = render(payload)
+    return text, description_signature(payload), check_description(text, payload)
+
+
 def description_blank_reason(rec: dict, base: dict) -> str | None:
     """Why the stored description must be blanked this run, or None to leave it.
 
@@ -632,9 +648,24 @@ def import_spots(client, spots_path: Path = DEFAULT_ENRICHED_OUTPUT,
     filled_any = 0
     coord_moved = 0
     desc_nulled = 0
-    desc_pre_v2 = 0
+    desc_changed = 0
+    desc_rejected: list[str] = []
     for rec in records:
         base = existing.get(rec["slug"])
+        # The description and its signature, rendered from the roster's view of the spot BEFORE the
+        # merge below fills absent keys from the database (see description_columns). A text that
+        # fails the output check is not written: the stored one stays while its signature still
+        # matches, and is blanked when it does not (description_blank_reason), as before.
+        text, signature, problems = description_columns(rec)
+        if not problems:
+            rec["description"], rec["description_signature"] = text, signature
+            if base and (base.get("description"), base.get("description_signature")) != (text, signature):
+                desc_changed += 1
+        else:
+            desc_rejected.append(f"{rec['slug']} ({'; '.join(problems)})")
+            if not base:
+                # Every row of a batch carries the same keys (PostgREST NULLs a missing one anyway).
+                rec["description"], rec["description_signature"] = None, None
         if not base:
             # Brand-new spot: nothing to preserve. review_status is the one column whose
             # value is CREATED here rather than carried from source, so seed it. Two
@@ -649,9 +680,7 @@ def import_spots(client, spots_path: Path = DEFAULT_ENRICHED_OUTPUT,
         if moved:
             coord_moved += 1
         # Before the merge below fills absent keys from the database: see description_blank_reason.
-        blank_reason = description_blank_reason(rec, base)
-        if base.get("description") and not is_v2(base.get("description_signature")):
-            desc_pre_v2 += 1
+        blank_reason = description_blank_reason(rec, base) if problems else None
         for k, v in base.items():
             if k not in rec:
                 # Never resurrect a coord-derived value onto a spot whose coordinates have moved —
@@ -661,11 +690,9 @@ def import_spots(client, spots_path: Path = DEFAULT_ENRICHED_OUTPUT,
                 rec[k] = v
                 filled_any += 1
 
-        # Description staleness: descriptions are written by hand (generate_descriptions is not in the
-        # pipeline), so a change to anything a description asserts strands the text — a beach break
-        # corrected to reef, a spot moved to another state. Blank it so it cannot contradict the page;
-        # the generator writes a new one. The signature column is never written here: the merge above
-        # carries the stored one through, and only the generator stamps a v2 signature, with its text.
+        # Only when the template's text failed the check: a stored description whose v2 signature no
+        # longer matches states something that has changed (a beach break corrected to reef), so it
+        # is blanked rather than left to contradict the page. Its signature is carried through.
         if blank_reason:
             rec["description"] = None
             desc_nulled += 1
@@ -674,13 +701,16 @@ def import_spots(client, spots_path: Path = DEFAULT_ENRICHED_OUTPUT,
     if coord_moved:
         log.info("spots: %d record(s) moved coordinates — their absent coord-derived fields "
                  "(buoy/tide/nwps_wfo) were left NULL to force a recompute, not preserved", coord_moved)
+    if desc_changed:
+        log.info("spots: %d description(s) rewritten (the template or a fact they state changed)",
+                 desc_changed)
+    if desc_rejected:
+        log.warning("spots: %d description(s) failed the output check and were not written: %s",
+                    len(desc_rejected), "; ".join(desc_rejected[:10])
+                    + (f" … and {len(desc_rejected) - 10} more" if len(desc_rejected) > 10 else ""))
     if desc_nulled:
         log.warning("spots: blanked %d description(s) whose v2 signature no longer matches the roster "
-                    "(something the description states has changed) — run pipeline.generate_descriptions "
-                    "to write new ones", desc_nulled)
-    if desc_pre_v2:
-        log.info("spots: %d description(s) predate signature v2 and are left as they are until "
-                 "pipeline.generate_descriptions rewrites them", desc_pre_v2)
+                    "and whose new text failed the output check", desc_nulled)
 
     # Item 4: reject any stored buoy/tide pairing whose distance can't be reproduced from the station's
     # actual coordinates, before it reaches the DB.

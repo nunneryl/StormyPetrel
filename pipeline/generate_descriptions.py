@@ -2,15 +2,23 @@
 
 Walks every spot in spots_enriched.json, renders the payload pipeline/descriptions.py builds for it
 (only facts the roster holds from a source that can be stated plainly) through that module's template,
-and records the result in pipeline/data/spot_descriptions.json (the cache) and in the spots table's
-description and description_signature columns. Not part of the scheduled pipeline: run it by hand.
-No API key is needed: nothing here calls a model.
+and records the result in pipeline/data/spot_descriptions.json (the cache) and, in a full run, in the
+spots table's description and description_signature columns. No API key is needed: nothing here calls
+a model.
+
+THE PIPELINE WRITES THE DESCRIPTIONS (since 2026-11-29). db_import renders the same template from the
+same roster on every scheduled run and writes the text and its signature (db_import.description_columns),
+so a template change or a changed fact reaches the pages on the next run with no manual step. This
+script is now for:
+  * --dry-run and --sample: reading what the template says, spot by spot, before a change merges;
+  * --no-db: refreshing the committed cache after a template or roster change, which
+    tests/test_descriptions_current.py requires (CI fails until it is current);
+  * a full run, which still works and writes the same text the next pipeline run would.
 
 THE SIGNATURE. Each description is stamped with description_signature(payload): 'v2:' plus a hash of
 TEMPLATE_VERSION and the exact payload. A spot is rewritten when its cached signature differs from the
-current one — no description yet, one written before v2, or anything it states has changed. This script
-is the ONLY writer of v2 signatures; db_import blanks a description whose stored v2 signature no longer
-matches the roster, and leaves anything older alone.
+current one: no description yet, one written before v2, or anything it states has changed. db_import
+and this script compute it from the same payload, so they write the same signature.
 
 MODES
   --dry-run   No writes. One block per spot: what would happen and why, what the payload states and
