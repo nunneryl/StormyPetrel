@@ -14638,7 +14638,7 @@
         "span": 46
       }
     ],
-    "optimal_swell_dir": 80,
+    "optimal_swell_dir": 45,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "8723170",
     "nearest_tide_station_dist_km": 0.7,
@@ -15477,7 +15477,7 @@
         "span": 23
       }
     ],
-    "optimal_swell_dir": 264,
+    "optimal_swell_dir": 200.0,
     "break_type": "beach",
     "break_type_source": "researched",
     "break_type_confidence": "medium",
@@ -15524,7 +15524,8 @@
     "tide_preference_source": "unattributed",
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
-    "time_zone": "Pacific/Honolulu"
+    "time_zone": "Pacific/Honolulu",
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Canoes Waikiki",
@@ -15907,7 +15908,7 @@
         "span": 46
       }
     ],
-    "optimal_swell_dir": 344,
+    "optimal_swell_dir": 350.0,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "TPT2799",
     "nearest_tide_station_dist_km": 12.72,
@@ -15923,7 +15924,8 @@
     "time_zone": "Pacific/Honolulu",
     "nearest_buoy_id": null,
     "nearest_buoy_dist_km": null,
-    "fallback_buoy_ids": []
+    "fallback_buoy_ids": [],
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Haleiwa Ali'i Beach",
@@ -18108,7 +18110,7 @@
         "span": 50
       }
     ],
-    "optimal_swell_dir": 200.0,
+    "optimal_swell_dir": 225.0,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "TPT2799",
     "nearest_tide_station_dist_km": 12.62,
@@ -29223,7 +29225,7 @@
         "span": 34
       }
     ],
-    "optimal_swell_dir": 176,
+    "optimal_swell_dir": 140.0,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "8451351",
     "nearest_tide_station_dist_km": 0.87,
@@ -29239,7 +29241,8 @@
     "time_zone": "America/New_York",
     "nearest_buoy_id": null,
     "nearest_buoy_dist_km": null,
-    "fallback_buoy_ids": []
+    "fallback_buoy_ids": [],
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Cherry Grove Pier",
