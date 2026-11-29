@@ -6976,17 +6976,17 @@
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 145,
-        "max": 192,
+        "min": 143,
+        "max": 194,
         "span": 51
       },
       {
         "min": 228,
-        "max": 267,
-        "span": 43
+        "max": 315,
+        "span": 87
       }
     ],
-    "optimal_swell_dir": 192,
+    "optimal_swell_dir": 275,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9411270",
     "nearest_tide_station_dist_km": 5.49,

@@ -62,15 +62,18 @@ HAND_SET = {
     "ho-okipa": ("Hoʻokipa", _arcs((315, 90, 135)), 0),
     "lovers-point": ("Lovers Point", _arcs((270, 0, 90)), 315),
     "monterey-beach": ("Monterey Beach", _arcs((270, 0, 90)), 315),
+    # 2026-11-29: guides put Rincon's best at W-WNW (socalforecast 260-280); the cast's south arc
+    # is kept by its true edges (cast 145-192 pad 2 = 143-194) and the west arc widened to NW.
+    "rincon": ("Rincon", _arcs((143, 194, 51), (228, 315, 87)), 275),
 }
 
 # What R1–R3 would give Hillsboro Beach on run 18's rays: the south-east gap open.
 OPENED = _arcs((17, 175, 162))
 
 
-def test_the_twenty_five_held_spots_and_their_windows():
+def test_the_twenty_six_held_spots_and_their_windows():
     holds = load_holds()
-    assert len(holds) == 25
+    assert len(holds) == 26
     assert {k: (v["name"], v["swell_window_arcs"], v["optimal_swell_dir"]) for k, v in holds.items()} \
         == {**HELD, **HAND_SET}
 
@@ -79,7 +82,7 @@ def test_every_hand_set_window_cites_its_guides():
     holds = load_holds()
     for key in HAND_SET:
         src = holds[key]["source"]
-        assert "Hand-set 2026-11-17" in src and "surfnerd.com" in src and "surf-forecast.com" in src, key
+        assert src.startswith("Hand-set 2026-11-") and "surfnerd.com" in src and "surf-forecast.com" in src, key
     assert "PROXY" in holds["monterey-beach"]["source"]
     assert "Del Monte Beach" in holds["monterey-beach"]["source"]
     assert all("source" not in holds[k] for k in HELD)        # the SE Florida entries are copies
@@ -95,7 +98,7 @@ def test_a_hand_set_window_is_the_roster_s_window():
 def test_the_hand_set_arcs_have_no_pad():
     from pipeline.interpret import arc_pad_deg
     for _name, arcs, _opt in HAND_SET.values():
-        assert [arc_pad_deg(a) for a in arcs] == [0.0]
+        assert [arc_pad_deg(a) for a in arcs] == [0.0] * len(arcs)
 
 
 def test_the_hold_is_main_s_window_today():
@@ -112,7 +115,8 @@ def test_the_note_says_why():
     assert doc["note"] == ("SE Florida, South Beach Miami to Bathtub Beach: the Great Bahama "
                            "Bank's shallow water shelters more than the land data shows. Kanaha "
                            "Beach, Hoʻokipa, Lovers Point and Monterey Beach: hand-set windows "
-                           "from cited guides (2026-11-17).")
+                           "from cited guides (2026-11-17). Rincon: hand-set window and optimal "
+                           "from cited guides (2026-11-29).")
     assert "Eleven more were held on 2026-10-20 after full run 24" in doc["_comment"]
     assert "HAND-SET from cited surf guides" in doc["_comment"]
     assert "copied verbatim, not authored" in doc["_comment"]
