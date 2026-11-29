@@ -12,14 +12,14 @@ const PRESETS: Record<string, [number, number]> = {
   reef: [2.75, 3.75],
   point: [1.0, 5.0],
   beach: [2.0, 4.0],
-  shorebreak: [0, 1.0],
+  jetty: [1.5, 3.0],
 };
 
 const PRESET_LABELS: Record<string, string> = {
   reef: 'Reef',
   point: 'Point',
   beach: 'Beach',
-  shorebreak: 'Shorebreak',
+  jetty: 'Jetty',
 };
 
 export function TideSessionWindow() {

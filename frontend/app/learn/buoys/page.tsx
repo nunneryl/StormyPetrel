@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getLearnArticle } from '@/lib/learn';
 import { BuoyReportDecoder } from '@/components/learn/BuoyReportDecoder';
 import { SeaStateTriad } from '@/components/learn/SeaStateTriad';
 import { BuoyMap } from '@/components/learn/BuoyMap';
@@ -59,7 +60,7 @@ export default function BuoysArticle() {
 
       <header className="mb-8">
         <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">
-          Learn · 10 min read
+          Learn · {getLearnArticle('buoys')?.readTime}
         </div>
         <h1 className="mt-1 text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
           How to Read a Buoy Report
@@ -84,8 +85,9 @@ export default function BuoysArticle() {
         <p>
           A wave buoy is a floating platform tethered to the seafloor in
           deep water. It moves up and down (and side to side on directional
-          ones) continuously as waves pass underneath. Every 20 minutes, it
-          sends a summary of how it&rsquo;s been moving over that window.
+          ones) continuously as waves pass underneath. Every half hour or
+          hour, it sends a summary of how it&rsquo;s been moving over that
+          window.
           That summary becomes the numbers you see on the NDBC page.
         </p>
 
@@ -140,6 +142,19 @@ export default function BuoysArticle() {
         <p>
           That&rsquo;s it. Every other &ldquo;swell&rdquo; and &ldquo;wind
           wave&rdquo; number on the page is derived from these.
+        </p>
+
+        <p>
+          On a Stormy Petrel spot page, the Nearest buoy box shows three of
+          them under shorter names: <strong>Hs</strong> is WVHT (in feet),{' '}
+          <strong>Tp</strong> is DPD and <strong>Dir</strong> is MWD, plus
+          the water temperature. It names the nearest buoy within 150 km,
+          with its distance; see{' '}
+          <Link href="/spot/steamer-lane" className="text-cyan-600 hover:underline">
+            Steamer Lane&rsquo;s
+          </Link>
+          . For APD and the full breakdown, follow its link to NOAA&rsquo;s
+          station page.
         </p>
 
         <BuoyReportDecoder />
@@ -245,23 +260,25 @@ export default function BuoysArticle() {
         <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
           <li>
             <strong>SoCal:</strong> NDBC 46086 (San Clemente Basin,
-            offshore) + CDIP 067 (Harvest, off Pt Conception) for nearshore.
+            offshore) + CDIP 071 (NDBC 46218, Harvest, off Pt Conception) for
+            nearshore.
           </li>
           <li>
             <strong>NorCal:</strong> NDBC 46059 (West California, 250 nm
-            offshore) + CDIP 029 (Mavericks) or 158 (Half Moon Bay).
+            offshore) + NDBC 46237 (San Francisco Bar) or 46214 (Point
+            Reyes).
           </li>
           <li>
             <strong>Mid-Atlantic to Northeast:</strong> NDBC 41001 (East
             Hatteras) offshore + NDBC 44025 (Long Island) nearshore.
           </li>
           <li>
-            <strong>Southeast:</strong> NDBC 41002 (South Hatteras) + 41010
-            (Canaveral East).
+            <strong>Southeast:</strong> NDBC 41002 (South Hatteras) offshore +
+            41113 (Cape Canaveral Nearshore).
           </li>
           <li>
-            <strong>Hawaii:</strong> NDBC 51001 (NW Hawaii) + CDIP 098
-            (Mokapu Point) or 165 (Hilo).
+            <strong>Hawaii:</strong> NDBC 51001 (NW Hawaii) + 51202 (Mokapu
+            Point) or 51206 (Hilo).
           </li>
           <li>
             <strong>Pacific Northwest:</strong> NDBC 46005 (West Washington)
@@ -327,13 +344,16 @@ export default function BuoysArticle() {
           </li>
           <li>
             <strong>Stale data.</strong> NDBC buoys go offline. Always
-            check the timestamp on the most recent observation. Anything
-            older than an hour, don&rsquo;t trust.
+            check the timestamp on the most recent observation. On our spot
+            pages, the buoy box shows a reading for up to 24 hours, with its
+            time, and turns to a backup buoy nearby when the nearest one has
+            gone quiet; when a swell is changing fast, look for a reading
+            from the last hour or two.
           </li>
           <li>
             <strong>Units.</strong> NDBC reports meters and
-            meters-per-second. Most surf apps display feet and knots. Times
-            are UTC, not your local time.
+            meters-per-second, with times in UTC. Our spot pages show feet,
+            wind in mph, and the spot&rsquo;s local time.
           </li>
           <li>
             <strong>MWD is the dominant direction, not the average.</strong>{' '}
@@ -357,7 +377,8 @@ export default function BuoysArticle() {
           </li>
           <li>
             <strong>Always look at DPD AND APD.</strong> The gap tells you
-            cleanliness.
+            cleanliness. Our buoy box shows DPD (as Tp); NOAA&rsquo;s page,
+            linked from it, has both.
           </li>
           <li>
             <strong>Click through to the breakdown when something looks
@@ -376,10 +397,16 @@ export default function BuoysArticle() {
 
         <p>
           The buoy is the most concentrated source of real-time wave
-          information you have. Learn to read it directly and you&rsquo;ve
-          cut out a layer of forecast interpretation — when an app says
-          &ldquo;4 ft @ 14 s,&rdquo; you can now go straight to the buoy
-          and verify it, and see what the app left out.
+          information you have, and it&rsquo;s what our{' '}
+          <Link href="/accuracy" className="text-cyan-600 hover:underline">
+            accuracy page
+          </Link>{' '}
+          checks our forecasts against. One thing it can&rsquo;t do is check
+          a spot&rsquo;s surf height directly: the buoy measures open-water
+          swell, while the Surf height on a spot page is our estimate of the
+          breaking wave at the spot, so the two numbers differ, sometimes a
+          lot. Use the buoy for what&rsquo;s arriving: its period and
+          direction, and whether the swell is building or fading.
         </p>
       </div>
 

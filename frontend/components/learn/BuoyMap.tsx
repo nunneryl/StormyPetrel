@@ -22,17 +22,17 @@ type Buoy = {
 
 const BUOYS: Buoy[] = [
   { id: '46086',    name: 'San Clemente Basin', region: 'SoCal offshore',         type: 'deep', lat: 32.5,  lng: -118.0 },
-  { id: 'CDIP 067', name: 'Harvest',            region: 'SoCal nearshore',        type: 'near', lat: 34.45, lng: -120.78 },
+  { id: '46218',    name: 'Harvest (CDIP 071)', region: 'SoCal nearshore',        type: 'near', lat: 34.45, lng: -120.78 },
   { id: '46059',    name: 'West California',    region: 'NorCal offshore',        type: 'deep', lat: 38.0,  lng: -130.0 },
-  { id: 'CDIP 029', name: 'Mavericks',          region: 'NorCal nearshore',       type: 'near', lat: 37.5,  lng: -122.5 },
+  { id: '46237',    name: 'San Francisco Bar',  region: 'NorCal nearshore',       type: 'near', lat: 37.79, lng: -122.63 },
   { id: '46005',    name: 'West Washington',    region: 'Pacific NW offshore',    type: 'deep', lat: 46.0,  lng: -131.0 },
   { id: '46211',    name: 'Grays Harbor',       region: 'Pacific NW nearshore',   type: 'near', lat: 46.86, lng: -124.24 },
   { id: '41001',    name: 'East Hatteras',      region: 'Mid-Atlantic offshore',  type: 'deep', lat: 34.7,  lng: -72.7 },
   { id: '44025',    name: 'Long Island',        region: 'Northeast nearshore',    type: 'near', lat: 40.25, lng: -73.16 },
   { id: '41002',    name: 'South Hatteras',     region: 'Southeast offshore',     type: 'deep', lat: 32.4,  lng: -75.4 },
-  { id: '41010',    name: 'Canaveral East',     region: 'Florida nearshore',      type: 'near', lat: 28.9,  lng: -78.5 },
+  { id: '41113',    name: 'Cape Canaveral Nearshore', region: 'Florida nearshore', type: 'near', lat: 28.4, lng: -80.53 },
   { id: '51001',    name: 'NW Hawaii',          region: 'Hawaii offshore',        type: 'deep', lat: 24.5,  lng: -162.0 },
-  { id: 'CDIP 098', name: 'Mokapu Point',       region: 'Hawaii nearshore',       type: 'near', lat: 21.42, lng: -157.68 },
+  { id: '51202',    name: 'Mokapu Point (CDIP 098)', region: 'Hawaii nearshore',  type: 'near', lat: 21.41, lng: -157.68 },
 ];
 
 const BUOY_TOOLTIP_CSS_ID = 'buoy-map-tooltip-css';
