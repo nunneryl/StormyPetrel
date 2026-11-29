@@ -23,7 +23,8 @@ that the gap is documented rather than forgotten.
 EVERY EXPECTED VALUE IS WRITTEN LITERALLY. The degrees are transcribed from the researched
 sources, not read back from the loader. The ten of round one were joined on 2026-11-29 by three
 spots whose optimal sat just outside its own window (big-beach-makena, flemings-beach,
-third-beach-newport; test_best_inside_window.py), and thousand-peaks-maui moved from 200 to 225.
+third-beach-newport; test_best_inside_window.py), thousand-peaks-maui moved from 200 to 225, and
+four Rincón (Puerto Rico) breaks were added: rincon-domes, indicators, maria-s, tres-palmas.
 
 Run: python -m pipeline.tests.test_optimal_swell_dir_override
 """
@@ -54,6 +55,11 @@ EXPECTED = {
     "big-beach-makena": 200.0,
     "flemings-beach": 350.0,
     "third-beach-newport": 140.0,
+    # 2026-11-29, Rincón
+    "rincon-domes": 0.0,
+    "indicators": 340.0,
+    "maria-s": 315.0,
+    "tres-palmas": 315.0,
 }
 
 # The roster name each slug must resolve to. Four of the ten were proposed under a shorter
@@ -72,6 +78,10 @@ EXPECTED_NAMES = {
     "big-beach-makena": "Big Beach Makena",
     "flemings-beach": "Flemings Beach",
     "third-beach-newport": "Third Beach Newport",
+    "rincon-domes": "Rincon Domes",
+    "indicators": "Indicators",
+    "maria-s": "Maria's",
+    "tres-palmas": "Tres Palmas",
 }
 
 
@@ -406,6 +416,10 @@ RAYCAST_ARCS = {
     "big-beach-makena": [{"min": 189, "max": 211, "span": 26}, {"min": 269, "max": 288, "span": 23}],
     "flemings-beach": [{"min": 261, "max": 271, "span": 14}, {"min": 349, "max": 31, "span": 46}],
     "third-beach-newport": [{"min": 141, "max": 171, "span": 34}, {"min": 193, "max": 223, "span": 34}],
+    "rincon-domes": [{"min": 181, "max": 31, "span": 214}],
+    "indicators": [{"min": 181, "max": 31, "span": 214}],
+    "maria-s": [{"min": 181, "max": 31, "span": 214}],
+    "tres-palmas": [{"min": 181, "max": 7, "span": 190}],
 }
 
 # {slug: (arcs kept, arcs dropped)} — written as [min, max] pairs.
@@ -438,6 +452,11 @@ EXPECTED_PRUNE = {
     "flemings-beach": ([[261, 271], [349, 31]], []),
     # optimal 140 inside [139-173]; [191-225]: 191-140 = 51. Both kept.
     "third-beach-newport": ([[141, 171], [193, 223]], []),
+    # Rincón: one arc each, holding the optimal (0, 340, 315 in [179-33]; 315 in [179-9]).
+    "rincon-domes": ([[181, 31]], []),
+    "indicators": ([[181, 31]], []),
+    "maria-s": ([[181, 31]], []),
+    "tres-palmas": ([[181, 7]], []),
 }
 
 
@@ -470,6 +489,10 @@ COMMITTED_ARCS = {
     "big-beach-makena": [[189, 211], [269, 288]],
     "flemings-beach": [[261, 271], [349, 31]],
     "third-beach-newport": [[141, 171], [193, 223]],
+    "rincon-domes": [[181, 31]],
+    "indicators": [[181, 31]],
+    "maria-s": [[181, 31]],
+    "tres-palmas": [[181, 7]],
 }
 
 # Spots held at a hand-set window (spot_swell_window_holds.json, 2026-11-17): enrich applies the

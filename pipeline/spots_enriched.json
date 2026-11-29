@@ -27153,7 +27153,7 @@
         "span": 214
       }
     ],
-    "optimal_swell_dir": 284,
+    "optimal_swell_dir": 340.0,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9759394",
     "nearest_tide_station_dist_km": 19.5,
@@ -27169,7 +27169,8 @@
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
     "time_zone": "America/Puerto_Rico",
-    "fallback_buoy_ids": []
+    "fallback_buoy_ids": [],
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Jobos Beach Isabela",
@@ -27352,7 +27353,7 @@
         "span": 214
       }
     ],
-    "optimal_swell_dir": 284,
+    "optimal_swell_dir": 315.0,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9759394",
     "nearest_tide_station_dist_km": 19.2,
@@ -27368,7 +27369,8 @@
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
     "time_zone": "America/Puerto_Rico",
-    "fallback_buoy_ids": []
+    "fallback_buoy_ids": [],
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Middles Isabela",
@@ -27807,7 +27809,7 @@
         "span": 214
       }
     ],
-    "optimal_swell_dir": 284,
+    "optimal_swell_dir": 0.0,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9759394",
     "nearest_tide_station_dist_km": 19.9,
@@ -27823,7 +27825,8 @@
     "time_zone": "America/Puerto_Rico",
     "nearest_buoy_id": "41115",
     "nearest_buoy_dist_km": 1.59,
-    "fallback_buoy_ids": []
+    "fallback_buoy_ids": [],
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Sandy Beach",
@@ -28172,7 +28175,7 @@
         "span": 190
       }
     ],
-    "optimal_swell_dir": 272,
+    "optimal_swell_dir": 315.0,
     "break_type": "reef",
     "break_type_source": "researched",
     "break_type_confidence": "medium",
@@ -28219,7 +28222,8 @@
     "tide_preference_source": "unattributed",
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
-    "time_zone": "America/Puerto_Rico"
+    "time_zone": "America/Puerto_Rico",
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Wilderness",
