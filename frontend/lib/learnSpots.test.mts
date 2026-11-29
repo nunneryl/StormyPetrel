@@ -25,6 +25,11 @@ const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').
 const bySlug = new Map(roster.filter((r) => r.is_valid_surf_spot !== false).map((r) => [slugOf(r.name), r]));
 
 check('six presets', LEARN_SPOT_PRESETS.length === 6);
+// Spots whose stored best direction or window disagrees with surf guides (docs/learn_audit.md, the
+// preset check of 2026-11-29) are not taught with until their data is fixed.
+const UNDER_REVIEW = ['rincon', 'cape-hatteras-lighthouse'];
+check('no preset is a spot whose stored geometry is under review',
+  !LEARN_SPOT_PRESETS.some((p) => UNDER_REVIEW.includes(p.slug)));
 for (const p of LEARN_SPOT_PRESETS) {
   const r = bySlug.get(p.slug);
   if (!r) { check(`${p.slug} is on the roster`, false); continue; }

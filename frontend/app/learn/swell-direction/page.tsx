@@ -129,12 +129,8 @@ export default function SwellDirectionArticle() {
         <p>
           Some spots have wide windows. The Outer Banks of North Carolina
           jut 30 miles into the Atlantic with almost nothing between Hatteras
-          and Europe. At{' '}
-          <Link href="/spot/cape-hatteras-lighthouse" className="text-cyan-600 hover:underline">
-            Cape Hatteras
-          </Link>
-          , the swell window stretches from about 050 degrees all the way
-          around to 230 degrees.
+          and Europe. Surf guides list swell from the north all the way
+          round to the south as workable at Cape Hatteras.
         </p>
 
         <p>

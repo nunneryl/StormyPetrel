@@ -411,6 +411,27 @@ skill drops with lead time, a note on AI, and how to use this.
 
 ---
 
+### 2.7 The presets against surf guides (added 2026-11-29, before #372 merged)
+
+The presets match the roster, but the roster can be wrong, and the page teaches it. Each preset's
+stored best direction and window was checked against surf guides (surfnerd, surf-forecast,
+wannasurf, socalforecast):
+
+| Spot | Stored best | Guides | Verdict |
+|---|---|---|---|
+| Pipeline | 324 | surfnerd "Best from NW"; surf-forecast WNW; wannasurf NW, W | Agrees; workable W-N inside the window |
+| Huntington Beach Pier | 204 | surfnerd S-NW workable, south side best SW; surf-forecast WSW | Close; WSW falls between the two arcs |
+| Narragansett | 130 | surf-forecast SE; surfnerd E | Close |
+| Sebastian Inlet | 72 | surfnerd "Best from NE"; surf-forecast NE | Close (27 deg off) |
+| Malibu (Surfrider) | 196 | surfnerd "Best from S", exposure SE-WSW; surf-forecast SW; socalforecast S-SW, takes W to 285 | Agrees; window ends 247, guides workable to W |
+| Waimea Bay | 312 | surfnerd "Best from NW"; surf-forecast NW | Agrees; window ends 7, guides to NNE |
+| Rincon | 192 | W-WNW (socalforecast 260-280) | **Disagrees**: taken out, data fix in its own PR |
+| Cape Hatteras Lighthouse | 140 | surf-forecast E; surfnerd NNE-S workable, NE swell turns on the First; wannasurf N to E | **Disagrees**: best and window (misses N-NE); taken out |
+
+Rincon and Cape Hatteras were replaced by Malibu and Waimea Bay. lib/learnSpots.test.mts keeps
+the two out until their data is fixed. (surfnerd's `/malibu` page is Malibu, Chiba, Japan; the
+California page is `/malibu-first-point`.)
+
 ## 3. Cross-cutting issues
 
 - **Height vocabulary.** No article uses "Surf height", the site's only headline name

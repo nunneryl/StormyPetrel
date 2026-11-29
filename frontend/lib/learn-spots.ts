@@ -5,7 +5,15 @@
 // so a preset says exactly what its spot page says (its facing, best swell direction, swell
 // window and offshore wind). lib/learnSpots.test.mts fails when the roster moves and a value
 // here does not. It was hand-curated until 2026-11-29, and four presets disagreed with their own
-// spot pages (Rincon's best swell 290 here, 192 there).
+// spot pages.
+//
+// AND EACH BEST DIRECTION AGREES WITH SURF GUIDES (checked 2026-11-29), because the page teaches
+// it: Pipeline NW (surfnerd "Best from NW", surf-forecast WNW), Huntington S-SW and WSW (surfnerd,
+// surf-forecast), Narragansett SE (surf-forecast; surfnerd E), Sebastian Inlet NE-ENE (surfnerd,
+// surf-forecast NE; ours 72), Malibu S-SW (surfnerd "Best from S", surf-forecast SW), Waimea Bay
+// NW (surfnerd "Best from NW", surf-forecast NW). Rincon and Cape Hatteras were taken out: guides
+// put Rincon's best swell at W-WNW (stored 192) and Hatteras's at E with NE swell outside its
+// stored window (docs/learn_audit.md).
 
 import type { WindowArc } from './shownPeriod.ts';
 
@@ -40,10 +48,10 @@ export const LEARN_SPOT_PRESETS: LearnSpot[] = [
   { slug: 'sebastian-inlet', label: 'Sebastian Inlet, FL', lat: 27.863, lng: -80.4465,
     orientationDeg: 80, optimalSwellDir: 72, offshoreWindDeg: 260,
     windowArcs: [{ min: 1, max: 147, span: 150 }] },
-  { slug: 'rincon', label: 'Rincon, CA', lat: 34.3718, lng: -119.4785,
-    orientationDeg: 210, optimalSwellDir: 192, offshoreWindDeg: 30,
-    windowArcs: [{ min: 145, max: 192, span: 51 }, { min: 228, max: 267, span: 43 }] },
-  { slug: 'cape-hatteras-lighthouse', label: 'Cape Hatteras, NC', lat: 35.2259, lng: -75.5407,
-    orientationDeg: 161, optimalSwellDir: 140, offshoreWindDeg: 341,
-    windowArcs: [{ min: 53, max: 231, span: 182 }] },
+  { slug: 'malibu-surfrider-beach', label: 'Malibu, CA', lat: 34.0314, lng: -118.6889,
+    orientationDeg: 202, optimalSwellDir: 196, offshoreWindDeg: 22,
+    windowArcs: [{ min: 149, max: 247, span: 102 }] },
+  { slug: 'waimea-bay', label: 'Waimea Bay, HI', lat: 21.641, lng: -158.0649,
+    orientationDeg: 300, optimalSwellDir: 312, offshoreWindDeg: 120,
+    windowArcs: [{ min: 261, max: 7, span: 110 }] },
 ];

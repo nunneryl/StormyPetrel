@@ -220,7 +220,7 @@ export function SwellDirectionMap({ presets }: { presets: SwellPreset[] }) {
     map.setView([preset.lat, preset.lng], 11, { animate: true });
     markerRef.current?.setLatLng([preset.lat, preset.lng]);
 
-    // Tear down old arcs and rebuild from the new preset's arcs (Huntington and Rincon have two).
+    // Tear down old arcs and rebuild from the new preset's arcs (Huntington's window has two).
     for (const layer of arcLayersRef.current) layer.remove();
     arcLayersRef.current = preset.windowArcs.map(paddedBounds).map((arc) =>
       L.polygon(arcRing(preset.lat, preset.lng, arc.min, arc.max), {
