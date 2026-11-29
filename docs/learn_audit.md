@@ -367,6 +367,10 @@ skill drops with lead time, a note on AI, and how to use this.
   - Size score is absolute height at every spot (`interpret.py:559-566`). A head-high wave, about
     5–6 ft, can't reach 5 stars: 6 ft scores 4.0, and the best quality factors take it to about 4.3,
     which rounds to 4.5. Five stars needs about 10 ft.
+  - Note (added in PR L): these feet are the RATED face (`face_ft_raw` × direction gain), not the
+    Surf height the page shows, which is a separate, more conservative breaking-wave estimate
+    (`surf_height.py`, × 0.70) or a calibrated one. Copy must not equate "N ft on the page" with a
+    star count.
 - **High.** The `StarRatingDecomposition` widget (`StarRatingDecomposition.tsx:13-17, 56-59, 90`).
   - It multiplies raw factors with wind 1/0.62/0.28, tide 1/0.55 and direction 1/0.42, shows
     one-decimal ratings down to 0.3, and uses verdicts "Don't miss it / Worth checking / Marginal /

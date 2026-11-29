@@ -37,7 +37,7 @@ Even a perfect swell with the right size and period can be junked by 15 mph onsh
 - **Cross-shore**: textured but rideable.
 - **Cross-onshore / onshore**: blown out, the wave loses shape and breaks earlier than it should.
 
-The forecast pages here color-code wind quality directly: green for offshore, yellow for cross, red for onshore. A 4 ft 12s NW swell at Mavericks with offshore wind is around a 3★ day; the same swell with 20 mph onshore is 2★ at most, because strong onshore wind caps the rating.
+The forecast pages here color-code wind quality directly: green for offshore, yellow for cross, red for onshore. A solid 12s NW swell at Mavericks with offshore wind is a good day; the same swell with 20 mph onshore is 2★ at most, because strong onshore wind caps the rating.
 
 Local sea breezes follow daily cycles in most coastal regions:
 - **Dawn-patrol glass-off** (low wind from overnight cooling)

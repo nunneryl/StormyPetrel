@@ -310,13 +310,13 @@ export default function ForecastsArticle() {
         </ul>
 
         <p>
-          The scale doesn&rsquo;t stretch to fit each spot. Size counts the
-          same everywhere: about 4 ft of clean surf earns 3 stars, 6 ft
-          earns 4, and 5 stars takes around 10 ft with good wind and swell.
-          So a 3-star hour at Lower Trestles and a 3-star hour at Mavericks
-          are similar surf. Ratings come in half stars from 1 to 5; an hour
-          with less than half a foot of surf is FLAT, and one we can&rsquo;t
-          rate shows No data.
+          The scale doesn&rsquo;t stretch to fit each spot. The same size of
+          swell earns the same size credit everywhere, and 5 stars takes a
+          big, clean, well-aimed swell with good wind. So a 3-star hour at
+          Lower Trestles and a 3-star hour at Mavericks are similar surf, not
+          each spot&rsquo;s idea of a good day. Ratings come in half stars
+          from 1 to 5; an hour with almost no surf is FLAT, and one we
+          can&rsquo;t rate shows No data.
         </p>
 
         <p>
