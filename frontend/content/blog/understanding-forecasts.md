@@ -12,7 +12,7 @@ If you're newer to surfing and the forecast page looks like alphabet soup, this 
 
 The number you usually see on a forecast — say, **3 ft** — is *significant wave height (Hs)*: roughly the average height of the largest third of waves in a given window. The wave you actually ride at the beach is the *face* — measured from trough to crest as it breaks. Face is taller than Hs, by roughly 1.3–1.6× depending on bottom contour and period.
 
-So when this site says **3 ft face**, that's an actual breaking-wave-face estimate. Surfline calls the same thing "knee to thigh" or "shoulder to head" depending on your height. We chose feet-of-face because it's less ambiguous.
+So the **Surf height** on this site is not the offshore Hs: it's our estimate of the breaking wave at the spot, shown as a range in feet (say **3–4 ft**). Each one is labelled with how it was made: calibrated to CDIP's nearshore model at many California spots, a model estimate elsewhere. We chose feet over words like "knee to thigh" because feet are less ambiguous. The [methodology post](/blog/methodology) has the details.
 
 ## 2. Period is more important than height
 
@@ -26,7 +26,7 @@ Every surf spot has a **swell window** — the range of compass bearings it can 
 
 A 6 ft 15s long-period swell from the south is invisible at Pipeline — the swell wraps around Oahu and dies before reaching the North Shore. The same swell at Trestles is a session of a lifetime. This is why a forecast site can't just look at "the swell" globally; each spot's rating depends on whether the swell arrives from a direction that spot's geometry can receive.
 
-This site uses spectral partition data from WAVEWATCH III to identify each individual swell train and check it against each spot's specific window. When you see "P1 / P2 / P3" in the swell components card, that's three different swells on the ocean at the same time, each evaluated separately for that spot.
+This site uses spectral partition data from WAVEWATCH III to identify each individual swell train and check it against each spot's specific window. When a spot page's swell breakdown lists several swells, those are different swells on the ocean at the same time, each evaluated separately for that spot.
 
 ## 4. Wind makes or breaks everything
 
@@ -37,7 +37,7 @@ Even a perfect swell with the right size and period can be junked by 15 mph onsh
 - **Cross-shore**: textured but rideable.
 - **Cross-onshore / onshore**: blown out, the wave loses shape and breaks earlier than it should.
 
-The forecast pages here color-code wind quality directly: green for offshore, yellow for cross, red for onshore. A 4 ft 12s NW swell at Mavericks with offshore wind is a 4★ day; the same swell with 20 mph onshore is maybe 1★.
+The forecast pages here color-code wind quality directly: green for offshore, yellow for cross, red for onshore. A 4 ft 12s NW swell at Mavericks with offshore wind is around a 3★ day; the same swell with 20 mph onshore is 2★ at most, because strong onshore wind caps the rating.
 
 Local sea breezes follow daily cycles in most coastal regions:
 - **Dawn-patrol glass-off** (low wind from overnight cooling)
@@ -45,11 +45,11 @@ Local sea breezes follow daily cycles in most coastal regions:
 - **Afternoon onshore peak**
 - **Evening glass-off** (wind dies as land cools)
 
-The HRRR model used for our wind forecasts resolves these cycles at 3 km × hourly resolution, so the daily wind pattern in your forecast should match what you actually see.
+The HRRR model behind our wind forecasts for the first 48 hours at mainland US spots resolves these cycles at 3 km and hour by hour, so the daily wind pattern in your forecast should match what you actually see. After 48 hours, and in Hawaii and Puerto Rico, our wind comes from the winds that drive NOAA's nearshore wave model.
 
 ## 5. Tide affects each spot differently
 
-Some spots only break on a low tide (the swell needs the bottom to feel it), some only on a high tide (otherwise it's too shallow and closes out), some at all tides. We track each spot's tide preference and reduce the rating outside its window. The forecast page shows you the current tide level + whether it's rising or falling, plus a chart of the tide curve.
+Some spots only break on a low tide (the swell needs the bottom to feel it), some only on a high tide (otherwise it's too shallow and closes out), some at all tides. Where a spot's tide preference comes from research, its page shows it and the rating drops outside it; elsewhere the page shows "—" and the tide doesn't change the rating. Every spot page shows the current tide and whether it's rising or falling, plus a chart of the tide curve (at four Mendocino spots, the high and low times only, because the nearest NOAA station is too far away to give the height).
 
 Rule of thumb when reading a forecast:
 - **Reef breaks** often need a specific tide window

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SwellDirectionMap, type SwellPreset } from '@/components/learn/SwellDirectionMap';
+import { getLearnArticle } from '@/lib/learn';
+import { SwellDirectionMap } from '@/components/learn/SwellDirectionMap';
 import { PointVsBay } from '@/components/learn/PointVsBay';
 import { LEARN_SPOT_PRESETS } from '@/lib/learn-spots';
 
@@ -11,44 +12,20 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Why swell direction matters | Stormy Petrel' },
+  title: { absolute: 'Why Swell Direction Matters | Stormy Petrel' },
   description:
     'Learn why two spots ten miles apart get completely different waves. Interactive tools show how swell direction and coastal orientation determine what your spot receives.',
   alternates: { canonical: '/learn/swell-direction' },
   openGraph: {
-    title: 'Why swell direction matters | Stormy Petrel',
+    title: 'Why Swell Direction Matters | Stormy Petrel',
     description:
       'The reason two spots ten miles apart get completely different waves.',
     type: 'article',
   },
 };
 
-// Swell-specific extras keyed by slug. Core fields (lat/lng/label/
-// orientation) live in lib/learn-spots so /learn/wind can share the
-// same six spots without duplicating any of that data.
-const SWELL_EXTRAS: Record<string, { optimalSwellDir: number; windowArcs: { min: number; max: number }[] }> = {
-  'banzai-pipeline':          { optimalSwellDir: 310, windowArcs: [{ min: 270, max: 360 }, { min: 0, max: 30 }] },
-  'huntington-beach-pier':    { optimalSwellDir: 245, windowArcs: [{ min: 180, max: 300 }] },
-  'narragansett-beach':       { optimalSwellDir: 150, windowArcs: [{ min: 100, max: 220 }] },
-  'sebastian-inlet':          { optimalSwellDir:  55, windowArcs: [{ min:  20, max: 160 }] },
-  'rincon':                   { optimalSwellDir: 290, windowArcs: [{ min: 180, max: 300 }] },
-  'cape-hatteras-lighthouse': { optimalSwellDir: 110, windowArcs: [{ min:  30, max: 200 }] },
-};
-
-// Hand-curated preset geometry for the SwellDirectionMap embed.
-// We deliberately don't pull these from the spots table — the rest
-// of the site uses DB values, but a teaching diagram needs every
-// preset's orientation, window, and optimal direction to point at
-// open ocean every time, regardless of any pipeline regression that
-// might leave one of these spots temporarily wrong in the DB.
-const PRESETS: SwellPreset[] = LEARN_SPOT_PRESETS.map((s) => ({
-  slug: s.slug,
-  label: s.label,
-  lat: s.lat,
-  lng: s.lng,
-  orientationDeg: s.orientationDeg,
-  ...SWELL_EXTRAS[s.slug],
-}));
+// The six presets' geometry is the roster's (lib/learn-spots.ts, held to it by
+// lib/learnSpots.test.mts), so the calculator says what each spot page says.
 
 export default function SwellDirectionArticle() {
   return (
@@ -61,10 +38,10 @@ export default function SwellDirectionArticle() {
 
       <header className="mb-8">
         <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">
-          Learn · 7 min read
+          Learn · {getLearnArticle('swell-direction')?.readTime}
         </div>
         <h1 className="mt-1 text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
-          Why swell direction matters
+          Why Swell Direction Matters
         </h1>
         <p className="mt-3 text-base sm:text-lg text-text-secondary leading-relaxed">
           The reason two spots ten miles apart get completely different waves.
@@ -96,8 +73,7 @@ export default function SwellDirectionArticle() {
           The shape of the ocean floor in front of your spot also plays a
           major role. Underwater ridges, canyons, and reef shelves can bend,
           focus, or scatter swell energy in ways that the surface-level
-          direction alone doesn&rsquo;t explain. We&rsquo;ll cover how bottom
-          contours shape waves in a future guide.
+          direction alone doesn&rsquo;t explain.
         </p>
 
         <p>
@@ -112,29 +88,34 @@ export default function SwellDirectionArticle() {
         </p>
 
         <p>
-          As a general rule, the energy a swell delivers drops off as the
-          angle between the swell and the spot increases:
+          Our ratings measure how far a swell comes from the spot&rsquo;s
+          best direction (the one its spot page shows), not from the way the
+          beach faces, and they let the score fall off gently, because
+          swell bends toward the coast as it slows in shallow water:
         </p>
 
+        <ul className="list-disc pl-6 space-y-1 marker:text-text-muted">
+          <li>On the best direction: 100%.</li>
+          <li>20 degrees off: about 97%. Still firing.</li>
+          <li>45 degrees off: about 85%.</li>
+          <li>60 degrees off: about 75%. Noticeably smaller.</li>
+          <li>90 degrees off: 50%.</li>
+          <li>Never below 25%, even from behind the spot.</li>
+        </ul>
+
         <p>
-          20 degrees off-axis: about 88% of maximum energy. Still firing.
-        </p>
-        <p>
-          45 degrees off-axis: about 50%. Noticeably smaller.
-        </p>
-        <p>
-          70 degrees off-axis: about 12%. Scraps.
-        </p>
-        <p>
-          90 degrees off-axis: zero. The swell is running parallel to the
-          beach.
+          That gentle curve isn&rsquo;t a guess. It was checked against
+          CDIP&rsquo;s nearshore model at 31 California spots, where it
+          tracked how much swell really reaches the beach about twice as
+          well as a steeper rule that drops to zero at 90 degrees. Our
+          ratings size the swell at this share of its height.
         </p>
 
         <ComponentLabel>
-          Swell direction calculator — pick a spot and adjust the incoming
-          swell to see energy delivery
+          Swell direction calculator — pick a spot and move the incoming
+          swell to see the direction score our ratings use
         </ComponentLabel>
-        <SwellDirectionMap presets={PRESETS} />
+        <SwellDirectionMap presets={LEARN_SPOT_PRESETS} />
 
         <SectionHeading>The swell window</SectionHeading>
 
@@ -148,8 +129,12 @@ export default function SwellDirectionArticle() {
         <p>
           Some spots have wide windows. The Outer Banks of North Carolina
           jut 30 miles into the Atlantic with almost nothing between Hatteras
-          and Europe. The swell window stretches from about 045 degrees all
-          the way around to 200 degrees.
+          and Europe. At{' '}
+          <Link href="/spot/cape-hatteras-lighthouse" className="text-cyan-600 hover:underline">
+            Cape Hatteras
+          </Link>
+          , the swell window stretches from about 050 degrees all the way
+          around to 230 degrees.
         </p>
 
         <p>
@@ -161,10 +146,23 @@ export default function SwellDirectionArticle() {
         </p>
 
         <p>
-          On Stormy Petrel, each spot has a swell window measured in degrees.
-          If the forecast swell direction falls outside that window, the
-          spot won&rsquo;t see much of it regardless of how big the buoy
-          reads.
+          On Stormy Petrel, each spot has a swell window measured in degrees,
+          drawn on its spot page as a compass. Outside it, a swell is reduced
+          but not always gone: refraction wraps some of it in. At most spots
+          our heights come from a nearshore wave model that has already
+          worked out how much of each swell reaches the beach, so there the
+          window decides which swell is rated when several are running, and
+          the angle alone sets the score. Where only the global wave model
+          sizes a spot, the window cuts the score instead: a swell up to 45
+          degrees outside it counts at 40%, one 45 to 90 degrees outside at
+          15%, and one further round, blocked by land, not at all.{' '}
+          <Link href="/spot/rincon" className="text-cyan-600 hover:underline">
+            Rincon
+          </Link>{' '}
+          shows why this matters: its window is two narrow slices, and a
+          west-northwest swell just outside them still gets rated, at about
+          43%, because it comes from nearly 100 degrees off Rincon&rsquo;s
+          best direction.
         </p>
 
         <SectionHeading>Refraction: how long-period swell bends around obstacles</SectionHeading>
@@ -223,15 +221,20 @@ export default function SwellDirectionArticle() {
         <p>
           Learn your spot&rsquo;s optimal swell direction. Not
           &ldquo;west&rdquo; but &ldquo;267 degrees.&rdquo; Every time you
-          check the forecast, do the subtraction: how far off-axis is
-          today&rsquo;s swell? Within 20 degrees is prime. Past 60 degrees
-          is leftovers.
+          check the forecast, do the subtraction: how far off the best
+          direction is today&rsquo;s swell? Within 20 degrees is prime. At 60
+          degrees our rating counts three-quarters of it, and at 90 degrees
+          half.
         </p>
 
         <p>
-          On Stormy Petrel, each spot page shows the optimal swell direction
-          and the swell window. The star rating already factors in how well
-          the current swell direction aligns with your spot. But
+          On Stormy Petrel, each spot page shows the best swell direction
+          and the swell window (see{' '}
+          <Link href="/spot/banzai-pipeline" className="text-cyan-600 hover:underline">
+            Pipeline&rsquo;s
+          </Link>
+          ). The star rating already factors in how well the current swell
+          direction lines up with your spot, using the score above. But
           understanding the geometry yourself means you know when to drive
           ten miles down the coast to the spot with a better angle.
         </p>
@@ -241,9 +244,10 @@ export default function SwellDirectionArticle() {
         <p>
           Swell direction is one of the most important variables in a surf
           forecast, and the general rules here hold true across most spots.
-          A swell outside your window won&rsquo;t produce waves. A swell 60
-          degrees off-axis will be a fraction of what the buoy says. Points
-          focus energy, and long-period swell bends more than short.
+          A swell well outside your window won&rsquo;t produce waves. A swell
+          60 degrees off the best direction will be noticeably smaller than
+          what the buoy says. Points focus energy, and long-period swell
+          bends more than short.
         </p>
 
         <p>

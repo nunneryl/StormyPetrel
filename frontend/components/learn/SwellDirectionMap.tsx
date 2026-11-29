@@ -2,27 +2,21 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { basemap } from '@/lib/basemap';
+import { directionalGain } from '@/lib/ratingRules';
+import { arcPadDeg, outsideWindowDeg } from '@/lib/shownPeriod';
+import type { LearnSpot } from '@/lib/learn-spots';
 // Leaflet's stylesheets, bundled with the page rather than fetched from a CDN at run time.
 import 'leaflet/dist/leaflet.css';
 
-// Interactive "what's the angle?" map. The preset spots + their
-// geometry come in as a prop from the server component on the
-// article page, sourced from Supabase. The client component just
-// renders Leaflet layers and the slider/stats math.
+// Interactive "what's the angle?" map. The six presets come from lib/learn-spots, whose geometry
+// is the roster's (the same facing, best swell direction and swell window as each spot page).
+// The score is lib/ratingRules directionalGain, the copy of pipeline/interpret.py
+// directional_gain that lib/ratingRules.test.mts holds to the pipeline's own cases, called as
+// the NWPS rater calls it (nwps_nearshore.nwps_stars): with no arcs, so the angle from the best
+// direction alone sets the score. All six presets are NWPS spots, as are 598 of the 646. There
+// the window chooses which swell is rated (combine_ww3_partitions) and never cuts the score.
 
-export type SwellPreset = {
-  slug: string;
-  label: string;
-  lat: number;
-  lng: number;
-  /** Compass bearing the spot faces — direction of open ocean. */
-  orientationDeg: number | null;
-  /** Optimal swell-FROM bearing. */
-  optimalSwellDir: number | null;
-  /** Inclusive bearing arcs (degrees, 0..360). Multi-arc spots get
-   *  multiple shaded polygons. Arcs wrap when arc.min > arc.max. */
-  windowArcs: Array<{ min: number; max: number }>;
-};
+export type SwellPreset = LearnSpot;
 
 const RADIUS_KM = 8;
 
@@ -64,65 +58,24 @@ function arcRing(
   return pts;
 }
 
-/**
- * Join arcs that are stored as two halves split at 0°/360°. The
- * enrichment pipeline splits a wrapping window into [{233,359},
- * {0,33}] so each entry stays within JSON math; without merging
- * them back here the map renders two polygons with a visible
- * straight-line seam at north. Detect the touching pair and emit a
- * single arc whose `min > max` — arcRing already handles that
- * direction reversal as one continuous clockwise sweep.
- */
-function mergeWrappingArcs(
-  arcs: SwellPreset['windowArcs'],
-): SwellPreset['windowArcs'] {
-  if (arcs.length < 2) return arcs;
-  // Allow a 1° tolerance on the seam in case a future entry uses
-  // 358/2 instead of 359/0.
-  const endsAtNorth = arcs.find((a) => a.max >= 358);
-  const startsAtNorth = arcs.find((a) => a.min <= 1 && a !== endsAtNorth);
-  if (!endsAtNorth || !startsAtNorth) return arcs;
-  const merged = { min: endsAtNorth.min, max: startsAtNorth.max };
-  const others = arcs.filter((a) => a !== endsAtNorth && a !== startsAtNorth);
-  return [merged, ...others];
+/** An arc's true sector, its stored bounds widened by the half-step pad (as the rating reads it). */
+function paddedBounds(arc: SwellPreset['windowArcs'][number]): { min: number; max: number } {
+  const pad = arcPadDeg(arc);
+  return { min: (arc.min - pad + 360) % 360, max: (arc.max + pad + 360) % 360 };
 }
 
-function offAxisDeg(swellDir: number, orientationDeg: number): number {
-  const diff = Math.abs(((swellDir - orientationDeg) % 360) + 360) % 360;
-  return Math.min(diff, 360 - diff);
-}
-
-function energyFromOffAxis(off: number): number {
-  if (off >= 90) return 0;
-  const c = Math.cos(off * D2R);
-  return c * c;
-}
-
-function isInsideAnyArc(
-  swellDir: number,
-  arcs: SwellPreset['windowArcs'],
-): boolean {
-  if (arcs.length === 0) return true; // unknown window — don't penalise
-  const dir = ((swellDir % 360) + 360) % 360;
-  // Merge wrapping halves first so a dir of 359 isn't incorrectly
-  // counted as inside a [0,33] arc when it actually sits on the
-  // continuous [233,33] window's 0° seam.
-  return mergeWrappingArcs(arcs).some((arc) =>
-    arc.min <= arc.max
-      ? dir >= arc.min && dir <= arc.max
-      : dir >= arc.min || dir <= arc.max,
-  );
+function offDeg(a: number, b: number): number {
+  const d = Math.abs(((a - b) % 360) + 360) % 360;
+  return Math.min(d, 360 - d);
 }
 
 type Verdict = { label: string; bg: string; fg: string };
 
-function verdictFor(off: number, inside: boolean): Verdict {
-  if (!inside) return { label: 'Outside window', bg: 'bg-slate-200', fg: 'text-slate-800' };
-  if (off >= 90) return { label: 'Parallel', bg: 'bg-red-100', fg: 'text-red-800' };
-  if (off >= 70) return { label: 'Scraps', bg: 'bg-red-100', fg: 'text-red-800' };
-  if (off >= 45) return { label: 'Reduced', bg: 'bg-amber-100', fg: 'text-amber-800' };
-  if (off >= 20) return { label: 'Good', bg: 'bg-emerald-100', fg: 'text-emerald-800' };
-  return { label: 'Prime', bg: 'bg-sky-100', fg: 'text-sky-800' };
+function verdictFor(gain: number): Verdict {
+  if (gain >= 0.9) return { label: 'Prime', bg: 'bg-sky-100', fg: 'text-sky-800' };
+  if (gain >= 0.75) return { label: 'Good', bg: 'bg-emerald-100', fg: 'text-emerald-800' };
+  if (gain >= 0.5) return { label: 'Reduced', bg: 'bg-amber-100', fg: 'text-amber-800' };
+  return { label: 'Weak', bg: 'bg-red-100', fg: 'text-red-800' };
 }
 
 function cardinal16(deg: number | null | undefined): string {
@@ -136,20 +89,7 @@ function cardinal16(deg: number | null | undefined): string {
 // --- component ---------------------------------------------------------
 
 function defaultSwellDir(p: SwellPreset): number {
-  // optimal_swell_dir from the spots table is the primary signal —
-  // it's the recorded best-case angle for the break. When it isn't
-  // set, fall back to the midpoint of the spot's swell window so
-  // the slider still lands somewhere realistic (inside the arc).
-  // Last resort: spot orientation, then due north.
-  if (p.optimalSwellDir !== null) return Math.round(p.optimalSwellDir);
-  const merged = mergeWrappingArcs(p.windowArcs);
-  if (merged.length > 0) {
-    const arc = merged[0];
-    const span = (arc.max - arc.min + 360) % 360 || 360;
-    return Math.round((arc.min + span / 2) % 360);
-  }
-  if (p.orientationDeg !== null) return Math.round(p.orientationDeg);
-  return 0;
+  return Math.round(p.optimalSwellDir);
 }
 
 export function SwellDirectionMap({ presets }: { presets: SwellPreset[] }) {
@@ -168,18 +108,16 @@ export function SwellDirectionMap({ presets }: { presets: SwellPreset[] }) {
   }, [preset]);
 
   const orientation = preset?.orientationDeg ?? 0;
-  const off = useMemo(
-    () => (preset?.orientationDeg !== null && preset?.orientationDeg !== undefined
-      ? offAxisDeg(swellDir, preset.orientationDeg)
+  const off = preset ? offDeg(swellDir, preset.optimalSwellDir) : 0;
+  const energy = useMemo(
+    () => (preset
+      ? directionalGain({ dp: swellDir, arcs: [], optimalDeg: preset.optimalSwellDir,
+          facingDeg: preset.orientationDeg }).gain
       : 0),
-    [swellDir, preset?.orientationDeg],
-  );
-  const inside = useMemo(
-    () => (preset ? isInsideAnyArc(swellDir, preset.windowArcs) : false),
     [swellDir, preset],
   );
-  const energy = inside ? energyFromOffAxis(off) : 0;
-  const verdict = verdictFor(off, inside);
+  const outsideDeg = preset ? outsideWindowDeg(swellDir, preset.windowArcs) : 0;
+  const verdict = verdictFor(energy);
 
   // --- Leaflet plumbing -------------------------------------------------
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -231,7 +169,7 @@ export function SwellDirectionMap({ presets }: { presets: SwellPreset[] }) {
         fillOpacity: 1,
       }).addTo(map);
 
-      arcLayersRef.current = mergeWrappingArcs(preset.windowArcs).map((arc) =>
+      arcLayersRef.current = preset.windowArcs.map(paddedBounds).map((arc) =>
         L.polygon(arcRing(preset.lat, preset.lng, arc.min, arc.max), {
           color: '#0369A1',
           weight: 1,
@@ -282,11 +220,9 @@ export function SwellDirectionMap({ presets }: { presets: SwellPreset[] }) {
     map.setView([preset.lat, preset.lng], 11, { animate: true });
     markerRef.current?.setLatLng([preset.lat, preset.lng]);
 
-    // Tear down old arcs and rebuild from the new preset's merged
-    // arc list (count can differ — Pipeline collapses two halves
-    // into one, Hatteras stays as one, etc.).
+    // Tear down old arcs and rebuild from the new preset's arcs (Huntington and Rincon have two).
     for (const layer of arcLayersRef.current) layer.remove();
-    arcLayersRef.current = mergeWrappingArcs(preset.windowArcs).map((arc) =>
+    arcLayersRef.current = preset.windowArcs.map(paddedBounds).map((arc) =>
       L.polygon(arcRing(preset.lat, preset.lng, arc.min, arc.max), {
         color: '#0369A1',
         weight: 1,
@@ -381,20 +317,23 @@ export function SwellDirectionMap({ presets }: { presets: SwellPreset[] }) {
             </div>
           </div>
           <Legend />
+          <p className="mt-3 text-xs text-text-secondary leading-relaxed">
+            The direction score is the one our ratings use: they size the swell at this share of its
+            height. At these six spots, as at most, the nearshore model has already worked out how the
+            coast bends the swell, so the window only picks which swell is rated and the angle alone
+            sets the score.
+          </p>
         </div>
 
         <div className="space-y-3">
           <StatCard
-            label="Angle off-axis"
+            label="Off the best direction"
             value={`${off.toFixed(0)}°`}
-            sub={
-              preset.orientationDeg !== null
-                ? `Spot faces ${Math.round(orientation)}° (${cardinal16(orientation)})`
-                : 'Spot orientation not recorded'
-            }
+            sub={`Best swell ${Math.round(preset.optimalSwellDir)}° (${cardinal16(preset.optimalSwellDir)}); `
+              + `spot faces ${Math.round(orientation)}° (${cardinal16(orientation)})`}
           />
           <StatCard
-            label="Energy delivered"
+            label="Direction score"
             value={`${(energy * 100).toFixed(0)}%`}
             sub={<EnergyBar value={energy} />}
           />
@@ -406,7 +345,10 @@ export function SwellDirectionMap({ presets }: { presets: SwellPreset[] }) {
               {verdict.label}
             </div>
             <div className="text-xs text-text-secondary mt-1">
-              {inside ? 'Inside the spot’s swell window.' : 'Outside the spot’s swell window — blocked by land.'}
+              {outsideDeg > 0
+                ? `${Math.round(outsideDeg)}° outside the swell window: when a swell inside it is also `
+                  + 'running, that one is rated instead.'
+                : 'Inside the spot’s swell window.'}
             </div>
           </div>
         </div>
