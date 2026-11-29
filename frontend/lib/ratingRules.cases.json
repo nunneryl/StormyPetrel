@@ -1,5 +1,5 @@
 {
- "_comment": "Hand-written cases for the two rating rules the Learn pages draw: the direction score (pipeline/interpret.py directional_gain, frontend/lib/ratingRules.ts directionalGain) and the wind star cap (interpret.wind_star_cap, ratingRules.windStarCap). Read by frontend/lib/ratingRules.test.mts and pipeline/tests/test_rating_rules_cases.py, so the Learn calculators and the ratings cannot drift apart. Gains to 4 decimals (tolerance 0.0005). Wind speeds are in knots; both sides convert with KT_TO_MS 0.514444. Arcs are the roster's swell_window_arcs for Rincon, Narragansett Beach and Banzai Pipeline.",
+ "_comment": "Hand-written cases for the two rating rules the Learn pages draw: the direction score (pipeline/interpret.py directional_gain, frontend/lib/ratingRules.ts directionalGain) and the wind star cap (interpret.wind_star_cap, ratingRules.windStarCap). Read by frontend/lib/ratingRules.test.mts and pipeline/tests/test_rating_rules_cases.py, so the Learn calculators and the ratings cannot drift apart. Gains to 4 decimals (tolerance 0.0005). Wind speeds are in knots; both sides convert with KT_TO_MS 0.514444. The two-arc window is Rincon's stored swell_window_arcs as of 2026-11-29 (under review: a geometry to test the rule on, not a claim about Rincon); the others are Narragansett Beach's and Banzai Pipeline's.",
  "direction": [
   {
    "name": "no window: on the best direction",
@@ -56,7 +56,7 @@
    "where": "no-window"
   },
   {
-   "name": "Rincon on its own best direction (the old calculator said 'Scraps')",
+   "name": "two-arc window, on the stored best direction",
    "dp": 192,
    "arcs": [
     {
@@ -76,7 +76,7 @@
    "where": "inside"
   },
   {
-   "name": "Rincon 210: between its two arcs, 16 deg outside each",
+   "name": "two-arc window, 210: between the arcs, 16 deg outside each",
    "dp": 210,
    "arcs": [
     {
@@ -96,7 +96,7 @@
    "where": "outside"
   },
   {
-   "name": "Rincon 290 (west-northwest): 21 deg outside, still counts at 40%",
+   "name": "two-arc window, 290: 21 deg outside, still counts at 40%",
    "dp": 290,
    "arcs": [
     {
@@ -116,7 +116,7 @@
    "where": "outside"
   },
   {
-   "name": "Rincon 330: 61 deg outside, fringe",
+   "name": "two-arc window, 330: 61 deg outside, fringe",
    "dp": 330,
    "arcs": [
     {
@@ -136,7 +136,7 @@
    "where": "outside"
   },
   {
-   "name": "Rincon 030: 113 deg outside, blocked",
+   "name": "two-arc window, 030: 113 deg outside, blocked",
    "dp": 30,
    "arcs": [
     {

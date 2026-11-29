@@ -155,14 +155,7 @@ export default function SwellDirectionArticle() {
           the angle alone sets the score. Where only the global wave model
           sizes a spot, the window cuts the score instead: a swell up to 45
           degrees outside it counts at 40%, one 45 to 90 degrees outside at
-          15%, and one further round, blocked by land, not at all.{' '}
-          <Link href="/spot/rincon" className="text-cyan-600 hover:underline">
-            Rincon
-          </Link>{' '}
-          shows why this matters: its window is two narrow slices, and a
-          west-northwest swell just outside them still gets rated, at about
-          43%, because it comes from nearly 100 degrees off Rincon&rsquo;s
-          best direction.
+          15%, and one further round, blocked by land, not at all.
         </p>
 
         <SectionHeading>Refraction: how long-period swell bends around obstacles</SectionHeading>

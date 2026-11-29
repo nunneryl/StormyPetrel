@@ -361,6 +361,16 @@ export default function ForecastsArticle() {
 
         <ForecastSkillCurve />
 
+        <p className="text-sm text-text-secondary">
+          The curve is illustrative: it shows the shape of how forecast skill
+          falls with lead time, not a measurement of ours. Our measured
+          errors, by lead day, are on the{' '}
+          <Link href="/accuracy" className="text-cyan-600 hover:underline">
+            accuracy page
+          </Link>
+          .
+        </p>
+
         <SectionHeading>A note on AI</SectionHeading>
 
         <p>

@@ -3,7 +3,8 @@
 import { useMemo } from 'react';
 import { WideScroll } from '@/components/WideScroll';
 
-// Illustrative skill by lead day, drawn to this site's 5-day forecast (lib/forecastClaim.ts
+// ILLUSTRATIVE skill by lead day (labelled so on the chart and under it; measured errors are on
+// /accuracy), drawn to this site's 5-day forecast (lib/forecastClaim.ts
 // CLAIMED_FORECAST_DAYS); the article's text gives the same three zones.
 const KEYS: [number, number][] = [
   [0, 100], [1, 96], [2, 92], [3, 86], [4, 79], [5, 71],
@@ -47,11 +48,14 @@ export function ForecastSkillCurve() {
     <div className="my-8">
       <WideScroll minWidth={600}>
         <svg viewBox="0 0 680 310" className="w-full" role="img">
-          <title>Forecast skill vs lead time</title>
+          <title>Forecast skill vs lead time (illustrative)</title>
           <desc>A curve showing how surf forecast accuracy declines over the five days of the forecast, with trust zones Fact (first day), Hypothesis (to three days) and Pattern (to five).</desc>
   
           <text x="20" y="22" style={{ fontSize: '12px', fontWeight: 500 }} className="fill-slate-500">
             Accuracy
+          </text>
+          <text x="640" y="22" textAnchor="end" style={{ fontSize: '11px', fontStyle: 'italic' }} className="fill-slate-500">
+            Illustrative, not measured
           </text>
   
           <rect x="70" y="40" width="114" height="200" fill="#1D9E75" fillOpacity="0.14" />
