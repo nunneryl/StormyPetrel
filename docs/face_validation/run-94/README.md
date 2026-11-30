@@ -28,7 +28,7 @@
 - **Table Tops Aguadilla:** as in run 93. It reads 1.08 of its buoy (79% of hours within 20%), with 159 hours up and none down. Its face matches Shacks Beach.
 - **Cape Hatteras Lighthouse: the cell is kept** (decided 2026-11-30). It agrees with its neighbours, and NWPS reads about -0.6 ft at the North Carolina buoys on /accuracy, so the 0.74 of buoy 41120 is likely regional. A scan for a deeper cell is in the post-launch backlog.
 - **Cape Hatteras Lighthouse's stars fall** (1.43 -> 1.20) although its face rises (2.68 -> 2.98 ft). That comes from the ENE best direction.
-  - **The week's swell:** the whole-spectrum NWPS direction at the old point sat at 135–225° on 147 of the 182 hours.
+  - **The week's swell:** the whole-spectrum NWPS direction at the old point sat at 135–225° on 149 of the 182 hours.
   - **Where the losses fall:** 60 of the 62 down hours are on swell from 135–225°, 44 of them at 180–225°. Hours from 0–135° are almost unchanged: 3 up, 2 down, 28 the same.
   - **Against run 93, the same cell at best 100:** on the 170 hours both runs share, ENE moves 63 hours down (55 by 0.5, 5 by 1, 3 by 1.5) and 2 up.
   - **What it means:** this is the cost of following the guides' NE/E best at the north-side break, on a week of S–SSW swell. surfnerd notes that "a solid south or southeast swell sends the Third into heavy, sweeping rights", so south swell does work here, at a different peak.
