@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getLearnArticle } from '@/lib/learn';
 import { TideBreakerVisualizer } from '@/components/learn/TideBreakerVisualizer';
 import { BreakTypeTideWindows } from '@/components/learn/BreakTypeTideWindows';
 import { TideSessionWindow } from '@/components/learn/TideSessionWindow';
@@ -12,7 +13,7 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 const DESCRIPTION =
-  'How tide moves the depth at your break — and why a foot of swing reshapes the wave. Why reef breaks like mid tide, points are forgiving, beach breaks want incoming mid, and shorebreaks need low. Plus how the rule of twelfths governs your session window.';
+  'How tide moves the depth at your break — and why a foot of swing reshapes the wave. Why reef breaks like mid tide, points are forgiving, beach breaks want incoming mid, and jetties often want low to mid. Plus how the rule of twelfths governs your session window.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Tides and Surfing: Why Depth Changes Everything | Stormy Petrel' },
@@ -59,7 +60,7 @@ export default function TidesArticle() {
 
       <header className="mb-8">
         <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">
-          Learn · 8 min read
+          Learn · {getLearnArticle('tides')?.readTime}
         </div>
         <h1 className="mt-1 text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
           Tides and Surfing: Why Depth Changes Everything
@@ -74,7 +75,7 @@ export default function TidesArticle() {
         <p>
           You can have the same swell at the same break and walk down to the
           water three hours later and find a different wave. Almost always,
-          the tide has changed. This session is about why that matters: the
+          the tide has changed. This article is about why that matters: the
           tide moves the water level up and down at your break, and that
           depth decides how a wave actually breaks.
         </p>
@@ -142,7 +143,7 @@ export default function TidesArticle() {
 
         <SectionHeading>Why different breaks like different tides</SectionHeading>
 
-        <p>Three rough categories, each with a different tide story:</p>
+        <p>Five rough categories, each with a different tide story:</p>
 
         <p>
           <strong>Reef breaks</strong> sit on fixed, often steep underwater
@@ -161,10 +162,14 @@ export default function TidesArticle() {
         <p>
           <strong>Point breaks</strong> are long, gently angled features. A
           one- or two-foot tide change shifts the breakpoint laterally
-          along the point rather than chopping the wave in half. Malibu
-          works through almost any tide. Rincon is more tide-sensitive than
-          people think. It&rsquo;s best around mid-to-low, with the tube
-          sections appearing at low.
+          along the point rather than chopping the wave in half, so points
+          are the most forgiving. Even so, our research has{' '}
+          <Link href="/spot/malibu-surfrider-beach" className="text-cyan-600 hover:underline">
+            Malibu
+          </Link>{' '}
+          working best from mid to high tide, and Rincon is more
+          tide-sensitive than people think, with the tube sections appearing
+          at low.
         </p>
 
         <p>
@@ -180,10 +185,24 @@ export default function TidesArticle() {
         </p>
 
         <p>
-          <strong>Shorebreak slabs</strong> like The Wedge or Sandy&rsquo;s
-          are the extreme version: a sudden depth transition right at the
-          shoreline. They want low tide, when the depth ratio is most
-          violent.
+          <strong>Jetty breaks</strong> form where a jetty or groin traps
+          sand into a bar, or bounces swell back into itself. The Wedge, a
+          swell reflecting off the Newport jetty, is the extreme version.
+          They tend to be tide-sensitive because the bar is small:{' '}
+          <Link href="/spot/indian-river-inlet" className="text-cyan-600 hover:underline">
+            Indian River Inlet
+          </Link>{' '}
+          in Delaware works best from low to mid tide.
+        </p>
+
+        <p>
+          <strong>Rivermouths</strong> break on a sandbar the river builds
+          and floods reshape, and many work through the whole tide. Our
+          research has{' '}
+          <Link href="/spot/honoli-i" className="text-cyan-600 hover:underline">
+            Honoli&lsquo;i
+          </Link>{' '}
+          on the Big Island working at all stages of the tide.
         </p>
 
         <BreakTypeTideWindows />
@@ -222,9 +241,10 @@ export default function TidesArticle() {
           middle third of the cycle, with the tide barely moving near the
           top and bottom and racing through the middle. This is why a spot
           with a tight tide window fires for about two hours at the top or
-          bottom (when the tide is barely moving), and why current-driven
-          spots like Sebastian Inlet are strongest mid-cycle when water is
-          actually moving.
+          bottom (when the tide is barely moving), and why spots driven by
+          tidal current can be strongest mid-cycle, when water is actually
+          moving. Not every inlet is like that: our research has Sebastian
+          Inlet working at all stages of the tide.
         </p>
 
         <TideSessionWindow />
@@ -236,7 +256,12 @@ export default function TidesArticle() {
             <strong>Find your spot&rsquo;s tide preference first.</strong>{' '}
             Note whether it prefers low, mid, high, incoming, or outgoing,
             and whether the window is narrow (a reef, 1&ndash;2 hours) or
-            wide (a point, 4+ hours).
+            wide (a point, 4+ hours). On Stormy Petrel, a spot page shows a
+            tide preference only where it comes from research, and only
+            then does the tide change that spot&rsquo;s rating. Where it
+            shows &ldquo;&mdash;&rdquo; we haven&rsquo;t verified one, and
+            the rating leaves the tide out; the tide chart still shows
+            when it&rsquo;s high and low.
           </li>
           <li>
             <strong>Use NOAA tide predictions</strong> at{' '}
@@ -248,9 +273,17 @@ export default function TidesArticle() {
             >
               tidesandcurrents.noaa.gov
             </a>{' '}
-            for high-stakes calls. Most commercial apps use NOAA&rsquo;s
-            underlying data anyway, but error in the rare cases comes from
-            out-of-date constants or wrong subordinate-station offsets.
+            for high-stakes calls. Our tide curves come from NOAA&rsquo;s
+            predictions too, from the station nearest each spot, so the two
+            should agree; errors in the rare cases come from out-of-date
+            constants or wrong subordinate-station offsets. Where the
+            nearest station is too far away to give a spot&rsquo;s tide
+            height, as at{' '}
+            <Link href="/spot/caspar" className="text-cyan-600 hover:underline">
+              Caspar
+            </Link>{' '}
+            and three other Mendocino spots, the spot page shows the high
+            and low times only.
           </li>
         </ol>
 

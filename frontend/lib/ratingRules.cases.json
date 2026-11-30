@@ -1,0 +1,326 @@
+{
+ "_comment": "Hand-written cases for the two rating rules the Learn pages draw: the direction score (pipeline/interpret.py directional_gain, frontend/lib/ratingRules.ts directionalGain) and the wind star cap (interpret.wind_star_cap, ratingRules.windStarCap). Read by frontend/lib/ratingRules.test.mts and pipeline/tests/test_rating_rules_cases.py, so the Learn calculators and the ratings cannot drift apart. Gains to 4 decimals (tolerance 0.0005). Wind speeds are in knots; both sides convert with KT_TO_MS 0.514444. The two-arc window is Rincon's stored swell_window_arcs as of 2026-11-29 (under review: a geometry to test the rule on, not a claim about Rincon); the others are Narragansett Beach's and Banzai Pipeline's.",
+ "direction": [
+  {
+   "name": "no window: on the best direction",
+   "dp": 270,
+   "arcs": null,
+   "optimal": 270,
+   "facing": null,
+   "gain": 1.0,
+   "where": "no-window"
+  },
+  {
+   "name": "no window: 45 deg off is 85%, not 50%",
+   "dp": 315,
+   "arcs": null,
+   "optimal": 270,
+   "facing": null,
+   "gain": 0.8536,
+   "where": "no-window"
+  },
+  {
+   "name": "no window: 90 deg off is 50%, not 0",
+   "dp": 0,
+   "arcs": null,
+   "optimal": 270,
+   "facing": null,
+   "gain": 0.5,
+   "where": "no-window"
+  },
+  {
+   "name": "no window: from behind floors at 25%",
+   "dp": 90,
+   "arcs": null,
+   "optimal": 270,
+   "facing": null,
+   "gain": 0.25,
+   "where": "no-window"
+  },
+  {
+   "name": "no window, no best direction: the facing stands in",
+   "dp": 225,
+   "arcs": null,
+   "optimal": null,
+   "facing": 180,
+   "gain": 0.8536,
+   "where": "no-window"
+  },
+  {
+   "name": "no window, nothing to rate against",
+   "dp": 225,
+   "arcs": null,
+   "optimal": null,
+   "facing": null,
+   "gain": 0.0,
+   "where": "no-window"
+  },
+  {
+   "name": "two-arc window, on the stored best direction",
+   "dp": 192,
+   "arcs": [
+    {
+     "min": 145,
+     "max": 192,
+     "span": 51
+    },
+    {
+     "min": 228,
+     "max": 267,
+     "span": 43
+    }
+   ],
+   "optimal": 192,
+   "facing": 210,
+   "gain": 1.0,
+   "where": "inside"
+  },
+  {
+   "name": "two-arc window, 210: between the arcs, 16 deg outside each",
+   "dp": 210,
+   "arcs": [
+    {
+     "min": 145,
+     "max": 192,
+     "span": 51
+    },
+    {
+     "min": 228,
+     "max": 267,
+     "span": 43
+    }
+   ],
+   "optimal": 192,
+   "facing": 210,
+   "gain": 0.4,
+   "where": "outside"
+  },
+  {
+   "name": "two-arc window, 290: 21 deg outside, still counts at 40%",
+   "dp": 290,
+   "arcs": [
+    {
+     "min": 145,
+     "max": 192,
+     "span": 51
+    },
+    {
+     "min": 228,
+     "max": 267,
+     "span": 43
+    }
+   ],
+   "optimal": 192,
+   "facing": 210,
+   "gain": 0.4,
+   "where": "outside"
+  },
+  {
+   "name": "two-arc window, 330: 61 deg outside, fringe",
+   "dp": 330,
+   "arcs": [
+    {
+     "min": 145,
+     "max": 192,
+     "span": 51
+    },
+    {
+     "min": 228,
+     "max": 267,
+     "span": 43
+    }
+   ],
+   "optimal": 192,
+   "facing": 210,
+   "gain": 0.15,
+   "where": "outside"
+  },
+  {
+   "name": "two-arc window, 030: 113 deg outside, blocked",
+   "dp": 30,
+   "arcs": [
+    {
+     "min": 145,
+     "max": 192,
+     "span": 51
+    },
+    {
+     "min": 228,
+     "max": 267,
+     "span": 43
+    }
+   ],
+   "optimal": 192,
+   "facing": 210,
+   "gain": 0.0,
+   "where": "outside"
+  },
+  {
+   "name": "Narragansett 170: inside, 40 deg off its best",
+   "dp": 170,
+   "arcs": [
+    {
+     "min": 50,
+     "max": 210,
+     "span": 160
+    }
+   ],
+   "optimal": 130,
+   "facing": 130,
+   "gain": 0.883,
+   "where": "inside"
+  },
+  {
+   "name": "Pipeline 300: inside its wrapping window, 24 deg off",
+   "dp": 300,
+   "arcs": [
+    {
+     "min": 257,
+     "max": 31,
+     "span": 138
+    }
+   ],
+   "optimal": 324,
+   "facing": 315,
+   "gain": 0.9568,
+   "where": "inside"
+  },
+  {
+   "name": "a window but no best direction or facing: neutral inside",
+   "dp": 100,
+   "arcs": [
+    {
+     "min": 50,
+     "max": 210,
+     "span": 160
+    }
+   ],
+   "optimal": null,
+   "facing": null,
+   "gain": 0.5,
+   "where": "inside"
+  }
+ ],
+ "wind_cap": [
+  {
+   "name": "offshore 10 kt: no cap",
+   "wind_dir": 90,
+   "kt": 10,
+   "offshore": 90,
+   "period": 8,
+   "cap": 5.0
+  },
+  {
+   "name": "onshore 10 kt (5.1 m/s): under the blown-out line",
+   "wind_dir": 270,
+   "kt": 10,
+   "offshore": 90,
+   "period": 8,
+   "cap": 5.0
+  },
+  {
+   "name": "onshore 12 kt (6.2 m/s): blown out, 2.5",
+   "wind_dir": 270,
+   "kt": 12,
+   "offshore": 90,
+   "period": 8,
+   "cap": 2.5
+  },
+  {
+   "name": "onshore 12 kt on a 16 s swell: no allowance below the blown-out line",
+   "wind_dir": 270,
+   "kt": 12,
+   "offshore": 90,
+   "period": 16,
+   "cap": 2.5
+  },
+  {
+   "name": "cross-shore 14 kt at 8 s: over 13, 3",
+   "wind_dir": 0,
+   "kt": 14,
+   "offshore": 90,
+   "period": 8,
+   "cap": 3.0
+  },
+  {
+   "name": "cross-shore 14 kt at 12 s: read as 10 kt, no cap",
+   "wind_dir": 0,
+   "kt": 14,
+   "offshore": 90,
+   "period": 12,
+   "cap": 5.0
+  },
+  {
+   "name": "cross-shore 18 kt at 12 s: read as 14 kt, 3",
+   "wind_dir": 0,
+   "kt": 18,
+   "offshore": 90,
+   "period": 12,
+   "cap": 3.0
+  },
+  {
+   "name": "cross-shore 16 kt at 8 s: over 15, 2.5",
+   "wind_dir": 0,
+   "kt": 16,
+   "offshore": 90,
+   "period": 8,
+   "cap": 2.5
+  },
+  {
+   "name": "onshore 16 kt at 8 s: over 15, 2",
+   "wind_dir": 270,
+   "kt": 16,
+   "offshore": 90,
+   "period": 8,
+   "cap": 2.0
+  },
+  {
+   "name": "onshore 22 kt at 16 s: over 20 measured, no allowance, 1.5",
+   "wind_dir": 270,
+   "kt": 22,
+   "offshore": 90,
+   "period": 16,
+   "cap": 1.5
+  },
+  {
+   "name": "offshore 22 kt: strong offshore, 3",
+   "wind_dir": 90,
+   "kt": 22,
+   "offshore": 90,
+   "period": 12,
+   "cap": 3.0
+  },
+  {
+   "name": "offshore 26 kt: 2",
+   "wind_dir": 90,
+   "kt": 26,
+   "offshore": 90,
+   "period": 12,
+   "cap": 2.0
+  },
+  {
+   "name": "cross-shore 26 kt: 1",
+   "wind_dir": 0,
+   "kt": 26,
+   "offshore": 90,
+   "period": 12,
+   "cap": 1.0
+  },
+  {
+   "name": "cross-offshore 75 deg off at 22 kt: counts as offshore for the cap, 3",
+   "wind_dir": 165,
+   "kt": 22,
+   "offshore": 90,
+   "period": 12,
+   "cap": 3.0
+  },
+  {
+   "name": "no wind direction: no cap",
+   "wind_dir": null,
+   "kt": 12,
+   "offshore": 90,
+   "period": 8,
+   "cap": 5.0
+  }
+ ]
+}
