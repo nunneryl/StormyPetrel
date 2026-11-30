@@ -77,11 +77,9 @@ const CADENCE: RegExp[] = [
 const MODEL_FACTS: { file: string; phrase: string; why: string }[] = [
   { file: 'app/learn/forecasts/page.tsx', phrase: 'run on supercomputers four times a day',
     why: 'GFS and ECMWF run cycles, not our updates' },
-  { file: 'app/learn/forecasts/page.tsx', phrase: 'a 3-km model that updates every hour',
+  { file: 'app/learn/forecasts/page.tsx', phrase: 'a 3-km model NOAA runs every hour',
     why: "HRRR's own cycle" },
-  { file: 'app/learn/wind/page.tsx', phrase: 'updates every hour out to 18 hours',
-    why: "HRRR's own cycle and horizon" },
-  { file: 'app/learn/buoys/page.tsx', phrase: 'Every 20 minutes, it sends a summary',
+  { file: 'app/learn/buoys/page.tsx', phrase: 'Every half hour or hour, it sends a summary',
     why: "an NDBC buoy's own reporting interval" },
   { file: 'app/learn/tides/page.tsx', phrase: 'high and low water roughly twice per day',
     why: 'the tide itself, not an update' },
@@ -178,7 +176,7 @@ check('a model fact is allowed only in the file its entry names',
   fixture('const A = () => <p>HRRR is a 3-km model that updates every hour.</p>;').length > 0);
 check('a new claim inside an allowed sentence is still caught',
   violations('app/learn/forecasts/page.tsx', 1,
-    'HRRR is a 3-km model that updates every hour, and our forecasts refresh hourly.')
+    'HRRR is a 3-km model NOAA runs every hour, and our forecasts refresh hourly.')
     .map((f) => f.match).join('|') === 'refresh hourly');
 
 // --------------------------------------------------------------------------- //

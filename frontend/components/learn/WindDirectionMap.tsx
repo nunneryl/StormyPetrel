@@ -2,15 +2,21 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { basemap } from '@/lib/basemap';
-import { LEARN_SPOT_PRESETS, type LearnSpotCore } from '@/lib/learn-spots';
+import { LEARN_SPOT_PRESETS, type LearnSpot } from '@/lib/learn-spots';
+import { chopLabel, classifySurface, surfaceTextClass } from '@/lib/ratings';
+import { KT_TO_MS, MPH_PER_KT, windClass, windStarCap } from '@/lib/ratingRules';
 // Leaflet's stylesheets, bundled with the page rather than fetched from a CDN at run time.
 import 'leaflet/dist/leaflet.css';
 
-// Same six teaching presets and the same Leaflet/CartoDB chrome as
-// SwellDirectionMap, but visualizing wind direction + speed against
-// the spot's seaward bearing instead of a swell window. No window
-// polygon — wind is a directional thing relative to one axis, not a
-// "does it fit through this gap" question.
+// Same six presets (the roster's geometry, lib/learn-spots) and the same Leaflet chrome as
+// SwellDirectionMap, showing a wind against the spot. Everything it reports is the site's own
+// rule, not a teaching approximation:
+//   wind class         lib/ratingRules windClass (pipeline/interpret.py wind_class), measured
+//                      from the spot's offshore_wind_deg
+//   Conditions word    lib/ratings classifySurface, what the spot page's Conditions tile says
+//   star cap           lib/ratingRules windStarCap (interpret.wind_star_cap), held to the
+//                      pipeline by lib/ratingRules.test.mts
+// Speeds are in mph, as the site shows wind, with knots beside them.
 
 const RADIUS_KM = 8;
 const D2R = Math.PI / 180;
@@ -38,80 +44,14 @@ function cardinal16(deg: number): string {
   return C[Math.round(n / 22.5) % 16];
 }
 
-// --- verdict math ------------------------------------------------------
+// --- the site's verdict ------------------------------------------------
 
-type Tone = 'good' | 'workable' | 'marginal' | 'blown';
+const CLASS_WORD = { offshore: 'Offshore', cross: 'Cross-shore', onshore: 'Onshore' } as const;
+const PERIODS = [8, 12, 16];
 
-const TONE_STYLES: Record<Tone, { bg: string; fg: string; label: string }> = {
-  good:     { bg: 'bg-emerald-100', fg: 'text-emerald-800', label: 'Good' },
-  workable: { bg: 'bg-sky-100',     fg: 'text-sky-800',     label: 'Workable' },
-  marginal: { bg: 'bg-amber-100',   fg: 'text-amber-800',   label: 'Marginal' },
-  blown:    { bg: 'bg-red-100',     fg: 'text-red-800',     label: 'Blown out' },
-};
-
-function computeVerdict(orient: number, windDir: number, windSpeed: number) {
-  // Wind direction is FROM-bearing; flip to the toward-bearing then
-  // compare against the spot's seaward orientation (also a toward-
-  // bearing). 0° = wind blowing straight offshore.
-  const windBlowDir = (windDir + 180) % 360;
-  let angle = windBlowDir - orient;
-  while (angle > 180) angle -= 360;
-  while (angle < -180) angle += 360;
-  const absAngle = Math.abs(angle);
-  const crossShore = Math.round(windSpeed * Math.cos((angle * Math.PI) / 180));
-  const absCS = Math.abs(crossShore);
-
-  let verdict: string;
-  let quality: string;
-  let tone: Tone = 'workable';
-
-  if (absAngle < 30) {
-    verdict = `Offshore at ${absCS} kt`;
-    if (windSpeed < 5) {
-      quality = 'Light offshore — glassy faces';
-      tone = 'good';
-    } else if (windSpeed < 15) {
-      quality = 'Clean groomed conditions';
-      tone = 'good';
-    } else if (windSpeed < 22) {
-      quality = 'Strong offshore — drops vertical, lip blows back';
-      tone = 'workable';
-    } else {
-      quality = 'Too strong — paddling difficult, waves may not break';
-      tone = 'marginal';
-    }
-  } else if (absAngle < 60) {
-    verdict = `Offshore-cross at ${absCS} kt cross-shore`;
-    quality = 'Mostly offshore with some side texture';
-    tone = 'workable';
-  } else if (absAngle < 120) {
-    verdict = `Cross-shore at ${windSpeed} kt`;
-    if (windSpeed < 8) {
-      quality = 'Some texture, manageable';
-      tone = 'workable';
-    } else {
-      quality = 'Choppy, hard to read';
-      tone = 'marginal';
-    }
-  } else if (absAngle < 150) {
-    verdict = `Onshore-cross at ${absCS} kt cross-shore`;
-    quality = 'Mostly onshore with some side texture';
-    tone = 'marginal';
-  } else {
-    verdict = `Onshore at ${absCS} kt`;
-    if (windSpeed < 5) {
-      quality = 'Light onshore — mushy but rideable';
-      tone = 'workable';
-    } else if (windSpeed < 12) {
-      quality = 'Junky, closeouts on beach breaks';
-      tone = 'marginal';
-    } else {
-      quality = 'Blown out at most spots';
-      tone = 'blown';
-    }
-  }
-
-  return { verdict, quality, tone };
+function capText(cap: number): string {
+  if (cap >= 5) return 'No cap';
+  return `At most ${cap % 1 ? cap.toFixed(1) : cap.toFixed(0)} star${cap === 1 ? '' : 's'}`;
 }
 
 // --- component ---------------------------------------------------------
@@ -121,15 +61,18 @@ const WIND_COLOR = '#D85A30';
 
 export function WindDirectionMap() {
   const presets = LEARN_SPOT_PRESETS;
-  const [preset, setPreset] = useState<LearnSpotCore>(presets[0]);
+  const [preset, setPreset] = useState<LearnSpot>(presets[0]);
   const [windDir, setWindDir] = useState<number>(270);
-  const [windSpeed, setWindSpeed] = useState<number>(10);
+  const [windMph, setWindMph] = useState<number>(12);
+  const [period, setPeriod] = useState<number>(12);
 
-  const { verdict, quality, tone } = useMemo(
-    () => computeVerdict(preset.orientationDeg, windDir, windSpeed),
-    [preset.orientationDeg, windDir, windSpeed],
-  );
-  const toneStyle = TONE_STYLES[tone];
+  const ms = (windMph / MPH_PER_KT) * KT_TO_MS;
+  const kt = windMph / MPH_PER_KT;
+  const { cls, surface, cap } = useMemo(() => ({
+    cls: windClass(windDir, preset.offshoreWindDeg),
+    surface: classifySurface(windDir, ms, preset.offshoreWindDeg),
+    cap: windStarCap(windDir, ms, preset.offshoreWindDeg, period),
+  }), [windDir, ms, preset.offshoreWindDeg, period]);
 
   // --- Leaflet plumbing -------------------------------------------------
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -275,42 +218,57 @@ export function WindDirectionMap() {
             />
             <SliderRow
               label="Wind speed"
-              value={windSpeed}
+              value={windMph}
               min={0}
-              max={30}
+              max={40}
               step={1}
-              unit=" kt"
-              onChange={setWindSpeed}
+              unit=" mph"
+              extra={` (${kt.toFixed(0)} kt)`}
+              onChange={setWindMph}
               accent="cyan"
             />
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-text-secondary">
+            <span>Swell period</span>
+            {PERIODS.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPeriod(p)}
+                className={`px-2.5 py-1 rounded-full font-bold transition ${
+                  p === period ? 'bg-cyan-500 text-white' : 'bg-ink-800 text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {p} s
+              </button>
+            ))}
           </div>
 
           <Legend />
         </div>
 
         <div className="space-y-3">
-          <div className={`rounded-lg border border-ink-600 p-3 ${toneStyle.bg}`}>
-            <div className="text-[10px] uppercase tracking-widest2 font-bold text-text-secondary">
-              Verdict
+          <div className="rounded-lg border border-ink-600 bg-ink-900/60 p-3">
+            <div className="text-[10px] uppercase tracking-widest2 text-text-secondary">Conditions</div>
+            <div className={`mt-1 text-2xl font-bold ${surfaceTextClass(surface) || 'text-text-primary'}`}>
+              {chopLabel(surface)}
             </div>
-            <div className={`mt-1 text-2xl font-bold ${toneStyle.fg}`}>
-              {toneStyle.label}
-            </div>
-            <div className={`mt-1 text-sm font-medium ${toneStyle.fg}`}>
-              {verdict}
+            <div className="mt-1 text-sm text-text-primary">
+              {CLASS_WORD[cls]} at {windMph} mph
             </div>
           </div>
 
           <div className="rounded-lg border border-ink-600 bg-ink-900/60 p-3">
-            <div className="text-[10px] uppercase tracking-widest2 text-text-secondary">
-              What that looks like
+            <div className="text-[10px] uppercase tracking-widest2 text-text-secondary">Star cap</div>
+            <div className="mt-1 text-2xl font-bold text-text-primary">{capText(cap)}</div>
+            <div className="mt-1 text-xs text-text-secondary leading-snug">
+              The most stars this wind allows on a {period}-second swell, however good the waves
+              otherwise are. The same cap our ratings apply.
             </div>
-            <div className="mt-1 text-sm text-text-primary leading-snug">
-              {quality}
-            </div>
-            <div className="mt-2 text-xs text-text-secondary tabular-nums">
-              {preset.label} faces {preset.orientationDeg}° ({cardinal16(preset.orientationDeg)}).
-            </div>
+          </div>
+
+          <div className="text-xs text-text-secondary tabular-nums">
+            {preset.label}: offshore wind blows from {preset.offshoreWindDeg}° ({cardinal16(preset.offshoreWindDeg)}).
           </div>
         </div>
       </div>

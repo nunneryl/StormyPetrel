@@ -48,3 +48,33 @@ Decided 2026-11-29: after launch.
   `best-months`, commit `pipeline/data/spot_best_months.json`, and add the sentence as a new
   template version. Detail: `pipeline/best_months.py` and the `pipeline/descriptions.py`
   docstring.
+
+## Swell windows
+
+From the roster-wide sample of 2026-11-29 (`docs/swell_window_roster_sample.md`). The wrap-spot
+clusters it found (Santa Cruz, the Central California bays, El Porto, Rincón in Puerto Rico,
+the North Carolina capes) are fixed before launch, each in its own PR. These wait:
+
+- **East Coast north-east window edge.** At 21 of the 29 East Coast spots sampled, the window's
+  north edge cuts out NE swell the guides list as workable, often by only 2–5°. Georgia and
+  South Carolina show it most: best directions fine, every window starting at 55–75°. On NWPS
+  hours the window only picks which global-model partition is rated, so the cost is smaller
+  than a wrong best direction; a north-edge pad or a re-cast rule is the likely fix, previewed
+  like any window change.
+- **Isolated spots**, one at a time with their guides:
+  - Honolua Bay: Molokai blocks the cast, so the NW it is known for falls in the gap between
+    its two arcs.
+  - Short Sands (Oswald West): best stored 39° west of the guides' SW.
+  - Indian Rocks Beach: its NW gap (298–326) is open Gulf, which looks like the ray-cast
+    distance limit rather than land.
+  - New Smyrna Inlet, Kitty Hawk Pier, Rodanthe: off, but the guides disagree with each other
+    here (S-Turns, 1.5 km from Rodanthe, says SE where Rodanthe says NE).
+  - Virginia Beach 1st Street Jetty, Rockaway Beach, The Wall (Hampton).
+  - Fort Fisher (North Carolina, in Cape Fear's lee): stored best 116, window from 47. Only
+    surf-forecast names a best direction (NE, and its page sits 8 km south); surfnerd mentions "a
+    good northeast swell", wannasurf lists SE, E and NE. Decided 2026-11-30: not enough to change
+    it before launch. If fixed: best about 45 and the window opened to about 22.5, as at Cape
+    Hatteras.
+- **Malibu and Waimea Bay window edges** (found checking the Learn presets, `docs/learn_audit.md`
+  §2.7): Malibu's window ends at 247 while the guides call W workable; Waimea's ends at 7 while
+  they say NNE. Best directions agree.
