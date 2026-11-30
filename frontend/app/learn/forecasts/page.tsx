@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getLearnArticle } from '@/lib/learn';
 import { ForecastPipelineDiagram } from '@/components/learn/ForecastPipelineDiagram';
-import { StarRatingDecomposition } from '@/components/learn/StarRatingDecomposition';
 import { ForecastSkillCurve } from '@/components/learn/ForecastSkillCurve';
 import { siteUrl } from '@/lib/site-url';
+import { FORECAST_UPDATES } from '@/lib/updateCadence';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -12,7 +13,7 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 const DESCRIPTION =
-  'A surf forecast is a stack of nested models: weather model → global wave model → nearshore transformation → wind and tide blend → human overlay → star rating. How each layer works, what star ratings actually mean, and why forecast accuracy drops off after 3 days.';
+  'A surf forecast is a stack of nested models: weather model → global wave model → nearshore wave model → wind, tide and the spot → star rating. How each layer works, what our star ratings mean, and why forecast accuracy drops off after 3 days.';
 
 export const metadata: Metadata = {
   title: { absolute: 'How a Surf Forecast Actually Works | Stormy Petrel' },
@@ -59,28 +60,28 @@ export default function ForecastsArticle() {
 
       <header className="mb-8">
         <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">
-          Learn · 11 min read
+          Learn · {getLearnArticle('forecasts')?.readTime}
         </div>
         <h1 className="mt-1 text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
           How a Surf Forecast Actually Works
         </h1>
         <p className="mt-3 text-base sm:text-lg text-text-secondary leading-relaxed">
           A surf forecast is a stack of nested models — from a global weather
-          simulation down to a forecaster nudging the star rating.
+          simulation down to the star rating on a spot page.
         </p>
       </header>
 
       <div className="space-y-6 text-base sm:text-lg text-text-primary leading-relaxed">
         <p>
-          When you check the forecast at 6 a.m. and see &ldquo;head-high, 3.2
+          When you check the forecast at 6 a.m. and see &ldquo;3&ndash;4 ft, 3
           stars&rdquo; for tomorrow, you&rsquo;re reading the output of a
           24-hour computational relay race. A real storm is brewing thousands
           of miles away. Overnight, a supercomputer simulated where its winds
           will go and how strong they&rsquo;ll be. Those predicted winds got
           fed into a separate model that grew waves on a global grid, then
           sent them traveling across the ocean. The energy was bent and
-          shoaled by your local bathymetry. Near the end, a forecaster who
-          knows your break nudged the rating up or down.
+          shoaled by your local bathymetry. Last, the wind and tide at your
+          spot were scored against its own geometry to give the rating.
         </p>
 
         <p>
@@ -111,7 +112,7 @@ export default function ForecastsArticle() {
           come from.
         </p>
 
-        <SectionHeading>The five layers</SectionHeading>
+        <SectionHeading>The four layers</SectionHeading>
 
         <p>
           Every surf forecast on every app runs through roughly the same
@@ -141,10 +142,13 @@ export default function ForecastsArticle() {
         <p>
           For coastal wind detail in the US, there&rsquo;s also{' '}
           <strong>HRRR</strong> (High-Resolution Rapid Refresh), a 3-km model
-          that updates every hour. It captures sea breezes, marine layers,
-          and Santa Ana outflows that the bigger global models smooth away.
-          HRRR is what tells you whether your dawn-patrol offshore will hold
-          until 10 a.m. or get shredded by 8.
+          NOAA runs every hour. It captures sea breezes, marine layers, and
+          Santa Ana outflows that the bigger global models smooth away. HRRR
+          is what tells you whether your dawn-patrol offshore will hold until
+          10 a.m. or get shredded by 8. We use it for the first 48 hours at
+          mainland U.S. spots; after that, and in Hawaii and Puerto Rico, our
+          wind comes from the winds that drive NOAA&rsquo;s nearshore wave
+          model. The forecast is {FORECAST_UPDATES}.
         </p>
 
         <p>
@@ -181,17 +185,17 @@ export default function ForecastsArticle() {
         </p>
 
         <p>
-          This is the same model output that powers the buoy partition
-          algorithms from the{' '}
+          Buoys measure a spectrum too, and split it the same way (see the{' '}
           <Link href="/learn/buoys" className="text-cyan-600 hover:underline">
             buoy article
           </Link>
-          . When a buoy reports &ldquo;4 ft of 14-second NW swell + 2 ft of
-          6-second wind sea,&rdquo; those are partitions of a model
-          spectrum.
+          ). When a buoy reports &ldquo;4 ft of 14-second NW swell + 2 ft of
+          6-second wind sea,&rdquo; those are partitions of the spectrum it
+          measured. The model&rsquo;s partitions are its forecast of the
+          same thing.
         </p>
 
-        <SubHeading>Layer 3: The nearshore transformation</SubHeading>
+        <SubHeading>Layer 3: The nearshore wave model</SubHeading>
 
         <p>
           A global wave model knows what&rsquo;s happening offshore, but it
@@ -220,70 +224,58 @@ export default function ForecastsArticle() {
         </p>
 
         <p>
-          For California, the <strong>CDIP MOP</strong> system at Scripps
-          does this at very high resolution (100m × 100m grid), using
-          actual buoy measurements as the initial condition rather than
-          just modeled wind. CDIP forecasts are often more accurate than
-          the standard chain because they start from observed reality.
+          NOAA runs SWAN along U.S. coasts as the{' '}
+          <strong>Nearshore Wave Prediction System (NWPS)</strong>, and
+          that&rsquo;s where most of our surf heights come from. Where it
+          doesn&rsquo;t reach, we use the global model&rsquo;s swell.
         </p>
 
-        <SubHeading>Layer 4: Wind + tide blend</SubHeading>
+        <p>
+          For California, the <strong>CDIP MOP</strong> system at Scripps
+          does this at very high resolution (100m × 100m grid), using actual
+          buoy measurements as the starting point rather than just modeled
+          wind. We use it to check our California heights, and at many
+          California spots to calibrate them.
+        </p>
+
+        <SubHeading>Layer 4: Wind, tide and the spot</SubHeading>
 
         <p>
           The wave forecast at this point is just the wave field. Real surf
-          depends on wind quality and tide too. The forecast app blends:
-        </p>
-
-        <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
-          <li>Local wind forecast (HRRR in the US, or ECMWF for global)</li>
-          <li>Tide predictions (deterministic, computed decades in advance)</li>
-          <li>
-            Spot-specific corrections for things like wind shadowing or
-            breeze timing
-          </li>
-        </ul>
-
-        <p>
-          This is where you start seeing the &ldquo;wind quality&rdquo; and
-          &ldquo;tide stage&rdquo; annotations next to the wave height.
-        </p>
-
-        <SubHeading>Layer 5: The human overlay</SubHeading>
-
-        <p>
-          The last step is interpretation. Surfline&rsquo;s in-house model
-          (called <strong>LOTUS</strong>) takes the chain&rsquo;s output and
-          runs spot-specific corrections. But the star rating you actually
-          see has typically been adjusted by:
+          depends on wind quality and tide too, so the last step adds:
         </p>
 
         <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
           <li>
-            Spot-specific calibration based on years of &ldquo;what the
-            model said vs what showed up&rdquo;
+            The local wind forecast (HRRR for the first 48 hours at mainland
+            U.S. spots; NOAA&rsquo;s nearshore model winds after that, and in
+            Hawaii and Puerto Rico)
           </li>
           <li>
-            Forecaster judgment (&ldquo;the model is overestimating the
-            south swell this morning&rdquo;)
+            NOAA tide predictions (deterministic, computed years in advance)
           </li>
           <li>
-            Increasingly, machine-learning corrections trained on historical
-            forecast errors
+            Each spot&rsquo;s own geometry: which way is offshore, its best
+            swell direction and its swell window
           </li>
         </ul>
 
         <p>
-          Free apps (Windy, surf-forecast.com, etc.) typically skip the
-          human overlay and present model output directly. The paid
-          services with human forecasters tend to be more accurate at
-          well-known spots. Free apps can be more accurate for obscure ones
-          where there isn&rsquo;t enough observation data to train
-          spot-specific corrections.
+          That&rsquo;s where the star rating comes from, and where the Wind,
+          Tide and Conditions tiles on a spot page get their readings. On
+          Stormy Petrel there is no human step after this: every rating is
+          computed by the same rules at every spot, and reports from surfers
+          are used only to check the forecast, never to change it. You can
+          see how the forecasts compare with what the buoys measured on our{' '}
+          <Link href="/accuracy" className="text-cyan-600 hover:underline">
+            accuracy page
+          </Link>
+          .
         </p>
 
         <ForecastPipelineDiagram />
 
-        <SectionHeading>What star ratings actually mean</SectionHeading>
+        <SectionHeading>What our star ratings mean</SectionHeading>
 
         <p>
           A star rating is not a wave-height measurement. It&rsquo;s a
@@ -292,43 +284,50 @@ export default function ForecastsArticle() {
 
         <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
           <li>
-            <strong>Wave height</strong> relative to the spot&rsquo;s
-            potential, not absolute size
+            <strong>Surf height</strong>, on the same scale at every spot
           </li>
           <li>
-            <strong>Swell period</strong>, where longer is better with
-            diminishing returns past 16 to 18 seconds
+            <strong>Swell period</strong>, where longer is better, up to
+            about 16 seconds
           </li>
           <li>
-            <strong>Swell direction</strong>, meaning how well it aligns
-            with the spot&rsquo;s optimal window
+            <strong>Swell direction</strong>, meaning how far the swell comes
+            from the spot&rsquo;s best direction
           </li>
           <li>
-            <strong>Wind</strong>, where offshore is good, side-shore is
-            neutral, onshore is bad, and strength matters
+            <strong>Wind</strong>, where offshore is good, cross-shore is
+            worse and onshore worst, and strong wind caps the rating
           </li>
           <li>
-            <strong>Tide</strong>, meaning alignment with the spot&rsquo;s
-            preferred window
+            <strong>Chop</strong>, how much of the sea is local wind waves
+            rather than swell
+          </li>
+          <li>
+            <strong>Tide</strong>, but only at spots whose tide preference
+            comes from research; elsewhere the tide doesn&rsquo;t move the
+            rating
           </li>
         </ul>
 
         <p>
-          A 3-star at Lower Trestles means something completely different
-          than a 3-star at Mavericks. The score is normalized to each
-          spot&rsquo;s own potential. A 5-star at Trestles is &ldquo;perfect
-          Trestles,&rdquo; meaning head-high, organized, offshore, ideal
-          tide. A 5-star at Mavericks is double-overhead-plus with a
-          long-period west swell.
+          The scale doesn&rsquo;t stretch to fit each spot. The same size of
+          swell earns the same size credit everywhere, and 5 stars takes a
+          big, clean, well-aimed swell with good wind. So a 3-star hour at
+          Lower Trestles and a 3-star hour at Mavericks are similar surf, not
+          each spot&rsquo;s idea of a good day. Ratings come in half stars
+          from 1 to 5; an hour with almost no surf is FLAT, and one we
+          can&rsquo;t rate shows No data.
         </p>
 
         <p>
-          The same offshore conditions can produce wildly different ratings
-          at different spots, because the rating reflects how well those
-          conditions match what that specific spot needs.
+          The same offshore swell can still rate very differently at two
+          spots, because each spot&rsquo;s direction, wind and tide are
+          measured against its own geometry. Open any spot page, like{' '}
+          <Link href="/spot/steamer-lane" className="text-cyan-600 hover:underline">
+            Steamer Lane&rsquo;s
+          </Link>
+          , to see the hour-by-hour ratings.
         </p>
-
-        <StarRatingDecomposition />
 
         <SectionHeading>Why forecasts get worse with lead time</SectionHeading>
 
@@ -337,8 +336,9 @@ export default function ForecastsArticle() {
           Edward Lorenz discovered in the 1960s, where tiny errors in the
           initial conditions grow exponentially over time. The skill
           ceiling for atmospheric forecasts in the medium range is roughly
-          14 days. Beyond that, no amount of computing power can tell you
-          reliably what tomorrow&rsquo;s wind will be.
+          two weeks, but surf needs more than the big picture: it needs the
+          wind at one beach and a swell&rsquo;s arrival within hours. That
+          runs out much sooner, which is why our forecast stops at 5 days.
         </p>
 
         <p>For surf forecasts in practice:</p>
@@ -357,18 +357,19 @@ export default function ForecastsArticle() {
             direction. But timing might slip by 12 to 24 hours and size
             might be off by 20 to 30 percent.
           </li>
-          <li>
-            <strong>7 to 10 days:</strong> vibes only. The model can see
-            large-scale patterns (&ldquo;a storm is going to develop in the
-            North Pacific&rdquo;) but can&rsquo;t predict exactly where or
-            how strong.
-          </li>
-          <li>
-            <strong>Past 14 days:</strong> no skill. Don&rsquo;t trust it.
-          </li>
         </ul>
 
         <ForecastSkillCurve />
+
+        <p className="text-sm text-text-secondary">
+          The curve is illustrative: it shows the shape of how forecast skill
+          falls with lead time, not a measurement of ours. Our measured
+          errors, by lead day, are on the{' '}
+          <Link href="/accuracy" className="text-cyan-600 hover:underline">
+            accuracy page
+          </Link>
+          .
+        </p>
 
         <SectionHeading>A note on AI</SectionHeading>
 
@@ -377,8 +378,7 @@ export default function ForecastsArticle() {
           ECMWF&rsquo;s AIFS, Huawei&rsquo;s Pangu-Weather) have started
           matching or beating traditional numerical weather prediction at
           standard skill metrics, at a fraction of the compute cost.
-          Wave-model AI analogues are coming. Surfline has been
-          incorporating machine learning into LOTUS since 2021.
+          Wave-model AI analogues are coming.
         </p>
 
         <p>
@@ -393,11 +393,12 @@ export default function ForecastsArticle() {
 
         <ol className="list-decimal pl-6 space-y-2 marker:text-text-muted">
           <li>
-            <strong>Look at ensemble spread when you can.</strong> Most apps
-            show only the deterministic run, but the full picture comes
-            from running the model many times with slightly different
-            starting conditions. If all the runs show the same thing, trust
-            it. If they disagree, the model is uncertain.
+            <strong>Trust the first three days most.</strong> Our{' '}
+            <Link href="/accuracy" className="text-cyan-600 hover:underline">
+              accuracy page
+            </Link>{' '}
+            shows how far off the forecasts have been, by lead time, against
+            what the buoys measured.
           </li>
           <li>
             <strong>Check the buoys as a swell approaches.</strong> Once a
@@ -414,11 +415,9 @@ export default function ForecastsArticle() {
         <p>
           The forecast is a stack of models. Outer shell: a global
           atmospheric model. Inside that, a global wave model. Inside that,
-          a nearshore transformation. Inside that, a wind blend and a tide
-          model. And at the very center, a human who has surfed your break
-          in winter and summer, in offshores and onshores, and who is
-          nudging the score based on something the model can&rsquo;t quite
-          see.
+          a nearshore wave model. Inside that, the wind and tide at your
+          spot. And at the very center, the rating: the same rules at every
+          spot, with no hand adjustments.
         </p>
 
         <p>

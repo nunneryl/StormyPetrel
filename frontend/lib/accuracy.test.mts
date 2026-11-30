@@ -201,8 +201,16 @@ const linking = ['app', 'components', 'lib', 'content']
   .filter((p) => !p.startsWith('app/accuracy/') && !p.startsWith('lib/accuracy.'))
   .filter((p) => /\.(tsx?|mts|mdx?)$/.test(p))
   .filter((p) => LINK.test(read(p)));
+// Three Learn articles link to it, decided 2026-11-29 (PR L): the page stays noindex and out of
+// the sitemap and nav, but a reader of the forecasts, wind and buoys guides is pointed at the
+// scores. Nothing else may: a new link is a decision, made by adding it here.
+const ALLOWED_LINKS = ['app/learn/buoys/page.tsx', 'app/learn/forecasts/page.tsx', 'app/learn/wind/page.tsx',
+  'lib/learnArticles.test.mts'];
+const unlisted = linking.filter((p) => !ALLOWED_LINKS.includes(p));
 check('no other page, component, Learn article or blog post links to /accuracy',
-  linking.length === 0, linking.join(', '));
+  unlisted.length === 0, unlisted.join(', '));
+check('the three Learn articles allowed to link to it do', ALLOWED_LINKS.every((p) => linking.includes(p)),
+  ALLOWED_LINKS.filter((p) => !linking.includes(p)).join(', '));
 check('the link check finds a link written as the nav writes one',
   LINK.test("{ href: '/accuracy', label: 'Accuracy' }") && LINK.test('[scores](/accuracy)') &&
   !LINK.test('lib/accuracy.ts'));

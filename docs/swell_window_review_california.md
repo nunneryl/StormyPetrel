@@ -46,9 +46,25 @@ guide is now 404.
 | 38th Avenue (Jack's) | 220 kept | 189–251 → **187–315** | surf-forecast Insides SW; Quiver "south and west swells"; The Surf Atlas "smaller fall W and NW wrap ins". |
 | The Hook | 220 kept | 189–251 → **187–315** | surf-forecast 41st Ave SSW; surfnerd "S - NW (Best from SW)"; The Surf Atlas "the usuall big NW pulse, but sometimes on S swells too". |
 | Moss Landing | 256 → **290** | 221–295 → **219–335** | surf-forecast "from the northwest", winter; surfnerd "S - N (Best from W)"; The Surf Atlas "gnarly with winter NWerlies". 290 sits between the two. |
-| Morro Rock | 248 → **315** | 201–299 → **199–330** | surf-forecast "from the northwest", autumn and winter; surfnerd "S - N (Best from NW)"; Mustang News "the best swells come from the west" (Morro Bay). |
+| Morro Rock | 248 → **290** (315 until 2026-11-30) | 201–299 → **199–330** | surf-forecast "from the northwest", autumn and winter; surfnerd "S - N (Best from NW)"; Mustang News "the best swells come from the west" (Morro Bay). |
 | Pismo Beach Pier | 232 kept | 193–275 → **191–315** | best: surfnerd "S - NW (Best from SW)", Mustang News SW. Window: surfnerd "S - NW"; surf-forecast "from the west northwest", winter. |
-| El Porto | 232 → **290** | 189–279 → **187–310** | surf-forecast "The best swell directions are from the NW to WNW… SW swells get mostly blocked by Palos Verdes Peninsula and the southern Channel Islands" (its stats line says SW); surfnerd "a northwest swell magnet", "S - NW"; Easy Reader "Everything from a 180 degree south to a 300 degree Northwest can get in here". |
+| El Porto | 232 → **265** (290 until 2026-11-30) | 189–279 → **187–310** | surf-forecast "The best swell directions are from the NW to WNW… SW swells get mostly blocked by Palos Verdes Peninsula and the southern Channel Islands" (its stats line says SW); surfnerd "a northwest swell magnet", "S - NW"; Easy Reader "Everything from a 180 degree south to a 300 degree Northwest can get in here". |
+
+## Softened after star preview run 91 (2026-11-30)
+
+The guides for these two are split between NW and a south swell, so each best direction sits between the two, as at Moss Landing and Mitchell's Cove.
+
+- **El Porto, 290 → 265.** At 290, run 91 had 76 hours down on S–SW swell, at −1 to −1.5. These sources list south and south-west swell as workable:
+  - surfnerd, "S-WSW-NW";
+  - Easy Reader, "Everything from a 180 degree south to a 300 degree Northwest";
+  - surf-forecast's own stats line, "a Southwest swell";
+  - The Surf Atlas, Manhattan Beach: "Works in SW and NW swells".
+- **Morro Rock, 315 → 290.** At 315, run 91 had −2 on a 207° swell. These sources support a softer best:
+  - worldbeachguide, Morro Bay: "Works best on summer S swells";
+  - surfnerd's workable range, "S - N";
+  - Mustang News, "the best swells come from the west".
+
+The windows are unchanged.
 
 ## Not changed
 
