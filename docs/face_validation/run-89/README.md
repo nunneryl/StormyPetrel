@@ -2,7 +2,7 @@
 
 - **Run:** sw1-raycast run 89 (Actions run 46436284816), branch `claude/rincon-window` at `db408d4`, 2026-11-30 14:11–14:13Z. Passed. Spots files: ARCS = this branch (`db408d4`), BASELINE = `origin/main` (`0dc5fb1`).
 - **Artifact:** `star-preview-89`, zip sha256 `1c9a452b2525ee947108580620036767617d9ce0f72cf73c762dbccf9ae23248` (GitHub's digest).
-- **Saved:** `star_preview.json` (the artifact's only file) and `run_log.txt` (the job log, timestamps cut); the sha256 of each is in `../CHECKSUMS.sha256`.
+- **Saved:** `star_preview.json` (the artifact's only file) and `run_log.txt` (the job log, timestamps cut); both are under 100 KB, so neither is gzipped (Stored gzipped since 2026-11-12 applies to files of 100 KB or more). The sha256 of every saved file is in `../CHECKSUMS.sha256`.
 - **Compared:** the published window from 2026-11-30T14:12Z, 85,770 rows, on the WIRED rater (`wired_rescore`: calibration factor, wind cap, beach ceiling), which this run is the first to use for the window compare. Runs 85–88 used the bare rescore, which left out every hour a calibrated spot's factor moved (Leadbetter Beach: 0 of 117); 87 and 88 also ran in `validate` mode. They are superseded by runs 89–92.
 
 ## The gate
