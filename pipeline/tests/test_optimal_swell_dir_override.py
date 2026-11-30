@@ -62,6 +62,8 @@ EXPECTED = {
     "maria-s": 315.0,
     "tres-palmas": 315.0,
     "dogmans-rincon": 290.0,
+    # 2026-11-30, with its pin move (spot_coord_fixes.json)
+    "cape-hatteras-lighthouse": 67.5,
 }
 
 # The roster name each slug must resolve to. Four of the ten were proposed under a shorter
@@ -85,6 +87,7 @@ EXPECTED_NAMES = {
     "maria-s": "Maria's",
     "tres-palmas": "Tres Palmas",
     "dogmans-rincon": "Dogmans Rincon",
+    "cape-hatteras-lighthouse": "Cape Hatteras Lighthouse",
 }
 
 
@@ -424,6 +427,8 @@ RAYCAST_ARCS = {
     "maria-s": [{"min": 181, "max": 31, "span": 214}],
     "tres-palmas": [{"min": 181, "max": 7, "span": 190}],
     "dogmans-rincon": [{"min": 181, "max": 311, "span": 134}],
+    # cast at the moved pin, 2026-11-30
+    "cape-hatteras-lighthouse": [{"min": 21, "max": 183, "span": 166}],
 }
 
 # {slug: (arcs kept, arcs dropped)} — written as [min, max] pairs.
@@ -462,6 +467,8 @@ EXPECTED_PRUNE = {
     "maria-s": ([[181, 31]], []),
     "tres-palmas": ([[181, 7]], []),
     "dogmans-rincon": ([[181, 311]], []),
+    # optimal 67.5 inside [19-185]
+    "cape-hatteras-lighthouse": ([[21, 183]], []),
 }
 
 
@@ -499,6 +506,7 @@ COMMITTED_ARCS = {
     "maria-s": [[181, 31]],
     "tres-palmas": [[181, 7]],
     "dogmans-rincon": [[181, 311]],
+    "cape-hatteras-lighthouse": [[21, 183]],
 }
 
 # Spots held at a hand-set window (spot_swell_window_holds.json, 2026-11-17): enrich applies the

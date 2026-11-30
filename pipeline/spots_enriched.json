@@ -23899,7 +23899,7 @@
         "span": 166
       }
     ],
-    "optimal_swell_dir": 100,
+    "optimal_swell_dir": 67.5,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "TEC2789",
     "nearest_tide_station_dist_km": 2.4,
@@ -23918,7 +23918,8 @@
     "fallback_buoy_ids": [
       "41025",
       "44095"
-    ]
+    ],
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Carolina Beach",
