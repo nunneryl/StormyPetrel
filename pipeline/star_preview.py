@@ -36,7 +36,9 @@ with the geometry swapped:
                               hour onto the WW3 path (as rate_spot would).
 
 THE REPLAY CHECK. Each row is first re-scored with BASELINE and compared with the stars
-actually published. Only rows that reproduce are counted in the before/after comparison;
+actually published. The swell-window compare reads the WIRED rater (wired_rescore: the
+calibration factor, the wind cap and the beach ceiling) since run 85, whose bare rescore left
+out every hour a calibrated spot's factor moved. Only rows that reproduce are counted in the before/after comparison;
 the rest are reported by path, so a path the replay gets wrong is visible rather than
 silently mixed into the result. Stored multipliers are rounded to 3 decimals, which can
 move a rating that sits on a half-star boundary.
@@ -813,6 +815,25 @@ def wired_rater(row, spot, rb, factor, median_factor=None):
     return composite_stars(rb["eff"], wm, tm, cm, rb["pq"],
                            **rule_keywords(spot, wd, ws, rb["tp"], rb["eff"], factor,
                                            median_factor))
+
+
+def wired_rescore(factors, m, wind_from=None):
+    """rescore with the stars the WIRED rater gives (wired_rater: the spot's calibration factor,
+    the wind cap and the beach ceiling, at median factor *m*): a drop-in for compare's
+    rescore_before / rescore_after. The direction, gain and path stay rescore's, so a change's
+    cause reads as before.
+
+    *wind_from* ({name: spot}), for the AFTER side of a swell-window compare: the wind cap reads
+    that spot's offshore_wind_deg, so a facing change in the same file is left to the facing
+    preview (which also recomputes wind_mult) and the window compare measures the window."""
+    def _rescore(row, spot):
+        if wind_from is not None and spot.get("name") in wind_from:
+            spot = dict(spot, offshore_wind_deg=wind_from[spot["name"]].get("offshore_wind_deg"))
+        r = rescore(row, spot)
+        if r["stars"] is None:
+            return r
+        return dict(r, stars=wired_rater(row, spot, r, spot_factor(spot, factors or {}, _slug), m))
+    return _rescore
 
 
 def rater_check(rows, spots, names, factors):
@@ -2767,12 +2788,18 @@ def main(argv=None):
         for e in m["examples"]:
             print(f"  {e['spot']} ({e['state']}) {e['valid_time']}: rater {e['rater']} B {e['b']}")
     elif not modes:
-        rep = compare(rows, before, after, names)
+        # The swell window is compared on the WIRED rater (calibration factor, wind cap, beach
+        # ceiling), the rater the facing gate below shows reproduces every published hour. The
+        # bare rescore left a calibrated spot's hours out wherever its factor moved the stars:
+        # run 85 compared 0 of Leadbetter Beach's 117 hours and a third of Campus Point's.
+        factors = load_face_factors()
+        m = median_factor(factors)
+        rep = compare(rows, before, after, names, rescore_before=wired_rescore(factors, m),
+                      rescore_after=wired_rescore(factors, m, wind_from=before))
         _print(rep, since)
         out.update(rep)
         # The wired-rater gate runs on every swell-window or facing preview, main against main
         # included: it says how far the replay can be trusted before anything is compared.
-        factors = load_face_factors()
         out["facing"] = facing_compare(rows, before, after, names, factors, median_factor(factors))
         _print_facing(out["facing"], since)
     else:

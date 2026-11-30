@@ -1134,3 +1134,36 @@ def test_window_changes_lists_a_spot_whose_optimal_alone_or_window_alone_moves()
     assert sorted(got) == ["A", "B"]
     assert got["A"]["optimal_swell_dir"] == [270, 280]
     assert got["B"]["swell_window_arcs"][1] == [{"min": 250, "max": 300, "span": 50}]
+
+
+def test_the_window_compare_reads_the_wired_rater(monkeypatch):
+    """Run 85 compared 0 of Leadbetter Beach's 117 hours: the bare rescore leaves out the
+    calibration factor, so a calibrated spot's hours did not reproduce and were dropped.
+    wired_rescore keeps rescore's direction, gain and path and takes the wired rater's stars."""
+    seen = []
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: {"stars": 1.0, "gain": 0.5, "dir": 270.0,
+                                                          "path": "nwps", "eff": 3.0, "pq": 1.0,
+                                                          "tp": 12.0})
+    monkeypatch.setattr(SP, "spot_factor", lambda spot, factors, slug: factors.get(spot["name"]))
+
+    def fake_wired(row, spot, rb, factor, m):
+        seen.append((factor, m))
+        return 2.5
+    monkeypatch.setattr(SP, "wired_rater", fake_wired)
+    got = SP.wired_rescore({"A": 0.8}, 1.1)({"stars": 2.5}, {"name": "A"})
+    assert got == {"stars": 2.5, "gain": 0.5, "dir": 270.0, "path": "nwps", "eff": 3.0,
+                   "pq": 1.0, "tp": 12.0}
+    assert seen == [(0.8, 1.1)]
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: {"stars": None, "why": "x"})
+    assert SP.wired_rescore({}, None)({}, {"name": "A"}) == {"stars": None, "why": "x"}
+
+
+def test_the_window_compare_s_after_side_keeps_the_baseline_wind_bearing(monkeypatch):
+    got = []
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: got.append(spot["offshore_wind_deg"]) or
+                        {"stars": 1.0, "gain": 1.0, "dir": 0.0, "path": "nwps", "eff": 1.0,
+                         "pq": 1.0, "tp": 10.0})
+    monkeypatch.setattr(SP, "wired_rater", lambda row, spot, rb, factor, m: 1.0)
+    SP.wired_rescore({}, None, wind_from={"A": {"offshore_wind_deg": 45}})(
+        {}, {"name": "A", "offshore_wind_deg": 90})
+    assert got == [45]
