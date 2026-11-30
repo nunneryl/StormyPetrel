@@ -20,8 +20,10 @@ NOT COVERED, DELIBERATELY: sw1_raycast.py:353 writes both fields outside enrich 
 guarded in round one. test_the_unguarded_raycast_writer_is_recorded_as_a_known_limit pins
 that the gap is documented rather than forgotten.
 
-EVERY EXPECTED VALUE IS WRITTEN LITERALLY. The ten degrees are transcribed from the
-researched sources, not read back from the loader.
+EVERY EXPECTED VALUE IS WRITTEN LITERALLY. The degrees are transcribed from the researched
+sources, not read back from the loader. The ten of round one were joined on 2026-11-29 by three
+spots whose optimal sat just outside its own window (big-beach-makena, flemings-beach,
+third-beach-newport; test_best_inside_window.py), and thousand-peaks-maui moved from 200 to 225.
 
 Run: python -m pipeline.tests.test_optimal_swell_dir_override
 """
@@ -42,12 +44,16 @@ EXPECTED = {
     "spoils": 40.0,
     "hapuna-beach": 280.0,
     "suicide-s": 292.0,
-    "thousand-peaks-maui": 200.0,
+    "thousand-peaks-maui": 225.0,
     "crash-boat-beach": 305.0,
     "gas-chambers-aguadilla": 315.0,
     "table-tops-aguadilla": 350.0,
     "lovers-point": 315.0,
     "monterey-beach": 315.0,
+    # 2026-11-29
+    "big-beach-makena": 200.0,
+    "flemings-beach": 350.0,
+    "third-beach-newport": 140.0,
 }
 
 # The roster name each slug must resolve to. Four of the ten were proposed under a shorter
@@ -63,6 +69,9 @@ EXPECTED_NAMES = {
     "table-tops-aguadilla": "Table Tops Aguadilla",
     "lovers-point": "Lovers Point",
     "monterey-beach": "Monterey Beach",
+    "big-beach-makena": "Big Beach Makena",
+    "flemings-beach": "Flemings Beach",
+    "third-beach-newport": "Third Beach Newport",
 }
 
 
@@ -391,6 +400,10 @@ RAYCAST_ARCS = {
     "table-tops-aguadilla": [{"min": 245, "max": 251, "span": 10}, {"min": 301, "max": 327, "span": 30}],
     "lovers-point": [{"min": 317, "max": 319, "span": 6}],
     "monterey-beach": [],
+    # 2026-11-29: the committed roster's arcs (sw1-raycast run 27), which the file's records measure.
+    "big-beach-makena": [{"min": 189, "max": 211, "span": 26}, {"min": 269, "max": 288, "span": 23}],
+    "flemings-beach": [{"min": 261, "max": 271, "span": 14}, {"min": 349, "max": 31, "span": 46}],
+    "third-beach-newport": [{"min": 141, "max": 171, "span": 34}, {"min": 193, "max": 223, "span": 34}],
 }
 
 # {slug: (arcs kept, arcs dropped)} — written as [min, max] pairs.
@@ -405,7 +418,7 @@ EXPECTED_PRUNE = {
     "hapuna-beach": ([[237, 263], [285, 311]], []),
     # optimal 292 inside [283-317]; [243-265]: 292-265 = 27. Both kept.
     "suicide-s": ([[245, 263], [285, 315]], []),
-    # optimal 200: [147-161]: 200-161 = 39; [203-253]: 203-200 = 3. Both kept.
+    # optimal 225: [147-161]: 225-161 = 64; [203-253] holds 225. Both kept.
     "thousand-peaks-maui": ([[149, 159], [205, 251]], []),
     # optimal 305 inside [299-341]; [231-249]: 305-249 = 56. Both kept.
     "crash-boat-beach": ([[233, 247], [301, 339]], []),
@@ -417,6 +430,12 @@ EXPECTED_PRUNE = {
     "lovers-point": ([[317, 319]], []),
     # no window to prune: run 13 opened none (88 of 90 rays blocked).
     "monterey-beach": ([], []),
+    # optimal 200 inside [187-213]; [267-290]: 267-200 = 67. Both kept.
+    "big-beach-makena": ([[189, 211], [269, 288]], []),
+    # optimal 350 inside [347-33]; [259-273]: 350-273 = 77. Both kept.
+    "flemings-beach": ([[261, 271], [349, 31]], []),
+    # optimal 140 inside [139-173]; [191-225]: 191-140 = 51. Both kept.
+    "third-beach-newport": ([[141, 171], [193, 223]], []),
 }
 
 
@@ -432,7 +451,7 @@ COMMITTED_ARCS = {
     "hapuna-beach": [[237, 311]],
     # [243-317]: optimal 292 inside.
     "suicide-s": [[245, 315]],
-    # optimal 200: [147-161]: 39; [203-253]: 3.
+    # optimal 225: [147-161]: 64; [203-253] holds it.
     "thousand-peaks-maui": [[149, 159], [205, 251]],
     # [231-341]: optimal 305 inside.
     "crash-boat-beach": [[233, 339]],
@@ -446,6 +465,9 @@ COMMITTED_ARCS = {
     "lovers-point": [[270, 0]],
     # held: the hand-set window W to N (2026-11-17); the ray-cast still opens none here.
     "monterey-beach": [[270, 0]],
+    "big-beach-makena": [[189, 211], [269, 288]],
+    "flemings-beach": [[261, 271], [349, 31]],
+    "third-beach-newport": [[141, 171], [193, 223]],
 }
 
 # Spots held at a hand-set window (spot_swell_window_holds.json, 2026-11-17): enrich applies the
@@ -574,9 +596,9 @@ def test_no_roster_spot_has_empty_arcs():
 
 def test_pruning_never_changes_the_gain_at_the_corrected_optimal():
     """Removing arcs cannot bring a bearing INSIDE a window, so the gain at the corrected
-    optimal is untouched for all ten — including the three that stay on the 0.40 rung
-    (hapuna-beach, thousand-peaks-maui, table-tops-aguadilla: optimal outside every arc,
-    within 45 degrees of an edge). monterey-beach has no arcs before or after, so both are
+    optimal is untouched for every entry — including the two that stay on the 0.40 rung of their
+    run-13 arcs (hapuna-beach, table-tops-aguadilla: optimal outside every arc, within 45
+    degrees of an edge). thousand-peaks-maui left it on 2026-11-29: 225 is inside [205-251]. monterey-beach has no arcs before or after, so both are
     the no-arcs branch's cos²(0) = 1.0. Pinned so that a future change claiming to lift the
     three has to face this test."""
     from pipeline.interpret import directional_gain
@@ -587,7 +609,7 @@ def test_pruning_never_changes_the_gain_at_the_corrected_optimal():
         after = E.prune_arcs_to_optimal(before, deg)
         assert (directional_gain(float(deg), before, deg, o)
                 == directional_gain(float(deg), after, deg, o)), slug
-    for slug in ("hapuna-beach", "thousand-peaks-maui", "table-tops-aguadilla"):
+    for slug in ("hapuna-beach", "table-tops-aguadilla"):
         o = roster[slug]["orientation_deg"]
         deg = EXPECTED[slug]
         assert directional_gain(float(deg), RAYCAST_ARCS[slug], deg, o) == 0.40, slug

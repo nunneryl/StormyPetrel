@@ -44,7 +44,9 @@ HELD = {
     "jupiter-inlet": ("Jupiter Inlet", _arcs((145, 159, 18), (353, 111, 122)), 72),
     "hobe-beach": ("Hobe Beach", _arcs((121, 155, 38), (349, 103, 118)), 72),
     # added after full run 24
-    "south-beach-miami": ("South Beach Miami", _arcs((17, 75, 62), (141, 183, 46)), 80),
+    # the window as on main 7839cc0; the optimal revised from 80 (3 degrees into the Bahamas gap)
+    # to the guides' NE, 45, on 2026-11-29 (test_best_inside_window.py)
+    "south-beach-miami": ("South Beach Miami", _arcs((17, 75, 62), (141, 183, 46)), 45),
     "haulover-inlet": ("Haulover Inlet", _arcs((13, 79, 70), (137, 167, 34)), 80),
     "sunny-isles": ("Sunny Isles", _arcs((13, 171, 162)), 92),
     "spoils": ("Spoils", _arcs((13, 83, 74)), 40.0),
@@ -107,7 +109,10 @@ def test_every_hand_set_window_cites_its_guides():
         assert src.startswith("Hand-set 2026-11-") and len(guides) >= 2, (key, guides)
     assert "PROXY" in holds["monterey-beach"]["source"]
     assert "Del Monte Beach" in holds["monterey-beach"]["source"]
-    assert all("source" not in holds[k] for k in HELD)        # the SE Florida entries are copies
+    # the SE Florida entries are copies; South Beach Miami cites the guides for its revised optimal
+    assert all("source" not in holds[k] for k in HELD if k != "south-beach-miami")
+    src = holds["south-beach-miami"]["source"]
+    assert "surf-forecast.com" in src and "surfnerd.com" in src and "2026-11-29" in src
 
 
 def test_a_hand_set_window_is_the_roster_s_window():
@@ -139,7 +144,8 @@ def test_the_note_says_why():
                            "Beach, Hoʻokipa, Lovers Point and Monterey Beach: hand-set windows "
                            "from cited guides (2026-11-17). Rincon and 17 Santa Barbara Channel "
                            "and Ventura spots: hand-set windows and optimals from cited guides "
-                           "(2026-11-29).")
+                           "(2026-11-29). South Beach Miami's optimal: revised to 45 from cited "
+                           "guides (2026-11-29), its window unchanged.")
     assert "Eleven more were held on 2026-10-20 after full run 24" in doc["_comment"]
     assert "HAND-SET from cited surf guides" in doc["_comment"]
     assert "copied verbatim, not authored" in doc["_comment"]
