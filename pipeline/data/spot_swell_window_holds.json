@@ -834,8 +834,8 @@
           "span": 131
         }
       ],
-      "optimal_swell_dir": 315,
-      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/Morro-Rock \"the ideal swell angle is from the northwest\", autumn and winter; surfnerd.com/surf-forecast/morro-rock \"S - N (Best from NW)\"; mustangnews.net SLO County \"the best swells come from the west\" (Morro Bay). Optimal 248 -> 315. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 330, where swell wraps round Point Estero into Estero Bay that the straight-ray cast cannot see."
+      "optimal_swell_dir": 290,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/Morro-Rock \"the ideal swell angle is from the northwest\", autumn and winter; surfnerd.com/surf-forecast/morro-rock \"S - N (Best from NW)\"; mustangnews.net SLO County \"the best swells come from the west\" (Morro Bay). Optimal 248 -> 290. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 330, where swell wraps round Point Estero into Estero Bay that the straight-ray cast cannot see. Softened 2026-11-30 from 315 to 290, as for split guides: worldbeachguide.com Morro Bay \"Works best on summer S swells\"; surfnerd.com/surf-forecast/morro-rock workable \"S - N\"; mustangnews.net \"the best swells come from the west\". Star preview run 91 at 315: -2 stars on a 207-degree swell."
     },
     "pismo-beach-pier": {
       "name": "Pismo Beach Pier",
@@ -858,8 +858,8 @@
           "span": 123
         }
       ],
-      "optimal_swell_dir": 290,
-      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/El-Porto-Beach \"The best swell directions are from the NW to WNW\u2026 SW swells get mostly blocked by Palos Verdes Peninsula and the southern Channel Islands\" (its stats line says SW); surfnerd.com/surf-forecast/el-porto-beach \"El Porto is a northwest swell magnet\", S - NW; easyreadernews.com (2012) \"Everything from a 180 degree south to a 300 degree Northwest can get in here\". 290 (WNW); the window to 310. Optimal 232 -> 290. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 310, where swell wraps round Point Dume and through the Channel Islands gap that the straight-ray cast cannot see."
+      "optimal_swell_dir": 265,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_california.md): surf-forecast.com/breaks/El-Porto-Beach \"The best swell directions are from the NW to WNW\u2026 SW swells get mostly blocked by Palos Verdes Peninsula and the southern Channel Islands\" (its stats line says SW); surfnerd.com/surf-forecast/el-porto-beach \"El Porto is a northwest swell magnet\", S - NW; easyreadernews.com (2012) \"Everything from a 180 degree south to a 300 degree Northwest can get in here\". 290 (WNW); the window to 310. Optimal 232 -> 265. Window: the cast arc kept by its true sector edges with no pad, its south edge unchanged (summer S/SW swell is documented here), and only the W/NW side extended to 310, where swell wraps round Point Dume and through the Channel Islands gap that the straight-ray cast cannot see. Softened 2026-11-30 from 290 to 265, as for split guides: south and south-west swell is listed as workable too, by surfnerd.com/surf-forecast/el-porto-beach \"It draws swell from south through west-southwest to northwest (S-WSW-NW)\", easyreadernews.com \"Everything from a 180 degree south to a 300 degree Northwest can get in here\", and surf-forecast's own stats line (\"a Southwest swell\"); thesurfatlas.com LA (Manhattan Beach) \"Works in SW and NW swells\". Star preview run 91 at 290: 76 hours down on S-SW swell."
     }
   }
 }

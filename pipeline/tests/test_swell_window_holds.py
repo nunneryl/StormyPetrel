@@ -101,9 +101,9 @@ HAND_SET = {
     "38th-avenue": ("38th Avenue", _arcs((187, 315, 128)), 220),
     "the-hook": ("The Hook", _arcs((187, 315, 128)), 220),
     "moss-landing": ("Moss Landing", _arcs((219, 335, 116)), 290),
-    "morro-rock": ("Morro Rock", _arcs((199, 330, 131)), 315),
+    "morro-rock": ("Morro Rock", _arcs((199, 330, 131)), 290),   # softened from 315, 2026-11-30
     "pismo-beach-pier": ("Pismo Beach Pier", _arcs((191, 315, 124)), 232),
-    "el-porto": ("El Porto", _arcs((187, 310, 123)), 290),
+    "el-porto": ("El Porto", _arcs((187, 310, 123)), 265),   # softened from 290, 2026-11-30
 }
 
 # What R1–R3 would give Hillsboro Beach on run 18's rays: the south-east gap open.
