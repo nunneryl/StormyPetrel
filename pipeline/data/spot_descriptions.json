@@ -160,8 +160,8 @@
     "pushed": false
   },
   "avon-pier": {
-    "description": "Avon Pier is a surf spot in North Carolina. Its nearest wave buoy is the Cape Hatteras East buoy (NDBC 41120), 22 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 19 km away. This page has a live cam from SurfChex. Nearby spots: North Buxton (9 km), The Point Buxton (14 km) and Cape Hatteras Lighthouse (14 km).",
-    "signature": "v2:641dc2bbb7b7554f",
+    "description": "Avon Pier is a surf spot in North Carolina. Its nearest wave buoy is the Cape Hatteras East buoy (NDBC 41120), 22 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 19 km away. This page has a live cam from SurfChex. Nearby spots: North Buxton (9 km), Cape Hatteras Lighthouse (10 km) and The Point Buxton (14 km).",
+    "signature": "v2:99216d850fea45ed",
     "pushed": false
   },
   "backdoor-pipeline": {
@@ -400,8 +400,8 @@
     "pushed": false
   },
   "cape-hatteras-lighthouse": {
-    "description": "Cape Hatteras Lighthouse is an exposed beach break in North Carolina over a mixed bottom. It works best from low to mid tide. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 27 km away, and its tides come from NOAA's Cape Hatteras station, 2 km away. This page has a live cam from SurfChex. Nearby spots: The Point Buxton (2 km), North Buxton (5 km) and Frisco Pier (8 km).",
-    "signature": "v2:1cde663917505f99",
+    "description": "Cape Hatteras Lighthouse is an exposed beach break in North Carolina over a mixed bottom. It works best from low to mid tide. Its nearest wave buoy is the Cape Hatteras East buoy (NDBC 41120), 21 km away, and its tides come from NOAA's Cape Hatteras station, 2 km away. This page has a live cam from SurfChex. Nearby spots: North Buxton (1 km), The Point Buxton (3 km) and Frisco Pier (10 km).",
+    "signature": "v2:995e062de8cc4903",
     "pushed": false
   },
   "cape-kiwanda": {
@@ -550,8 +550,8 @@
     "pushed": false
   },
   "crash-boat-beach": {
-    "description": "Crash Boat Beach is a beach break in Puerto Rico over a sand bottom. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 15 km away, and its tides come from NOAA's Aguadilla station, 1 km away. Nearby spots: Gas Chambers Aguadilla (1 km), Table Tops Aguadilla (3 km) and Wilderness (3 km).",
-    "signature": "v2:49f7cf6bf0129737",
+    "description": "Crash Boat Beach is a beach break in Puerto Rico over a sand bottom. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 15 km away, and its tides come from NOAA's Aguadilla station, 1 km away. Nearby spots: Gas Chambers Aguadilla (1 km), Wilderness (3 km) and Table Tops Aguadilla (6 km).",
+    "signature": "v2:3eda564948fe524c",
     "pushed": false
   },
   "crescent-beach": {
@@ -880,8 +880,8 @@
     "pushed": false
   },
   "frisco-pier": {
-    "description": "Frisco Pier is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 31 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 4 km away. Nearby spots: Hatteras Ferry Docks (7 km), Cape Hatteras Lighthouse (8 km) and The Point Buxton (9 km).",
-    "signature": "v2:c07b67c0efc8b6f7",
+    "description": "Frisco Pier is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 31 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 4 km away. Nearby spots: Hatteras Ferry Docks (7 km), The Point Buxton (9 km) and Cape Hatteras Lighthouse (10 km).",
+    "signature": "v2:ad9e0f914dbf7436",
     "pushed": false
   },
   "galveston-seawall": {
@@ -900,8 +900,8 @@
     "pushed": false
   },
   "gas-chambers-aguadilla": {
-    "description": "Gas Chambers Aguadilla is an exposed beach break in Puerto Rico. It works at all stages of the tide. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 15 km away, and its tides come from NOAA's Aguadilla station, 1 km away. Nearby spots: Crash Boat Beach (1 km), Wilderness (3 km) and Table Tops Aguadilla (3 km).",
-    "signature": "v2:8f44d8dc0aae11ce",
+    "description": "Gas Chambers Aguadilla is an exposed beach break in Puerto Rico. It works at all stages of the tide. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 15 km away, and its tides come from NOAA's Aguadilla station, 1 km away. Nearby spots: Crash Boat Beach (1 km), Wilderness (3 km) and Table Tops Aguadilla (6 km).",
+    "signature": "v2:a93d9a862cda8ff8",
     "pushed": false
   },
   "gasparilla": {
@@ -1005,8 +1005,8 @@
     "pushed": false
   },
   "hatteras-ferry-docks": {
-    "description": "Hatteras Ferry Docks is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 35 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 10 km away. Nearby spots: Frisco Pier (7 km), Cape Hatteras Lighthouse (15 km) and The Point Buxton (16 km).",
-    "signature": "v2:db78b076e5e42d4c",
+    "description": "Hatteras Ferry Docks is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 35 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 10 km away. Nearby spots: Frisco Pier (7 km), The Point Buxton (16 km) and Cape Hatteras Lighthouse (17 km).",
+    "signature": "v2:d82bfebbeec4db6a",
     "pushed": false
   },
   "haulover-inlet": {
@@ -1215,8 +1215,8 @@
     "pushed": false
   },
   "jobos-beach-isabela": {
-    "description": "Jobos Beach Isabela is an exposed reef break in Puerto Rico over a rock bottom. Its nearest wave buoy is the Arecibo buoy (NDBC 41121), 41 km away, and its tides come from NOAA's Aguadilla station, 11 km away. Nearby spots: Shacks Beach (2 km), Surfers Beach Aguadilla (5 km) and Wilderness (9 km).",
-    "signature": "v2:12507ac99d4fdd07",
+    "description": "Jobos Beach Isabela is an exposed reef break in Puerto Rico over a rock bottom. Its nearest wave buoy is the Arecibo buoy (NDBC 41121), 41 km away, and its tides come from NOAA's Aguadilla station, 11 km away. Nearby spots: Shacks Beach (2 km), Surfers Beach Aguadilla (5 km) and Table Tops Aguadilla (6 km).",
+    "signature": "v2:5c578ac0257da8c7",
     "pushed": false
   },
   "jolly-roger-pier": {
@@ -1814,8 +1814,8 @@
     "pushed": false
   },
   "north-buxton": {
-    "description": "North Buxton is a surf spot in North Carolina. Its nearest wave buoy is the Cape Hatteras East buoy (NDBC 41120), 21 km away, and its tides come from NOAA's Cape Hatteras station, 3 km away. Nearby spots: The Point Buxton (4 km), Cape Hatteras Lighthouse (5 km) and Avon Pier (9 km).",
-    "signature": "v2:1785fd55151fbf04",
+    "description": "North Buxton is a surf spot in North Carolina. Its nearest wave buoy is the Cape Hatteras East buoy (NDBC 41120), 21 km away, and its tides come from NOAA's Cape Hatteras station, 3 km away. Nearby spots: Cape Hatteras Lighthouse (1 km), The Point Buxton (4 km) and Avon Pier (9 km).",
+    "signature": "v2:1a22a3323cc38031",
     "pushed": false
   },
   "north-end-virginia-beach": {
@@ -2603,8 +2603,8 @@
     "pushed": false
   },
   "shacks-beach": {
-    "description": "Shacks Beach is an exposed reef break in Puerto Rico over a rock bottom. Its tides come from NOAA's Aguadilla station, 9 km away. Nearby spots: Jobos Beach Isabela (2 km), Surfers Beach Aguadilla (3 km) and Wilderness (7 km).",
-    "signature": "v2:13129e36dfafec13",
+    "description": "Shacks Beach is an exposed reef break in Puerto Rico over a rock bottom. Its tides come from NOAA's Aguadilla station, 9 km away. Nearby spots: Jobos Beach Isabela (2 km), Surfers Beach Aguadilla (3 km) and Table Tops Aguadilla (4 km).",
+    "signature": "v2:a42b0cc24b72e456",
     "pushed": false
   },
   "sharp-park": {
@@ -2848,8 +2848,8 @@
     "pushed": false
   },
   "surfers-beach-aguadilla": {
-    "description": "Surfers Beach Aguadilla is a reef break in Puerto Rico over a rock bottom. Its tides come from NOAA's Aguadilla station, 7 km away. Nearby spots: Shacks Beach (3 km), Wilderness (4 km) and Jobos Beach Isabela (5 km).",
-    "signature": "v2:269a2e43bf3dce85",
+    "description": "Surfers Beach Aguadilla is a reef break in Puerto Rico over a rock bottom. Its tides come from NOAA's Aguadilla station, 7 km away. Nearby spots: Table Tops Aguadilla (1 km), Shacks Beach (3 km) and Wilderness (4 km).",
+    "signature": "v2:430c61672f575752",
     "pushed": false
   },
   "surfside-beach-sc": {
@@ -2883,8 +2883,8 @@
     "pushed": false
   },
   "table-tops-aguadilla": {
-    "description": "Table Tops Aguadilla is an exposed reef break in Puerto Rico. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 14 km away, and its tides come from NOAA's Aguadilla station, 5 km away. Nearby spots: Crash Boat Beach (3 km), Gas Chambers Aguadilla (3 km) and Wilderness (6 km).",
-    "signature": "v2:67a98df4aba6867e",
+    "description": "Table Tops Aguadilla is an exposed reef break in Puerto Rico. Its tides come from NOAA's Aguadilla station, 6 km away. Nearby spots: Surfers Beach Aguadilla (1 km), Shacks Beach (4 km) and Wilderness (4 km).",
+    "signature": "v2:70523c5612cd7b2b",
     "pushed": false
   },
   "tamarack": {
@@ -2933,8 +2933,8 @@
     "pushed": false
   },
   "the-point-buxton": {
-    "description": "The Point Buxton is a surf spot in North Carolina. Its nearest wave buoy is the Cape Hatteras East buoy (NDBC 41120), 22 km away, and its tides come from NOAA's Cape Hatteras station, 4 km away. Nearby spots: Cape Hatteras Lighthouse (2 km), North Buxton (4 km) and Frisco Pier (9 km).",
-    "signature": "v2:ba18ab83e371284e",
+    "description": "The Point Buxton is a surf spot in North Carolina. Its nearest wave buoy is the Cape Hatteras East buoy (NDBC 41120), 22 km away, and its tides come from NOAA's Cape Hatteras station, 4 km away. Nearby spots: Cape Hatteras Lighthouse (3 km), North Buxton (4 km) and Frisco Pier (9 km).",
+    "signature": "v2:d0a72f8cbcf90182",
     "pushed": false
   },
   "the-rocks": {
@@ -3178,8 +3178,8 @@
     "pushed": false
   },
   "wilderness": {
-    "description": "Wilderness is a reef break in Puerto Rico over a rock bottom. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 17 km away, and its tides come from NOAA's Aguadilla station, 3 km away. Nearby spots: Gas Chambers Aguadilla (3 km), Crash Boat Beach (3 km) and Surfers Beach Aguadilla (4 km).",
-    "signature": "v2:c61559f74195dadf",
+    "description": "Wilderness is a reef break in Puerto Rico over a rock bottom. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 17 km away, and its tides come from NOAA's Aguadilla station, 3 km away. Nearby spots: Gas Chambers Aguadilla (3 km), Crash Boat Beach (3 km) and Table Tops Aguadilla (4 km).",
+    "signature": "v2:83091954b0911c58",
     "pushed": false
   },
   "wildwood": {

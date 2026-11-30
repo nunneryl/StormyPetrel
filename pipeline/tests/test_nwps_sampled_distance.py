@@ -649,7 +649,6 @@ def test_the_live_overrides_are_the_nodes_the_roster_bakes():
                     "maria-s": (18.36366, -67.30508),
                     "steps-beach-rincon": (18.34742, -67.30508),
                     "tres-palmas": (18.33119, -67.30508),
-                    "table-tops-aguadilla": (18.46106, -67.20339),
                     "gas-chambers-aguadilla": (18.46106, -67.20339),
                     "crash-boat-beach": (18.46106, -67.20339),
                     # the six neighbours #353 left out of its bar, node-preview run 83
@@ -659,7 +658,10 @@ def test_the_live_overrides_are_the_nodes_the_roster_bakes():
                     "north-pea-island": (35.7701, -75.49398),
                     "bath-house": (36.03045, -75.63102),
                     "long-beach-township": (39.59458, -74.17759),
-                    "sea-bright": (40.35673, -73.95)}
+                    "sea-bright": (40.35673, -73.95),
+                    # the two whose pins moved, 2026-11-30
+                    "cape-hatteras-lighthouse": (35.24948, -75.49398),
+                    "table-tops-aguadilla": (18.526, -67.13559)}
     roster = json.loads((Path(__file__).resolve().parents[1] / "spots_enriched.json").read_text())
     baked = {nwps._spot_slug(s["name"]): (s.get("nwps_node_lat"), s.get("nwps_node_lng"))
              for s in roster}

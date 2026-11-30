@@ -483,9 +483,9 @@ COMMITTED_ARCS = {
     "crash-boat-beach": [[233, 339]],
     # [231-353]: optimal 315 inside.
     "gas-chambers-aguadilla": [[233, 351]],
-    # [243-329]: 350-329 = 21. The arc [245-251] that pruning dropped in run 13 is now the
-    # start of one arc reaching 327, so it is kept with it.
-    "table-tops-aguadilla": [[245, 327]],
+    # cast at the moved pin (north coast at Ramey, 2026-11-30): [235-77] holds 350. Before the
+    # move, [245-327] at the west-coast pin, 21 degrees short of it.
+    "table-tops-aguadilla": [[237, 75]],
     # held: the hand-set window W to N (spot_swell_window_holds.json, 2026-11-17); optimal 315
     # inside [270-0].
     "lovers-point": [[270, 0]],
