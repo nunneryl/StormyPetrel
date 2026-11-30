@@ -27019,7 +27019,7 @@
         "span": 134
       }
     ],
-    "optimal_swell_dir": 244,
+    "optimal_swell_dir": 290.0,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9759394",
     "nearest_tide_station_dist_km": 14.98,
@@ -27035,7 +27035,8 @@
     "time_zone": "America/Puerto_Rico",
     "nearest_buoy_id": null,
     "nearest_buoy_dist_km": null,
-    "fallback_buoy_ids": []
+    "fallback_buoy_ids": [],
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Gas Chambers Aguadilla",

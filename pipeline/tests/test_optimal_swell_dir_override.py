@@ -24,7 +24,8 @@ EVERY EXPECTED VALUE IS WRITTEN LITERALLY. The degrees are transcribed from the 
 sources, not read back from the loader. The ten of round one were joined on 2026-11-29 by three
 spots whose optimal sat just outside its own window (big-beach-makena, flemings-beach,
 third-beach-newport; test_best_inside_window.py), thousand-peaks-maui moved from 200 to 225, and
-four Rincón (Puerto Rico) breaks were added: rincon-domes, indicators, maria-s, tres-palmas.
+five Rincón (Puerto Rico) breaks were added: rincon-domes, indicators, maria-s, tres-palmas and
+(2026-11-30) dogmans-rincon.
 
 Run: python -m pipeline.tests.test_optimal_swell_dir_override
 """
@@ -60,6 +61,7 @@ EXPECTED = {
     "indicators": 340.0,
     "maria-s": 315.0,
     "tres-palmas": 315.0,
+    "dogmans-rincon": 290.0,
 }
 
 # The roster name each slug must resolve to. Four of the ten were proposed under a shorter
@@ -82,6 +84,7 @@ EXPECTED_NAMES = {
     "indicators": "Indicators",
     "maria-s": "Maria's",
     "tres-palmas": "Tres Palmas",
+    "dogmans-rincon": "Dogmans Rincon",
 }
 
 
@@ -420,6 +423,7 @@ RAYCAST_ARCS = {
     "indicators": [{"min": 181, "max": 31, "span": 214}],
     "maria-s": [{"min": 181, "max": 31, "span": 214}],
     "tres-palmas": [{"min": 181, "max": 7, "span": 190}],
+    "dogmans-rincon": [{"min": 181, "max": 311, "span": 134}],
 }
 
 # {slug: (arcs kept, arcs dropped)} — written as [min, max] pairs.
@@ -457,6 +461,7 @@ EXPECTED_PRUNE = {
     "indicators": ([[181, 31]], []),
     "maria-s": ([[181, 31]], []),
     "tres-palmas": ([[181, 7]], []),
+    "dogmans-rincon": ([[181, 311]], []),
 }
 
 
@@ -493,6 +498,7 @@ COMMITTED_ARCS = {
     "indicators": [[181, 31]],
     "maria-s": [[181, 31]],
     "tres-palmas": [[181, 7]],
+    "dogmans-rincon": [[181, 311]],
 }
 
 # Spots held at a hand-set window (spot_swell_window_holds.json, 2026-11-17): enrich applies the
