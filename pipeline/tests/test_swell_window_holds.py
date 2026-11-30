@@ -62,15 +62,38 @@ HAND_SET = {
     "ho-okipa": ("Hoʻokipa", _arcs((315, 90, 135)), 0),
     "lovers-point": ("Lovers Point", _arcs((270, 0, 90)), 315),
     "monterey-beach": ("Monterey Beach", _arcs((270, 0, 90)), 315),
+    # 2026-11-29: guides put Rincon's best at W-WNW (socalforecast 260-280); the cast's south arc
+    # is kept by its true edges (cast 145-192 pad 2 = 143-194) and the west arc widened to NW.
+    "rincon": ("Rincon", _arcs((143, 194, 51), (228, 315, 87)), 275),
+    # The other 17 Santa Barbara Channel and Ventura spots the review found pointing into the south
+    # opening (docs/swell_window_review_sb_ventura.md): cast arcs by their true edges (each pad 2),
+    # the island gaps unchanged, only the west arc extended; the best moved to the guides' W/WNW.
+    "el-capitan-state-beach": ("El Capitan State Beach", _arcs((119, 138, 19), (162, 178, 16), (198, 300, 102)), 270),
+    "refugio-state-beach": ("Refugio State Beach", _arcs((119, 138, 19), (158, 178, 20), (198, 295, 97)), 260),
+    "devereux": ("Devereux", _arcs((123, 146, 23), (178, 194, 16), (214, 295, 81)), 265),
+    "campus-point-ucsb": ("Campus Point UCSB", _arcs((123, 154, 31), (182, 198, 16), (218, 295, 77)), 265),
+    "mesa-lane": ("Mesa Lane", _arcs((127, 162, 35), (198, 280, 82)), 250),
+    "leadbetter-beach": ("Leadbetter Beach", _arcs((127, 166, 39), (202, 290, 88)), 265),
+    "sandspit": ("Sandspit", _arcs((127, 166, 39), (202, 290, 88)), 265),
+    "hammonds": ("Hammonds", _arcs((131, 174, 43), (206, 290, 84)), 265),
+    "miramar": ("Miramar", _arcs((135, 174, 39), (206, 280, 74)), 260),
+    "carpinteria-state-beach": ("Carpinteria State Beach", _arcs((139, 186, 47), (222, 295, 73)), 265),
+    "mussel-shoals": ("Mussel Shoals", _arcs((143, 198, 55), (230, 300, 70)), 280),
+    "pitas-point": ("Pitas Point", _arcs((147, 210, 63), (238, 300, 62)), 280),
+    "mondos": ("Mondos", _arcs((147, 210, 63), (238, 295, 57)), 270),
+    "ventura-point": ("Ventura Point", _arcs((155, 226, 71), (246, 300, 54)), 275),
+    "c-street-ventura": ("C Street Ventura", _arcs((163, 226, 63), (246, 300, 54)), 275),
+    "silver-strand": ("Silver Strand", _arcs((131, 250, 119), (258, 300, 42)), 280),
+    "port-hueneme": ("Port Hueneme", _arcs((131, 300, 169)), 280),
 }
 
 # What R1–R3 would give Hillsboro Beach on run 18's rays: the south-east gap open.
 OPENED = _arcs((17, 175, 162))
 
 
-def test_the_twenty_five_held_spots_and_their_windows():
+def test_the_forty_three_held_spots_and_their_windows():
     holds = load_holds()
-    assert len(holds) == 25
+    assert len(holds) == 43
     assert {k: (v["name"], v["swell_window_arcs"], v["optimal_swell_dir"]) for k, v in holds.items()} \
         == {**HELD, **HAND_SET}
 
@@ -79,7 +102,9 @@ def test_every_hand_set_window_cites_its_guides():
     holds = load_holds()
     for key in HAND_SET:
         src = holds[key]["source"]
-        assert "Hand-set 2026-11-17" in src and "surfnerd.com" in src and "surf-forecast.com" in src, key
+        guides = [d for d in ("surfnerd.com", "surf-forecast.com", "thesurfatlas.com", "socalforecast",
+                              "wikipedia.org", "santabarbaraca.com", "venturacountycoast.com") if d in src]
+        assert src.startswith("Hand-set 2026-11-") and len(guides) >= 2, (key, guides)
     assert "PROXY" in holds["monterey-beach"]["source"]
     assert "Del Monte Beach" in holds["monterey-beach"]["source"]
     assert all("source" not in holds[k] for k in HELD)        # the SE Florida entries are copies
@@ -95,7 +120,7 @@ def test_a_hand_set_window_is_the_roster_s_window():
 def test_the_hand_set_arcs_have_no_pad():
     from pipeline.interpret import arc_pad_deg
     for _name, arcs, _opt in HAND_SET.values():
-        assert [arc_pad_deg(a) for a in arcs] == [0.0]
+        assert [arc_pad_deg(a) for a in arcs] == [0.0] * len(arcs)
 
 
 def test_the_hold_is_main_s_window_today():
@@ -112,7 +137,9 @@ def test_the_note_says_why():
     assert doc["note"] == ("SE Florida, South Beach Miami to Bathtub Beach: the Great Bahama "
                            "Bank's shallow water shelters more than the land data shows. Kanaha "
                            "Beach, Hoʻokipa, Lovers Point and Monterey Beach: hand-set windows "
-                           "from cited guides (2026-11-17).")
+                           "from cited guides (2026-11-17). Rincon and 17 Santa Barbara Channel "
+                           "and Ventura spots: hand-set windows and optimals from cited guides "
+                           "(2026-11-29).")
     assert "Eleven more were held on 2026-10-20 after full run 24" in doc["_comment"]
     assert "HAND-SET from cited surf guides" in doc["_comment"]
     assert "copied verbatim, not authored" in doc["_comment"]

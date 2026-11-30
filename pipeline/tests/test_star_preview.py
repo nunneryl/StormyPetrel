@@ -1092,6 +1092,38 @@ def test_compare_breaks_down_each_spot_whose_window_moved_by_source():
     a = rep["window_changed_spots"]["A"]
     assert (a["optimal_swell_dir"], a["hours"], a["by_source"]) == ([270, 315], 1, {"MOP": {-1.5: 1}})
     assert a["swell_window_arcs"] == [WEST["swell_window_arcs"], NW["swell_window_arcs"]]
+    # the window detail (window_spot_detail): the one hour is a loss of 1.5, over the 0.5 flag
+    assert (a["ups"], a["downs"], a["biggest_up"]) == (0, 1, None)
+    assert a["biggest_down"]["delta"] == -1.5 and [e["delta"] for e in a["losses_over_0_5"]] == [-1.5]
+
+
+def _h(t, dir_b, dir_a, sb, sa):
+    b = {"dir": dir_b, "stars": sb, "path": "WW3"}
+    a = {"dir": dir_a, "stars": sa, "path": "WW3"}
+    return (t, b, a, round(sa - sb, 1))
+
+
+def test_window_spot_detail_counts_flags_and_calls_out_the_w_nw_hours():
+    hours = [
+        _h("t1", 275.0, 275.0, 2.0, 3.5),   # W, up 1.5 (the best moved onto it)
+        _h("t2", 200.0, 200.0, 3.0, 2.0),   # S, down 1.0: flagged (> 0.5)
+        _h("t3", 200.0, 290.0, 3.0, 2.5),   # another partition takes over from the WNW: down 0.5
+        _h("t4", 180.0, 180.0, 2.0, 2.0),   # no change
+        _h("t5", 310.0, 310.0, 1.0, 1.5),   # NW, up 0.5
+    ]
+    d = SP.window_spot_detail(hours)
+    assert (d["hours"], d["ups"], d["downs"]) == (5, 2, 2)
+    assert d["biggest_up"]["valid_time"] == "t1" and d["biggest_down"]["valid_time"] == "t2"
+    assert [e["valid_time"] for e in d["losses_over_0_5"]] == ["t2"]       # 0.5 exactly is not over
+    assert d["losses_over_0_5"][0]["cause"] == "same direction"
+    # W-NW (250-330 either side): t1, t3 (after 290) and t5
+    assert (d["wnw_hours"], d["wnw_ups"], d["wnw_downs"]) == (3, 2, 1)
+    assert d["wnw_delta"] == {-0.5: 1, 0.5: 1, 1.5: 1}
+
+
+def test_the_w_nw_band():
+    assert SP.in_band(250.0) and SP.in_band(330.0) and SP.in_band(-80.0)       # 280
+    assert not SP.in_band(249.9) and not SP.in_band(331.0) and not SP.in_band(None)
 
 
 def test_window_changes_lists_a_spot_whose_optimal_alone_or_window_alone_moves():
@@ -1102,3 +1134,36 @@ def test_window_changes_lists_a_spot_whose_optimal_alone_or_window_alone_moves()
     assert sorted(got) == ["A", "B"]
     assert got["A"]["optimal_swell_dir"] == [270, 280]
     assert got["B"]["swell_window_arcs"][1] == [{"min": 250, "max": 300, "span": 50}]
+
+
+def test_the_window_compare_reads_the_wired_rater(monkeypatch):
+    """Run 85 compared 0 of Leadbetter Beach's 117 hours: the bare rescore leaves out the
+    calibration factor, so a calibrated spot's hours did not reproduce and were dropped.
+    wired_rescore keeps rescore's direction, gain and path and takes the wired rater's stars."""
+    seen = []
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: {"stars": 1.0, "gain": 0.5, "dir": 270.0,
+                                                          "path": "nwps", "eff": 3.0, "pq": 1.0,
+                                                          "tp": 12.0})
+    monkeypatch.setattr(SP, "spot_factor", lambda spot, factors, slug: factors.get(spot["name"]))
+
+    def fake_wired(row, spot, rb, factor, m):
+        seen.append((factor, m))
+        return 2.5
+    monkeypatch.setattr(SP, "wired_rater", fake_wired)
+    got = SP.wired_rescore({"A": 0.8}, 1.1)({"stars": 2.5}, {"name": "A"})
+    assert got == {"stars": 2.5, "gain": 0.5, "dir": 270.0, "path": "nwps", "eff": 3.0,
+                   "pq": 1.0, "tp": 12.0}
+    assert seen == [(0.8, 1.1)]
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: {"stars": None, "why": "x"})
+    assert SP.wired_rescore({}, None)({}, {"name": "A"}) == {"stars": None, "why": "x"}
+
+
+def test_the_window_compare_s_after_side_keeps_the_baseline_wind_bearing(monkeypatch):
+    got = []
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: got.append(spot["offshore_wind_deg"]) or
+                        {"stars": 1.0, "gain": 1.0, "dir": 0.0, "path": "nwps", "eff": 1.0,
+                         "pq": 1.0, "tp": 10.0})
+    monkeypatch.setattr(SP, "wired_rater", lambda row, spot, rb, factor, m: 1.0)
+    SP.wired_rescore({}, None, wind_from={"A": {"offshore_wind_deg": 45}})(
+        {}, {"name": "A", "offshore_wind_deg": 90})
+    assert got == [45]

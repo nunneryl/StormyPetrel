@@ -1,6 +1,6 @@
 {
-  "_comment": "Swell windows HELD at their stored arcs and optimal_swell_dir: the ray-cast does not write these spots. Applied by pipeline/sw1_raycast.py (_apply_raycast_result, mode=full) and by pipeline/enrich.py (Algo 2a, after the ray-cast or the carried-forward arcs), so neither a full ray-cast nor a re-enrich moves them. Two kinds of entry. The twenty-one SE Florida entries are the windows those spots carried on main when they were held (main 7839cc0), copied verbatim, not authored. The four added on 2026-11-17 (kanaha-beach, ho-okipa, lovers-point, monterey-beach) are HAND-SET from cited surf guides, each with its sources in its own `source` field: the straight-ray cast cannot see swell that wraps around a headland or coast (sw1-raycast run 80), and a full run must not overwrite what the guides say.\n\nWHY THE TWENTY-ONE SE FLORIDA SPOTS. Ten were held on 2026-10-19, Hillsboro Beach to Hobe Beach. The R1-R3 island rules (pipeline/enrichment/swell_window.py) judge each island on its own run of rays, so the Bimini group (1-23 km2 at 90-114 km) no longer borrows Cuba's run 600-700 km behind it, and on the land data alone every one of these spots would open its south-east gap (run 18: Hillsboro Beach [17-127, 145-175] -> [17-175]). The land data is not the whole obstacle here: the Great Bahama Bank is a shallow platform a few metres deep that breaks and refracts swell long before it reaches the islands GSHHG draws, so it shelters south-east Florida more than its islands do. Until that sheltering is measured (NWPS or the answer key), these spots keep the windows they had. Eleven more were held on 2026-10-20 after full run 24 showed the same south-east gaps reshuffling around the Bahamas on either side of the first ten: South Beach Miami, Haulover Inlet, Sunny Isles, Spoils, Fort Lauderdale Beach, Commercial Pier, Boca Raton Inlet, Palmetto Pavilion, Palm Beach, Ocean Reef Park and Bathtub Beach. Spoils also carries a hand-set optimal_swell_dir in spot_swell_windows.json (40); its held optimal is that same value.\n\nTO RELEASE A SPOT, delete its entry; the next full ray-cast writes its R1-R3 window. Keys are slugs as pipeline/db_import._slugify makes them; `name` is for the reader and is checked against the roster by pipeline/tests/test_swell_window_holds.py.",
-  "note": "SE Florida, South Beach Miami to Bathtub Beach: the Great Bahama Bank's shallow water shelters more than the land data shows. Kanaha Beach, Ho\u02bbokipa, Lovers Point and Monterey Beach: hand-set windows from cited guides (2026-11-17).",
+  "_comment": "Swell windows HELD at their stored arcs and optimal_swell_dir: the ray-cast does not write these spots. Applied by pipeline/sw1_raycast.py (_apply_raycast_result, mode=full) and by pipeline/enrich.py (Algo 2a, after the ray-cast or the carried-forward arcs), so neither a full ray-cast nor a re-enrich moves them. Two kinds of entry. The twenty-one SE Florida entries are the windows those spots carried on main when they were held (main 7839cc0), copied verbatim, not authored. The four added on 2026-11-17 (kanaha-beach, ho-okipa, lovers-point, monterey-beach) and rincon plus 17 Santa Barbara Channel and Ventura spots (2026-11-29) are HAND-SET from cited surf guides, each with its sources in its own `source` field: the straight-ray cast cannot see swell that wraps around a headland or coast (sw1-raycast run 80), and a full run must not overwrite what the guides say.\n\nWHY THE TWENTY-ONE SE FLORIDA SPOTS. Ten were held on 2026-10-19, Hillsboro Beach to Hobe Beach. The R1-R3 island rules (pipeline/enrichment/swell_window.py) judge each island on its own run of rays, so the Bimini group (1-23 km2 at 90-114 km) no longer borrows Cuba's run 600-700 km behind it, and on the land data alone every one of these spots would open its south-east gap (run 18: Hillsboro Beach [17-127, 145-175] -> [17-175]). The land data is not the whole obstacle here: the Great Bahama Bank is a shallow platform a few metres deep that breaks and refracts swell long before it reaches the islands GSHHG draws, so it shelters south-east Florida more than its islands do. Until that sheltering is measured (NWPS or the answer key), these spots keep the windows they had. Eleven more were held on 2026-10-20 after full run 24 showed the same south-east gaps reshuffling around the Bahamas on either side of the first ten: South Beach Miami, Haulover Inlet, Sunny Isles, Spoils, Fort Lauderdale Beach, Commercial Pier, Boca Raton Inlet, Palmetto Pavilion, Palm Beach, Ocean Reef Park and Bathtub Beach. Spoils also carries a hand-set optimal_swell_dir in spot_swell_windows.json (40); its held optimal is that same value.\n\nTO RELEASE A SPOT, delete its entry; the next full ray-cast writes its R1-R3 window. Keys are slugs as pipeline/db_import._slugify makes them; `name` is for the reader and is checked against the roster by pipeline/tests/test_swell_window_holds.py.",
+  "note": "SE Florida, South Beach Miami to Bathtub Beach: the Great Bahama Bank's shallow water shelters more than the land data shows. Kanaha Beach, Ho\u02bbokipa, Lovers Point and Monterey Beach: hand-set windows from cited guides (2026-11-17). Rincon and 17 Santa Barbara Channel and Ventura spots: hand-set windows and optimals from cited guides (2026-11-29).",
   "holds": {
     "hillsboro-beach": {
       "name": "Hillsboro Beach",
@@ -370,6 +370,327 @@
       ],
       "optimal_swell_dir": 315,
       "source": "Hand-set 2026-11-17 from guides to Del Monte Beach, about 1 km east of this spot (36.6052, -121.8704 per surfnerd; this spot 36.6033, -121.8814), the nearest sourced break, used as a PROXY: surfnerd.com/surf-forecast/del-monte-beach \"Workable swell: W - N\", \"northwest the best match\"; surf-forecast.com/breaks/Del-Monte-Beach \"the best swell direction is from the northwest\". Window W to N (270-0, no pad); the straight-ray cast opens no window here (sw1-raycast run 80). Optimal NW (315), also set in spot_swell_windows.json."
+    },
+    "rincon": {
+      "name": "Rincon",
+      "swell_window_arcs": [
+        {
+          "min": 143,
+          "max": 194,
+          "span": 51
+        },
+        {
+          "min": 228,
+          "max": 315,
+          "span": 87
+        }
+      ],
+      "optimal_swell_dir": 275,
+      "source": "Hand-set 2026-11-29 from cited guides. socalforecast.blogspot.com (2008-02-26, Surf Break Maps: Rincon Point) \"Best swell direction: W (260-280 degrees)\", \"Best Season: Late Fall through early Spring\", \"The summer is basically flat\"; surf-forecast.com/breaks/Rincon-Point (Indicator) \"the ideal swell direction is from the west northwest\", winter; surfnerd.com/surf-forecast/rincon-point \"Workable swell: W - N. Best from NW\"; en.wikipedia.org/wiki/Rincon_(surfspot) \"swells are coming mostly from the west and northwest\"; thesurfatlas.com Rincon Point \"Winter NW swells and direct W swells march through a gap between the Channel Islands and Point Conception\"; americansurfmagazine.com Rincon surf guide \"works best with a northwest swell direction\". Optimal 275, the middle of socalforecast's W 260-280 (surf-forecast WNW, surfnerd NW). Window: the ray-cast's south arc kept (a large S-SE swell gives a few waves in summer), written by its true sector edges 143-194 with no pad (cast as 145-192, pad 2: the same sector), and the west arc 228-267 widened to 228-315 (no pad), W to NW as surfnerd, Wikipedia, the Surf Atlas and American Surf Magazine give it: winter W and NW swell wraps into the Channel past Point Conception and between the islands, which the straight-ray cast cannot see (it stops at 267)."
+    },
+    "el-capitan-state-beach": {
+      "name": "El Capitan State Beach",
+      "swell_window_arcs": [
+        {
+          "min": 119,
+          "max": 138,
+          "span": 19
+        },
+        {
+          "min": 162,
+          "max": 178,
+          "span": 16
+        },
+        {
+          "min": 198,
+          "max": 300,
+          "span": 102
+        }
+      ],
+      "optimal_swell_dir": 270,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/El-Capitan \"the best swell direction is from the west\", winter; surfnerd.com/surf-forecast/el-capitan-state-beach \"Workable swell: SW - NW\", \"west (W) the optimal direction\", autumn and winter; thesurfatlas.com Santa Barbara \"it needs W elements in the swell to work\"; santabarbaraca.com \"a good-sized west swell reaches around the Channel Islands\". Optimal 204 -> 270. Window: the cast arcs (121-136, 164-176, 200-259) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "refugio-state-beach": {
+      "name": "Refugio State Beach",
+      "swell_window_arcs": [
+        {
+          "min": 119,
+          "max": 138,
+          "span": 19
+        },
+        {
+          "min": 158,
+          "max": 178,
+          "span": 20
+        },
+        {
+          "min": 198,
+          "max": 295,
+          "span": 97
+        }
+      ],
+      "optimal_swell_dir": 260,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Refugio-State-Beach \"the optimum swell angle is from the west\", winter; surfnerd.com/surf-forecast/refugio-state-beach \"draws swell from southwest through north (SW-N)\", \"needs larger winter swells, or a proper west swell\"; thesurfatlas.com Santa Barbara \"if there's W elements in the swell compass\". Optimal 200 -> 260. Window: the cast arcs (121-136, 160-176, 200-259) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 295 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "devereux": {
+      "name": "Devereux",
+      "swell_window_arcs": [
+        {
+          "min": 123,
+          "max": 146,
+          "span": 23
+        },
+        {
+          "min": 178,
+          "max": 194,
+          "span": 16
+        },
+        {
+          "min": 214,
+          "max": 295,
+          "span": 81
+        }
+      ],
+      "optimal_swell_dir": 265,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Devereux \"the ideal swell angle is from the west\", winter; surfnerd.com/surf-forecast/devereux-coal-oil-point \"Best from W\", workable SW - NW; thesurfatlas.com Santa Barbara \"more chance to catch winter westerlies\". Optimal 216 -> 265. Window: the cast arcs (125-144, 180-192, 216-267) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 295 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "campus-point-ucsb": {
+      "name": "Campus Point UCSB",
+      "swell_window_arcs": [
+        {
+          "min": 123,
+          "max": 154,
+          "span": 31
+        },
+        {
+          "min": 182,
+          "max": 198,
+          "span": 16
+        },
+        {
+          "min": 218,
+          "max": 295,
+          "span": 77
+        }
+      ],
+      "optimal_swell_dir": 265,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Campus-Point \"the ideal swell angle is from the west\", winter (February); surfnerd.com/surf-forecast/campus-point \"Workable swell: SW - NW\", \"west (W) the best match\", October to February; santabarbaraca.com winter swells. Optimal 196 -> 265. Window: the cast arcs (125-152, 184-196, 220-263) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 295 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "mesa-lane": {
+      "name": "Mesa Lane",
+      "swell_window_arcs": [
+        {
+          "min": 127,
+          "max": 162,
+          "span": 35
+        },
+        {
+          "min": 198,
+          "max": 280,
+          "span": 82
+        }
+      ],
+      "optimal_swell_dir": 250,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Mesa \"the ideal swell angle is from the west southwest\", January; thesurfatlas.com Santa Barbara \"a touch more westerly exposure here, so winter can be very reliable\". Optimal 208 -> 250. Window: the cast arcs (129-160, 200-267) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 280 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "leadbetter-beach": {
+      "name": "Leadbetter Beach",
+      "swell_window_arcs": [
+        {
+          "min": 127,
+          "max": 166,
+          "span": 39
+        },
+        {
+          "min": 202,
+          "max": 290,
+          "span": 88
+        }
+      ],
+      "optimal_swell_dir": 265,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Leadbetter \"the ideal swell angle is from the west\", winter; surfnerd.com/surf-forecast/leadbetter-beach \"SW - NW. Best from W\". Optimal 204 -> 265. Window: the cast arcs (129-164, 204-243) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 290 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "sandspit": {
+      "name": "Sandspit",
+      "swell_window_arcs": [
+        {
+          "min": 127,
+          "max": 166,
+          "span": 39
+        },
+        {
+          "min": 202,
+          "max": 290,
+          "span": 88
+        }
+      ],
+      "optimal_swell_dir": 265,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Sandspit_1 \"the best swell direction is from the west\", winter; surfnerd.com/surf-forecast/sandspit \"Best from W\", October to February; santabarbaraca.com \"best in winter\". Optimal 164 -> 265. Window: the cast arcs (129-164, 204-227) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 290 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "hammonds": {
+      "name": "Hammonds",
+      "swell_window_arcs": [
+        {
+          "min": 131,
+          "max": 174,
+          "span": 43
+        },
+        {
+          "min": 206,
+          "max": 290,
+          "span": 84
+        }
+      ],
+      "optimal_swell_dir": 265,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Hammonds-Reef \"the ideal swell angle is from the west\", winter; surfnerd.com/surf-forecast/hammonds \"Best from W\", \"Workable swell: SW - NW\", October to February. Optimal 172 -> 265. Window: the cast arcs (133-172, 208-243) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 290 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "miramar": {
+      "name": "Miramar",
+      "swell_window_arcs": [
+        {
+          "min": 135,
+          "max": 174,
+          "span": 39
+        },
+        {
+          "min": 206,
+          "max": 280,
+          "span": 74
+        }
+      ],
+      "optimal_swell_dir": 260,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Miramar_1 \"the ideal swell direction is from the west\", winter; surfnerd.com/surf-forecast/miramar \"Workable swell: S - W\"; thesurfatlas.com Santa Barbara \"takes a decent winter swell spell to work best\". Optimal 172 -> 260. Window: the cast arcs (137-172, 208-243) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 280 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "carpinteria-state-beach": {
+      "name": "Carpinteria State Beach",
+      "swell_window_arcs": [
+        {
+          "min": 139,
+          "max": 186,
+          "span": 47
+        },
+        {
+          "min": 222,
+          "max": 295,
+          "span": 73
+        }
+      ],
+      "optimal_swell_dir": 265,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surfnerd.com/surf-forecast/tarpits-carpinteria-state-beach \"Best from W\", SW - NW; thesurfatlas.com Rincon Point \"W swells and winter NW swells with periods under 10 seconds can make their way up into Carpinteria State Beach\"; thesurfatlas.com Santa Barbara \"Best with W elements to the swell\". Optimal 184 -> 265. Window: the cast arcs (141-184, 224-263) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 295 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "mussel-shoals": {
+      "name": "Mussel Shoals",
+      "swell_window_arcs": [
+        {
+          "min": 143,
+          "max": 198,
+          "span": 55
+        },
+        {
+          "min": 230,
+          "max": 300,
+          "span": 70
+        }
+      ],
+      "optimal_swell_dir": 280,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Little-Rincon (Mussel Shoals) \"the ideal swell direction is from the west northwest\", winter; surfnerd.com/surf-forecast/little-rincon-mussel-shoals \"Best from W\", S - NW, large winter swells; thesurfatlas.com Ventura \"Big winter swells with an element of west\". Optimal 196 -> 280. Window: the cast arcs (145-196, 232-271) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "pitas-point": {
+      "name": "Pitas Point",
+      "swell_window_arcs": [
+        {
+          "min": 147,
+          "max": 210,
+          "span": 63
+        },
+        {
+          "min": 238,
+          "max": 300,
+          "span": 62
+        }
+      ],
+      "optimal_swell_dir": 280,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Pitas-Point \"the ideal swell angle is from the west northwest\", winter; surfnerd.com/surf-forecast/pitas-point-faria-county-park \"Workable swell: S - NW. Best from W\"; thesurfatlas.com Ventura \"a shoulder machine on strong W swells\". Optimal 204 -> 280. Window: the cast arcs (149-208, 240-271) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "mondos": {
+      "name": "Mondos",
+      "swell_window_arcs": [
+        {
+          "min": 147,
+          "max": 210,
+          "span": 63
+        },
+        {
+          "min": 238,
+          "max": 295,
+          "span": 57
+        }
+      ],
+      "optimal_swell_dir": 270,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Mondos \"the best swell direction is from the west\", winter; surfnerd.com/surf-forecast/mondos workable \"west-southwest to west-northwest (WSW-WNW)\", October to February. Optimal 204 -> 270. Window: the cast arcs (149-208, 240-271) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 295 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "ventura-point": {
+      "name": "Ventura Point",
+      "swell_window_arcs": [
+        {
+          "min": 155,
+          "max": 226,
+          "span": 71
+        },
+        {
+          "min": 246,
+          "max": 300,
+          "span": 54
+        }
+      ],
+      "optimal_swell_dir": 275,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Ventura-Point-California-Street \"the best swell direction is from the west\", winter; thesurfatlas.com Ventura \"any westerly swells will kick straight in\"; surfnerd.com/surf-forecast/california-street-c-street NW \"the best match\". Optimal 212 -> 275. Window: the cast arcs (157-224, 248-275) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "c-street-ventura": {
+      "name": "C Street Ventura",
+      "swell_window_arcs": [
+        {
+          "min": 163,
+          "max": 226,
+          "span": 63
+        },
+        {
+          "min": 246,
+          "max": 300,
+          "span": 54
+        }
+      ],
+      "optimal_swell_dir": 275,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surfnerd.com/surf-forecast/california-street-c-street NW \"the best match\", S - NW; surf-forecast.com/breaks/Ventura-Point-California-Street \"the best swell direction is from the west\"; thesurfatlas.com Ventura \"any westerly swells\". Optimal 212 -> 275. Window: the cast arcs (165-224, 248-267) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "silver-strand": {
+      "name": "Silver Strand",
+      "swell_window_arcs": [
+        {
+          "min": 131,
+          "max": 250,
+          "span": 119
+        },
+        {
+          "min": 258,
+          "max": 300,
+          "span": 42
+        }
+      ],
+      "optimal_swell_dir": 280,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Silver-Strand \"the best swell direction is from the west northwest\", winter; surfnerd.com/surf-forecast/silver-strand \"Best from W\", S - NW, winter; venturacountycoast.com \"West Northwest\", winter. Optimal 204 -> 280. Window: the cast arcs (133-248, 260-283) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
+    },
+    "port-hueneme": {
+      "name": "Port Hueneme",
+      "swell_window_arcs": [
+        {
+          "min": 131,
+          "max": 300,
+          "span": 169
+        }
+      ],
+      "optimal_swell_dir": 280,
+      "source": "Hand-set 2026-11-29 from cited guides (docs/swell_window_review_sb_ventura.md): surf-forecast.com/breaks/Port-Hueneme-Beach-Park \"the optimum swell angle is from the west northwest\", winter; surfnerd.com/surf-forecast/port-hueneme-beach-park \"Best from W\", S - NW; thesurfatlas.com \"better rights if it's W-NW\". Optimal 208 -> 280. Window: the cast arcs (133-283) kept by their true sector edges with no pad, the Channel Island gaps to the south unchanged, and only the west arc extended to 300 on the W/NW side, where winter swell wraps into the Channel past Point Conception that the straight-ray cast cannot see."
     }
   }
 }
