@@ -1,0 +1,2012 @@
+{
+  "since": "2026-11-30T14:23:00+00:00",
+  "rows": 85770,
+  "replay": {
+    "NWPS NOT reproduced": 2075,
+    "NWPS reproduced": 76802,
+    "WW3 reproduced": 6893
+  },
+  "unreplayable": {},
+  "compared": 83695,
+  "changed_spot_hours": 626,
+  "changed_spots": 9,
+  "ups": 440,
+  "downs": 186,
+  "change_by_cause": {
+    "down: another partition": 44,
+    "down: same direction": 142,
+    "up: another partition": 25,
+    "up: same direction": 415
+  },
+  "spots_moving_over_1_5": [
+    {
+      "spot": "Morro Rock",
+      "state": "California",
+      "hours_over": 2,
+      "largest_up": null,
+      "largest_down": -2.0
+    },
+    {
+      "spot": "Natural Bridges",
+      "state": "California",
+      "hours_over": 2,
+      "largest_up": null,
+      "largest_down": -2.0
+    }
+  ],
+  "delta_by_group": {
+    "NWPS": {
+      "-2.0": 4,
+      "-1.5": 13,
+      "-1.0": 33,
+      "-0.5": 136,
+      "0.0": 76176,
+      "0.5": 332,
+      "1.0": 108
+    },
+    "WW3": {
+      "0.0": 6893
+    }
+  },
+  "delta_by_state": {
+    "California": {
+      "-2.0": 4,
+      "-1.5": 13,
+      "-1.0": 33,
+      "-0.5": 136,
+      "0.0": 24122,
+      "0.5": 332,
+      "1.0": 108
+    },
+    "Delaware": {
+      "0.0": 816
+    },
+    "Florida": {
+      "0.0": 10635
+    },
+    "Georgia": {
+      "0.0": 814
+    },
+    "Hawaii": {
+      "0.0": 7300
+    },
+    "Maine": {
+      "0.0": 2038
+    },
+    "Maryland": {
+      "0.0": 390
+    },
+    "Massachusetts": {
+      "0.0": 3244
+    },
+    "New Hampshire": {
+      "0.0": 1087
+    },
+    "New Jersey": {
+      "0.0": 7745
+    },
+    "New York": {
+      "0.0": 3894
+    },
+    "North Carolina": {
+      "0.0": 5156
+    },
+    "Oregon": {
+      "0.0": 2625
+    },
+    "Puerto Rico": {
+      "0.0": 3258
+    },
+    "Rhode Island": {
+      "0.0": 3472
+    },
+    "South Carolina": {
+      "0.0": 2445
+    },
+    "Texas": {
+      "0.0": 1558
+    },
+    "Virginia": {
+      "0.0": 648
+    },
+    "Washington": {
+      "0.0": 1822
+    }
+  },
+  "window_changed_spots": {
+    "38th Avenue": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 189,
+            "max": 251,
+            "span": 66
+          }
+        ],
+        [
+          {
+            "min": 187,
+            "max": 315,
+            "span": 128
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        220,
+        220
+      ],
+      "hours": 129,
+      "by_source": {
+        "NWPS": {
+          "-0.5": 12,
+          "0.0": 117
+        }
+      },
+      "ups": 0,
+      "downs": 12,
+      "biggest_up": null,
+      "biggest_down": {
+        "valid_time": "2026-12-03T08:00:00+00:00",
+        "dir_before": 249.37,
+        "dir_after": 300.35,
+        "stars_before": 1.5,
+        "stars_after": 1.0,
+        "delta": -0.5,
+        "cause": "another partition"
+      },
+      "losses_over_0_5": [],
+      "wnw_hours": 111,
+      "wnw_ups": 0,
+      "wnw_downs": 12,
+      "wnw_delta": {
+        "-0.5": 12,
+        "0.0": 99
+      }
+    },
+    "Cowell's Beach Children's Surfing Area": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 231,
+            "span": 54
+          }
+        ],
+        [
+          {
+            "min": 179,
+            "max": 315,
+            "span": 136
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        204,
+        270
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "-0.5": 12,
+          "0.0": 19,
+          "0.5": 44,
+          "1.0": 55
+        }
+      },
+      "ups": 99,
+      "downs": 12,
+      "biggest_up": {
+        "valid_time": "2026-12-01T01:00:00+00:00",
+        "dir_before": 276.42,
+        "dir_after": 276.42,
+        "stars_before": 2.0,
+        "stars_after": 3.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": {
+        "valid_time": "2026-12-01T23:00:00+00:00",
+        "dir_before": 224.93,
+        "dir_after": 296.18,
+        "stars_before": 2.5,
+        "stars_after": 2.0,
+        "delta": -0.5,
+        "cause": "another partition"
+      },
+      "losses_over_0_5": [],
+      "wnw_hours": 112,
+      "wnw_ups": 99,
+      "wnw_downs": 2,
+      "wnw_delta": {
+        "-0.5": 2,
+        "0.0": 11,
+        "0.5": 44,
+        "1.0": 55
+      }
+    },
+    "El Porto": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 189,
+            "max": 279,
+            "span": 94
+          }
+        ],
+        [
+          {
+            "min": 187,
+            "max": 310,
+            "span": 123
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        232,
+        290
+      ],
+      "hours": 136,
+      "by_source": {
+        "NWPS": {
+          "-1.5": 1,
+          "-1.0": 25,
+          "-0.5": 50,
+          "0.0": 56,
+          "0.5": 3,
+          "1.0": 1
+        }
+      },
+      "ups": 4,
+      "downs": 76,
+      "biggest_up": {
+        "valid_time": "2026-12-03T02:00:00+00:00",
+        "dir_before": 245.98,
+        "dir_after": 271.4,
+        "stars_before": 2.5,
+        "stars_after": 3.5,
+        "delta": 1.0,
+        "cause": "another partition"
+      },
+      "biggest_down": {
+        "valid_time": "2026-12-02T01:00:00+00:00",
+        "dir_before": 187.71,
+        "dir_after": 187.71,
+        "stars_before": 3.0,
+        "stars_after": 1.5,
+        "delta": -1.5,
+        "cause": "same direction"
+      },
+      "losses_over_0_5": [
+        {
+          "valid_time": "2026-12-01T23:00:00+00:00",
+          "dir_before": 187.71,
+          "dir_after": 187.71,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T00:00:00+00:00",
+          "dir_before": 187.71,
+          "dir_after": 187.71,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T01:00:00+00:00",
+          "dir_before": 187.71,
+          "dir_after": 187.71,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T02:00:00+00:00",
+          "dir_before": 191.48,
+          "dir_after": 191.48,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T03:00:00+00:00",
+          "dir_before": 191.48,
+          "dir_after": 191.48,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T04:00:00+00:00",
+          "dir_before": 191.48,
+          "dir_after": 191.48,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T05:00:00+00:00",
+          "dir_before": 183.06,
+          "dir_after": 183.06,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T06:00:00+00:00",
+          "dir_before": 183.06,
+          "dir_after": 183.06,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T07:00:00+00:00",
+          "dir_before": 183.06,
+          "dir_after": 183.06,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T10:00:00+00:00",
+          "dir_before": 191.37,
+          "dir_after": 191.37,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T11:00:00+00:00",
+          "dir_before": 197.19,
+          "dir_after": 197.19,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T12:00:00+00:00",
+          "dir_before": 197.19,
+          "dir_after": 197.19,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T13:00:00+00:00",
+          "dir_before": 197.19,
+          "dir_after": 197.19,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T17:00:00+00:00",
+          "dir_before": 214.08,
+          "dir_after": 214.08,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T19:00:00+00:00",
+          "dir_before": 214.08,
+          "dir_after": 214.08,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T20:00:00+00:00",
+          "dir_before": 223.2,
+          "dir_after": 223.2,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T21:00:00+00:00",
+          "dir_before": 223.2,
+          "dir_after": 223.2,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T22:00:00+00:00",
+          "dir_before": 223.2,
+          "dir_after": 223.2,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T23:00:00+00:00",
+          "dir_before": 224.4,
+          "dir_after": 224.4,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T00:00:00+00:00",
+          "dir_before": 224.4,
+          "dir_after": 224.4,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T01:00:00+00:00",
+          "dir_before": 224.4,
+          "dir_after": 224.4,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T14:00:00+00:00",
+          "dir_before": 229.01,
+          "dir_after": 244.47,
+          "stars_before": 3.5,
+          "stars_after": 2.5,
+          "delta": -1.0,
+          "cause": "another partition"
+        },
+        {
+          "valid_time": "2026-12-03T15:00:00+00:00",
+          "dir_before": 229.01,
+          "dir_after": 244.47,
+          "stars_before": 3.5,
+          "stars_after": 2.5,
+          "delta": -1.0,
+          "cause": "another partition"
+        },
+        {
+          "valid_time": "2026-12-03T16:00:00+00:00",
+          "dir_before": 229.01,
+          "dir_after": 244.47,
+          "stars_before": 3.5,
+          "stars_after": 2.5,
+          "delta": -1.0,
+          "cause": "another partition"
+        },
+        {
+          "valid_time": "2026-12-04T05:00:00+00:00",
+          "dir_before": 200.69,
+          "dir_after": 235.41,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "another partition"
+        },
+        {
+          "valid_time": "2026-12-04T06:00:00+00:00",
+          "dir_before": 200.69,
+          "dir_after": 235.41,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "another partition"
+        }
+      ],
+      "wnw_hours": 61,
+      "wnw_ups": 4,
+      "wnw_downs": 10,
+      "wnw_delta": {
+        "-0.5": 10,
+        "0.0": 47,
+        "0.5": 3,
+        "1.0": 1
+      }
+    },
+    "First Peak": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 189,
+            "max": 255,
+            "span": 70
+          }
+        ],
+        [
+          {
+            "min": 187,
+            "max": 315,
+            "span": 128
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        220,
+        220
+      ],
+      "hours": 129,
+      "by_source": {
+        "NWPS": {
+          "0.0": 129
+        }
+      },
+      "ups": 0,
+      "downs": 0,
+      "biggest_up": null,
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 111,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {
+        "0.0": 111
+      }
+    },
+    "Mitchell's Cove": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 251,
+            "span": 74
+          }
+        ],
+        [
+          {
+            "min": 179,
+            "max": 335,
+            "span": 156
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        216,
+        290
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "-1.0": 4,
+          "-0.5": 14,
+          "0.0": 17,
+          "0.5": 74,
+          "1.0": 21
+        }
+      },
+      "ups": 95,
+      "downs": 18,
+      "biggest_up": {
+        "valid_time": "2026-12-01T05:00:00+00:00",
+        "dir_before": 279.8,
+        "dir_after": 279.8,
+        "stars_before": 2.5,
+        "stars_after": 3.5,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": {
+        "valid_time": "2026-12-02T20:00:00+00:00",
+        "dir_before": 217.86,
+        "dir_after": 217.86,
+        "stars_before": 3.0,
+        "stars_after": 2.0,
+        "delta": -1.0,
+        "cause": "same direction"
+      },
+      "losses_over_0_5": [
+        {
+          "valid_time": "2026-12-02T20:00:00+00:00",
+          "dir_before": 217.86,
+          "dir_after": 217.86,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T23:00:00+00:00",
+          "dir_before": 199.68,
+          "dir_after": 199.68,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T00:00:00+00:00",
+          "dir_before": 199.68,
+          "dir_after": 199.68,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T01:00:00+00:00",
+          "dir_before": 199.68,
+          "dir_after": 199.68,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        }
+      ],
+      "wnw_hours": 112,
+      "wnw_ups": 95,
+      "wnw_downs": 0,
+      "wnw_delta": {
+        "0.0": 17,
+        "0.5": 74,
+        "1.0": 21
+      }
+    },
+    "Morro Rock": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 201,
+            "max": 299,
+            "span": 102
+          }
+        ],
+        [
+          {
+            "min": 199,
+            "max": 330,
+            "span": 131
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        248,
+        315
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "-2.0": 2,
+          "-1.5": 4,
+          "-0.5": 9,
+          "0.0": 89,
+          "0.5": 26
+        }
+      },
+      "ups": 26,
+      "downs": 15,
+      "biggest_up": {
+        "valid_time": "2026-12-01T05:00:00+00:00",
+        "dir_before": 284.14,
+        "dir_after": 284.14,
+        "stars_before": 4.0,
+        "stars_after": 4.5,
+        "delta": 0.5,
+        "cause": "same direction"
+      },
+      "biggest_down": {
+        "valid_time": "2026-12-03T00:00:00+00:00",
+        "dir_before": 206.99,
+        "dir_after": 206.99,
+        "stars_before": 4.5,
+        "stars_after": 2.5,
+        "delta": -2.0,
+        "cause": "same direction"
+      },
+      "losses_over_0_5": [
+        {
+          "valid_time": "2026-12-02T23:00:00+00:00",
+          "dir_before": 206.99,
+          "dir_after": 206.99,
+          "stars_before": 4.5,
+          "stars_after": 3.0,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T00:00:00+00:00",
+          "dir_before": 206.99,
+          "dir_after": 206.99,
+          "stars_before": 4.5,
+          "stars_after": 2.5,
+          "delta": -2.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T01:00:00+00:00",
+          "dir_before": 206.99,
+          "dir_after": 206.99,
+          "stars_before": 4.5,
+          "stars_after": 2.5,
+          "delta": -2.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-04T08:00:00+00:00",
+          "dir_before": 202.98,
+          "dir_after": 202.98,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-04T09:00:00+00:00",
+          "dir_before": 202.98,
+          "dir_after": 202.98,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-04T10:00:00+00:00",
+          "dir_before": 202.98,
+          "dir_after": 202.98,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        }
+      ],
+      "wnw_hours": 121,
+      "wnw_ups": 26,
+      "wnw_downs": 7,
+      "wnw_delta": {
+        "-0.5": 7,
+        "0.0": 88,
+        "0.5": 26
+      }
+    },
+    "Moss Landing": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 221,
+            "max": 295,
+            "span": 78
+          }
+        ],
+        [
+          {
+            "min": 219,
+            "max": 335,
+            "span": 116
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        256,
+        290
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "-0.5": 4,
+          "0.0": 93,
+          "0.5": 33
+        }
+      },
+      "ups": 33,
+      "downs": 4,
+      "biggest_up": {
+        "valid_time": "2026-12-01T05:00:00+00:00",
+        "dir_before": 277.63,
+        "dir_after": 277.63,
+        "stars_before": 4.0,
+        "stars_after": 4.5,
+        "delta": 0.5,
+        "cause": "same direction"
+      },
+      "biggest_down": {
+        "valid_time": "2026-11-30T17:00:00+00:00",
+        "dir_before": 265.7,
+        "dir_after": 265.7,
+        "stars_before": 3.0,
+        "stars_after": 2.5,
+        "delta": -0.5,
+        "cause": "same direction"
+      },
+      "losses_over_0_5": [],
+      "wnw_hours": 124,
+      "wnw_ups": 33,
+      "wnw_downs": 2,
+      "wnw_delta": {
+        "-0.5": 2,
+        "0.0": 89,
+        "0.5": 33
+      }
+    },
+    "Natural Bridges": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 177,
+            "max": 271,
+            "span": 98
+          }
+        ],
+        [
+          {
+            "min": 175,
+            "max": 345,
+            "span": 170
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        224,
+        315
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "-2.0": 2,
+          "-1.5": 8,
+          "-1.0": 4,
+          "-0.5": 10,
+          "0.0": 11,
+          "0.5": 91,
+          "1.0": 4
+        }
+      },
+      "ups": 95,
+      "downs": 24,
+      "biggest_up": {
+        "valid_time": "2026-12-03T08:00:00+00:00",
+        "dir_before": 300.35,
+        "dir_after": 300.35,
+        "stars_before": 1.5,
+        "stars_after": 2.5,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": {
+        "valid_time": "2026-12-03T00:00:00+00:00",
+        "dir_before": 199.68,
+        "dir_after": 199.68,
+        "stars_before": 3.0,
+        "stars_after": 1.0,
+        "delta": -2.0,
+        "cause": "same direction"
+      },
+      "losses_over_0_5": [
+        {
+          "valid_time": "2026-12-02T08:00:00+00:00",
+          "dir_before": 220.09,
+          "dir_after": 220.09,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T09:00:00+00:00",
+          "dir_before": 220.09,
+          "dir_after": 220.09,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T10:00:00+00:00",
+          "dir_before": 220.09,
+          "dir_after": 220.09,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T14:00:00+00:00",
+          "dir_before": 216.3,
+          "dir_after": 216.3,
+          "stars_before": 2.5,
+          "stars_after": 1.5,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T15:00:00+00:00",
+          "dir_before": 216.3,
+          "dir_after": 216.3,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T16:00:00+00:00",
+          "dir_before": 216.3,
+          "dir_after": 216.3,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T17:00:00+00:00",
+          "dir_before": 233.24,
+          "dir_after": 233.24,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T20:00:00+00:00",
+          "dir_before": 217.86,
+          "dir_after": 217.86,
+          "stars_before": 3.0,
+          "stars_after": 2.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T21:00:00+00:00",
+          "dir_before": 217.86,
+          "dir_after": 217.86,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T22:00:00+00:00",
+          "dir_before": 217.86,
+          "dir_after": 217.86,
+          "stars_before": 3.0,
+          "stars_after": 1.5,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-02T23:00:00+00:00",
+          "dir_before": 199.68,
+          "dir_after": 199.68,
+          "stars_before": 2.5,
+          "stars_after": 1.0,
+          "delta": -1.5,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T00:00:00+00:00",
+          "dir_before": 199.68,
+          "dir_after": 199.68,
+          "stars_before": 3.0,
+          "stars_after": 1.0,
+          "delta": -2.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-03T01:00:00+00:00",
+          "dir_before": 199.68,
+          "dir_after": 199.68,
+          "stars_before": 3.0,
+          "stars_after": 1.0,
+          "delta": -2.0,
+          "cause": "same direction"
+        },
+        {
+          "valid_time": "2026-12-04T07:00:00+00:00",
+          "dir_before": 202.23,
+          "dir_after": 202.23,
+          "stars_before": 2.0,
+          "stars_after": 1.0,
+          "delta": -1.0,
+          "cause": "same direction"
+        }
+      ],
+      "wnw_hours": 112,
+      "wnw_ups": 95,
+      "wnw_downs": 6,
+      "wnw_delta": {
+        "-0.5": 6,
+        "0.0": 11,
+        "0.5": 91,
+        "1.0": 4
+      }
+    },
+    "Pismo Beach Pier": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 193,
+            "max": 275,
+            "span": 86
+          }
+        ],
+        [
+          {
+            "min": 191,
+            "max": 315,
+            "span": 124
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        232,
+        232
+      ],
+      "hours": 136,
+      "by_source": {
+        "NWPS": {
+          "0.0": 136
+        }
+      },
+      "ups": 0,
+      "downs": 0,
+      "biggest_up": null,
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 127,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {
+        "0.0": 127
+      }
+    },
+    "Pleasure Point": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 189,
+            "max": 259,
+            "span": 74
+          }
+        ],
+        [
+          {
+            "min": 187,
+            "max": 315,
+            "span": 128
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        224,
+        224
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "0.0": 130
+        }
+      },
+      "ups": 0,
+      "downs": 0,
+      "biggest_up": null,
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 112,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {
+        "0.0": 112
+      }
+    },
+    "Second Peak": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 189,
+            "max": 255,
+            "span": 70
+          }
+        ],
+        [
+          {
+            "min": 187,
+            "max": 315,
+            "span": 128
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        220,
+        220
+      ],
+      "hours": 129,
+      "by_source": {
+        "NWPS": {
+          "0.0": 129
+        }
+      },
+      "ups": 0,
+      "downs": 0,
+      "biggest_up": null,
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 111,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {
+        "0.0": 111
+      }
+    },
+    "Sewer Peak": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 189,
+            "max": 259,
+            "span": 74
+          }
+        ],
+        [
+          {
+            "min": 187,
+            "max": 315,
+            "span": 128
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        224,
+        224
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "0.0": 130
+        }
+      },
+      "ups": 0,
+      "downs": 0,
+      "biggest_up": null,
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 112,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {
+        "0.0": 112
+      }
+    },
+    "Steamer Lane": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 251,
+            "span": 74
+          }
+        ],
+        [
+          {
+            "min": 179,
+            "max": 315,
+            "span": 136
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        216,
+        270
+      ],
+      "hours": 130,
+      "by_source": {
+        "NWPS": {
+          "-0.5": 13,
+          "0.0": 29,
+          "0.5": 61,
+          "1.0": 27
+        }
+      },
+      "ups": 88,
+      "downs": 13,
+      "biggest_up": {
+        "valid_time": "2026-12-01T18:00:00+00:00",
+        "dir_before": 292.16,
+        "dir_after": 292.16,
+        "stars_before": 1.5,
+        "stars_after": 2.5,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": {
+        "valid_time": "2026-12-02T14:00:00+00:00",
+        "dir_before": 216.3,
+        "dir_after": 216.3,
+        "stars_before": 2.5,
+        "stars_after": 2.0,
+        "delta": -0.5,
+        "cause": "same direction"
+      },
+      "losses_over_0_5": [],
+      "wnw_hours": 112,
+      "wnw_ups": 88,
+      "wnw_downs": 1,
+      "wnw_delta": {
+        "-0.5": 1,
+        "0.0": 23,
+        "0.5": 61,
+        "1.0": 27
+      }
+    },
+    "The Hook": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 189,
+            "max": 251,
+            "span": 66
+          }
+        ],
+        [
+          {
+            "min": 187,
+            "max": 315,
+            "span": 128
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        220,
+        220
+      ],
+      "hours": 129,
+      "by_source": {
+        "NWPS": {
+          "-0.5": 12,
+          "0.0": 117
+        }
+      },
+      "ups": 0,
+      "downs": 12,
+      "biggest_up": null,
+      "biggest_down": {
+        "valid_time": "2026-12-03T08:00:00+00:00",
+        "dir_before": 249.37,
+        "dir_after": 300.35,
+        "stars_before": 1.5,
+        "stars_after": 1.0,
+        "delta": -0.5,
+        "cause": "another partition"
+      },
+      "losses_over_0_5": [],
+      "wnw_hours": 111,
+      "wnw_ups": 0,
+      "wnw_downs": 12,
+      "wnw_delta": {
+        "-0.5": 12,
+        "0.0": 99
+      }
+    }
+  },
+  "top20": [
+    {
+      "spot": "Natural Bridges",
+      "changed_hours": 119,
+      "example": {
+        "spot": "Natural Bridges",
+        "state": "California",
+        "valid_time": "2026-12-03T00:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 199.68,
+        "dir_after": 199.68,
+        "gain_before": 0.956,
+        "gain_after": 0.286,
+        "stars_before": 3.0,
+        "stars_after": 1.0,
+        "delta": -2.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Mitchell's Cove",
+      "changed_hours": 113,
+      "example": {
+        "spot": "Mitchell's Cove",
+        "state": "California",
+        "valid_time": "2026-12-01T05:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 279.8,
+        "dir_after": 279.8,
+        "gain_before": 0.721,
+        "gain_after": 0.992,
+        "stars_before": 2.5,
+        "stars_after": 3.5,
+        "delta": 1.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Cowell's Beach Children's Surfing Area",
+      "changed_hours": 111,
+      "example": {
+        "spot": "Cowell's Beach Children's Surfing Area",
+        "state": "California",
+        "valid_time": "2026-12-01T01:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 276.42,
+        "dir_after": 276.42,
+        "gain_before": 0.651,
+        "gain_after": 0.997,
+        "stars_before": 2.0,
+        "stars_after": 3.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Steamer Lane",
+      "changed_hours": 101,
+      "example": {
+        "spot": "Steamer Lane",
+        "state": "California",
+        "valid_time": "2026-12-01T18:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 292.16,
+        "dir_after": 292.16,
+        "gain_before": 0.62,
+        "gain_after": 0.963,
+        "stars_before": 1.5,
+        "stars_after": 2.5,
+        "delta": 1.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "El Porto",
+      "changed_hours": 80,
+      "example": {
+        "spot": "El Porto",
+        "state": "California",
+        "valid_time": "2026-12-02T01:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 187.71,
+        "dir_after": 187.71,
+        "gain_before": 0.858,
+        "gain_after": 0.394,
+        "stars_before": 3.0,
+        "stars_after": 1.5,
+        "delta": -1.5,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Morro Rock",
+      "changed_hours": 41,
+      "example": {
+        "spot": "Morro Rock",
+        "state": "California",
+        "valid_time": "2026-12-03T00:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 206.99,
+        "dir_after": 206.99,
+        "gain_before": 0.877,
+        "gain_after": 0.345,
+        "stars_before": 4.5,
+        "stars_after": 2.5,
+        "delta": -2.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Moss Landing",
+      "changed_hours": 37,
+      "example": {
+        "spot": "Moss Landing",
+        "state": "California",
+        "valid_time": "2026-11-30T17:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 265.7,
+        "dir_after": 265.7,
+        "gain_before": 0.993,
+        "gain_after": 0.956,
+        "stars_before": 3.0,
+        "stars_after": 2.5,
+        "delta": -0.5,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "38th Avenue",
+      "changed_hours": 12,
+      "example": {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-03T08:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 249.37,
+        "dir_after": 300.35,
+        "gain_before": 0.936,
+        "gain_after": 0.584,
+        "stars_before": 1.5,
+        "stars_after": 1.0,
+        "delta": -0.5,
+        "cause": "another partition"
+      }
+    },
+    {
+      "spot": "The Hook",
+      "changed_hours": 12,
+      "example": {
+        "spot": "The Hook",
+        "state": "California",
+        "valid_time": "2026-12-03T08:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 249.37,
+        "dir_after": 300.35,
+        "gain_before": 0.936,
+        "gain_after": 0.584,
+        "stars_before": 1.5,
+        "stars_after": 1.0,
+        "delta": -0.5,
+        "cause": "another partition"
+      }
+    }
+  ],
+  "facing": {
+    "spots_changed": 0,
+    "gate": {
+      "NWPS": {
+        "reproduced": 76802,
+        "stars NOT reproduced": 1948,
+        "stars within stored precision": 127
+      },
+      "WW3": {
+        "reproduced": 6893
+      }
+    },
+    "gate_not_reproduced": 1948,
+    "gate_within_stored_precision": 127,
+    "gate_by_changed_spot": {},
+    "gate_examples": [
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T15:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1.146,
+        "wind_mult": 1.146,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T18:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1.017,
+        "wind_mult": 1.017,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T19:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.968,
+        "wind_mult": 0.968,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T20:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T01:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.833,
+        "wind_mult": 0.833,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T02:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.831,
+        "wind_mult": 0.831,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T07:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T18:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 3.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T19:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.93,
+        "wind_mult": 0.93,
+        "published": 3.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T20:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.909,
+        "wind_mult": 0.909,
+        "published": 3.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T21:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.844,
+        "wind_mult": 0.844,
+        "published": 3.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T22:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.981,
+        "wind_mult": 0.981,
+        "published": 3.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T23:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 3.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-02T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 3.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-02T01:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 3.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-02T02:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-02T03:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-02T04:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.756,
+        "wind_mult": 0.756,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-02T05:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.692,
+        "wind_mult": 0.692,
+        "published": 2.5,
+        "stars": 1.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-02T06:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 3.0,
+        "stars": 2.0
+      }
+    ],
+    "gate_within_precision_examples": [
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T20:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.946,
+        "wind_mult": 0.946,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-03T09:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 3.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "Carlsbad State Beach",
+        "state": "California",
+        "valid_time": "2026-12-03T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.838,
+        "wind_mult": 0.838,
+        "published": 4.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "County Line",
+        "state": "California",
+        "valid_time": "2026-12-06T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.838,
+        "wind_mult": 0.838,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Devereux",
+        "state": "California",
+        "valid_time": "2026-12-02T09:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "First Peak",
+        "state": "California",
+        "valid_time": "2026-12-04T10:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.6,
+        "wind_mult": 0.6,
+        "published": 1.0,
+        "stars": 1.5
+      },
+      {
+        "spot": "Hammonds",
+        "state": "California",
+        "valid_time": "2026-12-05T08:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 1.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Hammonds",
+        "state": "California",
+        "valid_time": "2026-12-05T09:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 1.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Hermosa Beach, California",
+        "state": "California",
+        "valid_time": "2026-12-01T06:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.55,
+        "wind_mult": 0.55,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "Jalama Beach",
+        "state": "California",
+        "valid_time": "2026-12-05T21:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Lovers Point",
+        "state": "California",
+        "valid_time": "2026-11-30T18:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Mondos",
+        "state": "California",
+        "valid_time": "2026-11-30T23:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "Mondos",
+        "state": "California",
+        "valid_time": "2026-12-01T08:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Pacific Beach",
+        "state": "California",
+        "valid_time": "2026-11-30T23:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.55,
+        "wind_mult": 0.55,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Ponto Beach",
+        "state": "California",
+        "valid_time": "2026-12-04T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.688,
+        "wind_mult": 0.688,
+        "published": 2.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Refugio State Beach",
+        "state": "California",
+        "valid_time": "2026-12-02T12:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "Salmon Creek Beach",
+        "state": "California",
+        "valid_time": "2026-12-02T16:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.829,
+        "wind_mult": 0.829,
+        "published": 4.0,
+        "stars": 4.5
+      },
+      {
+        "spot": "San Diego Blacks Beach",
+        "state": "California",
+        "valid_time": "2026-12-04T19:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.567,
+        "wind_mult": 0.567,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "San Onofre",
+        "state": "California",
+        "valid_time": "2026-12-01T03:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.626,
+        "wind_mult": 0.626,
+        "published": 2.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Second Peak",
+        "state": "California",
+        "valid_time": "2026-12-02T13:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.5,
+        "stars": 2.0
+      }
+    ],
+    "not_replayable_after": {},
+    "unchanged_spots_moved": [],
+    "window_changed_spots_moved": {
+      "38th Avenue": 12,
+      "Cowell's Beach Children's Surfing Area": 111,
+      "El Porto": 80,
+      "Mitchell's Cove": 113,
+      "Morro Rock": 41,
+      "Moss Landing": 37,
+      "Natural Bridges": 119,
+      "Steamer Lane": 101,
+      "The Hook": 12
+    },
+    "delta_by_group": {
+      "NWPS": {
+        "-2.0": 4,
+        "-1.5": 13,
+        "-1.0": 33,
+        "-0.5": 136,
+        "0.0": 76176,
+        "0.5": 332,
+        "1.0": 108
+      },
+      "WW3": {
+        "0.0": 6893
+      }
+    },
+    "delta_by_state": {
+      "California": {
+        "-2.0": 4,
+        "-1.5": 13,
+        "-1.0": 33,
+        "-0.5": 136,
+        "0.0": 24122,
+        "0.5": 332,
+        "1.0": 108
+      },
+      "Delaware": {
+        "0.0": 816
+      },
+      "Florida": {
+        "0.0": 10635
+      },
+      "Georgia": {
+        "0.0": 814
+      },
+      "Hawaii": {
+        "0.0": 7300
+      },
+      "Maine": {
+        "0.0": 2038
+      },
+      "Maryland": {
+        "0.0": 390
+      },
+      "Massachusetts": {
+        "0.0": 3244
+      },
+      "New Hampshire": {
+        "0.0": 1087
+      },
+      "New Jersey": {
+        "0.0": 7745
+      },
+      "New York": {
+        "0.0": 3894
+      },
+      "North Carolina": {
+        "0.0": 5156
+      },
+      "Oregon": {
+        "0.0": 2625
+      },
+      "Puerto Rico": {
+        "0.0": 3258
+      },
+      "Rhode Island": {
+        "0.0": 3472
+      },
+      "South Carolina": {
+        "0.0": 2445
+      },
+      "Texas": {
+        "0.0": 1558
+      },
+      "Virginia": {
+        "0.0": 648
+      },
+      "Washington": {
+        "0.0": 1822
+      }
+    },
+    "per_spot": {}
+  }
+}
