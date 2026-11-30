@@ -1,0 +1,94 @@
+/**
+ * The six Learn articles, held to what the site does (docs/learn_audit.md is the audit this
+ * guards): read times recounted from the prose, phrases that described a different product kept
+ * out, and every spot link pointing at a spot on the roster.
+ *
+ *     node --experimental-strip-types frontend/lib/learnArticles.test.mts
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { LEARN_ARTICLES } from './learn.ts';
+
+const FRONTEND = join(dirname(fileURLToPath(import.meta.url)), '..');
+let failures = 0;
+function check(name: string, cond: boolean, detail = ''): void {
+  if (cond) console.log(`  PASS  ${name}`);
+  else { failures += 1; console.log(`  FAIL  ${name}${detail ? `  — ${detail}` : ''}`); }
+}
+
+const read = (rel: string) => readFileSync(join(FRONTEND, rel), 'utf8');
+const roster = JSON.parse(readFileSync(join(FRONTEND, '..', 'pipeline', 'spots_enriched.json'), 'utf8')) as
+  { name: string; is_valid_surf_spot?: boolean }[];
+const slugs = new Set(roster.filter((r) => r.is_valid_surf_spot !== false)
+  .map((r) => r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')));
+
+/** The article's visible prose: the <article> body without References, tags or entities. */
+function prose(src: string): string {
+  let a = src.slice(src.indexOf('<article'), src.indexOf('</article>'));
+  const refs = a.indexOf('References');
+  if (refs >= 0) a = a.slice(0, refs);
+  return a
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+    .replace(/<script[\s\S]*?\/>/g, '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\{' '\}/g, ' ')
+    .replace(/&[a-z]+;/g, "'")
+    .replace(/[{}]/g, ' ');
+}
+
+/** Diagrams: JSX tags of components imported from components/learn. */
+function diagrams(src: string): number {
+  const names = [...src.matchAll(/import \{ (\w+)[^}]*\} from '@\/components\/learn\//g)].map((m) => m[1]);
+  return names.reduce((n, name) => n + (src.match(new RegExp(`<${name}[\\s/>]`, 'g'))?.length ?? 0), 0);
+}
+
+const FORBIDDEN: [RegExp, string][] = [
+  [/human overlay/i, 'a human step the site does not have'],
+  [/nudg/i, 'a forecaster nudging the rating'],
+  [/LOTUS/, 'another service\'s model'],
+  [/spot&rsquo;s\s+potential|spot's potential|normalized to each/i, 'stars relative to a spot\'s potential'],
+  [/upcoming\s+article|future\s+guide/i, 'a promise of an article'],
+  [/shorebreak slab/i, 'a break type the site does not use'],
+  [/Every 20 minutes/i, 'a buoy reporting interval NDBC does not use'],
+  [/older than an hour/i, 'a freshness rule the buoy box does not follow'],
+  [/CDIP 067|CDIP 029 \(Mavericks\)/, 'a wrong CDIP station'],
+  [/faces about 340/, 'Pipeline\'s facing (315 on the roster)'],
+  [/updates every hour out to 18 hours/, 'how this site uses HRRR'],
+  [/3\.2\s+stars/, 'decimal stars'],
+];
+
+for (const a of LEARN_ARTICLES) {
+  const rel = `app/learn/${a.slug}/page.tsx`;
+  check(`${a.slug}: page exists`, existsSync(join(FRONTEND, rel)));
+  const src = read(rel);
+  const words = prose(src).split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  const want = Math.round(words / 230 + 0.5 * diagrams(src));
+  check(`${a.slug}: "${a.readTime}" (${words} words, ${diagrams(src)} diagrams = ${want} min)`,
+    a.readTime === `${want} min read`);
+  check(`${a.slug}: the header reads the index's read time`, src.includes(`getLearnArticle('${a.slug}')?.readTime`)
+    && !/Learn · \d+ min read/.test(src));
+  for (const [rx, why] of FORBIDDEN) check(`${a.slug}: no ${why}`, !rx.test(src), src.match(rx)?.[0]);
+  const spotLinks = [...src.matchAll(/href="\/spot\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+  check(`${a.slug}: links to at least one spot page`, spotLinks.length > 0);
+  for (const s of spotLinks) check(`${a.slug}: /spot/${s} is on the roster`, slugs.has(s));
+  check(`${a.slug}: title in title case`, a.title.split(' ').filter((w) => w.length > 3)
+    .every((w) => /^[A-Z(]/.test(w)), a.title);
+}
+
+const forecasts = read('app/learn/forecasts/page.tsx');
+check('the forecasts article no longer carries the old star widget', !forecasts.includes('StarRatingDecomposition'));
+check('the forecasts and wind articles link to /accuracy',
+  forecasts.includes('href="/accuracy"') && read('app/learn/wind/page.tsx').includes('href="/accuracy"'));
+check('the buoys article links to /accuracy', read('app/learn/buoys/page.tsx').includes('href="/accuracy"'));
+for (const rel of ['components/learn/ForecastPipelineDiagram.tsx', 'lib/learn.ts']) {
+  check(`${rel}: no human step`, !/human|forecaster|LOTUS/i.test(read(rel).replace(/no human step/i, '')));
+}
+check('the skill curve stops at the 5-day forecast', /dayMax = 5;/.test(read('components/learn/ForecastSkillCurve.tsx')));
+check('the blog primer no longer says "3 ft face"', !read('content/blog/understanding-forecasts.md').includes('3 ft face'));
+
+if (failures) {
+  console.log(`\n${failures} failure(s)`);
+  process.exit(1);
+}
+console.log('\nall learnArticles checks passed');

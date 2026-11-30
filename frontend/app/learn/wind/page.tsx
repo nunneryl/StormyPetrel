@@ -1,8 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getLearnArticle } from '@/lib/learn';
 import { WindDirectionMap } from '@/components/learn/WindDirectionMap';
 import { SeaBreezeCycle } from '@/components/learn/SeaBreezeCycle';
 import { siteUrl } from '@/lib/site-url';
+import { FORECAST_UPDATES } from '@/lib/updateCadence';
+import {
+  ktToMph, WIND_CAP_BLOWN_OUT, WIND_CAP_BLOWN_OUT_MS, WIND_CAP_CROSS, WIND_CAP_NO_ALLOWANCE_ABOVE_KT,
+  WIND_CAP_OFFSHORE_STRONG, WIND_CAP_OFFSHORE_STRONG_KT, WIND_CAP_ONSHORE, WIND_CAP_PERIOD_BASE_S,
+  WIND_CAP_UNSURFABLE, WIND_CAP_UNSURFABLE_KT, WIND_CAP_UNSURFABLE_OFFSHORE,
+} from '@/lib/ratingRules';
+
+// Wind on this site is shown in mph (lib/formatting fmtMph); the ladder's sources speak in knots,
+// so each speed is given as mph with the knots beside it.
+const mph = (kt: number) => `${ktToMph(kt)} mph (${kt} kt)`;
+const stars = (n: number) => `${n % 1 ? n.toFixed(1) : n.toFixed(0)} star${n === 1 ? '' : 's'}`;
+// The cap's rungs, read from the constants the ratings use (lib/ratingRules.ts, held to
+// pipeline/interpret.py by lib/ratingRules.test.mts), so this list cannot drift from them.
+const BLOWN_OUT_MPH = Math.round(WIND_CAP_BLOWN_OUT_MS * 2.23694);
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -58,7 +73,7 @@ export default function WindArticle() {
 
       <header className="mb-8">
         <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">
-          Learn · 9 min read
+          Learn · {getLearnArticle('wind')?.readTime}
         </div>
         <h1 className="mt-1 text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
           How Wind Makes or Breaks a Surf Session
@@ -100,10 +115,10 @@ export default function WindArticle() {
         <SectionHeading>What offshore wind does to a breaking wave</SectionHeading>
 
         <p>
-          In the deep ocean, a 4 ft, 12-second swell travels at about 18 m/s —
-          roughly 35 knots. By the time that wave is feeling the bottom in the
-          surf zone, it&rsquo;s slowed to about 4 m/s, or 7&ndash;8 knots. A
-          12-knot offshore wind is now comparable in magnitude to the
+          In the deep ocean, a 4 ft, 12-second swell travels at about 40 mph
+          (35 knots). By the time that wave is feeling the bottom in the surf
+          zone, it&rsquo;s slowed to about 9 mph. A 14 mph offshore wind is
+          now comparable in magnitude to the
           wave&rsquo;s own phase speed at the breakpoint. That&rsquo;s why
           offshore wind has such an outsized effect on what the wave actually
           does.
@@ -125,7 +140,7 @@ export default function WindArticle() {
           Onshore wind reverses everything. Aligned with the wave&rsquo;s
           direction of travel, it tips the lip forward before the wave has
           time to organize into a clean curl. The crest crumbles. Beach
-          breaks under more than about 10 knots onshore stop producing
+          breaks under more than about 12 mph (10 knots) onshore stop producing
           peelers and start producing closeouts.
         </p>
 
@@ -135,7 +150,7 @@ export default function WindArticle() {
           Onshore wind has a separate, additional cost: it makes its own
           waves locally. The same physics that builds a swell thousands of
           miles away runs locally on the patch of ocean a few tens of
-          kilometers off your beach. A 20-knot onshore wind across 30 km of
+          kilometers off your beach. A 23 mph onshore wind across 30 km of
           fetch builds about a 3-foot, 4-second wind sea in well under an
           hour. That short-period chop sits <em>on top of</em> whatever clean
           groundswell you have, and that&rsquo;s the lumpiness you see when
@@ -147,8 +162,11 @@ export default function WindArticle() {
           from the same direction as the local wind is almost certainly
           reporting chop, not surf. The period (how often the waves arrive)
           is too short to be a remote groundswell, and the direction matches
-          the local wind. (We&rsquo;ll go deep on reading buoy reports in an
-          upcoming article.) Modern NOAA buoys split the signal: they report
+          the local wind. (Our{' '}
+          <Link href="/learn/buoys" className="text-cyan-600 hover:underline">
+            buoy guide
+          </Link>{' '}
+          covers reading one.) Modern NOAA buoys split the signal: they report
           the swell component (height, period, direction) separately from
           the wind-sea component. The swell side is what&rsquo;s worth
           driving for. The wind-sea side tells you what&rsquo;s going to be
@@ -159,28 +177,65 @@ export default function WindArticle() {
 
         <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
           <li>
-            <strong>Under 5 kt:</strong> Glassy. Faces are perfect.
+            <strong>Under {mph(5)}:</strong> Glassy. Faces are perfect.
           </li>
           <li>
-            <strong>5&ndash;10 kt:</strong> Light. Clean groomed offshore;
+            <strong>{ktToMph(5)}&ndash;{mph(10)}:</strong> Light. Clean groomed offshore;
             mushy but rideable onshore.
           </li>
           <li>
-            <strong>10&ndash;15 kt:</strong> Moderate. Classic offshore with
+            <strong>{ktToMph(10)}&ndash;{mph(15)}:</strong> Moderate. Classic offshore with
             visible spray feathering off the lips; junky on most beach breaks
             under onshore.
           </li>
           <li>
-            <strong>15&ndash;25 kt:</strong> Stiff. Offshore this strong holds
+            <strong>{ktToMph(15)}&ndash;{mph(25)}:</strong> Stiff. Offshore this strong holds
             the lip up so long that drops go vertical and late, and paddling
             against it is hard. Onshore: blown out at almost every exposed
             spot.
           </li>
           <li>
-            <strong>Above 25 kt:</strong> Generally unsurfable, even when
+            <strong>Above {mph(25)}:</strong> Generally unsurfable, even when
             offshore.
           </li>
         </ul>
+
+        <p>
+          Our star ratings use this ladder as a ceiling. However big and
+          clean the swell, an hour can&rsquo;t rate higher than its wind
+          allows:
+        </p>
+
+        <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
+          <li>
+            <strong>Onshore at about {BLOWN_OUT_MPH} mph ({WIND_CAP_BLOWN_OUT_MS} m/s) or more:</strong> at most{' '}
+            {stars(WIND_CAP_BLOWN_OUT)}. That&rsquo;s when a spot page&rsquo;s
+            Conditions tile says &ldquo;Blown out&rdquo;.
+          </li>
+          <li>
+            <strong>Cross-shore or onshore over {mph(WIND_CAP_CROSS[0][0])}:</strong> at
+            most {stars(WIND_CAP_CROSS[0][1])}; over {mph(WIND_CAP_CROSS[1][0])},{' '}
+            {stars(WIND_CAP_CROSS[1][1])} cross-shore and {stars(WIND_CAP_ONSHORE[1][1])}{' '}
+            onshore; over {mph(WIND_CAP_CROSS[2][0])}, {stars(WIND_CAP_CROSS[2][1])}.
+          </li>
+          <li>
+            <strong>Offshore over {mph(WIND_CAP_OFFSHORE_STRONG_KT)}:</strong> at most{' '}
+            {stars(WIND_CAP_OFFSHORE_STRONG)}. Lighter offshore wind is never capped.
+          </li>
+          <li>
+            <strong>Over {mph(WIND_CAP_UNSURFABLE_KT)}:</strong> {stars(WIND_CAP_UNSURFABLE)},
+            or {stars(WIND_CAP_UNSURFABLE_OFFSHORE)} offshore.
+          </li>
+        </ul>
+
+        <p>
+          Up to {mph(WIND_CAP_NO_ALLOWANCE_ABOVE_KT)}, a longer swell earns some slack: the
+          cap reads the wind one knot lighter for every second of period above{' '}
+          {WIND_CAP_PERIOD_BASE_S}, so a {mph(14)} cross-shore wind on a 12-second
+          swell is read as 10 knots and isn&rsquo;t capped at all. (The
+          blown-out line has no slack.) The map below shows what the
+          Conditions tile would say and the cap our ratings would apply.
+        </p>
 
         <p>
           Cross-shore wind is the trickiest case. The lip itself isn&rsquo;t
@@ -194,8 +249,8 @@ export default function WindArticle() {
           swells. Long-period waves carry more of their energy beneath the
           surface, so what&rsquo;s happening up at the surface matters less
           to the overall shape. A 14-second groundswell can still produce
-          surfable waves under 10 knots of onshore wind. A 6-second windswell
-          falls apart at 4 knots.
+          surfable waves under 12 mph (10 knots) of onshore wind. A 6-second
+          windswell falls apart at 5 mph.
         </p>
 
         <WindDirectionMap />
@@ -241,8 +296,12 @@ export default function WindArticle() {
           <strong>Santa Anas</strong> are dry, warm, gusty offshore winds
           driven by high pressure over the Great Basin pushing air through
           gaps in the Transverse Range to the Southern California coast.
-          They peak in December. At 10&ndash;20 kt at the coast, Santa Anas
-          groom Rincon, Trestles, and the entire SoCal lineup; at 30+ kt
+          They peak in December. At 12&ndash;23 mph at the coast, Santa Anas
+          groom{' '}
+          <Link href="/spot/rincon" className="text-cyan-600 hover:underline">
+            Rincon
+          </Link>
+          , Trestles, and the entire SoCal lineup; at 35 mph and more
           they overwhelm even a powerful swell.
         </p>
 
@@ -254,8 +313,8 @@ export default function WindArticle() {
         <p>
           <strong>Sundowners</strong> are the Santa Barbara&ndash;specific
           downslope wind on the south side of the Santa Ynez Mountains. A
-          recent NOAA field campaign measured peak winds reaching ~49 kt
-          sustained with 68 kt gusts in extreme events. Milder Sundowners
+          recent NOAA field campaign measured peak winds reaching about 56 mph
+          sustained with 78 mph gusts in extreme events. Milder Sundowners
           groom Rincon and the SB points hours after the rest of SoCal has
           gone onshore.
         </p>
@@ -263,7 +322,11 @@ export default function WindArticle() {
         <p>
           <strong>Trade winds</strong> blow 80&ndash;95% of summer days and
           50&ndash;80% of winter days in Hawaii. An ENE trade is
-          approximately cross-shore at Pipeline (which faces about 340°) and
+          approximately cross-shore at{' '}
+          <Link href="/spot/banzai-pipeline" className="text-cyan-600 hover:underline">
+            Pipeline
+          </Link>{' '}
+          (which faces about 315°) and
           lightly offshore at NW-facing reefs — that&rsquo;s why winter
           trades shape rather than ruin North Shore waves. South-facing
           shores (Waikiki, Ala Moana) are offshore from the trade, which is
@@ -288,7 +351,7 @@ export default function WindArticle() {
             <strong>Calibrate your wind tolerance to the period.</strong>{' '}
             Longer-period swells handle more onshore wind. Rough rule: one
             extra knot of tolerance per second of period above 8, up to about
-            20 kt.
+            {' '}{mph(20)}. Our star cap uses exactly this rule.
           </li>
           <li>
             <strong>Drive to the spot whose orientation matches the
@@ -299,14 +362,21 @@ export default function WindArticle() {
         </ol>
 
         <p>
-          The forecast you get from NOAA&rsquo;s High-Resolution Rapid
-          Refresh (HRRR) model is good down to about 3 km grid spacing and
-          updates every hour out to 18 hours — enough to capture the daily
-          sea-breeze cycle and the major wind regimes. It&rsquo;s less
-          reliable at the spot level in complex terrain. Trust HRRR for the{' '}
-          <em>timing and direction</em> of wind transitions; verify the{' '}
-          <em>magnitude</em> against the nearest buoy or anemometer before
-          you commit to the drive.
+          Our wind forecast comes from NOAA&rsquo;s High-Resolution Rapid
+          Refresh (HRRR) model, about 3 km grid spacing, for the first 48
+          hours at mainland U.S. spots: fine enough to catch the daily
+          sea-breeze cycle and the major wind regimes. After 48 hours, and in
+          Hawaii and Puerto Rico throughout, it comes from the winds that
+          drive NOAA&rsquo;s nearshore wave model. The forecast is{' '}
+          {FORECAST_UPDATES}. Any model is less reliable at the spot level in
+          complex terrain: trust it for the <em>timing and direction</em> of
+          wind changes, and check the <em>strength</em> against the nearest
+          buoy or wind station before you commit to the drive. You can see
+          how our forecasts compare with what the buoys measured on our{' '}
+          <Link href="/accuracy" className="text-cyan-600 hover:underline">
+            accuracy page
+          </Link>
+          .
         </p>
       </div>
 

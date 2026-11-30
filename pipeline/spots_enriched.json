@@ -2654,7 +2654,7 @@
         "span": 123
       }
     ],
-    "optimal_swell_dir": 290,
+    "optimal_swell_dir": 265,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9410777",
     "nearest_tide_station_dist_km": 1.45,
@@ -5415,7 +5415,7 @@
         "span": 131
       }
     ],
-    "optimal_swell_dir": 315,
+    "optimal_swell_dir": 290,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9412110",
     "nearest_tide_station_dist_km": 24.59,
