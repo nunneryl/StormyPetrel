@@ -1,0 +1,713 @@
+1Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {161aaf17-0ecc-4b70-adbb-a026086a7012}
+Region: southcentralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261122.23.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: sw1 star preview (read-only)
+##[group]Run actions/checkout@v7
+with:
+  fetch-depth: 0
+  repository: nunneryl/StormyPetrel
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+##[endgroup]
+Syncing repository: nunneryl/StormyPetrel
+##[group]Getting Git version info
+Working directory is '/home/runner/work/StormyPetrel/StormyPetrel'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/73fbdea3-1ba4-4428-8fe9-89ac2af330d1' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/StormyPetrel/StormyPetrel
+Deleting the contents of '/home/runner/work/StormyPetrel/StormyPetrel'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/StormyPetrel/StormyPetrel
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/StormyPetrel/StormyPetrel/.git/
+[command]/usr/bin/git remote add origin https://github.com/nunneryl/StormyPetrel
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path /home/runner/work/_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+From https://github.com/nunneryl/StormyPetrel
+ * [new branch]      claude/backlog-fort-fisher -> origin/claude/backlog-fort-fisher
+ * [new branch]      claude/best-inside-window -> origin/claude/best-inside-window
+ * [new branch]      claude/ca-wrap       -> origin/claude/ca-wrap
+ * [new branch]      claude/pin-moves     -> origin/claude/pin-moves
+ * [new branch]      claude/practical-dirac-bshfbr-face -> origin/claude/practical-dirac-bshfbr-face
+ * [new branch]      claude/practical-dirac-bshfbr-nodes -> origin/claude/practical-dirac-bshfbr-nodes
+ * [new branch]      claude/practical-dirac-bshfbr-wind -> origin/claude/practical-dirac-bshfbr-wind
+ * [new branch]      claude/rincon-pr     -> origin/claude/rincon-pr
+ * [new branch]      claude/rincon-window -> origin/claude/rincon-window
+ * [new branch]      main                 -> origin/main
+[command]/usr/bin/git branch --list --remote origin/claude/ca-wrap
+  origin/claude/ca-wrap
+[command]/usr/bin/git rev-parse refs/remotes/origin/claude/ca-wrap
+f775e43a502becddae70d9529639d59d94759f11
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B claude/ca-wrap refs/remotes/origin/claude/ca-wrap
+Switched to a new branch 'claude/ca-wrap'
+branch 'claude/ca-wrap' set up to track 'origin/claude/ca-wrap'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+f775e43a502becddae70d9529639d59d94759f11
+##[group]Run actions/setup-python@v7
+with:
+  python-version: 3.12
+  cache: pip
+  cache-dependency-path: pipeline/requirements.txt
+  check-latest: false
+  token: ***
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+##[endgroup]
+##[group]Installed versions
+Successfully set up CPython (3.12.16)
+##[endgroup]
+[command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+/home/runner/.cache/pip
+Cache hit for: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9d1f67dfe87684f19f61bffdf33ccd1179d89812363e04c64e00910085889d62
+Received 130023424 of 219475707 (59.2%), 123.6 MBs/sec
+Received 219475707 of 219475707 (100.0%), 144.0 MBs/sec
+Cache Size: ~209 MB (219475707 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/60b26abb-05f2-4c9e-885e-077a6409db02/cache.tzst -P -C /home/runner/work/StormyPetrel/StormyPetrel --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9d1f67dfe87684f19f61bffdf33ccd1179d89812363e04c64e00910085889d62
+##[group]Run pip install -r pipeline/requirements.txt
+[36;1mpip install -r pipeline/requirements.txt[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+Collecting requests<3,>=2.31 (from -r pipeline/requirements.txt (line 1))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting rapidfuzz<4,>=3.6 (from -r pipeline/requirements.txt (line 2))
+  Using cached rapidfuzz-3.14.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting tenacity<9,>=8.2 (from -r pipeline/requirements.txt (line 3))
+  Using cached tenacity-8.5.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting tqdm<5,>=4.66 (from -r pipeline/requirements.txt (line 4))
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting reverse_geocoder<2,>=1.5.1 (from -r pipeline/requirements.txt (line 5))
+  Using cached reverse_geocoder-1.5.1-py3-none-any.whl
+Collecting anthropic<1,>=0.40 (from -r pipeline/requirements.txt (line 8))
+  Using cached anthropic-0.125.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting beautifulsoup4<5,>=4.12 (from -r pipeline/requirements.txt (line 11))
+  Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting supabase<3,>=2.0 (from -r pipeline/requirements.txt (line 16))
+  Downloading supabase-2.34.1-py3-none-any.whl.metadata (6.5 kB)
+Collecting psycopg2-binary<3,>=2.9 (from -r pipeline/requirements.txt (line 17))
+  Using cached psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting xarray>=2024.1 (from -r pipeline/requirements.txt (line 23))
+  Using cached xarray-2026.9.0-py3-none-any.whl.metadata (12 kB)
+Collecting cfgrib>=0.9.14 (from -r pipeline/requirements.txt (line 24))
+  Using cached cfgrib-0.9.15.1-py3-none-any.whl.metadata (56 kB)
+Collecting netCDF4<2,>=1.6 (from -r pipeline/requirements.txt (line 29))
+  Using cached netcdf4-1.7.5.1.post1-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting ecmwf-opendata<1,>=0.3 (from -r pipeline/requirements.txt (line 34))
+  Using cached ecmwf_opendata-0.3.35-py3-none-any.whl.metadata (31 kB)
+Collecting shapely<3,>=2.0 (from -r pipeline/requirements.txt (line 37))
+  Using cached shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+Collecting pyproj<4,>=3.6 (from -r pipeline/requirements.txt (line 38))
+  Using cached pyproj-3.8.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting fiona<2,>=1.9 (from -r pipeline/requirements.txt (line 39))
+  Using cached fiona-1.10.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (56 kB)
+Collecting geopandas<2,>=0.14 (from -r pipeline/requirements.txt (line 40))
+  Using cached geopandas-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting rtree<2,>=1.1 (from -r pipeline/requirements.txt (line 41))
+  Using cached rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.1 kB)
+Collecting scipy<2,>=1.11 (from -r pipeline/requirements.txt (line 42))
+  Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting numpy<3,>=1.26 (from -r pipeline/requirements.txt (line 43))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting anyio<5,>=3.5.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting distro<2,>=1.7.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting docstring-parser<1,>=0.15 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+Collecting httpx<1,>=0.25.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting jiter<1,>=0.4.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pydantic<3,>=1.9.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting sniffio<2,>=1 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting typing-extensions<5,>=4.14 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4<5,>=4.12->-r pipeline/requirements.txt (line 11))
+  Downloading soupsieve-4.1.3-py3-none-any.whl.metadata (4.4 kB)
+Collecting realtime==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading realtime-2.34.1-py3-none-any.whl.metadata (11 kB)
+Collecting supabase-functions==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading supabase_functions-2.34.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting storage3==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading storage3-2.34.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting supabase-auth==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading supabase_auth-2.34.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting postgrest==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading postgrest-2.34.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting httpx<1,>=0.25.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting yarl>=1.22.0 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting deprecation>=2.1.0 (from postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached deprecation-2.1.0-py2.py3-none-any.whl.metadata (4.6 kB)
+Collecting websockets<16,>=11 (from realtime==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting pyjwt>=2.15.1 (from pyjwt[crypto]>=2.15.1->supabase-auth==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting cftime (from netCDF4<2,>=1.6->-r pipeline/requirements.txt (line 29))
+  Using cached cftime-1.6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.8 kB)
+Collecting packaging (from netCDF4<2,>=1.6->-r pipeline/requirements.txt (line 29))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting multiurl>=0.3.8 (from ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Downloading multiurl-0.3.10-py3-none-any.whl.metadata (2.8 kB)
+Collecting attrs>=19.2.0 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting click~=8.0 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting click-plugins>=1.0 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+Collecting cligj>=0.5 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Using cached cligj-0.7.2-py3-none-any.whl.metadata (5.0 kB)
+Collecting pandas>=2.2.0 (from geopandas<2,>=0.14->-r pipeline/requirements.txt (line 40))
+  Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting pyogrio>=0.8 (from geopandas<2,>=0.14->-r pipeline/requirements.txt (line 40))
+  Using cached pyogrio-0.13.0-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Collecting httpcore==1.* (from httpx<1,>=0.25.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.25.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting h2<5,>=3 (from httpx[http2]<0.29,>=0.26->postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting hyperframe<7,>=6.1 (from h2<5,>=3->httpx[http2]<0.29,>=0.26->postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+Collecting hpack<5,>=4.2 (from h2<5,>=3->httpx[http2]<0.29,>=0.26->postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=1.9.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=1.9.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=1.9.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting eccodes>=0.9.8 (from cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading eccodes-2.50.1-py3-none-any.whl.metadata (16 kB)
+Collecting cffi (from eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting findlibs (from eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading findlibs-0.1.5-py3-none-any.whl.metadata (4.3 kB)
+Collecting eccodeslib (from eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading eccodeslib-2.50.0.34-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+Collecting pytz (from multiurl>=0.3.8->ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting python-dateutil (from multiurl>=0.3.8->ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.15.1->supabase-auth==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+Collecting pycparser (from cffi->eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting tzdata (from python-dateutil->multiurl>=0.3.8->ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting multidict>=4.0 (from yarl>=1.22.0->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.1 (from yarl>=1.22.0->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting eckitlib==2.5.0.34 (from eccodeslib->eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading eckitlib-2.5.0.34-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.5 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached rapidfuzz-3.14.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+Using cached tenacity-8.5.0-py3-none-any.whl (28 kB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Using cached anthropic-0.125.0-py3-none-any.whl (1.2 MB)
+Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Downloading supabase-2.34.1-py3-none-any.whl (17 kB)
+Downloading postgrest-2.34.1-py3-none-any.whl (25 kB)
+Downloading realtime-2.34.1-py3-none-any.whl (27 kB)
+Downloading storage3-2.34.1-py3-none-any.whl (28 kB)
+Downloading supabase_auth-2.34.1-py3-none-any.whl (50 kB)
+Downloading supabase_functions-2.34.1-py3-none-any.whl (10 kB)
+Using cached psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+Using cached netcdf4-1.7.5.1.post1-cp311-abi3-manylinux_2_28_x86_64.whl (10.6 MB)
+Using cached ecmwf_opendata-0.3.35-py3-none-any.whl (26 kB)
+Using cached shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.3 MB)
+Using cached pyproj-3.8.0-cp312-cp312-manylinux_2_28_x86_64.whl (10.0 MB)
+Using cached fiona-1.10.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.2 MB)
+Using cached geopandas-1.2.0-py3-none-any.whl (368 kB)
+Using cached rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (507 kB)
+Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 106.6 MB/s  0:00:00
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+Using cached docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached h2-4.4.1-py3-none-any.whl (62 kB)
+Using cached hpack-4.2.0-py3-none-any.whl (34 kB)
+Using cached hyperframe-6.1.0-py3-none-any.whl (13 kB)
+Using cached idna-3.20-py3-none-any.whl (69 kB)
+Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (338 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 5.7 MB/s  0:00:00
+Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (182 kB)
+Using cached xarray-2026.9.0-py3-none-any.whl (1.4 MB)
+Using cached cfgrib-0.9.15.1-py3-none-any.whl (49 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl (11 kB)
+Using cached cligj-0.7.2-py3-none-any.whl (7.1 kB)
+Using cached deprecation-2.1.0-py2.py3-none-any.whl (11 kB)
+Downloading eccodes-2.50.1-py3-none-any.whl (91 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading multiurl-0.3.10-py3-none-any.whl (22 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 119.8 MB/s  0:00:00
+Using cached pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Using cached pyogrio-0.13.0-cp311-abi3-manylinux_2_28_x86_64.whl (33.3 MB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading soupsieve-4.1.3-py3-none-any.whl (59 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Using cached multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Using cached propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Using cached cftime-1.6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (1.7 MB)
+Downloading eccodeslib-2.50.0.34-cp312-cp312-manylinux_2_28_x86_64.whl (9.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.0/9.0 MB 120.1 MB/s  0:00:00
+Downloading eckitlib-2.5.0.34-cp312-cp312-manylinux_2_28_x86_64.whl (36.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.2/36.2 MB 98.1 MB/s  0:00:00
+Downloading findlibs-0.1.5-py3-none-any.whl (10 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, eckitlib, websockets, urllib3, tzdata, typing-extensions, tqdm, tenacity, soupsieve, sniffio, rtree, rapidfuzz, pyjwt, pycparser, psycopg2-binary, propcache, packaging, numpy, multidict, jiter, idna, hyperframe, hpack, h11, findlibs, eccodeslib, docstring-parser, distro, click, charset_normalizer, certifi, attrs, annotated-types, yarl, typing-inspection, shapely, scipy, requests, python-dateutil, pyproj, pyogrio, pydantic-core, httpcore, h2, deprecation, cligj, click-plugins, cftime, cffi, beautifulsoup4, anyio, reverse_geocoder, pydantic, pandas, netCDF4, multiurl, httpx, fiona, eccodes, cryptography, xarray, geopandas, ecmwf-opendata, cfgrib, anthropic, supabase-functions, supabase-auth, storage3, realtime, postgrest, supabase
+
+Successfully installed annotated-types-0.8.0 anthropic-0.125.0 anyio-4.16.0 attrs-26.1.0 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 cfgrib-0.9.15.1 cftime-1.6.6.1 charset_normalizer-3.5.3 click-8.5.1 click-plugins-1.1.1.2 cligj-0.7.2 cryptography-50.0.2 deprecation-2.1.0 distro-1.9.0 docstring-parser-0.18.0 eccodes-2.50.1 eccodeslib-2.50.0.34 eckitlib-2.5.0.34 ecmwf-opendata-0.3.35 findlibs-0.1.5 fiona-1.10.1 geopandas-1.2.0 h11-0.16.0 h2-4.4.1 hpack-4.2.0 httpcore-1.0.9 httpx-0.28.1 hyperframe-6.1.0 idna-3.20 jiter-0.19.0 multidict-7.2.1 multiurl-0.3.10 netCDF4-1.7.5.1.post1 numpy-2.5.5 packaging-26.4 pandas-3.1.1 postgrest-2.34.1 propcache-0.5.4 psycopg2-binary-2.9.13 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyjwt-2.15.1 pyogrio-0.13.0 pyproj-3.8.0 python-dateutil-4.0.0 pytz-2026.6 rapidfuzz-3.14.6 realtime-2.34.1 requests-2.34.2 reverse_geocoder-1.5.1 rtree-1.4.1 scipy-1.18.1 shapely-2.2.0 sniffio-1.3.1 soupsieve-4.1.3 storage3-2.34.1 supabase-2.34.1 supabase-auth-2.34.1 supabase-functions-2.34.1 tenacity-8.5.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 websockets-15.0.1 xarray-2026.9.0 yarl-1.25.1
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mref="${ARCS_REF:-HEAD}"[0m
+[36;1mbase="${BASELINE_REF:-main}"[0m
+[36;1mgit rev-parse --verify --quiet "$base^{commit}" >/dev/null || base="origin/$base"[0m
+[36;1mgit rev-parse --verify --quiet "$ref^{commit}" >/dev/null || ref="origin/$ref"[0m
+[36;1mgit show "$ref:pipeline/spots_enriched.json" > "$RUNNER_TEMP/arcs.json"[0m
+[36;1mgit show "$base:pipeline/spots_enriched.json" > "$RUNNER_TEMP/baseline.json"[0m
+[36;1mecho "arcs:     $ref ($(git rev-parse "$ref"))"[0m
+[36;1mecho "baseline: $base ($(git rev-parse "$base"))"[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  ARCS_REF: 
+  BASELINE_REF: claude/best-inside-window
+##[endgroup]
+arcs:     HEAD (f775e43a502becddae70d9529639d59d94759f11)
+baseline: origin/claude/best-inside-window (bfacbd9d66d504e57da24a7e61186c7a77711923)
+##[group]Run python -m pipeline.star_preview --arcs "$RUNNER_TEMP/arcs.json" \
+[36;1mpython -m pipeline.star_preview --arcs "$RUNNER_TEMP/arcs.json" \[0m
+[36;1m  --baseline "$RUNNER_TEMP/baseline.json" --out star_preview.json[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  SUPABASE_URL: ***
+  SUPABASE_SERVICE_KEY: ***
+##[endgroup]
+face factor for 'avila-beach' (1.2515) not applied: measured 2026-10-06 at the NWPS node it no longer samples; nwps_node_overrides.json moved it on 2026-11-12. Re-measure it at the new node: python3 scripts/build_face_factors.py --apply
+face factor for 'pacifica-linda-mar' (0.8799) not applied: measured 2026-10-06 at the NWPS node it no longer samples; nwps_node_overrides.json moved it on 2026-11-12. Re-measure it at the new node: python3 scripts/build_face_factors.py --apply
+face factor for 'rockaway-beach-pacifica' (0.8335) not applied: measured 2026-10-06 at the NWPS node it no longer samples; nwps_node_overrides.json moved it on 2026-11-12. Re-measure it at the new node: python3 scripts/build_face_factors.py --apply
+published window from 2026-11-30T14:23:00+00:00: 85770 rows (source='nwps')
+replay with BASELINE against the published stars:
+  NWPS NOT reproduced: 2075
+  NWPS reproduced: 76802
+  WW3 reproduced: 6893
+compared (reproduced rows): 83695
+changed spot-hours: 626   changed spots: 9
+ups: 440   downs: 186
+change by cause (hours):
+  down: another partition: 44
+  down: same direction: 142
+  up: another partition: 25
+  up: same direction: 415
+star change by source (delta: hours):
+  NWPS: {-2.0: 4, -1.5: 13, -1.0: 33, -0.5: 136, 0.0: 76176, 0.5: 332, 1.0: 108}
+  WW3: {0.0: 6893}
+star change by state (delta: hours):
+  California: {-2.0: 4, -1.5: 13, -1.0: 33, -0.5: 136, 0.0: 24122, 0.5: 332, 1.0: 108}
+  Delaware: {0.0: 816}
+  Florida: {0.0: 10635}
+  Georgia: {0.0: 814}
+  Hawaii: {0.0: 7300}
+  Maine: {0.0: 2038}
+  Maryland: {0.0: 390}
+  Massachusetts: {0.0: 3244}
+  New Hampshire: {0.0: 1087}
+  New Jersey: {0.0: 7745}
+  New York: {0.0: 3894}
+  North Carolina: {0.0: 5156}
+  Oregon: {0.0: 2625}
+  Puerto Rico: {0.0: 3258}
+  Rhode Island: {0.0: 3472}
+  South Carolina: {0.0: 2445}
+  Texas: {0.0: 1558}
+  Virginia: {0.0: 648}
+  Washington: {0.0: 1822}
+20 most-changed spots (changed hours; example hour: time, dir before->after, gain before->after, stars before->after):
+  Natural Bridges (California): 119 h; 2026-12-03T00:00:00+00:00 [NWPS; same direction] dir 199.68->199.68 gain 0.956->0.286 stars 3.0->1.0
+  Mitchell's Cove (California): 113 h; 2026-12-01T05:00:00+00:00 [NWPS; same direction] dir 279.8->279.8 gain 0.721->0.992 stars 2.5->3.5
+  Cowell's Beach Children's Surfing Area (California): 111 h; 2026-12-01T01:00:00+00:00 [NWPS; same direction] dir 276.42->276.42 gain 0.651->0.997 stars 2.0->3.0
+  Steamer Lane (California): 101 h; 2026-12-01T18:00:00+00:00 [NWPS; same direction] dir 292.16->292.16 gain 0.62->0.963 stars 1.5->2.5
+  El Porto (California): 80 h; 2026-12-02T01:00:00+00:00 [NWPS; same direction] dir 187.71->187.71 gain 0.858->0.394 stars 3.0->1.5
+  Morro Rock (California): 41 h; 2026-12-03T00:00:00+00:00 [NWPS; same direction] dir 206.99->206.99 gain 0.877->0.345 stars 4.5->2.5
+  Moss Landing (California): 37 h; 2026-11-30T17:00:00+00:00 [NWPS; same direction] dir 265.7->265.7 gain 0.993->0.956 stars 3.0->2.5
+  38th Avenue (California): 12 h; 2026-12-03T08:00:00+00:00 [NWPS; another partition] dir 249.37->300.35 gain 0.936->0.584 stars 1.5->1.0
+  The Hook (California): 12 h; 2026-12-03T08:00:00+00:00 [NWPS; another partition] dir 249.37->300.35 gain 0.936->0.584 stars 1.5->1.0
+spots whose window or optimal changes, star change by source on reproduced hours (delta: hours):
+  38th Avenue: window 189-251 -> 187-315, optimal 220 -> 220; 129 hours: {'NWPS': {-0.5: 12, 0.0: 117}}
+    up 0, down 12; W-NW (250-330) hours 111 (up 0, down 12): {-0.5: 12, 0.0: 99}
+    biggest_down: 2026-12-03T08:00:00+00:00 dir 249.37->300.35 stars 1.5->1.0 [another partition]
+  Cowell's Beach Children's Surfing Area: window 181-231 -> 179-315, optimal 204 -> 270; 130 hours: {'NWPS': {-0.5: 12, 0.0: 19, 0.5: 44, 1.0: 55}}
+    up 99, down 12; W-NW (250-330) hours 112 (up 99, down 2): {-0.5: 2, 0.0: 11, 0.5: 44, 1.0: 55}
+    biggest_up: 2026-12-01T01:00:00+00:00 dir 276.42->276.42 stars 2.0->3.0 [same direction]
+    biggest_down: 2026-12-01T23:00:00+00:00 dir 224.93->296.18 stars 2.5->2.0 [another partition]
+  El Porto: window 189-279 -> 187-310, optimal 232 -> 290; 136 hours: {'NWPS': {-1.5: 1, -1.0: 25, -0.5: 50, 0.0: 56, 0.5: 3, 1.0: 1}}
+    up 4, down 76; W-NW (250-330) hours 61 (up 4, down 10): {-0.5: 10, 0.0: 47, 0.5: 3, 1.0: 1}
+    biggest_up: 2026-12-03T02:00:00+00:00 dir 245.98->271.4 stars 2.5->3.5 [another partition]
+    biggest_down: 2026-12-02T01:00:00+00:00 dir 187.71->187.71 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-01T23:00:00+00:00 dir 187.71->187.71 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T00:00:00+00:00 dir 187.71->187.71 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T01:00:00+00:00 dir 187.71->187.71 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T02:00:00+00:00 dir 191.48->191.48 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T03:00:00+00:00 dir 191.48->191.48 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T04:00:00+00:00 dir 191.48->191.48 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T05:00:00+00:00 dir 183.06->183.06 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T06:00:00+00:00 dir 183.06->183.06 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T07:00:00+00:00 dir 183.06->183.06 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T10:00:00+00:00 dir 191.37->191.37 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T11:00:00+00:00 dir 197.19->197.19 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T12:00:00+00:00 dir 197.19->197.19 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T13:00:00+00:00 dir 197.19->197.19 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T17:00:00+00:00 dir 214.08->214.08 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T19:00:00+00:00 dir 214.08->214.08 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T20:00:00+00:00 dir 223.2->223.2 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T21:00:00+00:00 dir 223.2->223.2 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T22:00:00+00:00 dir 223.2->223.2 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T23:00:00+00:00 dir 224.4->224.4 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-03T00:00:00+00:00 dir 224.4->224.4 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-03T01:00:00+00:00 dir 224.4->224.4 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-03T14:00:00+00:00 dir 229.01->244.47 stars 3.5->2.5 [another partition]
+    LOSS > 0.5: 2026-12-03T15:00:00+00:00 dir 229.01->244.47 stars 3.5->2.5 [another partition]
+    LOSS > 0.5: 2026-12-03T16:00:00+00:00 dir 229.01->244.47 stars 3.5->2.5 [another partition]
+    LOSS > 0.5: 2026-12-04T05:00:00+00:00 dir 200.69->235.41 stars 2.5->1.5 [another partition]
+    LOSS > 0.5: 2026-12-04T06:00:00+00:00 dir 200.69->235.41 stars 2.5->1.5 [another partition]
+  First Peak: window 189-255 -> 187-315, optimal 220 -> 220; 129 hours: {'NWPS': {0.0: 129}}
+    up 0, down 0; W-NW (250-330) hours 111 (up 0, down 0): {0.0: 111}
+  Mitchell's Cove: window 181-251 -> 179-335, optimal 216 -> 290; 130 hours: {'NWPS': {-1.0: 4, -0.5: 14, 0.0: 17, 0.5: 74, 1.0: 21}}
+    up 95, down 18; W-NW (250-330) hours 112 (up 95, down 0): {0.0: 17, 0.5: 74, 1.0: 21}
+    biggest_up: 2026-12-01T05:00:00+00:00 dir 279.8->279.8 stars 2.5->3.5 [same direction]
+    biggest_down: 2026-12-02T20:00:00+00:00 dir 217.86->217.86 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T20:00:00+00:00 dir 217.86->217.86 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T23:00:00+00:00 dir 199.68->199.68 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-03T00:00:00+00:00 dir 199.68->199.68 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-03T01:00:00+00:00 dir 199.68->199.68 stars 2.5->1.5 [same direction]
+  Morro Rock: window 201-299 -> 199-330, optimal 248 -> 315; 130 hours: {'NWPS': {-2.0: 2, -1.5: 4, -0.5: 9, 0.0: 89, 0.5: 26}}
+    up 26, down 15; W-NW (250-330) hours 121 (up 26, down 7): {-0.5: 7, 0.0: 88, 0.5: 26}
+    biggest_up: 2026-12-01T05:00:00+00:00 dir 284.14->284.14 stars 4.0->4.5 [same direction]
+    biggest_down: 2026-12-03T00:00:00+00:00 dir 206.99->206.99 stars 4.5->2.5 [same direction]
+    LOSS > 0.5: 2026-12-02T23:00:00+00:00 dir 206.99->206.99 stars 4.5->3.0 [same direction]
+    LOSS > 0.5: 2026-12-03T00:00:00+00:00 dir 206.99->206.99 stars 4.5->2.5 [same direction]
+    LOSS > 0.5: 2026-12-03T01:00:00+00:00 dir 206.99->206.99 stars 4.5->2.5 [same direction]
+    LOSS > 0.5: 2026-12-04T08:00:00+00:00 dir 202.98->202.98 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-04T09:00:00+00:00 dir 202.98->202.98 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-04T10:00:00+00:00 dir 202.98->202.98 stars 3.0->1.5 [same direction]
+  Moss Landing: window 221-295 -> 219-335, optimal 256 -> 290; 130 hours: {'NWPS': {-0.5: 4, 0.0: 93, 0.5: 33}}
+    up 33, down 4; W-NW (250-330) hours 124 (up 33, down 2): {-0.5: 2, 0.0: 89, 0.5: 33}
+    biggest_up: 2026-12-01T05:00:00+00:00 dir 277.63->277.63 stars 4.0->4.5 [same direction]
+    biggest_down: 2026-11-30T17:00:00+00:00 dir 265.7->265.7 stars 3.0->2.5 [same direction]
+  Natural Bridges: window 177-271 -> 175-345, optimal 224 -> 315; 130 hours: {'NWPS': {-2.0: 2, -1.5: 8, -1.0: 4, -0.5: 10, 0.0: 11, 0.5: 91, 1.0: 4}}
+    up 95, down 24; W-NW (250-330) hours 112 (up 95, down 6): {-0.5: 6, 0.0: 11, 0.5: 91, 1.0: 4}
+    biggest_up: 2026-12-03T08:00:00+00:00 dir 300.35->300.35 stars 1.5->2.5 [same direction]
+    biggest_down: 2026-12-03T00:00:00+00:00 dir 199.68->199.68 stars 3.0->1.0 [same direction]
+    LOSS > 0.5: 2026-12-02T08:00:00+00:00 dir 220.09->220.09 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T09:00:00+00:00 dir 220.09->220.09 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T10:00:00+00:00 dir 220.09->220.09 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T14:00:00+00:00 dir 216.3->216.3 stars 2.5->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T15:00:00+00:00 dir 216.3->216.3 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T16:00:00+00:00 dir 216.3->216.3 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T17:00:00+00:00 dir 233.24->233.24 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T20:00:00+00:00 dir 217.86->217.86 stars 3.0->2.0 [same direction]
+    LOSS > 0.5: 2026-12-02T21:00:00+00:00 dir 217.86->217.86 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T22:00:00+00:00 dir 217.86->217.86 stars 3.0->1.5 [same direction]
+    LOSS > 0.5: 2026-12-02T23:00:00+00:00 dir 199.68->199.68 stars 2.5->1.0 [same direction]
+    LOSS > 0.5: 2026-12-03T00:00:00+00:00 dir 199.68->199.68 stars 3.0->1.0 [same direction]
+    LOSS > 0.5: 2026-12-03T01:00:00+00:00 dir 199.68->199.68 stars 3.0->1.0 [same direction]
+    LOSS > 0.5: 2026-12-04T07:00:00+00:00 dir 202.23->202.23 stars 2.0->1.0 [same direction]
+  Pismo Beach Pier: window 193-275 -> 191-315, optimal 232 -> 232; 136 hours: {'NWPS': {0.0: 136}}
+    up 0, down 0; W-NW (250-330) hours 127 (up 0, down 0): {0.0: 127}
+  Pleasure Point: window 189-259 -> 187-315, optimal 224 -> 224; 130 hours: {'NWPS': {0.0: 130}}
+    up 0, down 0; W-NW (250-330) hours 112 (up 0, down 0): {0.0: 112}
+  Second Peak: window 189-255 -> 187-315, optimal 220 -> 220; 129 hours: {'NWPS': {0.0: 129}}
+    up 0, down 0; W-NW (250-330) hours 111 (up 0, down 0): {0.0: 111}
+  Sewer Peak: window 189-259 -> 187-315, optimal 224 -> 224; 130 hours: {'NWPS': {0.0: 130}}
+    up 0, down 0; W-NW (250-330) hours 112 (up 0, down 0): {0.0: 112}
+  Steamer Lane: window 181-251 -> 179-315, optimal 216 -> 270; 130 hours: {'NWPS': {-0.5: 13, 0.0: 29, 0.5: 61, 1.0: 27}}
+    up 88, down 13; W-NW (250-330) hours 112 (up 88, down 1): {-0.5: 1, 0.0: 23, 0.5: 61, 1.0: 27}
+    biggest_up: 2026-12-01T18:00:00+00:00 dir 292.16->292.16 stars 1.5->2.5 [same direction]
+    biggest_down: 2026-12-02T14:00:00+00:00 dir 216.3->216.3 stars 2.5->2.0 [same direction]
+  The Hook: window 189-251 -> 187-315, optimal 220 -> 220; 129 hours: {'NWPS': {-0.5: 12, 0.0: 117}}
+    up 0, down 12; W-NW (250-330) hours 111 (up 0, down 12): {-0.5: 12, 0.0: 99}
+    biggest_down: 2026-12-03T08:00:00+00:00 dir 249.37->300.35 stars 1.5->1.0 [another partition]
+spots with an hour moving by more than 1.5 stars: 2
+  Morro Rock (California): 2 h, largest up None, largest down -2.0
+  Natural Bridges (California): 2 h, largest up None, largest down -2.0
+
+=== The facing: 0 spots whose facing changes; every row re-rated with the wind recomputed (published window from 2026-11-30T14:23:00+00:00) ===
+GATE (BASELINE reproduces the stored wind_mult and the published stars, hour for hour): 1948 rows NOT reproduced (must be 0); 127 reproduced only within the stored values' rounding (face 2 decimals, multipliers 3; reported, and left out of the comparison)
+  NWPS: {'reproduced': 76802, 'stars NOT reproduced': 1948, 'stars within stored precision': 127}
+  WW3: {'reproduced': 6893}
+  C Street Ventura (California) 2026-11-30T15:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 1.146 -> 1.146, published 2.0 -> 2.5
+  C Street Ventura (California) 2026-11-30T18:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 1.017 -> 1.017, published 2.0 -> 2.5
+  C Street Ventura (California) 2026-11-30T19:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.968 -> 0.968, published 2.0 -> 2.5
+  C Street Ventura (California) 2026-11-30T20:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 1 -> 1.0, published 2.0 -> 2.5
+  C Street Ventura (California) 2026-12-01T01:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.833 -> 0.833, published 2.0 -> 2.5
+  C Street Ventura (California) 2026-12-01T02:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.831 -> 0.831, published 2.0 -> 2.5
+  C Street Ventura (California) 2026-12-01T07:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.8 -> 0.8, published 2.0 -> 2.5
+  C Street Ventura (California) 2026-12-01T18:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 1 -> 1.0, published 3.0 -> 2.5
+  C Street Ventura (California) 2026-12-01T19:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.93 -> 0.93, published 3.0 -> 2.5
+  C Street Ventura (California) 2026-12-01T20:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.909 -> 0.909, published 3.0 -> 3.5
+  C Street Ventura (California) 2026-12-01T21:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.844 -> 0.844, published 3.0 -> 3.5
+  C Street Ventura (California) 2026-12-01T22:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.981 -> 0.981, published 3.0 -> 3.5
+  C Street Ventura (California) 2026-12-01T23:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 1 -> 1.0, published 3.5 -> 3.0
+  C Street Ventura (California) 2026-12-02T00:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 1 -> 1.0, published 3.5 -> 3.0
+  C Street Ventura (California) 2026-12-02T01:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.8 -> 0.8, published 3.0 -> 2.5
+  C Street Ventura (California) 2026-12-02T02:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.8 -> 0.8, published 2.5 -> 3.0
+  C Street Ventura (California) 2026-12-02T03:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.8 -> 0.8, published 2.5 -> 3.0
+  C Street Ventura (California) 2026-12-02T04:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.756 -> 0.756, published 2.5 -> 3.0
+  C Street Ventura (California) 2026-12-02T05:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 0.692 -> 0.692, published 2.5 -> 1.5
+  C Street Ventura (California) 2026-12-02T06:00:00+00:00 [NWPS] stars NOT reproduced: stored wind_mult 1 -> 1.0, published 3.0 -> 2.0
+  38th Avenue (California) 2026-12-05T20:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.946 -> 0.946, published 1.5 -> 1.0
+  C Street Ventura (California) 2026-12-03T09:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 1 -> 1.0, published 3.0 -> 3.5
+  Carlsbad State Beach (California) 2026-12-03T00:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.838 -> 0.838, published 4.0 -> 3.5
+  County Line (California) 2026-12-06T00:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.838 -> 0.838, published 2.5 -> 3.0
+  Devereux (California) 2026-12-02T09:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 1 -> 1.0, published 2.0 -> 2.5
+  First Peak (California) 2026-12-04T10:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.6 -> 0.6, published 1.0 -> 1.5
+  Hammonds (California) 2026-12-05T08:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.8 -> 0.8, published 1.5 -> 2.0
+  Hammonds (California) 2026-12-05T09:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.8 -> 0.8, published 1.5 -> 2.0
+  Hermosa Beach, California (California) 2026-12-01T06:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.55 -> 0.55, published 2.0 -> 2.5
+  Jalama Beach (California) 2026-12-05T21:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.8 -> 0.8, published 2.5 -> 3.0
+  Lovers Point (California) 2026-11-30T18:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 1 -> 1.0, published 2.5 -> 2.0
+  Mondos (California) 2026-11-30T23:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.8 -> 0.8, published 2.0 -> 2.5
+  Mondos (California) 2026-12-01T08:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 1 -> 1.0, published 2.5 -> 3.0
+  Pacific Beach (California) 2026-11-30T23:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.55 -> 0.55, published 2.5 -> 3.0
+  Ponto Beach (California) 2026-12-04T00:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.688 -> 0.688, published 2.5 -> 2.0
+  Refugio State Beach (California) 2026-12-02T12:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 1 -> 1.0, published 2.0 -> 2.5
+  Salmon Creek Beach (California) 2026-12-02T16:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.829 -> 0.829, published 4.0 -> 4.5
+  San Diego Blacks Beach (California) 2026-12-04T19:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.567 -> 0.567, published 2.0 -> 2.5
+  San Onofre (California) 2026-12-01T03:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.626 -> 0.626, published 2.5 -> 2.0
+  Second Peak (California) 2026-12-02T13:00:00+00:00 [NWPS] stars within stored precision: stored wind_mult 0.8 -> 0.8, published 2.5 -> 2.0
+SELF-CHECK: rows that moved at spots whose facing, window and optimal are all unchanged: 0 (must be 0)
+rows that moved at spots whose window or optimal changed (expected; see window_changed_spots): 626
+  38th Avenue: 12 rows
+  Cowell's Beach Children's Surfing Area: 111 rows
+  El Porto: 80 rows
+  Mitchell's Cove: 113 rows
+  Morro Rock: 41 rows
+  Moss Landing: 37 rows
+  Natural Bridges: 119 rows
+  Steamer Lane: 101 rows
+  The Hook: 12 rows
+star change by source (delta: hours):
+  NWPS: {-2.0: 4, -1.5: 13, -1.0: 33, -0.5: 136, 0.0: 76176, 0.5: 332, 1.0: 108}
+  WW3: {0.0: 6893}
+##[group]Run actions/upload-artifact@v7
+with:
+  name: star-preview-91
+  path: star_preview.json
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+With the provided path, there will be 1 file uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: star-preview-91.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 4423
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 21d46413c09fd614018f11e97d6061fb09e21180b7a0e0c165e4d26aa3a8a7a0
+Finalizing artifact upload
+Artifact star-preview-91 successfully finalized. Artifact ID 15387927240
+Artifact star-preview-91 has been successfully uploaded! Final size is 4423 bytes. Artifact ID is 15387927240
+Artifact download URL: https://github.com/nunneryl/StormyPetrel/actions/runs/46438208800/artifacts/15387927240
+Post job cleanup.
+Cache hit occurred on the primary key setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9d1f67dfe87684f19f61bffdf33ccd1179d89812363e04c64e00910085889d62, not saving cache.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/3a881d6e-56ea-4d1b-8fa7-425f39f3d3f9' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/StormyPetrel/StormyPetrel
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path
+includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path
+/home/runner/work/_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ee50a603\-b47f\-490a\-ba13\-f11fb230d8f9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ee50a603\-b47f\-490a\-ba13\-f11fb230d8f9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ee50a603\-b47f\-490a\-ba13\-f11fb230d8f9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ee50a603\-b47f\-490a\-ba13\-f11fb230d8f9\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-ee50a603-b47f-490a-ba13-f11fb230d8f9.config'
+Cleaning up orphan processes
