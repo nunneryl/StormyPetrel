@@ -10,7 +10,7 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 /** Change this, and say what changed, whenever the policy changes. */
-const EFFECTIVE = '24 November 2026';
+const EFFECTIVE = '1 December 2026';
 
 export const metadata: Metadata = {
   title: { absolute: 'Privacy | Stormy Petrel' },
@@ -67,6 +67,15 @@ export default function PrivacyPage() {
           send up to {DAILY_REPORT_CAP} reports a day.
         </p>
 
+        <h3 className="font-bold">Saved spots</h3>
+        <p>
+          If you save spots with the heart, the list of spots is kept in your browser&rsquo;s
+          local storage, on your device only. It is never sent to us or anyone else, so we
+          can&rsquo;t see it, and a list saved on one device or browser isn&rsquo;t on another.
+          It is not a cookie. To clear it, tap the heart again on each spot, or clear this
+          site&rsquo;s data in your browser.
+        </p>
+
         <h3 className="font-bold">Error reports</h3>
         <p>
           When a page breaks, we record which page, the error message and the time, and count
@@ -108,6 +117,9 @@ export default function PrivacyPage() {
         <p>
           If we change this policy, we&rsquo;ll update the date at the top and say what changed here.
         </p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>1 December 2026: added &ldquo;Saved spots&rdquo;, kept only on your device.</li>
+        </ul>
 
         <h2 className="pt-3 text-xl font-bold tracking-tightish">Contact</h2>
         <p>

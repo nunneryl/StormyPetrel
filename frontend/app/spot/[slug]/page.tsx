@@ -13,6 +13,7 @@ import { SwellPartitions } from '@/components/SwellPartitions';
 import { coastlinePath } from '@/lib/coastline';
 import { CurrentConditions } from '@/components/CurrentConditions';
 import { CurrentHourProvider } from '@/components/CurrentHour';
+import { SaveSpotButton } from '@/components/SaveSpotButton';
 import { CurrentHero } from '@/components/CurrentHero';
 import { ModelRunAge } from '@/components/ModelRunAge';
 import { OptimalConditions } from '@/components/OptimalConditions';
@@ -322,9 +323,13 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
               return `${s} · ${r}`;
             })()}
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
-            {spot.name}
-          </h1>
+          {/* The heart saves the spot to "My spots" on this device (components/SaveSpotButton). */}
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
+              {spot.name}
+            </h1>
+            <SaveSpotButton slug={spot.slug} name={spot.name} variant="labelled" />
+          </div>
           <div className="mt-1 text-sm text-text-secondary flex items-center gap-2 flex-wrap">
             {/* Marked "(unverified)" unless break_type_source is trusted (lib/provenance). */}
             {spot.break_type && (

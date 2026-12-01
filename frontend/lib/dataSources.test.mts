@@ -104,6 +104,7 @@ for (const [label, needle] of [
   ['CalOPPA', 'California Online Privacy Protection Act'],
   ['embedded cam players may set cookies', 'may set its own cookies'],
   ['an effective date', 'Effective {EFFECTIVE}'],
+  ['saved spots stay on the device', 'local storage, on your device only. It is never sent to us'],
 ] as const) check(`the privacy policy covers ${label}`, privacy.includes(needle));
 check('the privacy policy takes the cap from lib/surfReport, not a typed number',
   privacy.includes("import { DAILY_REPORT_CAP } from '@/lib/surfReport'"));
