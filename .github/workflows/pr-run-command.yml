@@ -1,0 +1,48 @@
+name: pr-run-command
+
+# `/run <mode> key=value ... [--dry-run]` in a pull-request comment starts a READ-ONLY
+# sw1-raycast run on that PR's head branch (scripts/run_command.py has the rules):
+#
+#   - only a comment whose author_association is OWNER is obeyed;
+#   - only the read-only modes in run_command.ALLOWED_MODES (star-preview, node-preview,
+#     period-preview, tide-preview, validate, nwps-cells, best-months). full, the forecast
+#     pipeline, retention and anything that writes stay manual;
+#   - it replies with the run's number and link, or a thumbs-down and the reason.
+#
+# SAFETY. issue_comment runs this file and the script from the DEFAULT branch, never the PR's
+# code: the checkout below is the default branch, and the comment reaches the script only
+# through the event file, never spliced into a command. The token is the job's own
+# GITHUB_TOKEN; workflow_dispatch is the one event it may start, and replies it posts start
+# no workflow, so a reply cannot loop back here.
+
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: pr-run-command-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  run-command:
+    name: /run
+    # Cheap pre-filter only; the owner check and the whitelist are in the script.
+    if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, '/run') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read          # check out the default branch's script
+      actions: write          # workflow_dispatch of sw1-raycast
+      pull-requests: write    # reply on the PR and react to the comment
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Dispatch the requested read-only run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/run_command.py

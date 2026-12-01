@@ -1,0 +1,258 @@
+"""`/run` on a pull request: start a READ-ONLY sw1-raycast run on that PR's head branch.
+
+Run by .github/workflows/pr-run-command.yml on issue_comment. A comment on a pull request
+whose first line is, for example,
+
+    /run star-preview baseline=main
+    /run node-preview spots=a,b=41120
+    /run period-preview --dry-run
+
+dispatches sw1-raycast on the PR's head branch with those inputs, using the job's own
+GITHUB_TOKEN (workflow_dispatch is the one event a GITHUB_TOKEN may start). It then replies on
+the PR with the run's number and link. Only the first line is read, so a footer below it is
+ignored.
+
+WHO. Only a comment whose author_association is OWNER is obeyed. Anyone else gets a
+thumbs-down and the reason, and nothing is dispatched.
+
+WHAT. Only the read-only modes in ALLOWED_MODES. full (which commits a branch), the forecast
+pipeline, retention and every mode that writes to Supabase are refused, as is any mode not
+listed: a mode added to sw1-raycast later is refused until it is added here on purpose. Only the
+inputs in ALLOWED_KEYS pass, and each value must match VALUE_RE.
+
+--dry-run (or dry-run) anywhere after the mode replies with what WOULD be dispatched and
+dispatches nothing.
+
+Stdlib only: it runs from the default branch's checkout, before anything is installed.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+
+WORKFLOW = "sw1-raycast.yml"
+
+# The read-only modes of sw1-raycast that /run may start. Each writes nothing but its job log
+# and artifact (the Supabase ones SELECT only). NOT here, on purpose: full (commits a review
+# branch), and any mode not yet reviewed for this list.
+ALLOWED_MODES = ("star-preview", "node-preview", "period-preview", "tide-preview",
+                 "validate", "nwps-cells", "best-months")
+
+# Comment key -> sw1-raycast input. The full-only inputs (workers, then_enrich, then_preview)
+# are not here, so they are refused.
+ALLOWED_KEYS = {
+    "baseline": "baseline_ref", "baseline_ref": "baseline_ref",
+    "arcs": "arcs_ref", "arcs_ref": "arcs_ref",
+    "spots": "spots",
+    "tide_modes": "tide_modes",
+    "debug_blockers": "debug_blockers",
+    "sweep_mainland_solid": "sweep_mainland_solid",
+}
+BOOLEAN_INPUTS = {"debug_blockers", "sweep_mainland_solid"}
+# Slugs, refs, comma lists, buoy ids and damp:K. No spaces, quotes, `$` or backticks.
+VALUE_RE = re.compile(r"^[A-Za-z0-9._,:=/+-]{1,300}$")
+DRY_RUN_TOKENS = {"--dry-run", "dry-run"}
+OWNER = "OWNER"
+
+
+class Rejected(Exception):
+    """The comment is a /run command that will not be obeyed; str() is the reason."""
+
+
+@dataclass
+class Command:
+    mode: str
+    inputs: dict = field(default_factory=dict)
+    dry_run: bool = False
+
+
+def first_line(body):
+    for line in (body or "").splitlines():
+        if line.strip():
+            return line.strip()
+    return ""
+
+
+def is_run_command(body):
+    """True when the comment's first non-blank line is a /run command (a bare `/run` too)."""
+    line = first_line(body)
+    return line == "/run" or line.startswith("/run ") or line.startswith("/run\t")
+
+
+def is_owner(author_association):
+    return author_association == OWNER
+
+
+def parse(body):
+    """The Command in *body*'s first line, or Rejected with the reason."""
+    if not is_run_command(body):
+        raise Rejected("not a /run command")
+    tokens = first_line(body).split()[1:]
+    dry_run = any(t in DRY_RUN_TOKENS for t in tokens)
+    tokens = [t for t in tokens if t not in DRY_RUN_TOKENS]
+    if not tokens:
+        raise Rejected(f"no mode given; allowed: {', '.join(ALLOWED_MODES)}")
+    mode, rest = tokens[0], tokens[1:]
+    if mode not in ALLOWED_MODES:
+        raise Rejected(f"mode `{mode}` is not allowed from a comment; allowed: "
+                       f"{', '.join(ALLOWED_MODES)} (the full pipeline, retention and anything "
+                       "that writes stay manual)")
+    inputs = {"mode": mode}
+    for tok in rest:
+        key, sep, value = tok.partition("=")          # the FIRST `=`: spots=a,b=41120
+        if not sep or not key:
+            raise Rejected(f"`{tok}` is not key=value")
+        name = ALLOWED_KEYS.get(key)
+        if name is None:
+            raise Rejected(f"input `{key}` is not allowed; allowed: "
+                           f"{', '.join(sorted(set(ALLOWED_KEYS)))}")
+        if name in inputs:
+            raise Rejected(f"input `{name}` given twice")
+        if not VALUE_RE.match(value):
+            raise Rejected(f"value for `{key}` has characters /run does not pass on")
+        if name in BOOLEAN_INPUTS:
+            if value.lower() not in ("true", "false"):
+                raise Rejected(f"`{key}` must be true or false")
+            value = value.lower()
+        inputs[name] = value
+    return Command(mode=mode, inputs=inputs, dry_run=dry_run)
+
+
+def describe(cmd):
+    return " ".join(f"{k}={v}" for k, v in cmd.inputs.items())
+
+
+# --------------------------------------------------------------------------- #
+# GitHub                                                                       #
+# --------------------------------------------------------------------------- #
+
+class Api:
+    def __init__(self, token, base="https://api.github.com"):
+        self.token, self.base = token, base
+
+    def call(self, method, path, body=None):
+        """(status, parsed JSON or None). Raises urllib.error.HTTPError on 4xx/5xx."""
+        req = urllib.request.Request(
+            self.base + path, method=method,
+            data=None if body is None else json.dumps(body).encode(),
+            headers={"Authorization": f"Bearer {self.token}",
+                     "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28",
+                     "User-Agent": "stormypetrel-run-command"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+            return r.status, (json.loads(raw) if raw else None)
+
+
+def dispatch(api, repo, ref, inputs, *, now=time.time, sleep=time.sleep, wait_s=90):
+    """Dispatch sw1-raycast on *ref* and return the run (dict with run_number, html_url).
+
+    Asks GitHub for the run's details in the dispatch response; where that is not offered,
+    finds the run by listing the workflow's workflow_dispatch runs on *ref* created since."""
+    t0 = now() - 5
+    path = f"/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"
+    try:
+        _, data = api.call("POST", path, {"ref": ref, "inputs": inputs,
+                                          "return_run_details": True})
+    except urllib.error.HTTPError as e:
+        if e.code != 422:
+            raise
+        _, data = api.call("POST", path, {"ref": ref, "inputs": inputs})
+    run_id = (data or {}).get("workflow_run_id")
+    if run_id:
+        return api.call("GET", f"/repos/{repo}/actions/runs/{run_id}")[1]
+    deadline = now() + wait_s
+    while True:
+        _, runs = api.call("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs"
+                                  f"?event=workflow_dispatch&branch={ref}&per_page=10")
+        mine = [r for r in (runs or {}).get("workflow_runs", [])
+                if _epoch(r.get("created_at")) >= t0
+                and (r.get("triggering_actor") or {}).get("login") == "github-actions[bot]"]
+        if mine:
+            return max(mine, key=lambda r: r["run_number"])
+        if now() > deadline:
+            return None
+        sleep(5)
+
+
+def _epoch(iso):
+    import datetime as dt
+    try:
+        return dt.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=dt.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def handle(event, api, repo, *, dispatcher=dispatch):
+    """Act on one issue_comment event. Returns what was done, for the log and the tests:
+    ("ignored", why) | ("rejected", reason) | ("dry-run", text) | ("dispatched", text)."""
+    issue, comment = event.get("issue") or {}, event.get("comment") or {}
+    if not issue.get("pull_request"):
+        return ("ignored", "not a pull request")
+    if event.get("action") != "created":
+        return ("ignored", "comment not newly created")
+    body = comment.get("body") or ""
+    if not is_run_command(body):
+        return ("ignored", "not a /run command")
+    n, cid = issue["number"], comment["id"]
+
+    def reply(text):
+        api.call("POST", f"/repos/{repo}/issues/{n}/comments", {"body": text})
+
+    def react(content):
+        api.call("POST", f"/repos/{repo}/issues/comments/{cid}/reactions", {"content": content})
+
+    def reject(reason):
+        react("-1")
+        reply(f"`/run` refused: {reason}.")
+        return ("rejected", reason)
+
+    if not is_owner(comment.get("author_association")):
+        return reject(f"only the repository owner may start runs "
+                      f"(author_association {comment.get('author_association')})")
+    try:
+        cmd = parse(body)
+    except Rejected as e:
+        return reject(str(e))
+    pr = api.call("GET", f"/repos/{repo}/pulls/{n}")[1]
+    if pr.get("state") != "open":
+        return reject("the pull request is not open")
+    head = pr.get("head") or {}
+    if (head.get("repo") or {}).get("full_name") != repo:
+        return reject("the head branch is not in this repository")
+    ref = head["ref"]
+    if cmd.dry_run:
+        text = (f"Dry run: would dispatch `{WORKFLOW}` on `{ref}` with `{describe(cmd)}`. "
+                "Nothing was started.")
+        react("eyes")
+        reply(text)
+        return ("dry-run", text)
+    run = dispatcher(api, repo, ref, cmd.inputs)
+    react("rocket")
+    if run:
+        text = (f"Started sw1-raycast run {run['run_number']} on `{ref}` with "
+                f"`{describe(cmd)}`: {run['html_url']}")
+    else:
+        text = (f"Dispatched sw1-raycast on `{ref}` with `{describe(cmd)}`; the run did not "
+                "show up within 90 s, see the workflow's run list.")
+    reply(text)
+    return ("dispatched", text)
+
+
+def main():
+    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+        event = json.load(f)
+    api = Api(os.environ["GITHUB_TOKEN"], os.environ.get("GITHUB_API_URL", "https://api.github.com"))
+    what, text = handle(event, api, os.environ["GITHUB_REPOSITORY"])
+    print(f"{what}: {text}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
