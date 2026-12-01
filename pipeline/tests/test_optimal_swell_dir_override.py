@@ -68,6 +68,14 @@ EXPECTED = {
     "mavericks-california": 300.0,
     "ocean-beach-sf": 270.0,
     "lunada-bay": 280.0,
+    # 2026-12-01, second batch: mop_optimal_swell_dir keeps each old value
+    "swamis": 270.0,
+    "torrey-pines-state-beach": 280.0,
+    "leucadia": 270.0,
+    "del-mar-beach": 280.0,
+    "cardiff-reef": 292.5,
+    "montara-state-beach": 280.0,
+    "south-ocean-beach": 270.0,
 }
 
 # The roster name each slug must resolve to. Four of the ten were proposed under a shorter
@@ -95,6 +103,13 @@ EXPECTED_NAMES = {
     "mavericks-california": "Mavericks, California",
     "ocean-beach-sf": "Ocean Beach SF",
     "lunada-bay": "Lunada Bay",
+    "swamis": "Swamis",
+    "torrey-pines-state-beach": "Torrey Pines State Beach",
+    "leucadia": "Leucadia",
+    "del-mar-beach": "Del Mar Beach",
+    "cardiff-reef": "Cardiff Reef",
+    "montara-state-beach": "Montara State Beach",
+    "south-ocean-beach": "South Ocean Beach",
 }
 
 
@@ -440,6 +455,13 @@ RAYCAST_ARCS = {
     "mavericks-california": [{"min": 173, "max": 315, "span": 146}],
     "ocean-beach-sf": [{"min": 189, "max": 295, "span": 110}],
     "lunada-bay": [{"min": 200, "max": 291, "span": 95}],
+    "swamis": [{"min": 185, "max": 311, "span": 130}],
+    "torrey-pines-state-beach": [{"min": 197, "max": 315, "span": 122}],
+    "leucadia": [{"min": 181, "max": 307, "span": 130}],
+    "del-mar-beach": [{"min": 193, "max": 311, "span": 122}],
+    "cardiff-reef": [{"min": 189, "max": 311, "span": 126}],
+    "montara-state-beach": [{"min": 201, "max": 311, "span": 114}],
+    "south-ocean-beach": [{"min": 189, "max": 295, "span": 110}],
 }
 
 # {slug: (arcs kept, arcs dropped)} — written as [min, max] pairs.
@@ -485,6 +507,15 @@ EXPECTED_PRUNE = {
     "mavericks-california": ([[173, 315]], []),
     "ocean-beach-sf": ([[189, 295]], []),
     "lunada-bay": ([[200, 291]], []),
+    # one arc each (pad 2) holding the optimal: 270 in [183-313], 280 in [195-317], 270 in
+    # [179-309], 280 in [191-313], 292.5 in [187-313], 280 in [199-313], 270 in [187-297].
+    "swamis": ([[185, 311]], []),
+    "torrey-pines-state-beach": ([[197, 315]], []),
+    "leucadia": ([[181, 307]], []),
+    "del-mar-beach": ([[193, 311]], []),
+    "cardiff-reef": ([[189, 311]], []),
+    "montara-state-beach": ([[201, 311]], []),
+    "south-ocean-beach": ([[189, 295]], []),
 }
 
 
@@ -526,6 +557,13 @@ COMMITTED_ARCS = {
     "mavericks-california": [[173, 315]],
     "ocean-beach-sf": [[189, 295]],
     "lunada-bay": [[200, 291]],
+    "swamis": [[185, 311]],
+    "torrey-pines-state-beach": [[197, 315]],
+    "leucadia": [[181, 307]],
+    "del-mar-beach": [[193, 311]],
+    "cardiff-reef": [[189, 311]],
+    "montara-state-beach": [[201, 311]],
+    "south-ocean-beach": [[189, 295]],
 }
 
 # Spots held at a hand-set window (spot_swell_window_holds.json, 2026-11-17): enrich applies the

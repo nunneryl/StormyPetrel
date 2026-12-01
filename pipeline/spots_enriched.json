@@ -1088,7 +1088,7 @@
         "span": 126
       }
     ],
-    "optimal_swell_dir": 248,
+    "optimal_swell_dir": 292.5,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9410230",
     "nearest_tide_station_dist_km": 16.67,
@@ -1107,7 +1107,9 @@
       "46266",
       "46225",
       "46254"
-    ]
+    ],
+    "mop_optimal_swell_dir": 248.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Carlsbad State Beach",
@@ -2174,7 +2176,7 @@
         "span": 122
       }
     ],
-    "optimal_swell_dir": 252,
+    "optimal_swell_dir": 280.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9410230",
     "nearest_tide_station_dist_km": 11.87,
@@ -2193,7 +2195,9 @@
       "46274",
       "46254",
       "ljpc1"
-    ]
+    ],
+    "mop_optimal_swell_dir": 252.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Devereux",
@@ -4245,7 +4249,7 @@
         "span": 130
       }
     ],
-    "optimal_swell_dir": 244,
+    "optimal_swell_dir": 270.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9410230",
     "nearest_tide_station_dist_km": 22.9,
@@ -4264,7 +4268,9 @@
       "46266",
       "46225",
       "46224"
-    ]
+    ],
+    "mop_optimal_swell_dir": 244.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Wind and Sea",
@@ -5183,7 +5189,7 @@
         "span": 114
       }
     ],
-    "optimal_swell_dir": 256,
+    "optimal_swell_dir": 280.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9414131",
     "nearest_tide_station_dist_km": 6.03,
@@ -5202,7 +5208,9 @@
       "46026",
       "46012",
       "46214"
-    ]
+    ],
+    "mop_optimal_swell_dir": 256.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Moonlight Beach",
@@ -9447,7 +9455,7 @@
         "span": 130
       }
     ],
-    "optimal_swell_dir": 248,
+    "optimal_swell_dir": 270.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9410230",
     "nearest_tide_station_dist_km": 18.97,
@@ -9466,7 +9474,9 @@
       "46266",
       "46225",
       "46254"
-    ]
+    ],
+    "mop_optimal_swell_dir": 248.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "T Street Beach",
@@ -10225,7 +10235,7 @@
         "span": 122
       }
     ],
-    "optimal_swell_dir": 256,
+    "optimal_swell_dir": 280.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9410230",
     "nearest_tide_station_dist_km": 7.18,
@@ -10244,7 +10254,9 @@
       "46254",
       "ljpc1",
       "46225"
-    ]
+    ],
+    "mop_optimal_swell_dir": 256.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Tourmaline",
@@ -35076,7 +35088,7 @@
         "span": 110
       }
     ],
-    "optimal_swell_dir": 240,
+    "optimal_swell_dir": 270.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9414275",
     "nearest_tide_station_dist_km": 2.23,
@@ -35093,7 +35105,9 @@
       "46026",
       "46012",
       "46214"
-    ]
+    ],
+    "mop_optimal_swell_dir": 240.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "North Ocean Beach",
