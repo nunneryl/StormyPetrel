@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { fetchSpotsWithLatest } from '@/lib/queries';
 import { HeroSearch, type HeroRatings } from '@/components/HeroSearch';
+import { MySpots } from '@/components/MySpots';
 import { StarRating } from '@/components/StarRating';
 import { ReportCard } from '@/components/ReportCard';
 import { CamBadge } from '@/components/CamBadge';
@@ -128,6 +129,11 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* "My spots": the spots this visitor saved with the heart, first. Client-only (it reads
+          localStorage), so it is absent from the static HTML and appears only when something is
+          saved (components/MySpots). */}
+      <MySpots ratings={ratings} />
 
       {/* FUTURE: Featured content / cam of the day goes here.
           When that ships, this also flips to a two-column desktop

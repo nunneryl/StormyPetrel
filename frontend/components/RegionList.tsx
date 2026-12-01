@@ -9,6 +9,7 @@ import { SwellCompass } from './SwellCompass';
 import { CamBadge } from './CamBadge';
 import { HeightBasisMark } from './HeightBasisMark';
 import { Sparkline } from './Sparkline';
+import { SaveSpotButton } from './SaveSpotButton';
 import { degToCardinal, fmtHeightRange, fmtMph, fmtSec } from '@/lib/formatting';
 import { ratingState, tierFromStars } from '@/lib/ratings';
 
@@ -84,60 +85,68 @@ export function RegionList({
             const tier = tierFromStars(s.stars);
             const series = sparks[s.id] ?? [];
             return (
-              <Link
-                key={s.id}
-                href={`/spot/${s.slug}`}
-                className="grid grid-cols-[1fr_auto] gap-3 items-center rounded-xl border border-ink-600 bg-ink-800/60 hover:border-cyan-500 hover:bg-ink-700/60 transition p-3 group"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-text-primary group-hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5">
-                      {s.name}
-                      <CamBadge hasCam={camSet.has(s.slug)} size={12} />
-                    </span>
-                    <StarRating score={s.stars} size="sm" />
-                    {s.breakLabel && (
-                      <span className="text-xs text-text-muted">
-                        {s.breakLabel}
+              // The heart sits beside the card's link, not in it (components/SaveSpotButton); the
+              // link keeps room for it on the right.
+              <div key={s.id} className="relative">
+                <Link
+                  href={`/spot/${s.slug}`}
+                  className="grid grid-cols-[1fr_auto] gap-3 items-center rounded-xl border border-ink-600 bg-ink-800/60 hover:border-cyan-500 hover:bg-ink-700/60 transition p-3 pr-14 group"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-bold text-text-primary group-hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5">
+                        {s.name}
+                        <CamBadge hasCam={camSet.has(s.slug)} size={12} />
                       </span>
-                    )}
-                  </div>
-                  <div className="mt-1 flex items-center gap-3 text-xs text-text-secondary flex-wrap">
-                    <span className="inline-flex items-baseline gap-1">
-                      <span className="font-bold text-text-primary tabular-nums">
-                        {fmtHeightRange(s.faceFt)}
+                      <StarRating score={s.stars} size="sm" />
+                      {s.breakLabel && (
+                        <span className="text-xs text-text-muted">
+                          {s.breakLabel}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1 flex items-center gap-3 text-xs text-text-secondary flex-wrap">
+                      <span className="inline-flex items-baseline gap-1">
+                        <span className="font-bold text-text-primary tabular-nums">
+                          {fmtHeightRange(s.faceFt)}
+                        </span>
+                        <HeightBasisMark basis={s.basis} />
                       </span>
-                      <HeightBasisMark basis={s.basis} />
-                    </span>
-                    <span className="tabular-nums">
-                      {fmtSec(s.tp)}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <SwellCompass
-                        deg={s.dp}
-                        size={16}
-                      />
-                      <span className="font-mono text-[11px] text-text-secondary tabular-nums">
-                        {degToCardinal(s.dp)}
+                      <span className="tabular-nums">
+                        {fmtSec(s.tp)}
                       </span>
-                    </span>
-                    <span className="flex items-center gap-1 text-text-muted">
-                      <CompassArrow
-                        deg={s.windDir}
-                        size={12}
-                        variant="wind"
-                        showLabel={false}
-                      />
-                      {fmtMph(s.windSpeed)}
-                    </span>
+                      <span className="inline-flex items-center gap-1">
+                        <SwellCompass
+                          deg={s.dp}
+                          size={16}
+                        />
+                        <span className="font-mono text-[11px] text-text-secondary tabular-nums">
+                          {degToCardinal(s.dp)}
+                        </span>
+                      </span>
+                      <span className="flex items-center gap-1 text-text-muted">
+                        <CompassArrow
+                          deg={s.windDir}
+                          size={12}
+                          variant="wind"
+                          showLabel={false}
+                        />
+                        {fmtMph(s.windSpeed)}
+                      </span>
+                    </div>
                   </div>
-                </div>
-                {series.length > 1 && (
-                  <div className="hidden sm:block w-28">
-                    <Sparkline values={series} color={tier.hex} height={32} />
-                  </div>
-                )}
-              </Link>
+                  {series.length > 1 && (
+                    <div className="hidden sm:block w-28">
+                      <Sparkline values={series} color={tier.hex} height={32} />
+                    </div>
+                  )}
+                </Link>
+                <SaveSpotButton
+                  slug={s.slug}
+                  name={s.name}
+                  className="absolute right-2 top-1/2 -translate-y-1/2"
+                />
+              </div>
             );
           })}
         </div>

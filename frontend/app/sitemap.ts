@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { regionSlug } from '@/lib/regionSlug';
 import { fetchAllSpots } from '@/lib/queries';
-import { fetchReportIndex } from '@/lib/reports';
+import { fetchReportIndex, oldestIndexedReportDate } from '@/lib/reports';
 import { siteUrl } from '@/lib/site-url';
 import { listPosts } from '@/lib/blog';
 import { LEARN_ARTICLES } from '@/lib/learn';
@@ -78,7 +78,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // report URL got refreshed by a same-day re-run.
   let reportIndex: Awaited<ReturnType<typeof fetchReportIndex>> = [];
   try {
-    reportIndex = await fetchReportIndex();
+    // Only the reports still indexed (lib/reports.ts REPORT_INDEX_DAYS); older ones are noindex.
+    reportIndex = await fetchReportIndex(oldestIndexedReportDate());
   } catch (err) {
     console.error('sitemap: fetchReportIndex failed:', err);
   }

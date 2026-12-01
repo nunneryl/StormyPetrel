@@ -163,6 +163,10 @@
  *      the day before (sum_e -0.6, sum_abs_e 2.2): 60 pairs, sum_e -5.5 m, sum_abs_e 12.0 m, so
  *      after the second build, .next/cache kept, "−0.3 ft / 0.7 ft" (-0.0917 m = -0.30 ft,
  *      0.2 m = 0.66 ft) and "60 pairs". A cached read would keep "Too few pairs".
+ *  28. "My spots" (lib/mySpots.ts), served. The saved list lives only in the browser, so the
+ *      HTML is the same for everyone: the spot page's heart is a button, unpressed, reading
+ *      "Save"; a /region card's heart is unpressed, named for its spot, and outside the card's
+ *      link; the homepage carries no saved list (its section is drawn by the client).
  *
  * NO EXPECTED VALUE COMES FROM THE CODE UNDER TEST. The expected hour is this file's own
  * arithmetic (the render time floored to the hour), the expected height is looked up in this
@@ -1104,6 +1108,26 @@ async function main(): Promise<void> {
     const homePayload = payloadOf(await (await fetch(`${site}/`)).text());
     const listed = (homePayload.match(/"slug":"stamp-test-verified-tide"/g) ?? []).length;
     eq('the homepage sends the search list once', listed, 1);
+  }
+
+  // 28: "My spots", served.
+  {
+    const saveButton = (html: string, slug: string) =>
+      html.match(new RegExp(`<button[^>]*data-save-spot="${slug}"[^>]*>`))?.[0] ?? '';
+    const spotHtml = (await load(WITH_ROW.slug)).html.replace(/<!-- -->/g, '');
+    const b = saveButton(spotHtml, WITH_ROW.slug);
+    check('the spot page has its heart: a button, unpressed in the served HTML',
+      b.includes('type="button"') && b.includes('aria-pressed="false"'), b);
+    check('...reading "Save"', /data-save-spot="stamp-test-point"[^>]*>(?:(?!<\/button>)[\s\S])*<span>Save<\/span>/.test(spotHtml));
+    const ca = (await (await fetch(`${site}/region/california`)).text()).replace(/<!-- -->/g, '');
+    const cb = saveButton(ca, SEA_CLIFF.slug);
+    check('a /region card has a heart, unpressed, named for its spot',
+      cb.includes('aria-pressed="false"') && cb.includes('aria-label="Save Stamp Test Sea Cliff to My spots"'), cb);
+    check('...outside the card\'s link',
+      ca.includes(`data-save-spot="${SEA_CLIFF.slug}"`)
+      && !new RegExp(`<a [^>]*href="/spot/${SEA_CLIFF.slug}"[^>]*>(?:(?!</a>)[\\s\\S])*data-save-spot`).test(ca));
+    const home = await (await fetch(`${site}/`)).text();
+    check('the served homepage carries no saved list', !home.includes('data-my-spots') && !home.includes('data-my-spot='));
   }
 
   // 12: a blank NWPS hour, filled by the rater.
