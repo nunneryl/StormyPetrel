@@ -634,7 +634,6 @@ def test_the_live_overrides_are_the_nodes_the_roster_bakes():
                     # NWPS v1.5's grids (2026-11-10), node-preview run 71
                     "pacifica-linda-mar": (37.61754, -122.5275),
                     "rockaway-beach-pacifica": (37.61754, -122.5275),
-                    "avila-beach": (35.13539, -120.7675),
                     "hobuck-beach": (48.32843, -124.68872),
                     "westport-jetty": (46.90296, -124.16934),
                     "westport-light-state-park": (46.89394, -124.15635),
@@ -661,7 +660,9 @@ def test_the_live_overrides_are_the_nodes_the_roster_bakes():
                     "sea-bright": (40.35673, -73.95),
                     # the two whose pins moved, 2026-11-30
                     "cape-hatteras-lighthouse": (35.24948, -75.49398),
-                    "table-tops-aguadilla": (18.526, -67.13559)}
+                    "table-tops-aguadilla": (18.526, -67.13559),
+                    # San Luis Obispo Bay, 2026-12-01: lox's cell at buoy 46286
+                    "avila-beach": (35.16182, -120.7383)}
     roster = json.loads((Path(__file__).resolve().parents[1] / "spots_enriched.json").read_text())
     baked = {nwps._spot_slug(s["name"]): (s.get("nwps_node_lat"), s.get("nwps_node_lng"))
              for s in roster}

@@ -1,0 +1,788 @@
+3Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {057c12c3-cd79-476a-8ed1-2b212619af01}
+Region: eastus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Actions: read
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: sw1 node preview (read-only)
+##[group]Run actions/checkout@v7
+with:
+  fetch-depth: 0
+  repository: nunneryl/StormyPetrel
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+##[endgroup]
+Syncing repository: nunneryl/StormyPetrel
+##[group]Getting Git version info
+Working directory is '/home/runner/work/StormyPetrel/StormyPetrel'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/79f6385c-89c0-4239-95c0-d53ea806d78e' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/StormyPetrel/StormyPetrel
+Deleting the contents of '/home/runner/work/StormyPetrel/StormyPetrel'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/StormyPetrel/StormyPetrel
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/StormyPetrel/StormyPetrel/.git/
+[command]/usr/bin/git remote add origin https://github.com/nunneryl/StormyPetrel
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path /home/runner/work/_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+From https://github.com/nunneryl/StormyPetrel
+ * [new branch]      claude/avila-node       -> origin/claude/avila-node
+ * [new branch]      claude/practical-dirac-bshfbr-face -> origin/claude/practical-dirac-bshfbr-face
+ * [new branch]      claude/practical-dirac-bshfbr-nodes -> origin/claude/practical-dirac-bshfbr-nodes
+ * [new branch]      claude/practical-dirac-bshfbr-wind -> origin/claude/practical-dirac-bshfbr-wind
+ * [new branch]      claude/region-slugs     -> origin/claude/region-slugs
+ * [new branch]      claude/report-indexing  -> origin/claude/report-indexing
+ * [new branch]      claude/run-command-test -> origin/claude/run-command-test
+ * [new branch]      claude/seo-titles       -> origin/claude/seo-titles
+ * [new branch]      main                    -> origin/main
+[command]/usr/bin/git branch --list --remote origin/claude/avila-node
+  origin/claude/avila-node
+[command]/usr/bin/git rev-parse refs/remotes/origin/claude/avila-node
+df7cc66ef253c2bae3f12dfca5c2783e82cc77ac
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B claude/avila-node refs/remotes/origin/claude/avila-node
+Switched to a new branch 'claude/avila-node'
+branch 'claude/avila-node' set up to track 'origin/claude/avila-node'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+df7cc66ef253c2bae3f12dfca5c2783e82cc77ac
+##[group]Run actions/setup-python@v7
+with:
+  python-version: 3.12
+  cache: pip
+  cache-dependency-path: pipeline/requirements.txt
+  check-latest: false
+  token: ***
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+##[endgroup]
+##[group]Installed versions
+Successfully set up CPython (3.12.16)
+##[endgroup]
+[command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+/home/runner/.cache/pip
+Cache hit for: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9d1f67dfe87684f19f61bffdf33ccd1179d89812363e04c64e00910085889d62
+Received 138412032 of 219475707 (63.1%), 131.3 MBs/sec
+Received 219475707 of 219475707 (100.0%), 152.3 MBs/sec
+Cache Size: ~209 MB (219475707 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/0a971ff7-5b15-45e5-9523-f0f057c22eae/cache.tzst -P -C /home/runner/work/StormyPetrel/StormyPetrel --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9d1f67dfe87684f19f61bffdf33ccd1179d89812363e04c64e00910085889d62
+##[group]Run sudo apt-get update -q
+[36;1msudo apt-get update -q[0m
+[36;1msudo apt-get install -y --no-install-recommends libeccodes0[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [804 kB]
+Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [882 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1507 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [322 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1726 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [347 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [1978 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1248 kB]
+Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [245 kB]
+Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1244 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [251 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1874 kB]
+Fetched 12.8 MB in 1s (10.2 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libaec0 libeccodes-data
+The following NEW packages will be installed:
+  libaec0 libeccodes-data libeccodes0
+0 upgraded, 3 newly installed, 0 to remove and 30 not upgraded.
+Need to get 2455 kB of archives.
+After this operation, 59.3 MB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libaec0 amd64 1.1.2-1build1 [22.9 kB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libeccodes-data all 2.34.1-1build2 [1762 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libeccodes0 amd64 2.34.1-1build2 [671 kB]
+Fetched 2455 kB in 0s (16.1 MB/s)
+Selecting previously unselected package libaec0:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 217194 files and directories currently installed.)
+Preparing to unpack .../libaec0_1.1.2-1build1_amd64.deb ...
+Unpacking libaec0:amd64 (1.1.2-1build1) ...
+Selecting previously unselected package libeccodes-data.
+Preparing to unpack .../libeccodes-data_2.34.1-1build2_all.deb ...
+Unpacking libeccodes-data (2.34.1-1build2) ...
+Selecting previously unselected package libeccodes0:amd64.
+Preparing to unpack .../libeccodes0_2.34.1-1build2_amd64.deb ...
+Unpacking libeccodes0:amd64 (2.34.1-1build2) ...
+Setting up libeccodes-data (2.34.1-1build2) ...
+Setting up libaec0:amd64 (1.1.2-1build1) ...
+Setting up libeccodes0:amd64 (2.34.1-1build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+##[group]Run pip install -r pipeline/requirements.txt
+[36;1mpip install -r pipeline/requirements.txt[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+Collecting requests<3,>=2.31 (from -r pipeline/requirements.txt (line 1))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting rapidfuzz<4,>=3.6 (from -r pipeline/requirements.txt (line 2))
+  Using cached rapidfuzz-3.14.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting tenacity<9,>=8.2 (from -r pipeline/requirements.txt (line 3))
+  Using cached tenacity-8.5.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting tqdm<5,>=4.66 (from -r pipeline/requirements.txt (line 4))
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting reverse_geocoder<2,>=1.5.1 (from -r pipeline/requirements.txt (line 5))
+  Using cached reverse_geocoder-1.5.1-py3-none-any.whl
+Collecting anthropic<1,>=0.40 (from -r pipeline/requirements.txt (line 8))
+  Using cached anthropic-0.125.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting beautifulsoup4<5,>=4.12 (from -r pipeline/requirements.txt (line 11))
+  Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting supabase<3,>=2.0 (from -r pipeline/requirements.txt (line 16))
+  Downloading supabase-2.34.1-py3-none-any.whl.metadata (6.5 kB)
+Collecting psycopg2-binary<3,>=2.9 (from -r pipeline/requirements.txt (line 17))
+  Using cached psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting xarray>=2024.1 (from -r pipeline/requirements.txt (line 23))
+  Using cached xarray-2026.9.0-py3-none-any.whl.metadata (12 kB)
+Collecting cfgrib>=0.9.14 (from -r pipeline/requirements.txt (line 24))
+  Using cached cfgrib-0.9.15.1-py3-none-any.whl.metadata (56 kB)
+Collecting netCDF4<2,>=1.6 (from -r pipeline/requirements.txt (line 29))
+  Using cached netcdf4-1.7.5.1.post1-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting ecmwf-opendata<1,>=0.3 (from -r pipeline/requirements.txt (line 34))
+  Using cached ecmwf_opendata-0.3.35-py3-none-any.whl.metadata (31 kB)
+Collecting shapely<3,>=2.0 (from -r pipeline/requirements.txt (line 37))
+  Using cached shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+Collecting pyproj<4,>=3.6 (from -r pipeline/requirements.txt (line 38))
+  Using cached pyproj-3.8.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting fiona<2,>=1.9 (from -r pipeline/requirements.txt (line 39))
+  Using cached fiona-1.10.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (56 kB)
+Collecting geopandas<2,>=0.14 (from -r pipeline/requirements.txt (line 40))
+  Using cached geopandas-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting rtree<2,>=1.1 (from -r pipeline/requirements.txt (line 41))
+  Using cached rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.1 kB)
+Collecting scipy<2,>=1.11 (from -r pipeline/requirements.txt (line 42))
+  Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting numpy<3,>=1.26 (from -r pipeline/requirements.txt (line 43))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3,>=2.31->-r pipeline/requirements.txt (line 1))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting anyio<5,>=3.5.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting distro<2,>=1.7.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting docstring-parser<1,>=0.15 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+Collecting httpx<1,>=0.25.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting jiter<1,>=0.4.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pydantic<3,>=1.9.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting sniffio<2,>=1 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting typing-extensions<5,>=4.14 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4<5,>=4.12->-r pipeline/requirements.txt (line 11))
+  Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+Collecting realtime==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading realtime-2.34.1-py3-none-any.whl.metadata (11 kB)
+Collecting supabase-functions==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading supabase_functions-2.34.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting storage3==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading storage3-2.34.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting supabase-auth==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading supabase_auth-2.34.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting postgrest==2.34.1 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Downloading postgrest-2.34.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting httpx<1,>=0.25.0 (from anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting yarl>=1.22.0 (from supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting deprecation>=2.1.0 (from postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached deprecation-2.1.0-py2.py3-none-any.whl.metadata (4.6 kB)
+Collecting websockets<16,>=11 (from realtime==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting pyjwt>=2.15.1 (from pyjwt[crypto]>=2.15.1->supabase-auth==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting cftime (from netCDF4<2,>=1.6->-r pipeline/requirements.txt (line 29))
+  Using cached cftime-1.6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.8 kB)
+Collecting packaging (from netCDF4<2,>=1.6->-r pipeline/requirements.txt (line 29))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting multiurl>=0.3.8 (from ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Downloading multiurl-0.3.10-py3-none-any.whl.metadata (2.8 kB)
+Collecting attrs>=19.2.0 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting click~=8.0 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting click-plugins>=1.0 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+Collecting cligj>=0.5 (from fiona<2,>=1.9->-r pipeline/requirements.txt (line 39))
+  Using cached cligj-0.7.2-py3-none-any.whl.metadata (5.0 kB)
+Collecting pandas>=2.2.0 (from geopandas<2,>=0.14->-r pipeline/requirements.txt (line 40))
+  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting pyogrio>=0.8 (from geopandas<2,>=0.14->-r pipeline/requirements.txt (line 40))
+  Using cached pyogrio-0.13.0-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Collecting httpcore==1.* (from httpx<1,>=0.25.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.25.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting h2<5,>=3 (from httpx[http2]<0.29,>=0.26->postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting hyperframe<7,>=6.1 (from h2<5,>=3->httpx[http2]<0.29,>=0.26->postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+Collecting hpack<5,>=4.2 (from h2<5,>=3->httpx[http2]<0.29,>=0.26->postgrest==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=1.9.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=1.9.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=1.9.0->anthropic<1,>=0.40->-r pipeline/requirements.txt (line 8))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting eccodes>=0.9.8 (from cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading eccodes-2.50.1-py3-none-any.whl.metadata (16 kB)
+Collecting cffi (from eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting findlibs (from eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading findlibs-0.1.5-py3-none-any.whl.metadata (4.3 kB)
+Collecting eccodeslib (from eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading eccodeslib-2.50.0.34-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+Collecting pytz (from multiurl>=0.3.8->ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting python-dateutil (from multiurl>=0.3.8->ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.15.1->supabase-auth==2.34.1->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+Collecting pycparser (from cffi->eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting tzdata (from python-dateutil->multiurl>=0.3.8->ecmwf-opendata<1,>=0.3->-r pipeline/requirements.txt (line 34))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting multidict>=4.0 (from yarl>=1.22.0->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.1 (from yarl>=1.22.0->supabase<3,>=2.0->-r pipeline/requirements.txt (line 16))
+  Using cached propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting eckitlib==2.5.0.34 (from eccodeslib->eccodes>=0.9.8->cfgrib>=0.9.14->-r pipeline/requirements.txt (line 24))
+  Downloading eckitlib-2.5.0.34-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.5 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached rapidfuzz-3.14.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+Using cached tenacity-8.5.0-py3-none-any.whl (28 kB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Using cached anthropic-0.125.0-py3-none-any.whl (1.2 MB)
+Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Downloading supabase-2.34.1-py3-none-any.whl (17 kB)
+Downloading postgrest-2.34.1-py3-none-any.whl (25 kB)
+Downloading realtime-2.34.1-py3-none-any.whl (27 kB)
+Downloading storage3-2.34.1-py3-none-any.whl (28 kB)
+Downloading supabase_auth-2.34.1-py3-none-any.whl (50 kB)
+Downloading supabase_functions-2.34.1-py3-none-any.whl (10 kB)
+Using cached psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+Using cached netcdf4-1.7.5.1.post1-cp311-abi3-manylinux_2_28_x86_64.whl (10.6 MB)
+Using cached ecmwf_opendata-0.3.35-py3-none-any.whl (26 kB)
+Using cached shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.3 MB)
+Using cached pyproj-3.8.0-cp312-cp312-manylinux_2_28_x86_64.whl (10.0 MB)
+Using cached fiona-1.10.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.2 MB)
+Using cached geopandas-1.2.0-py3-none-any.whl (368 kB)
+Using cached rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (507 kB)
+Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 30.1 MB/s  0:00:00
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+Using cached docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached h2-4.4.1-py3-none-any.whl (62 kB)
+Using cached hpack-4.2.0-py3-none-any.whl (34 kB)
+Using cached hyperframe-6.1.0-py3-none-any.whl (13 kB)
+Using cached idna-3.20-py3-none-any.whl (69 kB)
+Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (338 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 67.1 MB/s  0:00:00
+Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (182 kB)
+Using cached xarray-2026.9.0-py3-none-any.whl (1.4 MB)
+Using cached cfgrib-0.9.15.1-py3-none-any.whl (49 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl (11 kB)
+Using cached cligj-0.7.2-py3-none-any.whl (7.1 kB)
+Using cached deprecation-2.1.0-py2.py3-none-any.whl (11 kB)
+Downloading eccodes-2.50.1-py3-none-any.whl (91 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading multiurl-0.3.10-py3-none-any.whl (22 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 97.7 MB/s  0:00:00
+Using cached pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Using cached pyogrio-0.13.0-cp311-abi3-manylinux_2_28_x86_64.whl (33.3 MB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Using cached multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Using cached propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Using cached cftime-1.6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (1.7 MB)
+Downloading eccodeslib-2.50.0.34-cp312-cp312-manylinux_2_28_x86_64.whl (9.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.0/9.0 MB 133.6 MB/s  0:00:00
+Downloading eckitlib-2.5.0.34-cp312-cp312-manylinux_2_28_x86_64.whl (36.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.2/36.2 MB 195.7 MB/s  0:00:00
+Downloading findlibs-0.1.5-py3-none-any.whl (10 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, eckitlib, websockets, urllib3, tzdata, typing-extensions, tqdm, tenacity, soupsieve, sniffio, rtree, rapidfuzz, pyjwt, pycparser, psycopg2-binary, propcache, packaging, numpy, multidict, jiter, idna, hyperframe, hpack, h11, findlibs, eccodeslib, docstring-parser, distro, click, charset_normalizer, certifi, attrs, annotated-types, yarl, typing-inspection, shapely, scipy, requests, python-dateutil, pyproj, pyogrio, pydantic-core, httpcore, h2, deprecation, cligj, click-plugins, cftime, cffi, beautifulsoup4, anyio, reverse_geocoder, pydantic, pandas, netCDF4, multiurl, httpx, fiona, eccodes, cryptography, xarray, geopandas, ecmwf-opendata, cfgrib, anthropic, supabase-functions, supabase-auth, storage3, realtime, postgrest, supabase
+
+Successfully installed annotated-types-0.8.0 anthropic-0.125.0 anyio-4.16.0 attrs-26.1.0 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 cfgrib-0.9.15.1 cftime-1.6.6.1 charset_normalizer-3.5.3 click-8.5.1 click-plugins-1.1.1.2 cligj-0.7.2 cryptography-50.0.2 deprecation-2.1.0 distro-1.9.0 docstring-parser-0.18.0 eccodes-2.50.1 eccodeslib-2.50.0.34 eckitlib-2.5.0.34 ecmwf-opendata-0.3.35 findlibs-0.1.5 fiona-1.10.1 geopandas-1.2.0 h11-0.16.0 h2-4.4.1 hpack-4.2.0 httpcore-1.0.9 httpx-0.28.1 hyperframe-6.1.0 idna-3.20 jiter-0.19.0 multidict-7.2.1 multiurl-0.3.10 netCDF4-1.7.5.1.post1 numpy-2.5.5 packaging-26.4 pandas-3.1.2 postgrest-2.34.1 propcache-0.5.4 psycopg2-binary-2.9.13 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyjwt-2.15.1 pyogrio-0.13.0 pyproj-3.8.0 python-dateutil-4.0.0 pytz-2026.6 rapidfuzz-3.14.6 realtime-2.34.1 requests-2.34.2 reverse_geocoder-1.5.1 rtree-1.4.1 scipy-1.18.1 shapely-2.2.0 sniffio-1.3.1 soupsieve-4.1.4 storage3-2.34.1 supabase-2.34.1 supabase-auth-2.34.1 supabase-functions-2.34.1 tenacity-8.5.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 websockets-15.0.1 xarray-2026.9.0 yarl-1.25.1
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mbase="${BASELINE_REF:-main}"[0m
+[36;1mgit rev-parse --verify --quiet "$base^{commit}" >/dev/null || base="origin/$base"[0m
+[36;1mgit show "$base:pipeline/spots_enriched.json" > "$RUNNER_TEMP/baseline.json"[0m
+[36;1mecho "baseline: $base ($(git rev-parse "$base"))"[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  BASELINE_REF: main
+##[endgroup]
+baseline: origin/main (3d1d4b4725480b2c6074e0ca916958187cd3c32b)
+##[group]Run : > "$RUNNER_TEMP/nwps_pub.log"
+[36;1m: > "$RUNNER_TEMP/nwps_pub.log"[0m
+[36;1mids=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow nwps-publication-log.yml \[0m
+[36;1m        --status success --limit 12 --json databaseId --jq '.[].databaseId') || ids=""[0m
+[36;1mfor id in $ids; do[0m
+[36;1m  gh run view "$id" --repo "$GITHUB_REPOSITORY" --log >> "$RUNNER_TEMP/nwps_pub.log" || true[0m
+[36;1mdone[0m
+[36;1mecho "publication logger: $(echo $ids | wc -w) runs, $(grep -c NWPSPUB "$RUNNER_TEMP/nwps_pub.log" || true) NWPSPUB lines"[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  GH_TOKEN: ***
+##[endgroup]
+publication logger: 12 runs, 7023 NWPSPUB lines
+##[group]Run python -m pipeline.node_preview --baseline "$RUNNER_TEMP/baseline.json" \
+[36;1mpython -m pipeline.node_preview --baseline "$RUNNER_TEMP/baseline.json" \[0m
+[36;1m  --reference "$SPOTS" --out node_preview.json --csv node_preview_hours.csv \[0m
+[36;1m  --logger-log "$RUNNER_TEMP/nwps_pub.log"[0m
+shell: /usr/bin/bash -e {0}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  SPOTS: shell-beach-north,shell-beach,pismo-beach-pier
+  SUPABASE_URL: ***
+  SUPABASE_SERVICE_KEY: ***
+##[endgroup]
+face factor for 'avila-beach' (1.2515) not applied: measured 2026-10-06 at the NWPS node it no longer samples; nwps_node_overrides.json moved it on 2026-12-01. Re-measure it at the new node: python3 scripts/build_face_factors.py --apply
+face factor for 'pacifica-linda-mar' (0.8799) not applied: measured 2026-10-06 at the NWPS node it no longer samples; nwps_node_overrides.json moved it on 2026-11-12. Re-measure it at the new node: python3 scripts/build_face_factors.py --apply
+face factor for 'rockaway-beach-pacifica' (0.8335) not applied: measured 2026-10-06 at the NWPS node it no longer samples; nwps_node_overrides.json moved it on 2026-11-12. Re-measure it at the new node: python3 scripts/build_face_factors.py --apply
+
+Node preview of the published window from 2026-12-01T20:05:22+00:00
+  Avila Beach (lox): (35.13539, -120.7675) -> (35.16182, -120.7383), 1758 m from the spot
+  lox: NOMADS lists 16 cycles 2026112718, 2026112800, 2026112806, 2026112812, 2026112818, 2026112900, 2026112906, 2026112912, 2026112918, 2026113000, 2026113006, 2026113012, 2026113018, 2026120100, 2026120106, 2026120112; read 2026120100
+    lox 2026120100: last modified 2026-12-01T07:40:10Z, 26295522 bytes on NOMADS; read 26295522 bytes at 2026-12-01T20:05:58Z; same size
+  Avila Beach: new node a wet cell, the cell nwps.fetch samples, in 1 of 1 cycles; offset from the cell centre 0.0 km
+
+=== MERGE GATE: the old points against the published window: 124 hours, 0 input differences (hs, tp, dp, swell_hs), 0 star differences, 0 face differences, 0 filled from a neighbouring hour (the hour blank in the file) -> PASS ===
+
+  not replayed:
+    Avila Beach: none
+
+=== By spot, old point -> new point ===
+  Avila Beach: 124 hours; stars up 2, down 121, same 1; mean stars 3.37 -> 1.48, face 9.80 -> 2.94 ft, hs 2.54 -> 0.76 m
+      surf height shown (from 10 m) 7.07 -> 2.67 ft; from the new cell's depth (- m) - ft, - of the 10 m figure
+
+=== Beside the reference spots (published), on the same hours: old / new / reference ===
+  Avila Beach vs Shell Beach (North), 124 hours: stars 3.37 / 1.48 / 2.99; face 9.80 / 2.94 / 7.07 ft
+  Avila Beach vs Shell Beach, 124 hours: stars 3.37 / 1.48 / 3.43; face 9.80 / 2.94 / 7.05 ft
+  Avila Beach vs Pismo Beach Pier, 124 hours: stars 3.37 / 1.48 / 3.04; face 9.80 / 2.94 / 7.05 ft
+
+=== Every replayed hour: stars, face ft, hs m, node period s (rated period s) ===
+  Avila Beach          2026-12-01T21:00  stars 3.0 -> 1.5  face 8.27 -> 3.07  hs 2.20 -> 0.81  tp 12.72 -> 13.90 (11.89 -> 11.89)  wind other  | Shell Beach (North) stars 2.5 face 6.11  | Shell Beach stars 3.0 face 6.11  | Pismo Beach Pier stars 2.5 face 6.11  *
+  Avila Beach          2026-12-01T22:00  stars 3.0 -> 1.5  face 8.16 -> 3.18  hs 2.17 -> 0.85  tp 12.64 -> 14.67 (11.89 -> 11.89)  wind other  | Shell Beach (North) stars 2.5 face 6.11  | Shell Beach stars 3.0 face 6.11  | Pismo Beach Pier stars 3.0 face 6.11  *
+  Avila Beach          2026-12-01T23:00  stars 3.0 -> 1.5  face 8.02 -> 3.32  hs 2.14 -> 0.89  tp 12.58 -> 14.75 (11.68 -> 11.68)  wind other  | Shell Beach (North) stars 2.5 face 6.14  | Shell Beach stars 3.0 face 6.14  | Pismo Beach Pier stars 2.5 face 6.14  *
+  Avila Beach          2026-12-02T00:00  stars 3.0 -> 1.5  face 7.97 -> 3.42  hs 2.13 -> 0.91  tp 12.52 -> 14.82 (11.68 -> 11.68)  wind other  | Shell Beach (North) stars 2.5 face 6.28  | Shell Beach stars 3.0 face 6.28  | Pismo Beach Pier stars 3.0 face 6.28  *
+  Avila Beach          2026-12-02T01:00  stars 3.0 -> 1.5  face 8.05 -> 3.62  hs 2.15 -> 0.96  tp 12.47 -> 14.86 (11.68 -> 11.68)  wind other  | Shell Beach (North) stars 2.5 face 6.53  | Shell Beach stars 3.0 face 6.53  | Pismo Beach Pier stars 3.0 face 6.53  *
+  Avila Beach          2026-12-02T02:00  stars 2.5 -> 1.5  face 7.86 -> 3.69  hs 2.17 -> 1.02  tp 12.43 -> 13.86 (10.19 -> 10.19)  wind other  | Shell Beach (North) stars 2.5 face 6.68  | Shell Beach stars 3.0 face 6.68  | Pismo Beach Pier stars 2.5 face 6.68  *
+  Avila Beach          2026-12-02T03:00  stars 2.5 -> 1.5  face 7.99 -> 3.80  hs 2.21 -> 1.05  tp 12.39 -> 10.15 (10.19 -> 10.19)  wind other  | Shell Beach (North) stars 2.5 face 7.05  | Shell Beach stars 3.0 face 7.05  | Pismo Beach Pier stars 3.0 face 7.05  *
+  Avila Beach          2026-12-02T04:00  stars 2.5 -> 1.5  face 8.23 -> 3.80  hs 2.27 -> 1.05  tp 12.32 -> 10.58 (10.19 -> 10.19)  wind other  | Shell Beach (North) stars 2.5 face 7.28  | Shell Beach stars 3.0 face 7.28  | Pismo Beach Pier stars 3.0 face 7.28  *
+  Avila Beach          2026-12-02T05:00  stars 3.0 -> 1.5  face 8.55 -> 3.71  hs 2.36 -> 1.03  tp 12.18 -> 10.74 (10.09 -> 10.09)  wind other  | Shell Beach (North) stars 2.5 face 7.37  | Shell Beach stars 3.0 face 7.37  | Pismo Beach Pier stars 2.5 face 7.37  *
+  Avila Beach          2026-12-02T06:00  stars 2.5 -> 1.5  face 8.85 -> 3.58  hs 2.45 -> 0.99  tp 11.87 -> 10.88 (10.09 -> 10.09)  wind other  | Shell Beach (North) stars 2.5 face 7.31  | Shell Beach stars 3.0 face 7.31  | Pismo Beach Pier stars 2.5 face 7.31  *
+  Avila Beach          2026-12-02T07:00  stars 3.0 -> 1.5  face 9.14 -> 3.48  hs 2.53 -> 0.96  tp 11.37 -> 14.08 (10.09 -> 10.09)  wind other  | Shell Beach (North) stars 2.5 face 7.28  | Shell Beach stars 3.0 face 7.28  | Pismo Beach Pier stars 2.5 face 7.28  *
+  Avila Beach          2026-12-02T08:00  stars 3.0 -> 1.5  face 9.97 -> 3.65  hs 2.60 -> 0.95  tp 11.09 -> 14.07 (12.68 -> 12.68)  wind other  | Shell Beach (North) stars 2.5 face 7.86  | Shell Beach stars 3.5 face 7.86  | Pismo Beach Pier stars 3.0 face 7.86  *
+  Avila Beach          2026-12-02T09:00  stars 3.0 -> 1.5  face 10.24 -> 3.63  hs 2.67 -> 0.95  tp 10.98 -> 14.06 (12.68 -> 12.68)  wind other  | Shell Beach (North) stars 3.0 face 8.03  | Shell Beach stars 3.5 face 8.03  | Pismo Beach Pier stars 3.0 face 8.03  *
+  Avila Beach          2026-12-02T10:00  stars 3.0 -> 1.5  face 10.48 -> 3.62  hs 2.74 -> 0.95  tp 10.95 -> 14.07 (12.68 -> 12.68)  wind other  | Shell Beach (North) stars 3.0 face 8.21  | Shell Beach stars 3.5 face 8.21  | Pismo Beach Pier stars 3.0 face 8.21  *
+  Avila Beach          2026-12-02T11:00  stars 4.0 -> 2.0  face 10.86 -> 3.68  hs 2.81 -> 0.95  tp 10.93 -> 14.08 (13.12 -> 13.12)  wind other  | Shell Beach (North) stars 4.0 face 8.50  | Shell Beach stars 4.5 face 8.50  | Pismo Beach Pier stars 1.5 face 8.50  *
+  Avila Beach          2026-12-02T12:00  stars 4.0 -> 2.0  face 11.13 -> 3.74  hs 2.88 -> 0.97  tp 10.91 -> 14.38 (13.12 -> 13.12)  wind other  | Shell Beach (North) stars 4.0 face 8.77  | Shell Beach stars 4.5 face 8.77  | Pismo Beach Pier stars 3.0 face 8.77  *
+  Avila Beach          2026-12-02T13:00  stars 4.5 -> 2.5  face 11.37 -> 3.79  hs 2.94 -> 0.98  tp 10.92 -> 14.48 (13.12 -> 13.12)  wind other  | Shell Beach (North) stars 4.0 face 9.02  | Shell Beach stars 4.5 face 9.02  | Pismo Beach Pier stars 4.0 face 9.02  *
+  Avila Beach          2026-12-02T14:00  stars 4.5 -> 2.5  face 11.76 -> 3.87  hs 3.00 -> 0.99  tp 10.99 -> 14.47 (13.74 -> 13.74)  wind other  | Shell Beach (North) stars 4.0 face 9.36  | Shell Beach stars 4.5 face 9.36  | Pismo Beach Pier stars 4.5 face 9.36  *
+  Avila Beach          2026-12-02T15:00  stars 4.5 -> 2.5  face 11.96 -> 3.89  hs 3.05 -> 0.99  tp 11.13 -> 14.37 (13.74 -> 13.74)  wind other  | Shell Beach (North) stars 4.0 face 9.52  | Shell Beach stars 4.5 face 9.52  | Pismo Beach Pier stars 4.5 face 9.52  *
+  Avila Beach          2026-12-02T16:00  stars 4.0 -> 2.5  face 12.08 -> 3.90  hs 3.09 -> 1.00  tp 11.36 -> 14.23 (13.74 -> 13.74)  wind other  | Shell Beach (North) stars 4.0 face 9.66  | Shell Beach stars 5.0 face 9.66  | Pismo Beach Pier stars 4.0 face 9.66  *
+  Avila Beach          2026-12-02T17:00  stars 3.5 -> 1.5  face 11.79 -> 3.78  hs 3.11 -> 1.00  tp 11.64 -> 14.13 (12.25 -> 12.25)  wind other  | Shell Beach (North) stars 3.5 face 9.46  | Shell Beach stars 4.0 face 9.46  | Pismo Beach Pier stars 3.5 face 9.46  *
+  Avila Beach          2026-12-02T18:00  stars 3.5 -> 1.5  face 11.84 -> 3.78  hs 3.12 -> 1.00  tp 11.93 -> 14.04 (12.25 -> 12.25)  wind other  | Shell Beach (North) stars 3.5 face 9.51  | Shell Beach stars 4.0 face 9.51  | Pismo Beach Pier stars 3.5 face 9.51  *
+  Avila Beach          2026-12-02T19:00  stars 3.5 -> 1.5  face 11.86 -> 3.77  hs 3.12 -> 0.99  tp 12.12 -> 13.94 (12.25 -> 12.25)  wind other  | Shell Beach (North) stars 3.5 face 9.51  | Shell Beach stars 4.0 face 9.51  | Pismo Beach Pier stars 2.5 face 9.51  *
+  Avila Beach          2026-12-02T20:00  stars 4.0 -> 2.5  face 12.10 -> 3.84  hs 3.11 -> 0.99  tp 12.24 -> 13.87 (13.49 -> 13.49)  wind other  | Shell Beach (North) stars 4.0 face 9.68  | Shell Beach stars 4.5 face 9.68  | Pismo Beach Pier stars 2.5 face 9.68  *
+  Avila Beach          2026-12-02T21:00  stars 4.0 -> 2.5  face 12.04 -> 3.82  hs 3.09 -> 0.98  tp 12.32 -> 13.79 (13.49 -> 13.49)  wind other  | Shell Beach (North) stars 4.0 face 9.53  | Shell Beach stars 4.5 face 9.53  | Pismo Beach Pier stars 2.5 face 9.53  *
+  Avila Beach          2026-12-02T22:00  stars 4.0 -> 2.5  face 12.01 -> 3.80  hs 3.08 -> 0.98  tp 12.37 -> 13.74 (13.49 -> 13.49)  wind other  | Shell Beach (North) stars 4.0 face 9.34  | Shell Beach stars 4.5 face 9.34  | Pismo Beach Pier stars 2.5 face 9.34  *
+  Avila Beach          2026-12-02T23:00  stars 4.0 -> 2.5  face 12.04 -> 3.80  hs 3.05 -> 0.96  tp 12.39 -> 13.71 (14.13 -> 14.13)  wind other  | Shell Beach (North) stars 4.0 face 9.25  | Shell Beach stars 4.5 face 9.25  | Pismo Beach Pier stars 2.5 face 9.25  *
+  Avila Beach          2026-12-03T00:00  stars 4.0 -> 2.5  face 11.86 -> 3.74  hs 3.00 -> 0.95  tp 12.40 -> 13.71 (14.13 -> 14.13)  wind other  | Shell Beach (North) stars 4.0 face 9.01  | Shell Beach stars 4.0 face 9.01  | Pismo Beach Pier stars 2.5 face 9.01  *
+  Avila Beach          2026-12-03T01:00  stars 4.0 -> 2.0  face 11.66 -> 3.64  hs 2.95 -> 0.92  tp 12.40 -> 13.77 (14.13 -> 14.13)  wind other  | Shell Beach (North) stars 4.0 face 8.71  | Shell Beach stars 4.0 face 8.71  | Pismo Beach Pier stars 2.5 face 8.71  *
+  Avila Beach          2026-12-03T02:00  stars 4.0 -> 2.0  face 11.32 -> 3.49  hs 2.90 -> 0.89  tp 12.41 -> 13.85 (13.58 -> 13.58)  wind other  | Shell Beach (North) stars 4.0 face 8.29  | Shell Beach stars 4.0 face 8.29  | Pismo Beach Pier stars 4.0 face 8.29  *
+  Avila Beach          2026-12-03T03:00  stars 4.5 -> 2.5  face 11.08 -> 3.34  hs 2.84 -> 0.86  tp 12.40 -> 13.97 (13.58 -> 13.58)  wind other  | Shell Beach (North) stars 4.0 face 7.91  | Shell Beach stars 4.5 face 7.91  | Pismo Beach Pier stars 4.0 face 7.91  *
+  Avila Beach          2026-12-03T04:00  stars 4.5 -> 2.0  face 10.86 -> 3.21  hs 2.78 -> 0.82  tp 12.38 -> 14.10 (13.58 -> 13.58)  wind other  | Shell Beach (North) stars 4.0 face 7.57  | Shell Beach stars 4.5 face 7.57  | Pismo Beach Pier stars 4.0 face 7.57  *
+  Avila Beach          2026-12-03T05:00  stars 3.5 -> 1.5  face 10.41 -> 3.02  hs 2.73 -> 0.79  tp 12.36 -> 14.19 (12.43 -> 12.43)  wind other  | Shell Beach (North) stars 3.0 face 7.09  | Shell Beach stars 3.5 face 7.09  | Pismo Beach Pier stars 3.0 face 7.09  *
+  Avila Beach          2026-12-03T06:00  stars 3.5 -> 1.0  face 10.16 -> 2.90  hs 2.67 -> 0.76  tp 12.34 -> 14.21 (12.43 -> 12.43)  wind other  | Shell Beach (North) stars 2.5 face 6.81  | Shell Beach stars 3.0 face 6.81  | Pismo Beach Pier stars 3.0 face 6.81  *
+  Avila Beach          2026-12-03T07:00  stars 3.0 -> 1.0  face 9.92 -> 2.80  hs 2.60 -> 0.74  tp 12.32 -> 14.19 (12.43 -> 12.43)  wind nwps  | Shell Beach (North) stars 2.5 face 6.55  | Shell Beach stars 3.5 face 6.55  | Pismo Beach Pier stars 3.0 face 6.55  *
+  Avila Beach          2026-12-03T08:00  stars 3.0 -> 1.0  face 9.45 -> 2.68  hs 2.55 -> 0.72  tp 12.29 -> 14.12 (11.18 -> 11.18)  wind nwps  | Shell Beach (North) stars 2.5 face 6.19  | Shell Beach stars 3.0 face 6.19  | Pismo Beach Pier stars 2.5 face 6.19  *
+  Avila Beach          2026-12-03T09:00  stars 3.0 -> 1.0  face 9.19 -> 2.65  hs 2.48 -> 0.71  tp 12.27 -> 14.04 (11.18 -> 11.18)  wind nwps  | Shell Beach (North) stars 2.5 face 6.04  | Shell Beach stars 3.0 face 6.04  | Pismo Beach Pier stars 3.0 face 6.04  *
+  Avila Beach          2026-12-03T10:00  stars 3.0 -> 1.0  face 8.94 -> 2.61  hs 2.41 -> 0.70  tp 12.26 -> 13.97 (11.18 -> 11.18)  wind nwps  | Shell Beach (North) stars 2.5 face 5.90  | Shell Beach stars 3.0 face 5.90  | Pismo Beach Pier stars 3.0 face 5.90  *
+  Avila Beach          2026-12-03T11:00  stars 3.0 -> 1.0  face 8.89 -> 2.63  hs 2.35 -> 0.69  tp 12.25 -> 13.91 (12.07 -> 12.07)  wind nwps  | Shell Beach (North) stars 2.5 face 5.90  | Shell Beach stars 3.0 face 5.90  | Pismo Beach Pier stars 3.0 face 5.90  *
+  Avila Beach          2026-12-03T12:00  stars 3.0 -> 1.0  face 8.65 -> 2.60  hs 2.29 -> 0.69  tp 12.24 -> 13.86 (12.07 -> 12.07)  wind nwps  | Shell Beach (North) stars 2.5 face 5.80  | Shell Beach stars 3.0 face 5.80  | Pismo Beach Pier stars 3.0 face 5.80  *
+  Avila Beach          2026-12-03T13:00  stars 3.0 -> 1.0  face 8.42 -> 2.56  hs 2.23 -> 0.68  tp 12.24 -> 13.82 (12.07 -> 12.07)  wind nwps  | Shell Beach (North) stars 2.5 face 5.70  | Shell Beach stars 3.0 face 5.70  | Pismo Beach Pier stars 3.0 face 5.70  *
+  Avila Beach          2026-12-03T14:00  stars 3.0 -> 1.0  face 8.16 -> 2.51  hs 2.17 -> 0.67  tp 12.23 -> 13.79 (11.95 -> 11.95)  wind nwps  | Shell Beach (North) stars 2.5 face 5.59  | Shell Beach stars 3.0 face 5.59  | Pismo Beach Pier stars 3.0 face 5.59  *
+  Avila Beach          2026-12-03T15:00  stars 3.0 -> 1.0  face 7.93 -> 2.48  hs 2.10 -> 0.66  tp 12.22 -> 13.78 (11.95 -> 11.95)  wind nwps  | Shell Beach (North) stars 2.5 face 5.48  | Shell Beach stars 3.0 face 5.48  | Pismo Beach Pier stars 3.0 face 5.48  *
+  Avila Beach          2026-12-03T16:00  stars 3.0 -> 1.0  face 7.72 -> 2.43  hs 2.05 -> 0.65  tp 12.20 -> 13.76 (11.95 -> 11.95)  wind nwps  | Shell Beach (North) stars 2.5 face 5.36  | Shell Beach stars 3.0 face 5.36  | Pismo Beach Pier stars 2.5 face 5.36  *
+  Avila Beach          2026-12-03T17:00  stars 3.0 -> 1.0  face 7.50 -> 2.38  hs 1.99 -> 0.63  tp 12.18 -> 13.76 (11.94 -> 11.94)  wind nwps  | Shell Beach (North) stars 2.5 face 5.22  | Shell Beach stars 2.5 face 5.22  | Pismo Beach Pier stars 2.5 face 5.22  *
+  Avila Beach          2026-12-03T18:00  stars 2.5 -> 1.0  face 7.32 -> 2.33  hs 1.94 -> 0.62  tp 12.15 -> 13.75 (11.94 -> 11.94)  wind nwps  | Shell Beach (North) stars 2.5 face 5.09  | Shell Beach stars 2.5 face 5.09  | Pismo Beach Pier stars 2.5 face 5.09  *
+  Avila Beach          2026-12-03T19:00  stars 2.5 -> 1.0  face 7.16 -> 2.29  hs 1.90 -> 0.61  tp 12.10 -> 13.75 (11.94 -> 11.94)  wind nwps  | Shell Beach (North) stars 2.5 face 4.95  | Shell Beach stars 2.5 face 4.95  | Pismo Beach Pier stars 2.5 face 4.95  *
+  Avila Beach          2026-12-03T20:00  stars 2.5 -> 1.0  face 7.08 -> 2.26  hs 1.86 -> 0.59  tp 12.04 -> 13.74 (12.33 -> 12.33)  wind nwps  | Shell Beach (North) stars 2.5 face 4.87  | Shell Beach stars 2.5 face 4.87  | Pismo Beach Pier stars 2.5 face 4.87  *
+  Avila Beach          2026-12-03T21:00  stars 2.5 -> 1.0  face 6.97 -> 2.21  hs 1.83 -> 0.58  tp 11.98 -> 13.74 (12.33 -> 12.33)  wind nwps  | Shell Beach (North) stars 2.0 face 4.75  | Shell Beach stars 2.5 face 4.75  | Pismo Beach Pier stars 2.0 face 4.75  *
+  Avila Beach          2026-12-03T22:00  stars 2.5 -> 1.0  face 6.85 -> 2.16  hs 1.80 -> 0.57  tp 11.93 -> 13.72 (12.33 -> 12.33)  wind nwps  | Shell Beach (North) stars 2.0 face 4.62  | Shell Beach stars 2.5 face 4.62  | Pismo Beach Pier stars 2.0 face 4.62  *
+  Avila Beach          2026-12-03T23:00  stars 3.5 -> 1.5  face 7.15 -> 2.26  hs 1.77 -> 0.56  tp 11.88 -> 13.71 (15.28 -> 15.28)  wind nwps  | Shell Beach (North) stars 2.5 face 4.77  | Shell Beach stars 3.0 face 4.77  | Pismo Beach Pier stars 2.5 face 4.77  *
+  Avila Beach          2026-12-04T00:00  stars 3.5 -> 1.5  face 7.02 -> 2.23  hs 1.74 -> 0.55  tp 11.84 -> 13.69 (15.28 -> 15.28)  wind nwps  | Shell Beach (North) stars 2.5 face 4.65  | Shell Beach stars 3.0 face 4.65  | Pismo Beach Pier stars 2.5 face 4.65  *
+  Avila Beach          2026-12-04T01:00  stars 3.5 -> 1.5  face 6.97 -> 2.30  hs 1.73 -> 0.57  tp 11.82 -> 13.67 (15.28 -> 15.28)  wind nwps  | Shell Beach (North) stars 2.5 face 4.68  | Shell Beach stars 3.0 face 4.68  | Pismo Beach Pier stars 2.5 face 4.68  *
+  Avila Beach          2026-12-04T02:00  stars 4.0 -> 2.0  face 6.74 -> 2.38  hs 1.73 -> 0.61  tp 11.84 -> 13.64 (13.42 -> 13.42)  wind nwps  | Shell Beach (North) stars 2.0 face 4.94  | Shell Beach stars 2.5 face 4.94  | Pismo Beach Pier stars 2.0 face 4.94  *
+  Avila Beach          2026-12-04T03:00  stars 4.0 -> 2.0  face 6.90 -> 2.56  hs 1.77 -> 0.66  tp 11.87 -> 13.62 (13.42 -> 13.42)  wind nwps  | Shell Beach (North) stars 2.0 face 5.25  | Shell Beach stars 2.5 face 5.25  | Pismo Beach Pier stars 2.5 face 5.25  *
+  Avila Beach          2026-12-04T04:00  stars 4.0 -> 2.0  face 7.07 -> 2.77  hs 1.82 -> 0.71  tp 11.90 -> 13.59 (13.42 -> 13.42)  wind nwps  | Shell Beach (North) stars 2.0 face 5.61  | Shell Beach stars 2.5 face 5.61  | Pismo Beach Pier stars 2.5 face 5.61  *
+  Avila Beach          2026-12-04T05:00  stars 4.0 -> 2.0  face 7.14 -> 2.92  hs 1.84 -> 0.75  tp 11.93 -> 13.56 (13.35 -> 13.35)  wind nwps  | Shell Beach (North) stars 3.0 face 5.55  | Shell Beach stars 3.0 face 5.55  | Pismo Beach Pier stars 3.0 face 5.55  *
+  Avila Beach          2026-12-04T06:00  stars 2.0 -> 2.0  face 7.72 -> 3.19  hs 1.99 -> 0.82  tp 11.95 -> 13.53 (13.35 -> 13.35)  wind nwps  | Shell Beach (North) stars 3.0 face 6.18  | Shell Beach stars 3.0 face 6.18  | Pismo Beach Pier stars 1.5 face 6.18
+  Avila Beach          2026-12-04T07:00  stars 2.0 -> 2.5  face 8.46 -> 3.58  hs 2.18 -> 0.92  tp 11.96 -> 12.35 (13.35 -> 13.35)  wind nwps  | Shell Beach (North) stars 3.0 face 7.02  | Shell Beach stars 3.0 face 7.02  | Pismo Beach Pier stars 1.5 face 7.02  *
+  Avila Beach          2026-12-04T08:00  stars 2.0 -> 2.5  face 8.80 -> 3.80  hs 2.27 -> 0.98  tp 11.96 -> 12.40 (13.26 -> 13.26)  wind nwps  | Shell Beach (North) stars 3.0 face 7.51  | Shell Beach stars 3.0 face 7.51  | Pismo Beach Pier stars 1.5 face 7.51  *
+  Avila Beach          2026-12-04T09:00  stars 3.0 -> 2.5  face 8.86 -> 3.78  hs 2.29 -> 0.98  tp 11.96 -> 8.69 (13.26 -> 13.26)  wind nwps  | Shell Beach (North) stars 3.5 face 7.49  | Shell Beach stars 4.0 face 7.49  | Pismo Beach Pier stars 3.5 face 7.49  *
+  Avila Beach          2026-12-04T10:00  stars 3.0 -> 2.5  face 9.00 -> 3.78  hs 2.32 -> 0.98  tp 6.54 -> 8.87 (13.26 -> 13.26)  wind nwps  | Shell Beach (North) stars 3.5 face 7.55  | Shell Beach stars 4.0 face 7.55  | Pismo Beach Pier stars 3.5 face 7.55  *
+  Avila Beach          2026-12-04T11:00  stars 3.0 -> 2.5  face 9.76 -> 4.06  hs 2.38 -> 0.99  tp 6.74 -> 8.99 (17.19 -> 17.19)  wind nwps  | Shell Beach (North) stars 3.5 face 8.24  | Shell Beach stars 4.0 face 8.24  | Pismo Beach Pier stars 3.5 face 8.24  *
+  Avila Beach          2026-12-04T12:00  stars 4.0 -> 2.5  face 9.73 -> 4.02  hs 2.37 -> 0.98  tp 7.00 -> 9.07 (17.19 -> 17.19)  wind nwps  | Shell Beach (North) stars 3.5 face 8.37  | Shell Beach stars 4.0 face 8.37  | Pismo Beach Pier stars 4.0 face 8.37  *
+  Avila Beach          2026-12-04T13:00  stars 4.0 -> 2.0  face 9.68 -> 3.92  hs 2.36 -> 0.95  tp 7.28 -> 9.13 (17.19 -> 17.19)  wind nwps  | Shell Beach (North) stars 3.5 face 8.40  | Shell Beach stars 4.0 face 8.40  | Pismo Beach Pier stars 4.0 face 8.40  *
+  Avila Beach          2026-12-04T14:00  stars 3.5 -> 2.0  face 8.97 -> 3.56  hs 2.38 -> 0.95  tp 7.55 -> 9.18 (11.91 -> 11.91)  wind nwps  | Shell Beach (North) stars 3.5 face 7.86  | Shell Beach stars 4.0 face 7.86  | Pismo Beach Pier stars 3.5 face 7.86  *
+  Avila Beach          2026-12-04T15:00  stars 3.5 -> 2.0  face 8.77 -> 3.51  hs 2.33 -> 0.93  tp 14.51 -> 9.21 (11.91 -> 11.91)  wind nwps  | Shell Beach (North) stars 3.5 face 8.08  | Shell Beach stars 4.0 face 8.08  | Pismo Beach Pier stars 4.0 face 8.08  *
+  Avila Beach          2026-12-04T16:00  stars 3.5 -> 2.0  face 8.61 -> 3.37  hs 2.29 -> 0.89  tp 15.69 -> 9.31 (11.91 -> 11.91)  wind nwps  | Shell Beach (North) stars 4.0 face 8.21  | Shell Beach stars 4.0 face 8.21  | Pismo Beach Pier stars 4.0 face 8.21  *
+  Avila Beach          2026-12-04T17:00  stars 4.0 -> 2.0  face 8.81 -> 3.25  hs 2.33 -> 0.86  tp 15.49 -> 11.62 (12.18 -> 12.18)  wind nwps  | Shell Beach (North) stars 4.0 face 8.36  | Shell Beach stars 4.5 face 8.36  | Pismo Beach Pier stars 4.0 face 8.36  *
+  Avila Beach          2026-12-04T18:00  stars 4.0 -> 2.0  face 9.07 -> 3.15  hs 2.40 -> 0.83  tp 15.34 -> 11.63 (12.18 -> 12.18)  wind nwps  | Shell Beach (North) stars 4.0 face 8.43  | Shell Beach stars 4.5 face 8.43  | Pismo Beach Pier stars 4.0 face 8.43  *
+  Avila Beach          2026-12-04T19:00  stars 4.0 -> 2.0  face 9.39 -> 3.05  hs 2.48 -> 0.81  tp 15.20 -> 14.39 (12.18 -> 12.18)  wind nwps  | Shell Beach (North) stars 4.0 face 8.42  | Shell Beach stars 4.5 face 8.42  | Pismo Beach Pier stars 4.0 face 8.42  *
+  Avila Beach          2026-12-04T20:00  stars 4.0 -> 2.5  face 10.62 -> 3.24  hs 2.59 -> 0.79  tp 15.06 -> 17.71 (17.81 -> 17.81)  wind nwps  | Shell Beach (North) stars 4.0 face 9.08  | Shell Beach stars 4.5 face 8.48  | Pismo Beach Pier stars 3.5 face 8.48  *
+  Avila Beach          2026-12-04T21:00  stars 3.5 -> 2.5  face 11.14 -> 3.24  hs 2.71 -> 0.79  tp 14.91 -> 17.65 (17.81 -> 17.81)  wind nwps  | Shell Beach (North) stars 4.0 face 9.09  | Shell Beach stars 4.0 face 8.48  | Pismo Beach Pier stars 3.5 face 8.48  *
+  Avila Beach          2026-12-04T22:00  stars 3.5 -> 2.5  face 11.72 -> 3.27  hs 2.85 -> 0.80  tp 14.77 -> 17.59 (17.81 -> 17.81)  wind nwps  | Shell Beach (North) stars 4.0 face 9.23  | Shell Beach stars 4.0 face 8.62  | Pismo Beach Pier stars 4.0 face 8.62  *
+  Avila Beach          2026-12-04T23:00  stars 4.0 -> 2.0  face 11.30 -> 3.08  hs 2.98 -> 0.81  tp 14.62 -> 17.52 (12.15 -> 12.15)  wind nwps  | Shell Beach (North) stars 4.0 face 8.70  | Shell Beach stars 4.0 face 8.70  | Pismo Beach Pier stars 4.0 face 8.70  *
+  Avila Beach          2026-12-05T00:00  stars 4.0 -> 2.0  face 11.73 -> 3.16  hs 3.10 -> 0.83  tp 14.42 -> 17.46 (12.15 -> 12.15)  wind nwps  | Shell Beach (North) stars 4.0 face 8.93  | Shell Beach stars 4.5 face 8.93  | Pismo Beach Pier stars 4.0 face 8.93  *
+  Avila Beach          2026-12-05T01:00  stars 4.0 -> 2.0  face 12.09 -> 3.24  hs 3.19 -> 0.86  tp 14.17 -> 17.38 (12.15 -> 12.15)  wind nwps  | Shell Beach (North) stars 4.0 face 9.15  | Shell Beach stars 4.5 face 9.15  | Pismo Beach Pier stars 4.0 face 9.15  *
+  Avila Beach          2026-12-05T02:00  stars 3.5 -> 1.0  face 12.21 -> 3.27  hs 3.27 -> 0.88  tp 14.01 -> 17.31 (11.46 -> 11.46)  wind nwps  | Shell Beach (North) stars 3.0 face 9.22  | Shell Beach stars 4.0 face 9.22  | Pismo Beach Pier stars 3.5 face 9.22  *
+  Avila Beach          2026-12-05T03:00  stars 4.0 -> 1.0  face 12.41 -> 3.29  hs 3.33 -> 0.88  tp 13.90 -> 17.23 (11.46 -> 11.46)  wind nwps  | Shell Beach (North) stars 3.5 face 9.33  | Shell Beach stars 4.0 face 9.33  | Pismo Beach Pier stars 3.5 face 9.33  *
+  Avila Beach          2026-12-05T04:00  stars 4.0 -> 1.0  face 12.54 -> 3.30  hs 3.36 -> 0.88  tp 13.82 -> 17.15 (11.46 -> 11.46)  wind nwps  | Shell Beach (North) stars 3.5 face 9.34  | Shell Beach stars 4.0 face 9.34  | Pismo Beach Pier stars 3.5 face 9.34  *
+  Avila Beach          2026-12-05T05:00  stars 4.0 -> 1.0  face 12.60 -> 3.27  hs 3.38 -> 0.88  tp 13.76 -> 17.07 (11.42 -> 11.42)  wind nwps  | Shell Beach (North) stars 3.5 face 9.22  | Shell Beach stars 4.0 face 9.22  | Pismo Beach Pier stars 3.5 face 9.22  *
+  Avila Beach          2026-12-05T06:00  stars 4.0 -> 1.0  face 12.63 -> 3.22  hs 3.39 -> 0.86  tp 13.71 -> 16.95 (11.42 -> 11.42)  wind nwps  | Shell Beach (North) stars 3.5 face 9.00  | Shell Beach stars 4.0 face 9.00  | Pismo Beach Pier stars 4.0 face 9.00  *
+  Avila Beach          2026-12-05T07:00  stars 4.0 -> 1.0  face 12.62 -> 3.15  hs 3.39 -> 0.85  tp 13.68 -> 16.80 (11.42 -> 11.42)  wind nwps  | Shell Beach (North) stars 3.0 face 8.73  | Shell Beach stars 4.0 face 8.73  | Pismo Beach Pier stars 3.5 face 8.73  *
+  Avila Beach          2026-12-05T08:00  stars 4.0 -> 1.0  face 12.49 -> 3.07  hs 3.36 -> 0.82  tp 13.65 -> 16.68 (11.31 -> 11.31)  wind nwps  | Shell Beach (North) stars 3.0 face 8.36  | Shell Beach stars 4.0 face 8.36  | Pismo Beach Pier stars 3.5 face 8.36  *
+  Avila Beach          2026-12-05T09:00  stars 4.0 -> 1.0  face 12.35 -> 2.97  hs 3.32 -> 0.80  tp 13.63 -> 17.29 (11.31 -> 11.31)  wind nwps  | Shell Beach (North) stars 3.0 face 8.01  | Shell Beach stars 3.5 face 8.01  | Pismo Beach Pier stars 3.5 face 8.01  *
+  Avila Beach          2026-12-05T10:00  stars 4.0 -> 1.0  face 12.17 -> 2.90  hs 3.27 -> 0.78  tp 13.60 -> 17.20 (11.31 -> 11.31)  wind nwps  | Shell Beach (North) stars 3.0 face 7.67  | Shell Beach stars 3.5 face 7.67  | Pismo Beach Pier stars 3.5 face 7.67  *
+  Avila Beach          2026-12-05T11:00  stars 3.5 -> 1.0  face 11.93 -> 2.85  hs 3.22 -> 0.77  tp 13.56 -> 17.14 (11.20 -> 11.20)  wind nwps  | Shell Beach (North) stars 3.0 face 7.36  | Shell Beach stars 3.5 face 7.36  | Pismo Beach Pier stars 3.0 face 7.36  *
+  Avila Beach          2026-12-05T12:00  stars 3.5 -> 1.0  face 11.66 -> 2.81  hs 3.15 -> 0.76  tp 13.53 -> 17.08 (11.20 -> 11.20)  wind nwps  | Shell Beach (North) stars 3.0 face 7.14  | Shell Beach stars 3.5 face 7.14  | Pismo Beach Pier stars 3.5 face 7.14  *
+  Avila Beach          2026-12-05T13:00  stars 3.5 -> 1.0  face 11.38 -> 2.75  hs 3.07 -> 0.74  tp 13.49 -> 17.04 (11.20 -> 11.20)  wind nwps  | Shell Beach (North) stars 3.0 face 6.97  | Shell Beach stars 3.5 face 6.97  | Pismo Beach Pier stars 3.0 face 6.97  *
+  Avila Beach          2026-12-05T14:00  stars 3.5 -> 1.0  face 11.10 -> 2.71  hs 3.00 -> 0.73  tp 13.44 -> 17.01 (11.12 -> 11.12)  wind nwps  | Shell Beach (North) stars 3.0 face 6.85  | Shell Beach stars 3.0 face 6.85  | Pismo Beach Pier stars 3.0 face 6.85  *
+  Avila Beach          2026-12-05T15:00  stars 3.5 -> 1.0  face 10.85 -> 2.66  hs 2.93 -> 0.72  tp 13.40 -> 16.98 (11.12 -> 11.12)  wind nwps  | Shell Beach (North) stars 3.0 face 6.78  | Shell Beach stars 3.0 face 6.78  | Pismo Beach Pier stars 3.0 face 6.78  *
+  Avila Beach          2026-12-05T16:00  stars 3.5 -> 1.0  face 10.62 -> 2.63  hs 2.87 -> 0.71  tp 13.35 -> 16.96 (11.12 -> 11.12)  wind nwps  | Shell Beach (North) stars 3.0 face 6.75  | Shell Beach stars 3.0 face 6.75  | Pismo Beach Pier stars 3.0 face 6.75  *
+  Avila Beach          2026-12-05T17:00  stars 3.5 -> 1.0  face 10.39 -> 2.58  hs 2.82 -> 0.70  tp 13.30 -> 16.95 (10.99 -> 10.99)  wind nwps  | Shell Beach (North) stars 3.0 face 6.74  | Shell Beach stars 3.0 face 6.74  | Pismo Beach Pier stars 3.0 face 6.74  *
+  Avila Beach          2026-12-05T18:00  stars 3.0 -> 1.0  face 10.24 -> 2.53  hs 2.77 -> 0.69  tp 13.25 -> 16.94 (10.99 -> 10.99)  wind nwps  | Shell Beach (North) stars 3.0 face 6.72  | Shell Beach stars 3.0 face 6.72  | Pismo Beach Pier stars 3.0 face 6.72  *
+  Avila Beach          2026-12-05T19:00  stars 3.0 -> 1.0  face 10.12 -> 2.46  hs 2.74 -> 0.67  tp 13.23 -> 16.93 (10.99 -> 10.99)  wind nwps  | Shell Beach (North) stars 2.5 face 6.69  | Shell Beach stars 3.0 face 6.69  | Pismo Beach Pier stars 3.0 face 6.69  *
+  Avila Beach          2026-12-05T20:00  stars 3.5 -> 1.0  face 10.48 -> 2.49  hs 2.71 -> 0.65  tp 13.25 -> 16.92 (13.08 -> 13.08)  wind nwps  | Shell Beach (North) stars 3.0 face 6.94  | Shell Beach stars 3.5 face 6.94  | Pismo Beach Pier stars 3.0 face 6.94  *
+  Avila Beach          2026-12-05T21:00  stars 3.0 -> 1.0  face 10.41 -> 2.42  hs 2.69 -> 0.63  tp 13.36 -> 16.91 (13.08 -> 13.08)  wind nwps  | Shell Beach (North) stars 3.0 face 6.85  | Shell Beach stars 3.5 face 6.85  | Pismo Beach Pier stars 3.0 face 6.85  *
+  Avila Beach          2026-12-05T22:00  stars 3.0 -> 1.0  face 10.35 -> 2.36  hs 2.68 -> 0.61  tp 13.71 -> 16.88 (13.08 -> 13.08)  wind nwps  | Shell Beach (North) stars 2.5 face 6.75  | Shell Beach stars 3.5 face 6.75  | Pismo Beach Pier stars 3.0 face 6.75  *
+  Avila Beach          2026-12-05T23:00  stars 3.0 -> 1.0  face 10.30 -> 2.31  hs 2.66 -> 0.60  tp 14.47 -> 16.85 (13.15 -> 13.15)  wind nwps  | Shell Beach (North) stars 2.5 face 6.64  | Shell Beach stars 3.5 face 6.64  | Pismo Beach Pier stars 3.0 face 6.64  *
+  Avila Beach          2026-12-06T00:00  stars 3.0 -> 1.0  face 10.22 -> 2.29  hs 2.64 -> 0.59  tp 14.68 -> 16.79 (13.15 -> 13.15)  wind nwps  | Shell Beach (North) stars 2.5 face 6.52  | Shell Beach stars 3.0 face 6.52  | Pismo Beach Pier stars 2.5 face 6.52  *
+  Avila Beach          2026-12-06T01:00  stars 3.0 -> 1.0  face 10.14 -> 2.28  hs 2.62 -> 0.59  tp 14.80 -> 16.71 (13.15 -> 13.15)  wind nwps  | Shell Beach (North) stars 2.5 face 6.39  | Shell Beach stars 3.0 face 6.39  | Pismo Beach Pier stars 2.5 face 6.39  *
+  Avila Beach          2026-12-06T02:00  stars 3.5 -> 1.0  face 10.67 -> 2.41  hs 2.60 -> 0.59  tp 14.89 -> 16.60 (16.16 -> 16.16)  wind nwps  | Shell Beach (North) stars 2.5 face 6.64  | Shell Beach stars 3.0 face 6.64  | Pismo Beach Pier stars 3.0 face 6.64  *
+  Avila Beach          2026-12-06T03:00  stars 3.5 -> 1.0  face 10.56 -> 2.39  hs 2.57 -> 0.58  tp 14.99 -> 16.43 (16.16 -> 16.16)  wind nwps  | Shell Beach (North) stars 2.5 face 6.48  | Shell Beach stars 3.5 face 6.48  | Pismo Beach Pier stars 3.0 face 6.48  *
+  Avila Beach          2026-12-06T04:00  stars 3.5 -> 1.0  face 10.42 -> 2.36  hs 2.54 -> 0.58  tp 15.10 -> 16.17 (16.16 -> 16.16)  wind nwps  | Shell Beach (North) stars 2.5 face 6.35  | Shell Beach stars 3.0 face 6.35  | Pismo Beach Pier stars 3.0 face 6.35  *
+  Avila Beach          2026-12-06T05:00  stars 3.5 -> 1.0  face 10.24 -> 2.34  hs 2.51 -> 0.57  tp 15.22 -> 15.84 (15.83 -> 15.83)  wind nwps  | Shell Beach (North) stars 2.5 face 6.21  | Shell Beach stars 3.0 face 6.21  | Pismo Beach Pier stars 3.0 face 6.21  *
+  Avila Beach          2026-12-06T06:00  stars 3.5 -> 1.0  face 10.10 -> 2.31  hs 2.47 -> 0.57  tp 15.36 -> 15.66 (15.83 -> 15.83)  wind nwps  | Shell Beach (North) stars 3.0 face 6.12  | Shell Beach stars 3.0 face 6.12  | Pismo Beach Pier stars 3.0 face 6.12  *
+  Avila Beach          2026-12-06T07:00  stars 3.5 -> 1.0  face 9.95 -> 2.29  hs 2.44 -> 0.56  tp 15.54 -> 15.56 (15.83 -> 15.83)  wind nwps  | Shell Beach (North) stars 2.5 face 6.05  | Shell Beach stars 3.0 face 6.05  | Pismo Beach Pier stars 3.0 face 6.05  *
+  Avila Beach          2026-12-06T08:00  stars 3.5 -> 1.0  face 9.77 -> 2.26  hs 2.40 -> 0.56  tp 15.73 -> 15.51 (15.53 -> 15.53)  wind nwps  | Shell Beach (North) stars 2.5 face 5.96  | Shell Beach stars 3.0 face 5.96  | Pismo Beach Pier stars 3.0 face 5.96  *
+  Avila Beach          2026-12-06T09:00  stars 3.0 -> 1.0  face 9.67 -> 2.25  hs 2.38 -> 0.55  tp 15.93 -> 15.46 (15.53 -> 15.53)  wind nwps  | Shell Beach (North) stars 2.5 face 5.90  | Shell Beach stars 3.0 face 5.90  | Pismo Beach Pier stars 3.0 face 5.90  *
+  Avila Beach          2026-12-06T10:00  stars 3.0 -> 1.0  face 9.58 -> 2.22  hs 2.36 -> 0.55  tp 16.08 -> 15.43 (15.53 -> 15.53)  wind nwps  | Shell Beach (North) stars 2.5 face 5.86  | Shell Beach stars 3.0 face 5.86  | Pismo Beach Pier stars 3.0 face 5.86  *
+  Avila Beach          2026-12-06T11:00  stars 3.0 -> 1.0  face 9.48 -> 2.19  hs 2.34 -> 0.54  tp 16.12 -> 15.41 (15.34 -> 15.34)  wind nwps  | Shell Beach (North) stars 2.5 face 5.81  | Shell Beach stars 3.0 face 5.81  | Pismo Beach Pier stars 3.0 face 5.81  *
+  Avila Beach          2026-12-06T12:00  stars 3.0 -> 1.0  face 9.44 -> 2.17  hs 2.33 -> 0.54  tp 16.10 -> 15.39 (15.34 -> 15.34)  wind nwps  | Shell Beach (North) stars 2.5 face 5.78  | Shell Beach stars 3.0 face 5.78  | Pismo Beach Pier stars 3.0 face 5.78  *
+  Avila Beach          2026-12-06T13:00  stars 3.0 -> 1.0  face 9.39 -> 2.15  hs 2.32 -> 0.53  tp 16.02 -> 15.37 (15.34 -> 15.34)  wind nwps  | Shell Beach (North) stars 2.5 face 5.75  | Shell Beach stars 3.0 face 5.75  | Pismo Beach Pier stars 3.0 face 5.75  *
+  Avila Beach          2026-12-06T14:00  stars 3.0 -> 1.0  face 9.32 -> 2.11  hs 2.31 -> 0.52  tp 15.85 -> 15.35 (15.20 -> 15.20)  wind nwps  | Shell Beach (North) stars 2.5 face 5.69  | Shell Beach stars 3.0 face 5.69  | Pismo Beach Pier stars 3.0 face 5.69  *
+  Avila Beach          2026-12-06T15:00  stars 3.0 -> 1.0  face 9.27 -> 2.09  hs 2.30 -> 0.52  tp 15.70 -> 15.33 (15.20 -> 15.20)  wind nwps  | Shell Beach (North) stars 2.5 face 5.65  | Shell Beach stars 3.0 face 5.65  | Pismo Beach Pier stars 3.0 face 5.65  *
+  Avila Beach          2026-12-06T16:00  stars 3.0 -> 1.0  face 9.22 -> 2.06  hs 2.29 -> 0.51  tp 15.55 -> 15.30 (15.20 -> 15.20)  wind nwps  | Shell Beach (North) stars 2.5 face 5.61  | Shell Beach stars 3.0 face 5.61  | Pismo Beach Pier stars 3.0 face 5.61  *
+  Avila Beach          2026-12-06T17:00  stars 3.0 -> 1.0  face 9.14 -> 2.03  hs 2.27 -> 0.50  tp 15.44 -> 15.28 (15.04 -> 15.04)  wind nwps  | Shell Beach (North) stars 2.5 face 5.53  | Shell Beach stars 3.0 face 5.53  | Pismo Beach Pier stars 3.0 face 5.53  *
+  Avila Beach          2026-12-06T18:00  stars 3.0 -> 1.0  face 9.07 -> 2.01  hs 2.26 -> 0.50  tp 15.34 -> 15.25 (15.04 -> 15.04)  wind nwps  | Shell Beach (North) stars 2.5 face 5.48  | Shell Beach stars 3.0 face 5.48  | Pismo Beach Pier stars 3.0 face 5.48  *
+  Avila Beach          2026-12-06T19:00  stars 3.0 -> 1.0  face 9.00 -> 1.99  hs 2.24 -> 0.49  tp 15.26 -> 15.22 (15.04 -> 15.04)  wind nwps  | Shell Beach (North) stars 2.5 face 5.43  | Shell Beach stars 3.0 face 5.43  | Pismo Beach Pier stars 3.0 face 5.43  *
+  Avila Beach          2026-12-06T20:00  stars 3.0 -> 1.0  face 8.88 -> 1.97  hs 2.22 -> 0.49  tp 15.19 -> 15.20 (14.78 -> 14.78)  wind nwps  | Shell Beach (North) stars 2.5 face 5.35  | Shell Beach stars 3.0 face 5.35  | Pismo Beach Pier stars 3.0 face 5.35  *
+  Avila Beach          2026-12-06T21:00  stars 3.0 -> 1.0  face 8.80 -> 1.96  hs 2.20 -> 0.49  tp 15.12 -> 15.16 (14.78 -> 14.78)  wind nwps  | Shell Beach (North) stars 2.5 face 5.31  | Shell Beach stars 2.5 face 5.31  | Pismo Beach Pier stars 2.5 face 5.31  *
+  Avila Beach          2026-12-06T22:00  stars 3.0 -> 1.0  face 8.71 -> 1.96  hs 2.18 -> 0.49  tp 15.07 -> 15.14 (14.78 -> 14.78)  wind nwps  | Shell Beach (North) stars 2.5 face 5.28  | Shell Beach stars 2.5 face 5.28  | Pismo Beach Pier stars 2.5 face 5.28  *
+  Avila Beach          2026-12-06T23:00  stars 3.0 -> 1.0  face 8.66 -> 1.97  hs 2.15 -> 0.49  tp 15.02 -> 15.11 (15.03 -> 15.03)  wind nwps  | Shell Beach (North) stars 2.5 face 5.30  | Shell Beach stars 2.5 face 5.30  | Pismo Beach Pier stars 2.5 face 5.30  *
+  Avila Beach          2026-12-07T00:00  stars 3.0 -> 1.0  face 8.57 -> 1.98  hs 2.13 -> 0.49  tp 14.97 -> 15.08 (15.03 -> 15.03)  wind nwps  | Shell Beach (North) stars 2.5 face 5.32  | Shell Beach stars 3.0 face 5.32  | Pismo Beach Pier stars 2.5 face 5.32  *
+
+=== Homepage, Best conditions right now: before | after ===
+   1. Marina State Beach (California) 5.0      | Marina State Beach (California) 5.0
+   2. Crescent City Beach (California) 4.5     | Crescent City Beach (California) 4.5
+   3. Morro Rock (California) 4.5              | Morro Rock (California) 4.5
+   4. Sand Dollar Beach (California) 4.5       | Sand Dollar Beach (California) 4.5
+   5. Sharp Park (California) 4.5              | Sharp Park (California) 4.5
+   6. Surf Beach Vandenberg (California) 4.5   | Surf Beach Vandenberg (California) 4.5
+   7. Trinidad State Beach (California) 4.5    | Trinidad State Beach (California) 4.5
+   8. Backdoor Pipeline (Hawaii) 4.5           | Backdoor Pipeline (Hawaii) 4.5
+   9. Banzai Pipeline (Hawaii) 4.5             | Banzai Pipeline (Hawaii) 4.5
+  10. Chuns Reef (Hawaii) 4.5                  | Chuns Reef (Hawaii) 4.5
+  drop out: none; come in: none
+  moved spots whose soonest hour was replayed: Avila Beach
+##[group]Run actions/upload-artifact@v7
+with:
+  name: node-preview-98
+  path: node_preview.json
+
+
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+Multiple search paths detected. Calculating the least common ancestor of all paths
+The least common ancestor is /home/runner/work/StormyPetrel/StormyPetrel. This will be the root directory of the artifact
+With the provided path, there will be 2 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: node-preview-98.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 22685
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 3b9b57fb5c90ea5ab68a1b4b29484585077c08b06d95ddc7ce0426213d359998
+Finalizing artifact upload
+Artifact node-preview-98 successfully finalized. Artifact ID 15534027079
+Artifact node-preview-98 has been successfully uploaded! Final size is 22685 bytes. Artifact ID is 15534027079
+Artifact download URL: https://github.com/nunneryl/StormyPetrel/actions/runs/46733432934/artifacts/15534027079
+Post job cleanup.
+Cache hit occurred on the primary key setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9d1f67dfe87684f19f61bffdf33ccd1179d89812363e04c64e00910085889d62, not saving cache.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/38235096-5e24-411c-891a-fe16dc18c271' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/StormyPetrel/StormyPetrel
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path
+includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path
+/home/runner/work/_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d4271af9\-518e\-4c7f\-bd3d\-e2a1d0b9db8b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/StormyPetrel/StormyPetrel/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d4271af9\-518e\-4c7f\-bd3d\-e2a1d0b9db8b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d4271af9\-518e\-4c7f\-bd3d\-e2a1d0b9db8b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d4271af9\-518e\-4c7f\-bd3d\-e2a1d0b9db8b\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-d4271af9-518e-4c7f-bd3d-e2a1d0b9db8b.config'
+Cleaning up orphan processes

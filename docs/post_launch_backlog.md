@@ -3,6 +3,32 @@
 Work agreed to wait until after launch. Each item names where its detail lives. Nothing here
 changes what visitors see today; it is accuracy and housekeeping.
 
+## Accuracy: a maintenance lane (decided 2026-12-01)
+
+Accuracy work is maintenance from here; growth is the main lane. What stays live:
+
+- **The weekly accuracy report**, reviewed each Monday.
+- **The winter face-factor re-measurement, 7–11 December** (`scripts/build_face_factors.py`),
+  which also re-measures Avila Beach, Pacifica Linda Mar and Rockaway Beach Pacifica, whose
+  factors have been off since their sample points moved on 2026-11-12.
+- **The November archive.**
+- **Fixing a page only when it is clearly misleading.**
+
+Everything else waits for the **monthly accuracy batch**, one PR per item, in this order:
+
+1. **The next NWPS sample-point batch**, with the New Jersey and South Carolina/Georgia reviews
+   (below, under NWPS sample points).
+2. **The weekly report's tables:**
+   - The "sample point moved" table prints blank before/after cells and a "–" region for spots
+     with no pairs (Dogmans Rincón, Fort Fisher, Long Beach Township on 2026-12-01).
+   - The spot-against-buoy tables score the model's raw height. At a calibrated spot that is not
+     the height the page shows: Pismo Beach Pier, Shell Beach, Shell Beach North and Grover
+     Beach read +0.64 to +0.83 m there while their pages, divided by their MOP factors, sit near
+     MOP.
+   - Add the calibrated height beside the raw one.
+3. **The other weekly-report items** raised in the review (the rest of each Monday's list,
+   recorded in the batch's PR).
+
 ## NWPS direction trust labels (#192)
 
 The trust job (reverify-trust-accumulate, issue #192) compares the nearshore model's swell
