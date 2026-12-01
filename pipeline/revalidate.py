@@ -41,6 +41,7 @@ run after this script is deployed still works.
 """
 from __future__ import annotations
 
+import re
 import argparse
 import json
 import logging
@@ -252,6 +253,13 @@ def _rating_changed(old: dict | None, new: dict) -> bool:
         return o_fft != n_fft
 
 
+def region_slug(state: str) -> str:
+    """The region page's URL segment: the state lowercased, each run of spaces one hyphen
+    (/region/new-jersey). frontend/lib/regionSlug.ts is the same rule; the region page lives only
+    at that spelling (any other is a 308 to it), so refreshing another spelling refreshes nothing."""
+    return re.sub(r"\s+", "-", state.strip().lower())
+
+
 def build_full_paths(client, snapshot_path: Path | None) -> tuple[list[str], dict]:
     """Diff snapshot against current DB. Return (paths, stats).
 
@@ -298,7 +306,7 @@ def build_full_paths(client, snapshot_path: Path | None) -> tuple[list[str], dic
     all_slugs = sorted({m["slug"] for m in spot_meta.values() if m.get("slug")})
     all_states = sorted({m["state"] for m in spot_meta.values() if m.get("state")})
     paths: list[str] = ["/", "/map", "/regions"]
-    paths.extend(f"/region/{st}" for st in all_states)
+    paths.extend(f"/region/{region_slug(st)}" for st in all_states)
     paths.extend(f"/spot/{s}" for s in all_slugs)
 
     stats = {

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { regionSlug } from '@/lib/regionSlug';
 import type { Metadata } from 'next';
 import { fetchAllSpots } from '@/lib/queries';
 
@@ -50,7 +51,7 @@ export default async function RegionsIndex() {
         {states.map(([state, n]) => (
           <Link
             key={state}
-            href={`/region/${encodeURIComponent(state.toLowerCase())}`}
+            href={`/region/${regionSlug(state)}`}
             className="group rounded-xl border border-ink-600 bg-ink-800/60 hover:border-cyan-500 hover:bg-ink-700/60 transition p-4 flex items-center justify-between"
           >
             <span className="font-bold text-text-primary group-hover:text-cyan-400 transition-colors">

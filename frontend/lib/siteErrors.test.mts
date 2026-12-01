@@ -166,7 +166,12 @@ const syncSelect = (/\.from\('site_errors'\)\s*\.select\('([^']*)'\)/.exec(serve
 eq('the issue sync reads these columns of site_errors, and not the message', syncSelect,
   'fingerprint, source, route, count, last_seen, window_start, window_count');
 const mw = read('middleware.ts');
-check('middleware guards /admin and nothing else', mw.includes("matcher: ['/admin', '/admin/:path*']"));
+// /region/* is matched too (2026-12-01), only to 308 an old /region/new%20jersey spelling to its
+// slug; the auth check still runs for /admin alone.
+check('middleware guards /admin, and otherwise only redirects /region spellings',
+  mw.includes("matcher: ['/admin', '/admin/:path*', '/region/:path*']")
+  && mw.includes("if (req.nextUrl.pathname.startsWith('/region/')) return region(req);")
+  && mw.includes('return admin(req);'));
 check('middleware reads ADMIN_PASSWORD', mw.includes('process.env.ADMIN_PASSWORD'));
 const admin = read('app/admin/errors/page.tsx');
 check('/admin/errors is noindex', /robots: \{ index: false, follow: false/.test(admin));
