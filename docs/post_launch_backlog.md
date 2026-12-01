@@ -83,3 +83,18 @@ the North Carolina capes) are fixed before launch, each in its own PR. These wai
 - **Malibu and Waimea Bay window edges** (found checking the Learn presets, `docs/learn_audit.md`
   §2.7): Malibu's window ends at 247 while the guides call W workable; Waimea's ends at 7 while
   they say NNE. Best directions agree.
+- **MOP-tier spots left after the 2026-12-01 check** (the other 45 MOP spots against the surf
+  guides and MOP's measured bend; seven were fixed in their own PR, each keeping its old value
+  for the MOP-fed hours):
+  - Pedro Point: stored 252, the guides' best 300 (surfnerd, surf-forecast, wannasurf). Not a
+    MOP-frame value: groundswell from buoy 46214 bends only 6° there, so 300 reaches MOP as 288.
+    The stored value is simply south of both; it needs its own look at the point's geometry.
+  - Torrance Beach: stored 260, the guides' 292.5. MOP frame 278 from 46219 (San Nicolas); from
+    46221 (Santa Monica Bay) only 7 paired hours, too few to say which frame 260 is in.
+  - Trestles: stored 228. The only best direction found is a second-hand 1963 "South swell"
+    (via Wikipedia); no surf guide has a generic Trestles page. Not enough to change it.
+  - Upper Trestles: stored 228 against the guides' 255, and 228 matches MOP's frame (226–232).
+    But American Surf Magazine says W/WNW, which would split the sources, so it waits for a
+    clearer second source.
+  - Ocean Beach Pier SD: stored 260. The two explicit bests disagree by 45° (surfnerd NW,
+    surf-forecast W); wannasurf only lists "NorthWest, West". Not two agreeing sources.

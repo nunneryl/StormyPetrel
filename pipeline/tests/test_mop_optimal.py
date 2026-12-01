@@ -96,9 +96,15 @@ def test_star_preview_non_mop_paths_ignore_the_new_field():
     assert a == b, (a, b)
 
 
-def test_enrich_carries_the_field_for_exactly_the_three_spots():
+def test_enrich_carries_the_field_for_exactly_these_spots():
+    # 2026-12-01: the first three measured from MOP history; the second batch keeps each old
+    # value, so their MOP-fed hours rate exactly as before.
     assert E._SPOT_MOP_OPTIMALS == {"mavericks-california": 254.0, "ocean-beach-sf": 264.0,
-                                    "lunada-bay": 245.0}
+                                    "lunada-bay": 245.0,
+                                    "swamis": 248.0, "torrey-pines-state-beach": 256.0,
+                                    "leucadia": 244.0, "del-mar-beach": 252.0,
+                                    "cardiff-reef": 248.0, "montara-state-beach": 256.0,
+                                    "south-ocean-beach": 240.0}
     roster = {E._slug_for(s["name"]): s for s in json.loads(E.DEFAULT_ENRICHED_OUTPUT.read_text())}
     have = {k: s["mop_optimal_swell_dir"] for k, s in roster.items()
             if s.get("mop_optimal_swell_dir") is not None}
@@ -114,3 +120,15 @@ def test_enrich_algo_2d_writes_the_field():
     out = E._enrich_one(s, skip_raycast=True, prior_arcs=None)
     assert out["optimal_swell_dir"] == 300.0, out.get("optimal_swell_dir")
     assert out["mop_optimal_swell_dir"] == 254.0, out.get("mop_optimal_swell_dir")
+
+
+def test_second_batch_mop_hours_are_unchanged():
+    """The second batch keeps the old stored best as mop_optimal_swell_dir, so on the MOP path
+    the gain is what it was: mop_optimal returns exactly the pre-change optimal_swell_dir."""
+    before = {"swamis": 248.0, "torrey-pines-state-beach": 256.0, "leucadia": 244.0,
+              "del-mar-beach": 252.0, "cardiff-reef": 248.0, "montara-state-beach": 256.0,
+              "south-ocean-beach": 240.0}
+    roster = {E._slug_for(s["name"]): s for s in json.loads(E.DEFAULT_ENRICHED_OUTPUT.read_text())}
+    for slug, old in before.items():
+        assert mop_optimal(roster[slug]) == old, slug
+        assert roster[slug]["optimal_swell_dir"] != old, slug
