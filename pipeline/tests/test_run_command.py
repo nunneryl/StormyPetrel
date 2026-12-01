@@ -114,8 +114,9 @@ def test_whitelist_is_exactly_the_agreed_read_only_modes_and_all_exist_in_sw1_ra
 # --------------------------------------------------------------------------- #
 
 class FakeApi:
-    def __init__(self, pr=None, dispatch_reply=None, dispatch_422=False):
+    def __init__(self, pr=None, dispatch_reply=None, dispatch_422=False, run_404=0, list_error=False):
         self.calls = []
+        self.run_404, self.list_error = run_404, list_error
         self.pr = pr if pr is not None else {
             "state": "open", "head": {"ref": "claude/x", "repo": {"full_name": REPO}}}
         self.dispatch_reply, self.dispatch_422 = dispatch_reply, dispatch_422
@@ -129,7 +130,12 @@ class FakeApi:
                 raise urllib.error.HTTPError(path, 422, "unprocessable", {}, None)
             return (200, self.dispatch_reply) if self.dispatch_reply else (204, None)
         if method == "GET" and "/actions/runs/" in path:
+            if self.run_404:
+                self.run_404 -= 1
+                raise urllib.error.HTTPError(path, 404, "Not Found", {}, None)
             return 200, {"run_number": 96, "html_url": "https://x/runs/1"}
+        if self.list_error and method == "GET" and "/runs?" in path:
+            raise urllib.error.HTTPError(path, 502, "Bad Gateway", {}, None)
         if method == "GET" and path.startswith(f"/repos/{REPO}/actions/workflows/"):
             return 200, {"workflow_runs": [
                 {"run_number": 97, "html_url": "https://x/runs/2", "created_at": "2099-01-01T00:00:00Z",
@@ -170,13 +176,12 @@ def test_without_run_details_it_finds_the_new_run_by_listing():
 
 
 @pytest.mark.parametrize("assoc", ["MEMBER", "COLLABORATOR", "CONTRIBUTOR", "NONE"])
-def test_non_owner_gets_a_thumbs_down_and_nothing_is_dispatched(assoc):
+def test_non_owner_is_ignored_silently(assoc):
+    # The repository is public: no reply, no reaction, no dispatch, not even a read of the PR.
     api = FakeApi()
     what, reason = rc.handle(_event("/run star-preview", assoc=assoc), api, REPO)
-    assert what == "rejected" and "owner" in reason
-    assert api.posted("/dispatches") == []
-    assert api.posted("/issues/comments/55/reactions") == [{"content": "-1"}]
-    assert "refused" in api.posted("/issues/7/comments")[0]["body"]
+    assert what == "ignored" and "owner" in reason
+    assert api.calls == []
 
 
 def test_a_refused_mode_gets_a_thumbs_down_and_the_reason():
@@ -226,3 +231,44 @@ def test_the_workflow_runs_main_code_with_least_privilege_and_no_spliced_comment
     assert text.count("comment.body") == 1
     assert "ref:" not in text                      # no checkout of the PR's head
     assert "runs-on: ubuntu-24.04" in text
+
+
+class _Clock:
+    def __init__(self):
+        self.t = 1_000_000.0
+
+    def now(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+def _dispatch(api):
+    c = _Clock()
+    return rc.dispatch(api, REPO, "claude/x", {"mode": "validate"}, now=c.now, sleep=c.sleep)
+
+
+def test_a_run_that_404s_at_first_is_retried():
+    # 2026-12-01, #386: the dispatch named run 98, the lookup a second later was a 404, and the
+    # job crashed before replying.
+    api = FakeApi(dispatch_reply={"workflow_run_id": 1}, run_404=3)
+    assert _dispatch(api)["run_number"] == 96
+    assert sum(1 for m, p, _ in api.calls if "/actions/runs/1" in p) == 4
+
+
+def test_a_run_that_never_appears_falls_back_to_the_listing():
+    api = FakeApi(dispatch_reply={"workflow_run_id": 1}, run_404=10_000)
+    run = _dispatch(api)
+    assert run["run_number"] == 97                   # the new run in the listing, not 95
+
+
+def test_a_failed_lookup_still_replies_that_the_run_was_dispatched():
+    api = FakeApi(dispatch_reply={"workflow_run_id": 1}, run_404=10_000, list_error=True)
+    c = _Clock()
+    what, text = rc.handle(_event("/run validate"), api, REPO,
+                           dispatcher=lambda a, r, ref, i: rc.dispatch(a, r, ref, i, now=c.now,
+                                                                        sleep=c.sleep))
+    assert what == "dispatched" and "Dispatched sw1-raycast on `claude/x`" in text
+    assert len(api.posted("/dispatches")) == 1
+    assert "Dispatched" in api.posted("/issues/7/comments")[0]["body"]
