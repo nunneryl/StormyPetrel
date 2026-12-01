@@ -98,3 +98,8 @@ the North Carolina capes) are fixed before launch, each in its own PR. These wai
     clearer second source.
   - Ocean Beach Pier SD: stored 260. The two explicit bests disagree by 45° (surfnerd NW,
     surf-forecast W); wannasurf only lists "NorthWest, West". Not two agreeing sources.
+- **Two-season spots** (e.g. Swamis, Cardiff Reef, El Porto). One best direction can't represent
+  a spot that works on both winter W–NW and summer S–SW swell: run 97 (#384) shows the cost, with
+  a S–SW partition losing gain at Swamis and Cardiff once their best moved to the guides' W–WNW.
+  Revisit after launch with visitor reports, or a two-peak direction score (a second optimal with
+  its own weight).
