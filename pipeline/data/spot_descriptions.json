@@ -2218,6 +2218,11 @@
     "signature": "v2:6efee167fc5b8408",
     "pushed": false
   },
+  "popham-beach": {
+    "description": "Popham Beach is a surf spot in Maine. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 109 km away, and its tides come from NOAA's Fort Popham, Hunniwell Point station, 2 km away. Nearby spots: Reid State Park (6 km).",
+    "signature": "v2:1440d49e01e1b769",
+    "pushed": false
+  },
   "port-a-beach": {
     "description": "Port A Beach is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42033, 8 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 4 km away. Nearby spots: Horace Caldwell Pier (4 km), Port Aransas Jetty (5 km) and Mustang Island (6 km).",
     "signature": "v2:b34cd2c498a3a658",
@@ -2299,8 +2304,8 @@
     "pushed": false
   },
   "reid-state-park": {
-    "description": "Reid State Park is a beach break in Maine over a mixed bottom. It works best from mid to high tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 87 km away, and its tides come from NOAA's Fort Popham, Hunniwell Point station, 5 km away.",
-    "signature": "v2:d7d69de04923d23b",
+    "description": "Reid State Park is a beach break in Maine over a mixed bottom. It works best from mid to high tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 87 km away, and its tides come from NOAA's Fort Popham, Hunniwell Point station, 5 km away. Nearby spots: Popham Beach (6 km).",
+    "signature": "v2:3fad399f6ff00817",
     "pushed": false
   },
   "revere-beach": {

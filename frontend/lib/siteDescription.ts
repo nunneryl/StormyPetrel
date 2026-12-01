@@ -14,7 +14,7 @@
  * apply). It is written out rather than read at build time because the Vercel build sees only
  * this directory; the test is what keeps the two equal. Keep it one line, a plain integer.
  */
-export const RATED_SPOT_COUNT = 646;
+export const RATED_SPOT_COUNT = 647;
 
 /** NOAA's feeds behind the forecast, named the way the footer names them. */
 export const NOAA_SOURCES = 'NWPS, WAVEWATCH III, HRRR, NDBC and CO-OPS';

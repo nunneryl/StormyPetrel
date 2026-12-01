@@ -420,6 +420,11 @@ _HAND_SET = {"Kalaloch Beach", "Caspar", "Jug Handle", "Mackerricher", "Ten Mile
              "St Simons Island", "Jekyll Island"} | _DAMPED_SWAPS
 _ISLE_OF_PALMS = {"Berts Bar", "Dewees Island", "Isle of Palms", "Wild Dunes", "Windjammer"}
 
+# Spots added to the roster since the digest below was pinned, with the station enrich gave each
+# (the nearest one). Kept out of the digest so it still proves no EXISTING spot's station moved.
+# Popham Beach, ME (2026-12-01): Fort Popham, Hunniwell Point, 1.78 km.
+_ADDED = {"Popham Beach": "8417177"}
+
 
 def test_no_other_spot_changed_station():
     """EXHAUSTIVE, against the state before this change.
@@ -455,9 +460,11 @@ def test_no_other_spot_changed_station():
     e859b67d354ac43dd366fc371479fe9e57ec35da20dbe809c09a697282265344.
     """
     roster = _roster()
-    assert len(roster) == 648, len(roster)
+    assert len(roster) == 648 + len(_ADDED), len(roster)
+    assert {s["name"]: s.get("nearest_tide_station_id") for s in roster
+            if s.get("name") in _ADDED} == _ADDED
     pairs = sorted((str(s.get("name")), str(s.get("nearest_tide_station_id")))
-                   for s in roster if s.get("name") not in _HAND_SET | _ISLE_OF_PALMS)
+                   for s in roster if s.get("name") not in _HAND_SET | _ISLE_OF_PALMS | set(_ADDED))
     assert len(pairs) == 618, len(pairs)
     digest = hashlib.sha256("\n".join(f"{a}\t{b}" for a, b in pairs).encode()).hexdigest()
     assert digest == "65f4e49a765ba14238797ca0868d211c70adf3fa3f15ef9f180085acf12aae83", digest

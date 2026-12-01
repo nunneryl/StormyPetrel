@@ -6000,6 +6000,16 @@
       "nwps_node_lng": -117.78205,
       "nwps_node_distance_m": 1557,
       "nwps_buoy_id": "46285"
+    },
+    {
+      "slug": "popham-beach",
+      "name": "Popham Beach",
+      "nwps_wfo": "gyx",
+      "nwps_grid": "CG1",
+      "nwps_node_lat": 43.70784,
+      "nwps_node_lng": -69.76953,
+      "nwps_node_distance_m": 3905,
+      "nwps_buoy_id": null
     }
   ],
   "held": [],
@@ -7016,9 +7026,11 @@
           "wells-beach",
           "drakes-island",
           "pine-point-beach",
-          "reid-state-park"
+          "reid-state-park",
+          "popham-beach"
         ],
-        "to_place": "12 spots - promoted with NO buoy. Node lat/lng/distance are in the (Mac) scripts/nwps_gyx_validate_out.json; `promote_nwps_validate --validate-out scripts/nwps_gyx_validate_out.json --no-buoy --slugs <these 12> --apply` merges them into 'spots' with nwps_buoy_id=null; apply then places them height-live with nwps_direction_status='unverifiable' (the unverifiable[] slug branch is checked BEFORE the PASS/pending branches, so they can never be relabeled 'verified'). No buoy is added to trust_by_zone or pending[], and they get NO WATCH/liveness entry."
+        "to_place": "12 spots - promoted with NO buoy. Node lat/lng/distance are in the (Mac) scripts/nwps_gyx_validate_out.json; `promote_nwps_validate --validate-out scripts/nwps_gyx_validate_out.json --no-buoy --slugs <these 12> --apply` merges them into 'spots' with nwps_buoy_id=null; apply then places them height-live with nwps_direction_status='unverifiable' (the unverifiable[] slug branch is checked BEFORE the PASS/pending branches, so they can never be relabeled 'verified'). No buoy is added to trust_by_zone or pending[], and they get NO WATCH/liveness entry.",
+        "popham_added": "2026-12-01: popham-beach added with no buoy, like reid-state-park 7 km east. Node 43.70784,-69.76953 (gyx CG1), 3.9 km from the spot at 154 deg (8 deg off its 146 facing): the nearest cell to the pin that meets the sample-point rule. 43.73039,-69.76953 (1.97 km at 121 deg) is nearer but 8 m deep by ETOPO 2022; this one is 23 m, wet every hour of gyx 20261201 06Z and 12Z, 0.915 of the next cell seaward in both, and no GSHHG land on the line from the spot."
       },
       {
         "zone": "pqr/central-oregon-no-reference",

@@ -188,11 +188,21 @@ MOVED_SINCE_RUN_75 = {
     "Table Tops Aguadilla": (None, None, []),
 }
 
+# Spots added after run 75, so it has no row for them: the values compute_nearest_buoy gives at
+# their pin, as for the moved ones above. Popham Beach, ME (2026-12-01): 44098 Jeffrey's Ledge is
+# the nearest buoy in sight; 44007 (37 km) and 44030 (81 km) are nearer but fail the rule.
+ADDED_SINCE_RUN_75 = {
+    "Popham Beach": ("44098", 108.87, []),
+}
+
 
 def test_the_committed_roster_is_run_75s_rule_plus_the_exceptions():
     rows, roster = _run_75(), _roster()
-    assert len(rows) == len(roster) == 648
-    wrong = []
+    assert len(rows) == 648 and len(roster) == 648 + len(ADDED_SINCE_RUN_75)
+    assert set(roster) - {r["name"] for r in rows} == set(ADDED_SINCE_RUN_75)
+    wrong = [(name, got) for name, want in ADDED_SINCE_RUN_75.items()
+             if (got := (roster[name].get("nearest_buoy_id"), roster[name].get("nearest_buoy_dist_km"),
+                         roster[name].get("fallback_buoy_ids") or [])) != want]
     for r in rows:
         s = roster[r["name"]]
         got = (s.get("nearest_buoy_id"), s.get("nearest_buoy_dist_km"), s.get("fallback_buoy_ids") or [])
@@ -227,5 +237,6 @@ def test_db_import_keeps_every_pairing():
     recs = [{k: s.get(k) for k in ("name", "lat", "lng", "nearest_buoy_id",
                                    "nearest_buoy_dist_km", "fallback_buoy_ids")}
             for s in _roster().values() if s.get("nearest_buoy_id")]
-    assert len(recs) == 598           # 599 until Table Tops Aguadilla's pin moved (2026-11-30)
+    # 599 until Table Tops Aguadilla's pin moved (2026-11-30); 599 again with Popham Beach (2026-12-01)
+    assert len(recs) == 599
     assert _validate_coord_derived(recs) == 0

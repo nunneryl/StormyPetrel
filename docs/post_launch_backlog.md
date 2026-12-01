@@ -129,3 +129,19 @@ the North Carolina capes) are fixed before launch, each in its own PR. These wai
   a S–SW partition losing gain at Swamis and Cardiff once their best moved to the guides' W–WNW.
   Revisit after launch with visitor reports, or a two-peak direction score (a second optimal with
   its own weight).
+- **Invalid GSHHG polygons stop the ray-cast** (found adding Popham Beach, 2026-12-01). At the
+  Kennebec mouth a full-resolution GSHHG polygon is invalid ("side location conflict at
+  -69.74855 43.761505"), so shapely raises a GEOS TopologyException in both `enrich` and
+  `sw1_raycast --mode full`. Popham therefore has the centred fallback window [66–226], as Reid
+  State Park next door [60–220]. Fix: `make_valid` the polygons the ray-cast loads (or buffer(0)),
+  then a roster-wide preview, since repairing a polygon can open or shut rays at other spots.
+
+## Growth ideas parked for later (2026-12-01)
+
+From the Search Console queries; none is built until it is picked up:
+
+- **Area pages** for searches broader than a state: the Great Lakes, Cape Cod and the Big Island
+  (Hawaii). Each would be a page grouping existing spots, like a region page.
+- **Alternate spot names** (e.g. "Mickler's" for Ponte Vedra Beach). The `spots.aka_names` column
+  exists but nothing fills it: db_import leaves it null and site search matches only name and
+  state. Needs a roster field, the db_import write, search over it and an "also known as" line.

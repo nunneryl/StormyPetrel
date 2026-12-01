@@ -119,7 +119,8 @@ def test_every_live_arc_yields_one_of_the_known_pads():
     Santa Barbara Channel and Ventura windows were hand-set on 2026-11-29, Rincon's two arcs and 37
     more at 17 spots; 662 until the hand-set windows of 2026-11-17 replaced Kanaha Beach's,
     Hoʻokipa's and Lovers Point's cast arcs; 708 before the island-rules ray-cast of sw1-raycast
-    run 27, which merged neighbouring arcs), 129 at 0.0 (72 before those three plus Monterey
+    run 27, which merged neighbouring arcs), 130 at 0.0 (129 before Popham Beach was added on
+    2026-12-01 with the centred fallback window, as Reid State Park next door; 72 before those three plus Monterey
     Beach's new window, 76 before the 2026-11-29 hand-set arcs, 115 before the California ones,
     all with no pad) and 14 at 0.5
     (swell_window_fallback). The 12 pad-1.0 arcs, from spots cast at the
@@ -134,8 +135,8 @@ def test_every_live_arc_yields_one_of_the_known_pads():
             seen[p] = seen.get(p, 0) + 1
             assert a.get("span") is not None, f"live arc without span: {s.get('name')} {a}"
     assert set(seen) <= {0.0, 0.5, 1.0, 2.0}, f"unexpected pad convention in live data: {seen}"
-    assert seen == {2.0: 606, 0.0: 129, 0.5: 14}, seen
-    assert n == sum(seen.values()) == 749, n
+    assert seen == {2.0: 606, 0.0: 130, 0.5: 14}, seen
+    assert n == sum(seen.values()) == 750, n
 
 
 # --------------------------------------------------------------------------- #

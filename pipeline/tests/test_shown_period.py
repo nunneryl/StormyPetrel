@@ -199,7 +199,7 @@ def test_with_no_window_the_facing_does_not_count():
 def test_every_spot_has_a_facing():
     with open(os.path.join(ROOT, "pipeline", "spots_enriched.json")) as f:
         spots = json.load(f)
-    assert len(spots) == 648
+    assert len(spots) == 649      # 648 until Popham Beach was added (2026-12-01)
     assert [s["name"] for s in spots if s.get("orientation_deg") is None] == []
 
 

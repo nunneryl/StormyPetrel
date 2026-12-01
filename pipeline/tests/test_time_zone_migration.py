@@ -66,12 +66,20 @@ def _roster_rows():
             for s in roster if s.get("name") and s.get("lat") is not None and s.get("lng") is not None]
 
 
+# Spots added to the roster after migration 026 (2026-10-29). The migration is a one-off
+# backfill and is not edited; db_import uploads each new spot's time_zone with its row.
+ADDED_SINCE_026 = {"popham-beach": "America/New_York"}
+
+
 def test_the_backfill_is_every_roster_spot_s_zone():
-    """The UPDATE's list is exactly the roster's (slug, zone) pairs: 648, one per slug, and
-    it holds every spot db_import uploads (the 646 valid ones)."""
+    """The UPDATE's list is exactly the roster's (slug, zone) pairs as of 2026-10-29: 648, one
+    per slug, and it holds every spot db_import uploads (the 646 valid ones then). Spots added
+    since carry their zone in the roster, which db_import uploads."""
     listed = re.findall(r"^  \('([a-z0-9-]+)', '([A-Za-z_/]+)'\)", _sql(), re.M)
     assert len(listed) == 648 == len({s for s, _ in listed})
-    assert sorted(listed) == sorted((r[0], r[4]) for r in _roster_rows())
+    rows = [(r[0], r[4]) for r in _roster_rows()]
+    assert sorted(listed) == sorted(p for p in rows if p[0] not in ADDED_SINCE_026)
+    assert {s: z for s, z in rows if s in ADDED_SINCE_026} == ADDED_SINCE_026
     with open(ROSTER, encoding="utf-8") as f:
         roster = json.load(f)
     invalid = sorted(s["name"] for s in roster if s.get("is_valid_surf_spot") is False)
@@ -101,7 +109,9 @@ def _drop(admin, name, conn):
 def _fill(conn, extra=()):
     with conn.cursor() as c:
         c.execute(TABLE)
-        for slug, name, lng, state, _zone in list(_roster_rows()) + list(extra):
+        # The table as the migration met it (2026-10-29): spots added since are not in it.
+        rows = [r for r in _roster_rows() if r[0] not in ADDED_SINCE_026]
+        for slug, name, lng, state, _zone in rows + list(extra):
             c.execute("INSERT INTO spots (slug, name, lng, state) VALUES (%s, %s, %s, %s)",
                       (slug, name, lng, state))
 

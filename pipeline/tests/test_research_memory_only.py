@@ -87,9 +87,9 @@ def _priced_answer(input_tokens, **kw):
 
 def test_every_rated_spot_is_asked_once():
     spots = rb.memory_spots(ROSTER)
-    assert len(spots) == 646
+    assert len(spots) == 647      # 646 until Popham Beach was added (2026-12-01)
     assert all(spot.get("is_valid_surf_spot") is not False for spot in spots)
-    assert len({rb.memory_key(spot) for spot in spots}) == 646
+    assert len({rb.memory_key(spot) for spot in spots}) == 647
 
 
 def test_two_rated_spots_with_one_name_and_state_stop_the_run():
@@ -255,7 +255,7 @@ def test_a_run_writes_its_results_file_and_nothing_else(tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == ["memory.json",
                                                          "spots_enriched_copy.json"]
     saved = json.loads(output.read_text())
-    assert (saved["kind"], saved["schema"], saved["total_spots"]) == ("memory_only", 1, 646)
+    assert (saved["kind"], saved["schema"], saved["total_spots"]) == ("memory_only", 1, 647)
     assert len(saved["spots"]) == 3
 
 

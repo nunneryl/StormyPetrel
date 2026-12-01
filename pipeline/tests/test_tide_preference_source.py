@@ -468,7 +468,8 @@ def test_the_roster_stamps_every_held_tide_unattributed_or_researched():
     NULL, 646 rated spots. The free tide pass (0b1c37a) then wrote 126 'researched' values, each
     with its page and quote: 88 over 'unattributed' ones (mid 75, low 11, high 1, all 1) and 38
     where there was none. Left unattributed: mid 365-75 = 290, low 62-11 = 51, high 9-1 = 8,
-    all 8-1 = 7; NULL 202-38 = 164. The roster's two invalid spots both hold 'mid' (018: 367
+    all 8-1 = 7; NULL 202-38 = 164, and 165 since Popham Beach was added on 2026-12-01 with no
+    tide preference (no guide states one; it rates on the neutral default). The roster's two invalid spots both hold 'mid' (018: 367
     vs 365)."""
     import json
     with open(os.path.join(ROOT, "pipeline", "spots_enriched.json"), encoding="utf-8") as f:
@@ -485,7 +486,7 @@ def test_the_roster_stamps_every_held_tide_unattributed_or_researched():
                      ("low", "unattributed", None, None): 51,
                      ("high", "unattributed", None, None): 8,
                      ("all", "unattributed", None, None): 7,
-                     (None, None, None, None): 164}
+                     (None, None, None, None): 165}
     invalid = [(s["name"], s.get("tide_preference"), s.get("tide_preference_source"))
                for s in spots if s.get("is_valid_surf_spot") is False]
     assert sorted(invalid) == [("Lewes Street Surf Beach", "mid", "unattributed"),
