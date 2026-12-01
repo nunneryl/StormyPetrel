@@ -962,7 +962,7 @@ async function main(): Promise<void> {
     eq(`${SEA_CLIFF.slug}: answers 200 at its unchanged slug`, res.status, 200);
     const html = res.html.replace(/<!-- -->/g, '');
     check('the heading is the name without its state', /<h1[^>]*>Stamp Test Sea Cliff<\/h1>/.test(html));
-    check('...and so is the title', html.includes('<title>Stamp Test Sea Cliff Surf Forecast') && !html.includes('Sea Cliff, California Surf'));
+    check('...and so is the title', html.includes('<title>Stamp Test Sea Cliff Surf Report') && !html.includes('Sea Cliff, California Surf'));
     const camAt = html.indexOf('data-cam-block');
     const fcAt = html.indexOf('data-forecast-block');
     check('the cam is in the cam block', camAt >= 0 && html.indexOf('youtube-nocookie.com/embed/stampvid01') > camAt

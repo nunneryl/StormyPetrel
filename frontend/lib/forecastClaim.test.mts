@@ -195,8 +195,13 @@ check('the label is that number followed by "-day"',
 // --------------------------------------------------------------------------- //
 // 6 — the copy sites read the setting, rather than merely not spelling a length //
 // --------------------------------------------------------------------------- //
-check('the spot page reads the label for its description, JSON-LD and heading',
-  references(FRONTEND, 'app/spot/[slug]/page.tsx', 'CLAIMED_FORECAST_LABEL') >= 3);
+// The search title and description moved to lib/seoMeta.ts (2026-12-01); the page keeps its
+// JSON-LD and heading.
+check('the spot page reads the label for its JSON-LD and heading',
+  references(FRONTEND, 'app/spot/[slug]/page.tsx', 'CLAIMED_FORECAST_LABEL') >= 2);
+check('the search title and description read the setting (lib/seoMeta.ts)',
+  references(FRONTEND, 'lib/seoMeta.ts', 'CLAIMED_FORECAST_LABEL') >= 1
+  && references(FRONTEND, 'lib/seoMeta.ts', 'CLAIMED_FORECAST_DAYS') >= 1);
 check('the grid reads the setting for its button and its empty state',
   references(FRONTEND, 'components/ForecastGrid.tsx', 'CLAIMED_FORECAST_LABEL') >= 1
   && references(FRONTEND, 'components/ForecastGrid.tsx', 'CLAIMED_FORECAST_DAYS') >= 1);
