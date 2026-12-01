@@ -42581,5 +42581,45 @@
     "nearest_tide_station_dist_km": 5.1,
     "time_zone": "America/New_York",
     "fallback_buoy_ids": []
+  },
+  {
+    "name": "Popham Beach",
+    "lat": 43.7395,
+    "lng": -69.7905,
+    "region_hint": "Maine",
+    "is_valid_surf_spot": true,
+    "source": "manual_addition",
+    "sources": [
+      "manual_addition"
+    ],
+    "coord_fix_applied": true,
+    "coord_fix_note": "Added 2026-12-01: Search Console showed 'popham beach surf report' (245 impressions in six months) with no page. Pin on Popham Beach State Park's beach, mid-way along the GSHHG shoreline in front of the park, where the 50 m and 200 m facings agree (137/151, 146 overall).",
+    "orientation_deg": 146.4,
+    "offshore_wind_deg": 326.4,
+    "orientation_50m": 136.6,
+    "orientation_200m": 150.8,
+    "orientation_source": "gshhg",
+    "swell_window_arcs": [
+      {
+        "min": 66,
+        "max": 226,
+        "span": 160
+      }
+    ],
+    "optimal_swell_dir": 146,
+    "swell_window_source": "nwps",
+    "nearest_buoy_id": "44098",
+    "nearest_buoy_dist_km": 108.87,
+    "fallback_buoy_ids": [],
+    "nearest_tide_station_id": "8417177",
+    "nearest_tide_station_dist_km": 1.78,
+    "time_zone": "America/New_York",
+    "nwps_direction_status": "unverifiable",
+    "nwps_wfo": "gyx",
+    "nwps_grid": "CG1",
+    "nwps_node_lat": 43.70784,
+    "nwps_node_lng": -69.76953,
+    "nwps_node_distance_m": 3905,
+    "nwps_buoy_id": null
   }
 ]
