@@ -1,0 +1,960 @@
+{
+  "since": "2026-11-30T14:29:44+00:00",
+  "rows": 85770,
+  "replay": {
+    "NWPS NOT reproduced": 2701,
+    "NWPS reproduced": 76176,
+    "WW3 reproduced": 6893
+  },
+  "unreplayable": {},
+  "compared": 83069,
+  "changed_spot_hours": 508,
+  "changed_spots": 5,
+  "ups": 508,
+  "downs": 0,
+  "change_by_cause": {
+    "up: another partition": 32,
+    "up: same direction": 476
+  },
+  "spots_moving_over_1_5": [],
+  "delta_by_group": {
+    "NWPS": {
+      "0.0": 75668,
+      "0.5": 437,
+      "1.0": 71
+    },
+    "WW3": {
+      "0.0": 6893
+    }
+  },
+  "delta_by_state": {
+    "California": {
+      "0.0": 24122
+    },
+    "Delaware": {
+      "0.0": 816
+    },
+    "Florida": {
+      "0.0": 10635
+    },
+    "Georgia": {
+      "0.0": 814
+    },
+    "Hawaii": {
+      "0.0": 7300
+    },
+    "Maine": {
+      "0.0": 2038
+    },
+    "Maryland": {
+      "0.0": 390
+    },
+    "Massachusetts": {
+      "0.0": 3244
+    },
+    "New Hampshire": {
+      "0.0": 1087
+    },
+    "New Jersey": {
+      "0.0": 7745
+    },
+    "New York": {
+      "0.0": 3894
+    },
+    "North Carolina": {
+      "0.0": 5156
+    },
+    "Oregon": {
+      "0.0": 2625
+    },
+    "Puerto Rico": {
+      "0.0": 2750,
+      "0.5": 437,
+      "1.0": 71
+    },
+    "Rhode Island": {
+      "0.0": 3472
+    },
+    "South Carolina": {
+      "0.0": 2445
+    },
+    "Texas": {
+      "0.0": 1558
+    },
+    "Virginia": {
+      "0.0": 648
+    },
+    "Washington": {
+      "0.0": 1822
+    }
+  },
+  "window_changed_spots": {
+    "Dogmans Rincon": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 311,
+            "span": 134
+          }
+        ],
+        [
+          {
+            "min": 181,
+            "max": 311,
+            "span": 134
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        244,
+        290.0
+      ],
+      "hours": 136,
+      "by_source": {
+        "NWPS": {
+          "0.0": 38,
+          "0.5": 95,
+          "1.0": 3
+        }
+      },
+      "ups": 98,
+      "downs": 0,
+      "biggest_up": {
+        "valid_time": "2026-11-30T16:00:00+00:00",
+        "dir_before": 332.91,
+        "dir_after": 332.91,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 0,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {}
+    },
+    "Indicators": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 31,
+            "span": 214
+          }
+        ],
+        [
+          {
+            "min": 181,
+            "max": 31,
+            "span": 214
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        284,
+        340.0
+      ],
+      "hours": 136,
+      "by_source": {
+        "NWPS": {
+          "0.0": 15,
+          "0.5": 95,
+          "1.0": 26
+        }
+      },
+      "ups": 121,
+      "downs": 0,
+      "biggest_up": {
+        "valid_time": "2026-12-03T17:00:00+00:00",
+        "dir_before": 26.69,
+        "dir_after": 26.69,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 0,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {}
+    },
+    "Maria's": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 31,
+            "span": 214
+          }
+        ],
+        [
+          {
+            "min": 181,
+            "max": 31,
+            "span": 214
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        284,
+        315.0
+      ],
+      "hours": 135,
+      "by_source": {
+        "NWPS": {
+          "0.0": 53,
+          "0.5": 82
+        }
+      },
+      "ups": 82,
+      "downs": 0,
+      "biggest_up": {
+        "valid_time": "2026-12-01T02:00:00+00:00",
+        "dir_before": 332.83,
+        "dir_after": 332.83,
+        "stars_before": 1.5,
+        "stars_after": 2.0,
+        "delta": 0.5,
+        "cause": "same direction"
+      },
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 0,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {}
+    },
+    "Rincon Domes": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 31,
+            "span": 214
+          }
+        ],
+        [
+          {
+            "min": 181,
+            "max": 31,
+            "span": 214
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        284,
+        0.0
+      ],
+      "hours": 135,
+      "by_source": {
+        "NWPS": {
+          "0.0": 29,
+          "0.5": 73,
+          "1.0": 33
+        }
+      },
+      "ups": 106,
+      "downs": 0,
+      "biggest_up": {
+        "valid_time": "2026-12-03T14:00:00+00:00",
+        "dir_before": 27.26,
+        "dir_after": 27.26,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 0,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {}
+    },
+    "Tres Palmas": {
+      "swell_window_arcs": [
+        [
+          {
+            "min": 181,
+            "max": 7,
+            "span": 190
+          }
+        ],
+        [
+          {
+            "min": 181,
+            "max": 7,
+            "span": 190
+          }
+        ]
+      ],
+      "optimal_swell_dir": [
+        272,
+        315.0
+      ],
+      "hours": 136,
+      "by_source": {
+        "NWPS": {
+          "0.0": 35,
+          "0.5": 92,
+          "1.0": 9
+        }
+      },
+      "ups": 101,
+      "downs": 0,
+      "biggest_up": {
+        "valid_time": "2026-12-05T02:00:00+00:00",
+        "dir_before": 4.73,
+        "dir_after": 4.73,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      },
+      "biggest_down": null,
+      "losses_over_0_5": [],
+      "wnw_hours": 0,
+      "wnw_ups": 0,
+      "wnw_downs": 0,
+      "wnw_delta": {}
+    }
+  },
+  "top20": [
+    {
+      "spot": "Indicators",
+      "changed_hours": 121,
+      "example": {
+        "spot": "Indicators",
+        "state": "Puerto Rico",
+        "valid_time": "2026-12-03T17:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 26.69,
+        "dir_after": 26.69,
+        "gain_before": 0.39,
+        "gain_after": 0.843,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Rincon Domes",
+      "changed_hours": 106,
+      "example": {
+        "spot": "Rincon Domes",
+        "state": "Puerto Rico",
+        "valid_time": "2026-12-03T14:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 27.26,
+        "dir_after": 27.26,
+        "gain_before": 0.385,
+        "gain_after": 0.944,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Tres Palmas",
+      "changed_hours": 101,
+      "example": {
+        "spot": "Tres Palmas",
+        "state": "Puerto Rico",
+        "valid_time": "2026-12-05T02:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 4.73,
+        "dir_after": 4.73,
+        "gain_before": 0.476,
+        "gain_after": 0.823,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Dogmans Rincon",
+      "changed_hours": 98,
+      "example": {
+        "spot": "Dogmans Rincon",
+        "state": "Puerto Rico",
+        "valid_time": "2026-11-30T16:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 332.91,
+        "dir_after": 332.91,
+        "gain_before": 0.51,
+        "gain_after": 0.866,
+        "stars_before": 1.0,
+        "stars_after": 2.0,
+        "delta": 1.0,
+        "cause": "same direction"
+      }
+    },
+    {
+      "spot": "Maria's",
+      "changed_hours": 82,
+      "example": {
+        "spot": "Maria's",
+        "state": "Puerto Rico",
+        "valid_time": "2026-12-01T02:00:00+00:00",
+        "group": "NWPS",
+        "dir_before": 332.83,
+        "dir_after": 332.83,
+        "gain_before": 0.829,
+        "gain_after": 0.976,
+        "stars_before": 1.5,
+        "stars_after": 2.0,
+        "delta": 0.5,
+        "cause": "same direction"
+      }
+    }
+  ],
+  "facing": {
+    "spots_changed": 0,
+    "gate": {
+      "NWPS": {
+        "reproduced": 76176,
+        "stars NOT reproduced": 2569,
+        "stars within stored precision": 132
+      },
+      "WW3": {
+        "reproduced": 6893
+      }
+    },
+    "gate_not_reproduced": 2569,
+    "gate_within_stored_precision": 132,
+    "gate_by_changed_spot": {},
+    "gate_examples": [
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-03T08:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-03T09:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.943,
+        "wind_mult": 0.943,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-03T10:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.943,
+        "wind_mult": 0.943,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-03T11:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.943,
+        "wind_mult": 0.943,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-03T12:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.949,
+        "wind_mult": 0.949,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-03T13:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.949,
+        "wind_mult": 0.949,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T14:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.928,
+        "wind_mult": 0.928,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T15:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.945,
+        "wind_mult": 0.945,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T16:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.945,
+        "wind_mult": 0.945,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T17:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.945,
+        "wind_mult": 0.945,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T18:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.946,
+        "wind_mult": 0.946,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T19:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.946,
+        "wind_mult": 0.946,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T15:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1.146,
+        "wind_mult": 1.146,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T18:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1.017,
+        "wind_mult": 1.017,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T19:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.968,
+        "wind_mult": 0.968,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-11-30T20:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T01:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.833,
+        "wind_mult": 0.833,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T02:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.831,
+        "wind_mult": 0.831,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T07:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-01T18:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars NOT reproduced",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 3.0,
+        "stars": 2.5
+      }
+    ],
+    "gate_within_precision_examples": [
+      {
+        "spot": "38th Avenue",
+        "state": "California",
+        "valid_time": "2026-12-05T20:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.946,
+        "wind_mult": 0.946,
+        "published": 1.5,
+        "stars": 1.0
+      },
+      {
+        "spot": "C Street Ventura",
+        "state": "California",
+        "valid_time": "2026-12-03T09:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 3.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "Carlsbad State Beach",
+        "state": "California",
+        "valid_time": "2026-12-03T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.838,
+        "wind_mult": 0.838,
+        "published": 4.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "County Line",
+        "state": "California",
+        "valid_time": "2026-12-06T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.838,
+        "wind_mult": 0.838,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Cowell's Beach Children's Surfing Area",
+        "state": "California",
+        "valid_time": "2026-12-04T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 1.0,
+        "stars": 1.5
+      },
+      {
+        "spot": "Devereux",
+        "state": "California",
+        "valid_time": "2026-12-02T09:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "El Porto",
+        "state": "California",
+        "valid_time": "2026-11-30T22:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.55,
+        "wind_mult": 0.55,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "First Peak",
+        "state": "California",
+        "valid_time": "2026-12-04T10:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.6,
+        "wind_mult": 0.6,
+        "published": 1.0,
+        "stars": 1.5
+      },
+      {
+        "spot": "Hammonds",
+        "state": "California",
+        "valid_time": "2026-12-05T08:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 1.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Hammonds",
+        "state": "California",
+        "valid_time": "2026-12-05T09:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 1.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Hermosa Beach, California",
+        "state": "California",
+        "valid_time": "2026-12-01T06:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.55,
+        "wind_mult": 0.55,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "Jalama Beach",
+        "state": "California",
+        "valid_time": "2026-12-05T21:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Lovers Point",
+        "state": "California",
+        "valid_time": "2026-11-30T18:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Mondos",
+        "state": "California",
+        "valid_time": "2026-11-30T23:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 2.0,
+        "stars": 2.5
+      },
+      {
+        "spot": "Mondos",
+        "state": "California",
+        "valid_time": "2026-12-01T08:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Moss Landing",
+        "state": "California",
+        "valid_time": "2026-12-04T11:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.8,
+        "wind_mult": 0.8,
+        "published": 3.0,
+        "stars": 3.5
+      },
+      {
+        "spot": "Moss Landing",
+        "state": "California",
+        "valid_time": "2026-12-05T08:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1.2,
+        "wind_mult": 1.2,
+        "published": 4.0,
+        "stars": 4.5
+      },
+      {
+        "spot": "Pacific Beach",
+        "state": "California",
+        "valid_time": "2026-11-30T23:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.55,
+        "wind_mult": 0.55,
+        "published": 2.5,
+        "stars": 3.0
+      },
+      {
+        "spot": "Ponto Beach",
+        "state": "California",
+        "valid_time": "2026-12-04T00:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 0.688,
+        "wind_mult": 0.688,
+        "published": 2.5,
+        "stars": 2.0
+      },
+      {
+        "spot": "Refugio State Beach",
+        "state": "California",
+        "valid_time": "2026-12-02T12:00:00+00:00",
+        "group": "NWPS",
+        "why": "stars within stored precision",
+        "stored_wind_mult": 1,
+        "wind_mult": 1.0,
+        "published": 2.0,
+        "stars": 2.5
+      }
+    ],
+    "not_replayable_after": {},
+    "unchanged_spots_moved": [],
+    "window_changed_spots_moved": {
+      "Dogmans Rincon": 98,
+      "Indicators": 121,
+      "Maria's": 82,
+      "Rincon Domes": 106,
+      "Tres Palmas": 101
+    },
+    "delta_by_group": {
+      "NWPS": {
+        "0.0": 75668,
+        "0.5": 437,
+        "1.0": 71
+      },
+      "WW3": {
+        "0.0": 6893
+      }
+    },
+    "delta_by_state": {
+      "California": {
+        "0.0": 24122
+      },
+      "Delaware": {
+        "0.0": 816
+      },
+      "Florida": {
+        "0.0": 10635
+      },
+      "Georgia": {
+        "0.0": 814
+      },
+      "Hawaii": {
+        "0.0": 7300
+      },
+      "Maine": {
+        "0.0": 2038
+      },
+      "Maryland": {
+        "0.0": 390
+      },
+      "Massachusetts": {
+        "0.0": 3244
+      },
+      "New Hampshire": {
+        "0.0": 1087
+      },
+      "New Jersey": {
+        "0.0": 7745
+      },
+      "New York": {
+        "0.0": 3894
+      },
+      "North Carolina": {
+        "0.0": 5156
+      },
+      "Oregon": {
+        "0.0": 2625
+      },
+      "Puerto Rico": {
+        "0.0": 2750,
+        "0.5": 437,
+        "1.0": 71
+      },
+      "Rhode Island": {
+        "0.0": 3472
+      },
+      "South Carolina": {
+        "0.0": 2445
+      },
+      "Texas": {
+        "0.0": 1558
+      },
+      "Virginia": {
+        "0.0": 648
+      },
+      "Washington": {
+        "0.0": 1822
+      }
+    },
+    "per_spot": {}
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-curated optimal_swell_dir (true-north degrees, the swell bearing the spot works best on) for spots whose ray-cast value is wrong. Applied by pipeline/enrich.py as Algorithm 2d, AFTER Algo 2 (raycast), Algo 2b (orientation-derived fallback) and Algo 2c (tier preserve-guard) — so it is the LAST writer of optimal_swell_dir in enrich and beats every other source, LLM verification included. Slug derivation mirrors pipeline/db_import._slugify (via enrich._slug_for) so re-enrich looks up by the same key that lands in the spots table. Stored alongside spot_orientations.json: the durable, re-enrich-survivable override mechanism for optimal_swell_dir, which had none.\n\nWHY THIS FILE EXISTS. interpret.directional_gain targets optimal_swell_dir and falls back to orientation_deg only when the optimal is null — so a hand-corrected orientation never reaches the rating on a spot that has an optimal. All ten spots below already carried orientation_source=\"manual\" and still rated off a swell arriving from behind the land. The cause is the ray-cast: _first_seaward_entry returns \"open\" when a ray exits the spot's own landmass and never returns, which is correct for a seaward ray leaving a beach and wrong for a landward ray leaving a finite island — a continent blocks because the ray never escapes within the 3000 km fetch, an island does not. Honolua Bay scored dir_gain 1.000 on an 84-degree east swell that would have to cross the whole of Maui. Prior research concluded that binary ray-casting structurally cannot model refraction and that the answer is nearshore model output (CDIP MOP / NWPS), so this is a durable human override, NOT a raycast fix.\n\nKNOWN LIMIT — THE RAYCAST HALF IS NOT GUARDED. pipeline/sw1_raycast.py:353 (_apply_raycast_result) writes spot[\"swell_window_arcs\"] and spot[\"optimal_swell_dir\"] unconditionally; its `preserve` flag gates only swell_window_source. sw1_raycast runs as its own workflow (.github/workflows/sw1-raycast.yml, mode=full) and writes spots_enriched.json WITHOUT going through enrich, so a full raycast run will still overwrite every value in this file. That guard was deliberately left out of round one: it cannot be verified until the next full raycast, which is rare. MITIGATION: `sw1-raycast mode=full` now runs `enrich --skip-raycast` after the cast (then_enrich, on by default) and commits it separately, so Algo 2d re-applies these values on the review branch; check that diff before merging it.\n\nFRAME CAVEAT, TRUE OF EVERY VALUE BELOW. Each source describes the DEEP-WATER swell direction. optimal_swell_dir is compared against the model's direction at a nearshore node 1-4 km out (NWPS DIRPW, or the WW3 partition direction), which for a wrap-around spot may already be partly refracted toward the shore normal. The two frames can therefore differ systematically: most at spots sitting inside a bay behind a headland — lovers-point and monterey-beach, both inside Monterey Bay behind Point Pinos — and least at spots facing open ocean with no headland to bend around — hapuna-beach and suicide-s on the Kohala coast. If a later measurement shows the nearshore frame runs consistently offset from these deep-water bearings, revise the values here rather than changing the gain kernel.\n\nARCS ARE PRUNED, NEVER AUTHORED. Only optimal_swell_dir is hand-written. The arcs are pruned against it by enrich.prune_arcs_to_optimal, which DROPS any arc whose nearest true sector edge (padded, the boundary in_any_arc uses) is more than ARC_PRUNE_MAX_OFFSET_DEG = 90 degrees from the corrected optimal. Strictly greater-than, so an arc at exactly 90.0 is KEPT. It is a subset operation: no arc is widened, re-centred or invented, and an empty result is left empty rather than backfilled by the orientation-derived fallback. Each entry's arcs_pruned field records what the rule did, computed rather than asserted, so a reader can check the rule was applied instead of values being invented.\n\nTWO THINGS PRUNING DOES NOT DO, both measured on these ten spots (run-13 arcs: the own-land rule, checked before any re-entry) rather than assumed. (1) It cannot bring a bearing INSIDE a window, so the three spots whose optimal falls outside every arc — hapuna-beach, thousand-peaks-maui, table-tops-aguadilla — stay on the 0.40 rung, before and after, identically. monterey-beach had no window to prune: the run-13 cast opens none (88 of 90 rays blocked, the two open ones shrink away), so it ran on directional_gain's no-arcs branch (cos² about the optimal, floored at 0.25) until 2026-11-17, when it was given a hand-set window [270-0] from cited guides (spot_swell_window_holds.json); its optimal is inside it. (2) It is not monotonically protective in general. A bearing that sat INSIDE a dropped arc scored at least the in-window floor of 0.25; with that arc gone it is graded by the soft-outside ladder against the KEPT arcs, which returns 0.40 within 45 degrees of a kept edge. On the run-13 arcs no bearing at any of the ten scores higher after pruning (spoils and table-tops-aguadilla only lose); on the run-11 arcs Spoils had 45 such half-degree bearings, from 259. The rule is applied as specified; this is what it does.\n\nTHE EAST SWELL AT HONOLUA. Before the own-land ray-cast fix honolua-bay carried a [77-91] arc — a ray east across West Maui that left the island, never came back and counted as open — and it was KEPT under the 90-degree limit (85.0 degrees from 350). The own-land casts (runs 11 and 13) no longer open it: an 80-degree swell now sits outside every arc, 31 degrees from the padded edge 49 of [341-47], and scores 0.40 on the soft-outside ladder. It scored 0.999 in production on the old arcs and optimal.\n\n2026-11-29 ADDITIONS (pipeline/tests/test_best_inside_window.py). Three spots whose stored optimal sat a few degrees outside its own window, in an island gap, are added: big-beach-makena 200, flemings-beach 350 and third-beach-newport 140, each from cited guides and inside the cast's arcs; pruning drops nothing at any of them. thousand-peaks-maui moves from 200 to 225, inside [205-251], so it leaves the 0.40 rung. Their arcs_pruned records are measured on the committed roster's arcs, not run 13's.",
+  "_comment": "Hand-curated optimal_swell_dir (true-north degrees, the swell bearing the spot works best on) for spots whose ray-cast value is wrong. Applied by pipeline/enrich.py as Algorithm 2d, AFTER Algo 2 (raycast), Algo 2b (orientation-derived fallback) and Algo 2c (tier preserve-guard) — so it is the LAST writer of optimal_swell_dir in enrich and beats every other source, LLM verification included. Slug derivation mirrors pipeline/db_import._slugify (via enrich._slug_for) so re-enrich looks up by the same key that lands in the spots table. Stored alongside spot_orientations.json: the durable, re-enrich-survivable override mechanism for optimal_swell_dir, which had none.\n\nWHY THIS FILE EXISTS. interpret.directional_gain targets optimal_swell_dir and falls back to orientation_deg only when the optimal is null — so a hand-corrected orientation never reaches the rating on a spot that has an optimal. All ten spots below already carried orientation_source=\"manual\" and still rated off a swell arriving from behind the land. The cause is the ray-cast: _first_seaward_entry returns \"open\" when a ray exits the spot's own landmass and never returns, which is correct for a seaward ray leaving a beach and wrong for a landward ray leaving a finite island — a continent blocks because the ray never escapes within the 3000 km fetch, an island does not. Honolua Bay scored dir_gain 1.000 on an 84-degree east swell that would have to cross the whole of Maui. Prior research concluded that binary ray-casting structurally cannot model refraction and that the answer is nearshore model output (CDIP MOP / NWPS), so this is a durable human override, NOT a raycast fix.\n\nKNOWN LIMIT — THE RAYCAST HALF IS NOT GUARDED. pipeline/sw1_raycast.py:353 (_apply_raycast_result) writes spot[\"swell_window_arcs\"] and spot[\"optimal_swell_dir\"] unconditionally; its `preserve` flag gates only swell_window_source. sw1_raycast runs as its own workflow (.github/workflows/sw1-raycast.yml, mode=full) and writes spots_enriched.json WITHOUT going through enrich, so a full raycast run will still overwrite every value in this file. That guard was deliberately left out of round one: it cannot be verified until the next full raycast, which is rare. MITIGATION: `sw1-raycast mode=full` now runs `enrich --skip-raycast` after the cast (then_enrich, on by default) and commits it separately, so Algo 2d re-applies these values on the review branch; check that diff before merging it.\n\nFRAME CAVEAT, TRUE OF EVERY VALUE BELOW. Each source describes the DEEP-WATER swell direction. optimal_swell_dir is compared against the model's direction at a nearshore node 1-4 km out (NWPS DIRPW, or the WW3 partition direction), which for a wrap-around spot may already be partly refracted toward the shore normal. The two frames can therefore differ systematically: most at spots sitting inside a bay behind a headland — lovers-point and monterey-beach, both inside Monterey Bay behind Point Pinos — and least at spots facing open ocean with no headland to bend around — hapuna-beach and suicide-s on the Kohala coast. If a later measurement shows the nearshore frame runs consistently offset from these deep-water bearings, revise the values here rather than changing the gain kernel.\n\nARCS ARE PRUNED, NEVER AUTHORED. Only optimal_swell_dir is hand-written. The arcs are pruned against it by enrich.prune_arcs_to_optimal, which DROPS any arc whose nearest true sector edge (padded, the boundary in_any_arc uses) is more than ARC_PRUNE_MAX_OFFSET_DEG = 90 degrees from the corrected optimal. Strictly greater-than, so an arc at exactly 90.0 is KEPT. It is a subset operation: no arc is widened, re-centred or invented, and an empty result is left empty rather than backfilled by the orientation-derived fallback. Each entry's arcs_pruned field records what the rule did, computed rather than asserted, so a reader can check the rule was applied instead of values being invented.\n\nTWO THINGS PRUNING DOES NOT DO, both measured on these ten spots (run-13 arcs: the own-land rule, checked before any re-entry) rather than assumed. (1) It cannot bring a bearing INSIDE a window, so the three spots whose optimal falls outside every arc — hapuna-beach, thousand-peaks-maui, table-tops-aguadilla — stay on the 0.40 rung, before and after, identically. monterey-beach had no window to prune: the run-13 cast opens none (88 of 90 rays blocked, the two open ones shrink away), so it ran on directional_gain's no-arcs branch (cos² about the optimal, floored at 0.25) until 2026-11-17, when it was given a hand-set window [270-0] from cited guides (spot_swell_window_holds.json); its optimal is inside it. (2) It is not monotonically protective in general. A bearing that sat INSIDE a dropped arc scored at least the in-window floor of 0.25; with that arc gone it is graded by the soft-outside ladder against the KEPT arcs, which returns 0.40 within 45 degrees of a kept edge. On the run-13 arcs no bearing at any of the ten scores higher after pruning (spoils and table-tops-aguadilla only lose); on the run-11 arcs Spoils had 45 such half-degree bearings, from 259. The rule is applied as specified; this is what it does.\n\nTHE EAST SWELL AT HONOLUA. Before the own-land ray-cast fix honolua-bay carried a [77-91] arc — a ray east across West Maui that left the island, never came back and counted as open — and it was KEPT under the 90-degree limit (85.0 degrees from 350). The own-land casts (runs 11 and 13) no longer open it: an 80-degree swell now sits outside every arc, 31 degrees from the padded edge 49 of [341-47], and scores 0.40 on the soft-outside ladder. It scored 0.999 in production on the old arcs and optimal.\n\n2026-11-29 ADDITIONS (pipeline/tests/test_best_inside_window.py). Three spots whose stored optimal sat a few degrees outside its own window, in an island gap, are added: big-beach-makena 200, flemings-beach 350 and third-beach-newport 140, each from cited guides and inside the cast's arcs; pruning drops nothing at any of them. thousand-peaks-maui moves from 200 to 225, inside [205-251], so it leaves the 0.40 rung. Their arcs_pruned records are measured on the committed roster's arcs, not run 13's.\n\n2026-11-29, RINCÓN (PUERTO RICO). rincon-domes 0, indicators 340, maria-s 315 and tres-palmas 315, from cited guides: these west-facing breaks are best on N-NW swell bending round Punta Higüero, where the ray-cast's optimal pointed WNW (272-284). Their windows already reach 7-31 degrees and are unchanged; pruning drops nothing. 2026-11-30: dogmans-rincon 290 (surf-forecast WNW, wannasurf NW/W), its window unchanged.",
   "_schema_version": 1,
   "windows": {
     "honolua-bay": {
@@ -251,6 +251,96 @@
         "kept": [
           "[141-171] @ 0.0deg",
           "[193-223] @ 51.0deg"
+        ],
+        "dropped": [],
+        "arcs_from": "the committed roster on 2026-11-29 (sw1-raycast run 27, the island rules)"
+      }
+    },
+    "rincon-domes": {
+      "optimal_swell_dir": 0,
+      "name": "Rincon Domes",
+      "source": "surf-forecast.com/breaks/Domes \"the ideal swell direction is from the north\" (its stats line says North-northwest); surfnerd.com/surf-forecast/domes \"Workable swell: NW - NE. Best from NE\"; wannasurf.com domes \"North, NorthWest\"; lushpalm.com \"works best on N, NW, and NE swells\"; trvlcollective.com \"North West, North, North East\"; thesurfatlas.com Rincon \"the wildest N-NW swells that the winter can muster\". Researched 2026-11-29.",
+      "notes": "Was 284, 76 degrees west of the guides' N. The window [181-31] already holds N; it is unchanged.",
+      "arc_verdict": "At the corrected optimal 0, directional_gain returns 1.00 with the unpruned arcs and 1.00 after pruning. This spot reaches full gain on its corrected bearing.",
+      "arcs_pruned": {
+        "rule": "drop any arc whose nearest padded sector edge is more than 90.0 degrees from optimal_swell_dir; an arc at exactly 90.0 is kept",
+        "before": [
+          "[181-31]"
+        ],
+        "kept": [
+          "[181-31] @ 0.0deg"
+        ],
+        "dropped": [],
+        "arcs_from": "the committed roster on 2026-11-29 (sw1-raycast run 27, the island rules)"
+      }
+    },
+    "indicators": {
+      "optimal_swell_dir": 340,
+      "name": "Indicators",
+      "source": "surfnerd.com/surf-forecast/indicators \"Workable swell: NW - NE. Best from N\"; surf-forecast.com/breaks/Rincon, titled \"Rincon (Indicators)\", \"the best swell direction is from the north\" (its stats line says Northwest); wannasurf.com indicators \"North, NorthWest, West\"; easternlines.com \"Best on a Northwest swell\". The sources split between N and NW: 340 (NNW) between them. Researched 2026-11-29.",
+      "notes": "Was 284. The window [181-31] is unchanged.",
+      "arc_verdict": "At the corrected optimal 340, directional_gain returns 1.00 with the unpruned arcs and 1.00 after pruning. This spot reaches full gain on its corrected bearing.",
+      "arcs_pruned": {
+        "rule": "drop any arc whose nearest padded sector edge is more than 90.0 degrees from optimal_swell_dir; an arc at exactly 90.0 is kept",
+        "before": [
+          "[181-31]"
+        ],
+        "kept": [
+          "[181-31] @ 0.0deg"
+        ],
+        "dropped": [],
+        "arcs_from": "the committed roster on 2026-11-29 (sw1-raycast run 27, the island rules)"
+      }
+    },
+    "maria-s": {
+      "optimal_swell_dir": 315,
+      "name": "Maria's",
+      "source": "surfnerd.com/surf-forecast/marias \"Workable swell: NW - NE. Best from NW\"; surf-forecast.com/breaks/Marias \"the best swell direction is from the northwest\"; wannasurf.com maria_s \"North, NorthWest, West\"; lushpalm.com \"Best on a NW swell\"; easternlines.com \"Works best on a Northwest swell\". Researched 2026-11-29.",
+      "notes": "Was 284. The window [181-31] is unchanged.",
+      "arc_verdict": "At the corrected optimal 315, directional_gain returns 1.00 with the unpruned arcs and 1.00 after pruning. This spot reaches full gain on its corrected bearing.",
+      "arcs_pruned": {
+        "rule": "drop any arc whose nearest padded sector edge is more than 90.0 degrees from optimal_swell_dir; an arc at exactly 90.0 is kept",
+        "before": [
+          "[181-31]"
+        ],
+        "kept": [
+          "[181-31] @ 0.0deg"
+        ],
+        "dropped": [],
+        "arcs_from": "the committed roster on 2026-11-29 (sw1-raycast run 27, the island rules)"
+      }
+    },
+    "tres-palmas": {
+      "optimal_swell_dir": 315,
+      "name": "Tres Palmas",
+      "source": "surfnerd.com/surf-forecast/tres-palmas \"Workable swell: W - N. Best from NW\"; surf-forecast.com/breaks/Tres-Palmas \"the optimum swell angle is from the west northwest\"; wannasurf.com tres_palmas \"NorthWest, West\"; easternlines.com \"It needs a very large Northwest swell\"; topologica.co \"Only breaks on huge NW swells\". 315 (NW); the circular mean of the six is about 311. Researched 2026-11-29.",
+      "notes": "Was 272. The window [181-7] is unchanged.",
+      "arc_verdict": "At the corrected optimal 315, directional_gain returns 1.00 with the unpruned arcs and 1.00 after pruning. This spot reaches full gain on its corrected bearing.",
+      "arcs_pruned": {
+        "rule": "drop any arc whose nearest padded sector edge is more than 90.0 degrees from optimal_swell_dir; an arc at exactly 90.0 is kept",
+        "before": [
+          "[181-7]"
+        ],
+        "kept": [
+          "[181-7] @ 0.0deg"
+        ],
+        "dropped": [],
+        "arcs_from": "the committed roster on 2026-11-29 (sw1-raycast run 27, the island rules)"
+      }
+    },
+    "dogmans-rincon": {
+      "optimal_swell_dir": 290,
+      "name": "Dogmans Rincon",
+      "source": "surf-forecast.com/breaks/Dogmans (18.344, -67.2712) \"the ideal swell direction is from the west northwest\", and its best-conditions line agrees; wannasurf.com dogmans \"NorthWest, West\". Both centre on WNW (292.5); 290. thesurfatlas.com and easternlines.com add that Dogman's is among the most exposed to N swell curling round the tip, which the window [181-311] already admits. Researched 2026-11-29.",
+      "notes": "Was 244, about 48 degrees south of the guides' WNW. The window is unchanged.",
+      "arc_verdict": "At the corrected optimal 290, directional_gain returns 1.00 with the unpruned arcs and 1.00 after pruning. This spot reaches full gain on its corrected bearing.",
+      "arcs_pruned": {
+        "rule": "drop any arc whose nearest padded sector edge is more than 90.0 degrees from optimal_swell_dir; an arc at exactly 90.0 is kept",
+        "before": [
+          "[181-311]"
+        ],
+        "kept": [
+          "[181-311] @ 0.0deg"
         ],
         "dropped": [],
         "arcs_from": "the committed roster on 2026-11-29 (sw1-raycast run 27, the island rules)"
