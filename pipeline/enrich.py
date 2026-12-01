@@ -181,6 +181,35 @@ def _load_spot_swell_windows() -> dict[str, float]:
 
 _SPOT_SWELL_WINDOWS = _load_spot_swell_windows()
 
+
+def _load_spot_mop_optimals() -> dict[str, float]:
+    """{slug: mop_optimal_swell_dir} from the same override file, for the entries that carry one.
+
+    The best direction an MOP hour is rated against (forecast.mop.mop_optimal), in MOP's
+    nearshore frame; ``optimal_swell_dir`` stays the guides' open-ocean value the forecast days
+    are rated in. Measured, not authored: the MOP direction the guides' open-ocean best arrives
+    as, from last winter's MOP history paired with an offshore buoy (2026-12-01). A bad file
+    degrades to none, as _load_spot_swell_windows does."""
+    path = SPOT_SWELL_WINDOWS_FILE
+    if not path.exists():
+        return {}
+    try:
+        entries = json.loads(path.read_text()).get("windows") or {}
+    except json.JSONDecodeError:
+        return {}
+    out: dict[str, float] = {}
+    for slug, rec in entries.items():
+        v = rec.get("mop_optimal_swell_dir") if isinstance(rec, dict) else None
+        if v is not None:
+            try:
+                out[slug] = float(v) % 360.0
+            except (TypeError, ValueError):
+                log.warning("mop_optimal_swell_dir for slug %r invalid; skipping", slug)
+    return out
+
+
+_SPOT_MOP_OPTIMALS = _load_spot_mop_optimals()
+
 # Swell windows held at their stored values (spot_swell_window_holds.json), applied as Algo 2a.
 # load_holds raises on a file it cannot read: running on without it would open every held window.
 _SWELL_WINDOW_HOLDS = load_holds()
@@ -625,6 +654,8 @@ def _enrich_one(spot: dict, skip_raycast: bool, prior_arcs: dict | None = None,
     override_optimal = _SPOT_SWELL_WINDOWS.get(slug)
     if override_optimal is not None:
         enriched["optimal_swell_dir"] = override_optimal
+        if slug in _SPOT_MOP_OPTIMALS:
+            enriched["mop_optimal_swell_dir"] = _SPOT_MOP_OPTIMALS[slug]
         # Prune against the value we just wrote, not the one the raycast left behind.
         before = enriched.get("swell_window_arcs") or []
         kept = prune_arcs_to_optimal(before, override_optimal)

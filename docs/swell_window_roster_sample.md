@@ -62,7 +62,11 @@ Checked before any change:
   stays.
 - **Mavericks, Ocean Beach, Lunada Bay:** stored best 30–70° south of the guides' W–WNW. All three
   are CDIP MOP-tier, whose MOP-fed hours rate MOP's nearshore direction; a check suited to that
-  frame comes first.
+  frame comes first. Done 2026-12-01: MOP history paired with an offshore buoy showed the stored
+  240–244 to be MOP-frame values (groundswell bends 20–52° toward the shore normal before MOP
+  measures it). Each now stores the guides' open-ocean best in `optimal_swell_dir` (Mavericks
+  300, Ocean Beach 270, Lunada 280) and MOP's own in `mop_optimal_swell_dir` (254, 264, 245),
+  which only the MOP-fed hours read (`forecast.mop.mop_optimal`).
 
 ## The free check: best direction outside its own window
 

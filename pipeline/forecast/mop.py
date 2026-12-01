@@ -153,6 +153,20 @@ def pull_mop_window(url, t0, t1):
         nc.close()
 
 
+def mop_optimal(spot):
+    """The best direction an MOP hour is rated against: ``mop_optimal_swell_dir`` where the spot
+    has one, else ``optimal_swell_dir``.
+
+    WHY A SECOND FIELD. MOP's direction is measured at the 10-15 m contour, after the swell has
+    bent toward the shore; the surf guides' best direction, which ``optimal_swell_dir`` holds,
+    is the open-ocean one the global model (WW3) and NWPS hours are rated in. At a spot whose
+    swell bends a lot the two frames differ: last winter's groundswell from 46214 (Point Reyes)
+    arrived at Mavericks' MOP point 40 degrees nearer its shore normal (WNW-NW, 290-320,
+    became 252-254). One field cannot serve both. Spots without the field are unchanged."""
+    v = spot.get("mop_optimal_swell_dir")
+    return v if v is not None else spot.get("optimal_swell_dir")
+
+
 def mop_stars(hs, tp, dp, swell_hs, shore_normal, wind_mult=1.0, tide_mult=1.0,
               arcs=None, optimal=None, chop=None, *, spot=None, wind_dir=None,
               wind_speed=None, median_factor=None):
@@ -290,7 +304,7 @@ def apply_mop_overrides(ratings, spots, *, dry_run=False, only=None, _fetch=mop_
             st, face, dg, cm, pq = mop_stars(hs, tp, dp, swh, sn,
                                              wm_eff, e.get("tide_mult", 1.0),
                                              arcs=s.get("swell_window_arcs"),
-                                             optimal=s.get("optimal_swell_dir"),
+                                             optimal=mop_optimal(s),
                                              chop=(cr, cm_pair), spot=s,
                                              wind_dir=wdir, wind_speed=wspd,
                                              median_factor=median_factor)
@@ -441,7 +455,7 @@ def validate_batch(batch=None, n_per_zone=3, with_fallback=True):
             if first:
                 t, (hs, tp, dp, swh), e = first
                 st, *_ = mop_stars(hs, tp, dp, swh, sn, e.get("wind_mult", 1.0), e.get("tide_mult", 1.0),
-                                   arcs=s.get("swell_window_arcs"), optimal=s.get("optimal_swell_dir"))
+                                   arcs=s.get("swell_window_arcs"), optimal=mop_optimal(s))
                 when = datetime.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d %H:%M")
                 print(f"  {slug:24}{zone:8}{str(pid):>6}  {when:16}{hs:5.2f}{tp:4.0f}{dp:5.0f}"
                       f"{_fmt_star(st):>6}{_fmt_star(e.get('stars')):>6}{n_ovlp:5d}  MOP-fed")
@@ -449,7 +463,7 @@ def validate_batch(batch=None, n_per_zone=3, with_fallback=True):
             else:
                 k = max(mop); hs, tp, dp, swh = mop[k]
                 st, *_ = mop_stars(hs, tp, dp, swh, sn,
-                                   arcs=s.get("swell_window_arcs"), optimal=s.get("optimal_swell_dir"))
+                                   arcs=s.get("swell_window_arcs"), optimal=mop_optimal(s))
                 when = datetime.datetime.utcfromtimestamp(k * 3600).strftime("%Y-%m-%d %H:%M")
                 print(f"  {slug:24}{zone:8}{str(pid):>6}  {when:16}{hs:5.2f}{tp:4.0f}{dp:5.0f}"
                       f"{st:6.1f}{'   -- ':>6}{0:5d}  MOP data but no forecast-hour overlap (horizon) → fallback")
@@ -458,11 +472,11 @@ def validate_batch(batch=None, n_per_zone=3, with_fallback=True):
             vals = list(mop.values())
             stars = [x for x in (mop_stars(h, tp, dp, swh, sn,
                                            arcs=s.get("swell_window_arcs"),
-                                           optimal=s.get("optimal_swell_dir"))[0]
+                                           optimal=mop_optimal(s))[0]
                                  for (h, tp, dp, swh) in vals) if x is not None]
             k = max(mop); hs, tp, dp, swh = mop[k]
             st0 = mop_stars(hs, tp, dp, swh, sn,
-                            arcs=s.get("swell_window_arcs"), optimal=s.get("optimal_swell_dir"))[0]
+                            arcs=s.get("swell_window_arcs"), optimal=mop_optimal(s))[0]
             phys = (all(0 <= h <= 12 for h, _, _, _ in vals) and all(2 <= tp <= 30 for _, tp, _, _ in vals)
                     and all(0 <= dp <= 360 for _, _, dp, _ in vals) and all(1 <= x <= 5 for x in stars))
             when = datetime.datetime.utcfromtimestamp(k * 3600).strftime("%Y-%m-%d %H:%M")

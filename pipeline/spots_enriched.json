@@ -4552,7 +4552,7 @@
         "span": 95
       }
     ],
-    "optimal_swell_dir": 244,
+    "optimal_swell_dir": 280.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9410738",
     "nearest_tide_station_dist_km": 8.89,
@@ -4570,7 +4570,9 @@
     "fallback_buoy_ids": [
       "46025",
       "46251"
-    ]
+    ],
+    "mop_optimal_swell_dir": 245.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Malibu Surfrider Beach",
@@ -4897,7 +4899,7 @@
         "span": 146
       }
     ],
-    "optimal_swell_dir": 244,
+    "optimal_swell_dir": 300.0,
     "break_type": "reef",
     "break_type_source": "researched",
     "break_type_confidence": "medium",
@@ -4957,7 +4959,9 @@
     "tide_preference_source": "unattributed",
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
-    "time_zone": "America/Los_Angeles"
+    "time_zone": "America/Los_Angeles",
+    "mop_optimal_swell_dir": 254.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Mission Beach",
@@ -5958,7 +5962,7 @@
         "span": 110
       }
     ],
-    "optimal_swell_dir": 240,
+    "optimal_swell_dir": 270.0,
     "swell_window_source": "cdip_mop",
     "nearest_tide_station_id": "9414275",
     "nearest_tide_station_dist_km": 2.11,
@@ -5977,7 +5981,9 @@
       "46026",
       "46012",
       "46214"
-    ]
+    ],
+    "mop_optimal_swell_dir": 264.0,
+    "swell_window_source_override": "manual"
   },
   {
     "name": "Oceanside Harbor",

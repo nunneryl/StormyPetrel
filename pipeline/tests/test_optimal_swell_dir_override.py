@@ -64,6 +64,10 @@ EXPECTED = {
     "dogmans-rincon": 290.0,
     # 2026-11-30, with its pin move (spot_coord_fixes.json)
     "cape-hatteras-lighthouse": 67.5,
+    # 2026-12-01, the open-ocean value; each also carries mop_optimal_swell_dir (MOP's frame)
+    "mavericks-california": 300.0,
+    "ocean-beach-sf": 270.0,
+    "lunada-bay": 280.0,
 }
 
 # The roster name each slug must resolve to. Four of the ten were proposed under a shorter
@@ -88,6 +92,9 @@ EXPECTED_NAMES = {
     "tres-palmas": "Tres Palmas",
     "dogmans-rincon": "Dogmans Rincon",
     "cape-hatteras-lighthouse": "Cape Hatteras Lighthouse",
+    "mavericks-california": "Mavericks, California",
+    "ocean-beach-sf": "Ocean Beach SF",
+    "lunada-bay": "Lunada Bay",
 }
 
 
@@ -429,6 +436,10 @@ RAYCAST_ARCS = {
     "dogmans-rincon": [{"min": 181, "max": 311, "span": 134}],
     # cast at the moved pin, 2026-11-30
     "cape-hatteras-lighthouse": [{"min": 21, "max": 183, "span": 166}],
+    # the committed roster's arcs, 2026-12-01
+    "mavericks-california": [{"min": 173, "max": 315, "span": 146}],
+    "ocean-beach-sf": [{"min": 189, "max": 295, "span": 110}],
+    "lunada-bay": [{"min": 200, "max": 291, "span": 95}],
 }
 
 # {slug: (arcs kept, arcs dropped)} — written as [min, max] pairs.
@@ -469,6 +480,11 @@ EXPECTED_PRUNE = {
     "dogmans-rincon": ([[181, 311]], []),
     # optimal 67.5 inside [19-185]
     "cape-hatteras-lighthouse": ([[21, 183]], []),
+    # one arc each (pad 2), holding the open-ocean optimal: 300 in [171-317], 270 in [187-297],
+    # 280 in [198-293].
+    "mavericks-california": ([[173, 315]], []),
+    "ocean-beach-sf": ([[189, 295]], []),
+    "lunada-bay": ([[200, 291]], []),
 }
 
 
@@ -507,6 +523,9 @@ COMMITTED_ARCS = {
     "tres-palmas": [[181, 7]],
     "dogmans-rincon": [[181, 311]],
     "cape-hatteras-lighthouse": [[21, 183]],
+    "mavericks-california": [[173, 315]],
+    "ocean-beach-sf": [[189, 295]],
+    "lunada-bay": [[200, 291]],
 }
 
 # Spots held at a hand-set window (spot_swell_window_holds.json, 2026-11-17): enrich applies the

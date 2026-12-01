@@ -193,6 +193,7 @@ from statistics import median
 
 from .config import TIDE_RATED_SOURCES
 from .forecast.face_correction import load_face_factors, spot_factor
+from .forecast.mop import mop_optimal
 from .forecast.nwps_nearshore import _bearing, _haversine_km, nwps_stars
 from .interpret import (
     _min_offset_from_arcs,
@@ -389,7 +390,8 @@ def rescore(row, spot):
         d, pq = _num(row.get("swell_dp")), _num(row.get("period_quality"))
         if d is None or face is None or sn is None or pq is None:
             return {"stars": None, "why": "mop: direction, face, shore normal or period missing"}
-        dg = directional_gain(d, arcs, optimal if optimal is not None else sn, sn)
+        mopt = mop_optimal(spot)
+        dg = directional_gain(d, arcs, mopt if mopt is not None else sn, sn)
         return {"stars": composite_stars(face * dg, wm, tm, cm, pq),
                 "gain": dg, "dir": d, "path": "cdip_mop",
                 "eff": face * dg, "pq": pq, "tp": _period(row)}
