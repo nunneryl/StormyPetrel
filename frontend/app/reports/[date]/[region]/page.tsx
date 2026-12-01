@@ -9,8 +9,7 @@ import {
   REGION_TIME_ZONE,
   REGION_TITLE_PREFIX,
   todayIso,
-  truncateAt,
-} from '@/lib/reports';
+  truncateAt, reportRobots } from '@/lib/reports';
 import { HeightBasisMark } from '@/components/HeightBasisMark';
 import { StarRating } from '@/components/StarRating';
 import { StarText } from '@/components/StarText';
@@ -55,6 +54,8 @@ export async function generateMetadata({
     title: { absolute: title },
     description,
     alternates: { canonical: `/reports/${report.report_date}/${report.region}` },
+    // Older than REPORT_INDEX_DAYS: still served, noindex,follow, and out of the sitemap.
+    robots: reportRobots(report.report_date),
     openGraph: { title, description, type: 'article' },
     twitter: { card: 'summary_large_image', title, description },
   };
