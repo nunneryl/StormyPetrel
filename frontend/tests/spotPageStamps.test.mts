@@ -908,6 +908,27 @@ async function main(): Promise<void> {
       && !html.replace(/>\s+/g, '>').replace(/\s+</g, '<').includes(hasNot));
   }
 
+  // Region slugs (lib/regionSlug.ts, 2026-12-01): any other spelling is a 308 to the slug, and the
+  // page names itself as the report for its state.
+  for (const spelling of ['Hawaii', 'HAWAII', 'hawaii%20', 'Hawaii/']) {
+    const res = await fetch(`${site}/region/${spelling}`, { redirect: 'manual' });
+    const to = res.headers.get('location') ?? '';
+    console.log(`        /region/${spelling} -> ${res.status} ${to}`);
+    if (spelling.endsWith('/')) continue;      // Next's own trailing-slash redirect, not ours
+    check(`/region/${spelling} is a 308 to /region/hawaii`,
+      res.status === 308 && new URL(to, site).pathname === '/region/hawaii', `${res.status} ${to}`);
+  }
+  {
+    const html = (await (await fetch(`${site}/region/hawaii`)).text()).replace(/<!-- -->/g, '');
+    check('/region/hawaii: the H1 names the report', /<h1[^>]*>Hawaii Surf Report &amp; Forecast<\/h1>/.test(html));
+    check('/region/hawaii: the canonical is the slug',
+      html.includes('<link rel="canonical" href="https://stormypetrel.surf/region/hawaii"'));
+    check('/region/hawaii: an intro and a best-right-now section',
+      html.includes('Pick a spot for its full forecast') && html.includes('>Best right now<'));
+    check('/region/hawaii: the title is the region report title',
+      /<title>Hawaii Surf Report &amp; \d+-Day Forecast \| Stormy Petrel<\/title>/.test(html));
+  }
+
   // 4: a regenerated copy.
   const revalidatedAt = Date.now();
   const reval = await fetch(`${site}/api/revalidate`, {

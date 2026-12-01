@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { regionSlug } from '@/lib/regionSlug';
 import { fetchAllSpots } from '@/lib/queries';
 import { fetchReportIndex } from '@/lib/reports';
 import { siteUrl } from '@/lib/site-url';
@@ -59,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (s.state) states.add(s.state);
   }
   const stateEntries: MetadataRoute.Sitemap = Array.from(states).map((state) => ({
-    url: `${SITE_URL}/region/${encodeURIComponent(state.toLowerCase())}`,
+    url: `${SITE_URL}/region/${regionSlug(state)}`,
     lastModified: now,
     changeFrequency: 'hourly',
     priority: 0.7,

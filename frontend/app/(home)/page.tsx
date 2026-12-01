@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { regionSlug } from '@/lib/regionSlug';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { fetchSpotsWithLatest } from '@/lib/queries';
@@ -113,7 +114,7 @@ export default async function HomePage() {
           {QUICK_REGIONS.filter((r) => byState.has(r)).map((region) => (
             <Link
               key={region}
-              href={`/region/${encodeURIComponent(region.toLowerCase())}`}
+              href={`/region/${regionSlug(region)}`}
               className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-ink-900 border border-ink-600 text-sm text-text-secondary hover:text-text-primary hover:border-cyan-500 transition"
             >
               {region}
@@ -256,7 +257,7 @@ export default async function HomePage() {
           {states.map(([state, info]) => (
             <Link
               key={state}
-              href={`/region/${encodeURIComponent(state.toLowerCase())}`}
+              href={`/region/${regionSlug(state)}`}
               className="block rounded-xl border border-ink-600 bg-white shadow-card px-3.5 py-3 hover:bg-ink-800 transition group"
               data-region-card
             >

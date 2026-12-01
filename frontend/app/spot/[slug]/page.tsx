@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { regionSlug } from '@/lib/regionSlug';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { supabaseUncached } from '@/lib/supabase';
@@ -501,7 +502,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           </Link>
           {spot.state && (
             <Link
-              href={`/region/${encodeURIComponent(spot.state.toLowerCase())}`}
+              href={`/region/${regionSlug(spot.state)}`}
               className="hover:text-cyan-400"
             >
               More spots in {spot.state}
