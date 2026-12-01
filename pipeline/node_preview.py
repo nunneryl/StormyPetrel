@@ -593,23 +593,29 @@ def node_depths_by_name(pairs, overrides=None):
 
 
 def replay_cycle(pairs, rows_by_spot, cycle, ceiling_factors, median_factor,
-                 apply=apply_nwps_overrides, depths=None):
+                 apply=apply_nwps_overrides, depths=None, old_cycle=None):
     """Every published NWPS-override hour of the moved spots *pairs* in one cycle, replayed at
     the old and the new node. *depths*: {spot name: the new cell's ETOPO depth, m}. Returns
-    (hours, node_checks)."""
+    (hours, node_checks).
+
+    *old_cycle* is the same cycle on the OLD node's grid, for a move that changes grid (the old
+    node's nwps_wfo differs from the new one's): the old node, its wind and the hour's exact
+    values are read from it, so the gate still asks whether the old node reproduces what was
+    published from its own grid. None (the usual case) reads both nodes from *cycle*."""
     depths = depths or {}
+    old_cycle = cycle if old_cycle is None else old_cycle
     hours, checks = [], {}
     for old, new in pairs:
         rows = rows_by_spot.get(new["name"]) or []
         if not rows:
             continue
         checks[new["name"]] = node_check(cycle, new["nwps_node_lat"], new["nwps_node_lng"])
-        s_old, s_new = node_series(old, cycle), node_series(new, cycle)
-        c_old, c_new = node_cell(cycle, old), node_cell(cycle, new)
+        s_old, s_new = node_series(old, old_cycle), node_series(new, cycle)
+        c_old, c_new = node_cell(old_cycle, old), node_cell(cycle, new)
         e_old, e_new, winds = [], [], []
         for row in rows:
             epoch = _iso_to_epoch(row["valid_time"])
-            w_old = node_wind(cycle, *c_old, epoch) if c_old else None
+            w_old = node_wind(old_cycle, *c_old, epoch) if c_old else None
             nwps_wind = wind_was_nwps(row, w_old)
             e_old.append(pre_override_entry(row))
             e = pre_override_entry(row)
@@ -626,7 +632,7 @@ def replay_cycle(pairs, rows_by_spot, cycle, ceiling_factors, median_factor,
             k = int(epoch // 3600)
             vo, off = series_hour(s_old or {}, k)
             vn, off_new = series_hour(s_new or {}, k)
-            exact = exact_hour_values(cycle, c_old, epoch) if c_old else (None, None, None)
+            exact = exact_hour_values(old_cycle, c_old, epoch) if c_old else (None, None, None)
             blank = any(v is None for v in exact)
             # a neighbour's values stand for the hour only where the file leaves it blank
             fill_ok = off == 0 or (off in (-1, 1) and blank)
@@ -832,10 +838,13 @@ def run(client, baseline, roster, since, *, factors=None, list_cycles=None, open
               "logger_log": logger_versions is not None}
     hours = []
     for old, new in pairs:
-        report["moved"].append({"spot": new["name"], "wfo": new.get("nwps_wfo"),
+        entry = {"spot": new["name"], "wfo": new.get("nwps_wfo"),
                                 "old": [old["nwps_node_lat"], old["nwps_node_lng"]],
                                 "new": [new["nwps_node_lat"], new["nwps_node_lng"]],
-                                "new_distance_m": new.get("nwps_node_distance_m")})
+                                "new_distance_m": new.get("nwps_node_distance_m")}
+        if old.get("nwps_wfo") != new.get("nwps_wfo"):
+            entry["old_wfo"] = old.get("nwps_wfo")      # the move changes grid
+        report["moved"].append(entry)
     by_wfo = defaultdict(list)
     for pair in pairs:
         by_wfo[pair[1].get("nwps_wfo")].append(pair)
@@ -855,8 +864,20 @@ def run(client, baseline, roster, since, *, factors=None, list_cycles=None, open
                     skipped[f"cycle {row.get('nwps_cycle')} not on NOMADS"] += 1
                 else:
                     by_cycle[cycle_key(row["nwps_cycle"])][new["name"]].append(row)
+        # A move that changes grid replays its old node on the old grid's file of the same cycle
+        # (replay_cycle's old_cycle). Listed once per old grid; a cycle it does not list skips
+        # that spot's hours for the cycle, counted like any cycle NOMADS no longer holds.
+        old_listed = {}
+        for old, _new in wpairs:
+            ow = old.get("nwps_wfo")
+            if ow != wfo and ow not in old_listed:
+                old_listed[ow] = list_cycles(ow)
         for key in sorted(by_cycle):
             cycle = open_cycle(wfo, (key[0], key[1], listed[key]))
+            old_cycles = {}
+            for ow, ol in old_listed.items():
+                if key in ol:
+                    old_cycles[ow] = open_cycle(ow, (key[0], key[1], ol[key]))
             report["cycles"][wfo]["read"].append("".join(key))
             stamp = None
             if stat_cycle is not None:
@@ -868,13 +889,31 @@ def run(client, baseline, roster, since, *, factors=None, list_cycles=None, open
                 report["excluded"][name] = {"reasons": reasons}
             on_land = set()
             for old, new in wpairs:
-                ev = old_node_on_land(cycle, old) if by_cycle[key].get(new["name"]) else None
+                oc = cycle if old.get("nwps_wfo") == wfo else old_cycles.get(old.get("nwps_wfo"))
+                if oc is None:
+                    continue
+                ev = old_node_on_land(oc, old) if by_cycle[key].get(new["name"]) else None
                 if ev is not None:
                     on_land.add(new["name"])
                     report["excluded_land"][f"{new['name']}, {name}"] = {
                         "spot": new["name"], "cycle_file": name, "evidence": ev}
-            got, checks = replay_cycle(wpairs, by_cycle[key], cycle, ceiling_factors, m, apply,
+            same = [pr for pr in wpairs if pr[0].get("nwps_wfo") == wfo]
+            got, checks = replay_cycle(same, by_cycle[key], cycle, ceiling_factors, m, apply,
                                        depths=depths)
+            for old, new in wpairs:
+                ow = old.get("nwps_wfo")
+                if ow == wfo:
+                    continue
+                if ow not in old_cycles:
+                    n = len(by_cycle[key].get(new["name"]) or [])
+                    if n:
+                        report["not_replayed"].setdefault(new["name"], Counter())[
+                            f"cycle {''.join(key)} not on NOMADS for the old grid {ow}"] += n
+                    continue
+                g2, c2 = replay_cycle([(old, new)], by_cycle[key], cycle, ceiling_factors, m,
+                                      apply, depths=depths, old_cycle=old_cycles[ow])
+                got += g2
+                checks.update(c2)
             for h in got:
                 h["cycle_file"] = name
                 h["excluded_for"] = ((["double-posted"] if reasons else [])

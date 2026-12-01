@@ -12,8 +12,8 @@ GITHUB_TOKEN (workflow_dispatch is the one event a GITHUB_TOKEN may start). It t
 the PR with the run's number and link. Only the first line is read, so a footer below it is
 ignored.
 
-WHO. Only a comment whose author_association is OWNER is obeyed. Anyone else gets a
-thumbs-down and the reason, and nothing is dispatched.
+WHO. Only a comment whose author_association is OWNER is obeyed. Anyone else is ignored
+silently: no reply, no reaction, nothing dispatched (the repository is public).
 
 WHAT. Only the read-only modes in ALLOWED_MODES. full (which commits a branch), the forecast
 pipeline, retention and every mode that writes to Supabase are refused, as is any mode not
@@ -164,13 +164,25 @@ def dispatch(api, repo, ref, inputs, *, now=time.time, sleep=time.sleep, wait_s=
         if e.code != 422:
             raise
         _, data = api.call("POST", path, {"ref": ref, "inputs": inputs})
+    # The run the dispatch names can 404 for a few seconds before GitHub serves it (2026-12-01,
+    # #386: the /run job crashed there after starting run 98, and never replied). Retry it, then
+    # fall back to the listing below; a lookup that fails never undoes or hides the dispatch.
     run_id = (data or {}).get("workflow_run_id")
-    if run_id:
-        return api.call("GET", f"/repos/{repo}/actions/runs/{run_id}")[1]
     deadline = now() + wait_s
+    if run_id:
+        while True:
+            try:
+                return api.call("GET", f"/repos/{repo}/actions/runs/{run_id}")[1]
+            except urllib.error.HTTPError as e:
+                if e.code != 404 or now() > deadline:
+                    break
+            sleep(5)
     while True:
-        _, runs = api.call("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs"
-                                  f"?event=workflow_dispatch&branch={ref}&per_page=10")
+        try:
+            _, runs = api.call("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs"
+                                      f"?event=workflow_dispatch&branch={ref}&per_page=10")
+        except urllib.error.HTTPError:
+            runs = None
         mine = [r for r in (runs or {}).get("workflow_runs", [])
                 if _epoch(r.get("created_at")) >= t0
                 and (r.get("triggering_actor") or {}).get("login") == "github-actions[bot]"]
@@ -214,9 +226,10 @@ def handle(event, api, repo, *, dispatcher=dispatch):
         reply(f"`/run` refused: {reason}.")
         return ("rejected", reason)
 
+    # Not the owner: no reply and no reaction. The repository is public, and an answer to anyone
+    # who types /run would let them make the bot post on any PR (decided 2026-12-01).
     if not is_owner(comment.get("author_association")):
-        return reject(f"only the repository owner may start runs "
-                      f"(author_association {comment.get('author_association')})")
+        return ("ignored", f"not the owner (author_association {comment.get('author_association')})")
     try:
         cmd = parse(body)
     except Rejected as e:
@@ -236,12 +249,12 @@ def handle(event, api, repo, *, dispatcher=dispatch):
         return ("dry-run", text)
     run = dispatcher(api, repo, ref, cmd.inputs)
     react("rocket")
-    if run:
+    if run and run.get("run_number") and run.get("html_url"):
         text = (f"Started sw1-raycast run {run['run_number']} on `{ref}` with "
                 f"`{describe(cmd)}`: {run['html_url']}")
     else:
-        text = (f"Dispatched sw1-raycast on `{ref}` with `{describe(cmd)}`; the run did not "
-                "show up within 90 s, see the workflow's run list.")
+        text = (f"Dispatched sw1-raycast on `{ref}` with `{describe(cmd)}`; its run number was not "
+                f"readable within 90 s: https://github.com/{repo}/actions/workflows/{WORKFLOW}")
     reply(text)
     return ("dispatched", text)
 

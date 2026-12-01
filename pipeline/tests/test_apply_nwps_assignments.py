@@ -700,7 +700,6 @@ _RUN67 = {"bandon-beach": ((43.09531, -124.46111), 2.120, (43.09531, -124.43725)
 # from the spot as the scan printed it (2 decimals); node-preview run 71 is their gate.
 _V15 = {"pacifica-linda-mar": ((37.61754, -122.5275), 2.870, (37.61754, -122.5)),
         "rockaway-beach-pacifica": ((37.61754, -122.5275), 2.700, (37.61754, -122.5)),
-        "avila-beach": ((35.13539, -120.7675), 5.610, (35.15796, -120.74)),
         "hobuck-beach": ((48.32843, -124.68872), 1.830, (48.33739, -124.71469)),
         "westport-jetty": ((46.90296, -124.16934), 2.380, (46.89391, -124.14337)),
         "westport-light-state-park": ((46.89394, -124.15635), 1.890, (46.89391, -124.14337))}
@@ -738,7 +737,12 @@ _R83 = {"dogmans-rincon": ((18.34742, -67.30508), 5.066, (18.33119, -67.25424)),
 # 30/06Z and 30/00Z). Table Tops Aguadilla's run-82 cell was for its old west-coast pin.
 _PINS = {"cape-hatteras-lighthouse": ((35.24948, -75.49398), 2.496, (35.21685, -75.53313)),
          "table-tops-aguadilla": ((18.526, -67.13559), 2.015, (18.42859, -67.16949))}
-_MOVES = {**_RUN50, **_RUN58, **_RUN67, **_V15, **_R82, **_R83, **_PINS}
+# San Luis Obispo Bay (2026-12-01): Avila Beach's v1.5 mtr cell (35.13539, -120.7675, 5.61 km, run
+# 71) sat outside Point San Luis and read about twice the bay; it moves to lox's cell at buoy 46286,
+# wet every hour of four lox cycles. The move changes grid, so the assignment itself names the lox
+# cell and the override replaces that same cell (it is kept as the move's record and its moved_on).
+_SLO = {"avila-beach": ((35.16182, -120.7383), 1.758, (35.16182, -120.7383))}
+_MOVES = {**_RUN50, **_RUN58, **_RUN67, **_V15, **_R82, **_R83, **_PINS, **_SLO}
 
 
 def test_live_overrides_are_run_50s_58s_and_67s_cells():
