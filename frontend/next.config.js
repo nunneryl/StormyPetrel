@@ -10,6 +10,14 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: '2mb',
     },
+    // BUILD LOAD ON THE DATABASE (2026-12-01). A deploy prerenders about 695 pages, each reading
+    // Supabase. Next renders 8 pages at a time per build worker by default, about 3 workers on
+    // Vercel's 4 cores: roughly 24 pages and 100+ reads in flight. Four deploys that evening failed
+    // when one homepage read hit Postgres's statement timeout (57014) while the forecasts table
+    // was busy. Half the pages at a time, and one retry for a page whose prerender throws, so a
+    // single transient timeout no longer fails the whole deploy. lib/buildLimits.test.mts.
+    staticGenerationMaxConcurrency: 4,
+    staticGenerationRetryCount: 1,
   },
   // 308 permanent redirect from the old /blog/about post URL to the
   // standalone /about page so external links + already-indexed
