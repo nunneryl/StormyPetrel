@@ -3,11 +3,11 @@ name: pr-run-command
 # `/run <mode> key=value ... [--dry-run]` in a pull-request comment starts a READ-ONLY
 # sw1-raycast run on that PR's head branch (scripts/run_command.py has the rules):
 #
-#   - only a comment whose author_association is OWNER is obeyed;
+#   - only a comment whose author_association is OWNER is obeyed; anyone else is ignored silently;
 #   - only the read-only modes in run_command.ALLOWED_MODES (star-preview, node-preview,
 #     period-preview, tide-preview, validate, nwps-cells, best-months). full, the forecast
 #     pipeline, retention and anything that writes stay manual;
-#   - it replies with the run's number and link, or a thumbs-down and the reason.
+#   - it replies to the owner with the run's number and link, or a thumbs-down and the reason.
 #
 # SAFETY. issue_comment runs this file and the script from the DEFAULT branch, never the PR's
 # code: the checkout below is the default branch, and the comment reaches the script only
