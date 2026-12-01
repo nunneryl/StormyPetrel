@@ -1680,3 +1680,59 @@ def test_run_reads_ndbc_by_default(monkeypatch):
                  now=CDT + datetime.timedelta(hours=3), buoy_obs=lambda b, start: [])
     assert asked == [("44100", "2026-10-24T12:00:00+00:00")]
     assert rep["buoys"]["Duck Pier"]["hours"] == 1
+
+
+# --------------------------------------------------------------------------- #
+# A move that changes grid (2026-12-01: Avila Beach, mtr -> lox)               #
+# --------------------------------------------------------------------------- #
+OLD_X = dict(OLD, nwps_wfo="mtr")
+NEW_X = dict(NEW, nwps_wfo="lox")
+
+
+def _other_grid():
+    """The new grid's file of the same cycle: at the OLD node's position it holds values the
+    published rows were never rated from (the old node is on the other grid)."""
+    cyc = _cycle()
+    for fh in (0, 1, 2):
+        cyc["fields"][("swh", fh)][1, 1] = 9.9
+        cyc["fields"][("perpw", fh)][1, 1] = 15.0
+    return cyc
+
+
+def test_replay_cycle_reads_the_old_node_from_its_own_grid():
+    rows = [_row(0), _row(1)]
+    # read from the new grid alone, the old node does not reproduce what was published
+    wrong, _ = NP.replay_cycle([(OLD_X, NEW_X)], {"Duck Pier": rows}, _other_grid(), {}, None,
+                               apply=_stub)
+    assert not any(h["inputs_match"] for h in wrong)
+    # with the old grid's file of the same cycle it does, and the new node still reads the new grid
+    hours, checks = NP.replay_cycle([(OLD_X, NEW_X)], {"Duck Pier": rows}, _other_grid(), {},
+                                    None, apply=_stub, old_cycle=_cycle())
+    assert all(h["inputs_match"] for h in hours)
+    assert [h["hs_old"] for h in hours] == [1.235, 1.235]
+    assert [h["hs_new"] for h in hours] == [2.0, 2.0]
+    assert set(checks) == {"Duck Pier"}
+
+
+def test_run_opens_both_grids_for_a_move_that_changes_grid():
+    opened = []
+
+    def open_cycle(wfo, cyc):
+        opened.append((wfo, cyc))
+        return _cycle() if wfo == "mtr" else _other_grid()
+
+    rep = NP.run(_client(), [OLD_X], [NEW_X], _vt(0), factors={},
+                 list_cycles=lambda w: {("20261026", "12"): f"{w}-12"}, open_cycle=open_cycle,
+                 apply=_stub)
+    assert opened == [("lox", ("20261026", "12", "lox-12")), ("mtr", ("20261026", "12", "mtr-12"))]
+    assert rep["moved"][0]["old_wfo"] == "mtr" and rep["moved"][0]["wfo"] == "lox"
+    assert rep["gate"]["pass"] is True and rep["gate"]["hours"] == 2
+    assert [h["hs_new"] for h in rep["hours"]] == [2.0, 2.0]
+
+
+def test_run_counts_hours_whose_cycle_the_old_grid_does_not_list():
+    rep = NP.run(_client(), [OLD_X], [NEW_X], _vt(0), factors={},
+                 list_cycles=lambda w: {("20261026", "12"): "x"} if w == "lox" else {},
+                 open_cycle=lambda w, c: _other_grid(), apply=_stub)
+    assert rep["hours"] == []
+    assert rep["not_replayed"]["Duck Pier"]["cycle 2026102612 not on NOMADS for the old grid mtr"] == 2

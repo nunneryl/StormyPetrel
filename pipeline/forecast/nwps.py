@@ -1050,8 +1050,8 @@ def _grid_domain_miss(datasets: list, lat: float, lng: float):
     the lookup land instead?
 
     Returns None when the point is inside, INCLUSIVE of the boundary: a node sitting on an
-    edge cell centre is a legitimate placement, not a miss (avila-beach sits exactly on
-    mtr's -120.7400 edge column and must not warn). Otherwise returns
+    edge cell centre is a legitimate placement, not a miss (avila-beach's original node sat
+    exactly on mtr's -120.7400 edge column and must not warn; it is on lox since 2026-12-01). Otherwise returns
     (lat_min, lat_max, lng_min, lng_max, res_lat, res_lng) — the axis bounds it fell
     outside, and the cell centre argmin actually resolves it to. Bounds and resolved
     longitude come back in the CALLER's longitude convention, so they can be printed next
