@@ -133,8 +133,21 @@ export type BuoyObservation = {
   water_temp: number | null;
 };
 
+/**
+ * The columns lib/queries.ts fetchLatestForecastPerSpot reads for each spot's current hour: what
+ * the home, region, map and cams pages use (rating, height and its basis, the shown swell train,
+ * wind, tide). Narrower than Forecast on purpose, so a page reading a column that is not fetched
+ * fails to type-check instead of reading undefined.
+ */
+export type LatestForecast = Pick<Forecast,
+  | 'spot_id' | 'valid_time' | 'tp' | 'dp' | 'swell_tp' | 'swell_dp'
+  | 'swell_1_hs' | 'swell_1_tp' | 'swell_1_dp' | 'swell_2_hs' | 'swell_2_tp' | 'swell_2_dp'
+  | 'swell_3_hs' | 'swell_3_tp' | 'swell_3_dp' | 'wind_wave_hs' | 'wind_wave_tp' | 'wind_wave_dp'
+  | 'swell_source' | 'wind_speed' | 'wind_dir' | 'face_ft' | 'face_ft_raw' | 'face_correction_version'
+  | 'stars' | 'tide_level_ft'>;
+
 export type SpotWithLatest = Spot & {
-  latest: Forecast | null;
+  latest: LatestForecast | null;
   /** Direction the tide is moving at the latest forecast time. Computed
    *  by comparing the latest tide_level_ft to the next forecast row's
    *  reading; null when we don't have two adjacent samples. */
