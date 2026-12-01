@@ -180,16 +180,26 @@
       "evidence": "sw1-raycast run 71 (node-preview, 9fc0652, docs/face_validation/run-71): gate PASS on the spots it covers (534 hours, 0 differences); the old point is land in every cycle read, so this spot is excluded by the land-node rule, and it matched exactly (the walk already reaches this cell): face 13.35 ft and stars 4.13 unchanged. Candidates from the NOMADS NWPS v1.5 cycles mtr 20261109 12Z and 20261110 00Z, every cell within 3 cells of the spot: wet (Hs, period and direction) every hour of every cycle, NWPS Hs against the next cell seaward per cycle, and ETOPO 2022 15 arc-second (ERDDAP ETOPO_2022_v1_15s) at the cell centre; read 2026-11-10"
     },
     "avila-beach": {
-      "nwps_wfo": "mtr",
-      "moved_on": "2026-11-12",
-      "nwps_node_lat": 35.13539,
-      "nwps_node_lng": -120.7675,
+      "nwps_wfo": "lox",
+      "moved_on": "2026-12-01",
+      "nwps_node_lat": 35.16182,
+      "nwps_node_lng": -120.7383,
       "replaces": [
-        35.15796,
-        -120.74
+        35.16182,
+        -120.7383
       ],
-      "reason": "NWPS v1.5 turned the current point and the three cells south of it dry (run 67's v1.4 cells there were wet every hour); the pipeline has walked to this cell since, 5.61 km at 215 deg (8 deg off the facing of 207), over mtr's 3.71 km cap. It is the nearest cell that meets the rule: 39.3 m at its centre, wet every hour, 0.91 of the next cell seaward in both cycles. It reads 0.90 of its two neighbours (Cable Landing, Morro Rock) hour by hour; the old point read 0.38 of them before the upgrade, and was flagged low (63% of hours under 0.4, run 67).",
-      "evidence": "sw1-raycast run 71 (node-preview, 9fc0652, docs/face_validation/run-71): gate PASS on the spots it covers (534 hours, 0 differences); the old point is land in every cycle read, so this spot is excluded by the land-node rule, and it matched exactly (the walk already reaches this cell): face 11.74 ft and stars 3.43 unchanged; 0.938 of Cable Landing and Morro Rock (face); buoy 46215 1.205 of the buoy, 49% of hours within 20%. Candidates from the NOMADS NWPS v1.5 cycles mtr 20261109 12Z and 20261110 00Z, every cell within 3 cells of the spot: wet (Hs, period and direction) every hour of every cycle, NWPS Hs against the next cell seaward per cycle, and ETOPO 2022 15 arc-second (ERDDAP ETOPO_2022_v1_15s) at the cell centre; read 2026-11-10"
+      "reason": "San Luis Obispo Bay read 2-4 ft high (weekly report 2026-12-01). Avila Beach sat on mtr's cell at 35.13539,-120.7675, 5.6 km out and south of Point San Luis, outside the bay's shelter, after NWPS v1.5 turned its in-bay mtr cell dry (moved 2026-11-12, run 71). Against buoy 46286 (Avila Beach Nearshore, 1.5 km from the spot) it read +1.10 m day-1 (scoreboard 2026-11-24..30, 35 pairs), and the site showed 6.7 ft where CDIP MOP SL144 had 4.4 ft (2026-12-01 14Z). CDIP MOP at the buoy matches the buoy (336 h, median ratio 1.00, 2026-11-17..12-01), and MOP puts Avila level with the buoy. lox's cell at the buoy is the only wet cell in the bay's sheltered corner: 0.88-0.90 m against the buoy's 1.1-1.2 m (2026-12-01 13-14Z), where the mtr cell read 2.4 m. The move changes grid, so the assignment (scripts/nwps_okx_assignments.json) now names this lox cell itself and 'replaces' is that same cell; this entry is kept as the move's record, and its moved_on keeps Avila's face factor (measured 2026-10-06 at the old in-bay mtr point) suspended until the 7-11 Dec re-measurement.",
+      "evidence": "NOMADS NWPS lox CG1 cycles 20261130 12Z, 18Z, 20261201 00Z, 06Z: cell 35.16182,-120.7383 wet every hour (145 of 145), 1.76 km from the spot at 198 deg (facing 207). NDBC 46286 realtime2; CDIP MOP SL144 nowcast. Node-preview: run on this PR.",
+      "previous": {
+        "nwps_wfo": "mtr",
+        "moved_on": "2026-11-12",
+        "nwps_node_lat": 35.13539,
+        "nwps_node_lng": -120.7675,
+        "replaces": [
+          35.15796,
+          -120.74
+        ]
+      }
     },
     "hobuck-beach": {
       "nwps_wfo": "sew",

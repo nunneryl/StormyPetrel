@@ -159,4 +159,4 @@ def test_every_moved_calibrated_spot_records_its_move_date():
     factors = FC.load_face_factors()
     assert {s: moves[s] for s in moves if s in factors} == {
         "pacifica-linda-mar": "2026-11-12", "rockaway-beach-pacifica": "2026-11-12",
-        "avila-beach": "2026-11-12"}
+        "avila-beach": "2026-12-01"}     # moved again: to lox's cell at buoy 46286
