@@ -34,6 +34,7 @@ import { CDIP_HOMEPAGE, showsCdipCredit } from '@/lib/cdipCredit';
 import { tideTimingOnly, timingOnlyCaption } from '@/lib/tideTiming';
 import { descriptionParts, nearbyBox, NEARBY_LEAD } from '@/lib/spotDescription';
 import { withDisplayName } from '@/lib/spotName';
+import { spotDescription, spotTitle, todaySummary } from '@/lib/seoMeta';
 
 export const revalidate = 3600;
 
@@ -62,11 +63,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const spot = await fetchSpotBySlug(slug);
   if (!spot) return { title: 'Spot not found' };
-  const title = `${spot.name} Surf Forecast — Wave Height, Swell & Wind | Stormy Petrel`;
-  const description =
-    `Free ${CLAIMED_FORECAST_LABEL} surf forecast for ${spot.name}` +
-    (spot.state ? `, ${spot.state}` : '') +
-    `. Wave height, swell direction, period, wind, and tide — ${FORECAST_UPDATES}.`;
+  // Built from the same rows the page renders (lib/seoMeta.ts): today's daylight range and best
+  // rating, in the spot's own time zone. No rated daylight hour today: the title and description
+  // fall back to the forecast wording with no numbers.
+  const today = todaySummary(await loadForecasts(spot.id), spotTimeZone(spot), Date.now());
+  const title = spotTitle(spot.name, today);
+  const description = spotDescription(spot.name, spot.state, today);
   return {
     title: { absolute: title },
     description,

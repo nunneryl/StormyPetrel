@@ -227,8 +227,10 @@ for (const name of ['FORECAST_UPDATES', 'BUOY_UPDATES']) {
 // --------------------------------------------------------------------------- //
 // 6 — the copy sites read the setting, rather than merely not stating a number  //
 // --------------------------------------------------------------------------- //
-check('the spot page reads it for its description and its JSON-LD',
-  references(FRONTEND, 'app/spot/[slug]/page.tsx', 'FORECAST_UPDATES') >= 2);
+// The search description (lib/seoMeta.ts, 2026-12-01) makes no cadence claim at all: it says
+// "hour-by-hour", the forecast's resolution, and the scan above holds it to that.
+check('the spot page reads it for its JSON-LD',
+  references(FRONTEND, 'app/spot/[slug]/page.tsx', 'FORECAST_UPDATES') >= 1);
 for (const rel of ['app/about/page.tsx', 'components/SiteFooter.tsx']) {
   check(`${rel} reads both settings`,
     references(FRONTEND, rel, 'FORECAST_UPDATES') >= 1 && references(FRONTEND, rel, 'BUOY_UPDATES') >= 1);

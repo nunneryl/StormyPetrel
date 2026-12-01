@@ -4,6 +4,7 @@ import { fetchAllSpots, fetchSpotsWithLatest, fetchSparklineData } from '@/lib/q
 import { fetchCamSlugSet } from '@/lib/cams';
 import { RegionList } from '@/components/RegionList';
 import { toListSpot } from '@/lib/listSpot';
+import { regionDescription, regionTitle } from '@/lib/seoMeta';
 
 export const revalidate = 3600;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -46,10 +47,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // ignore — leave count at 0; description below handles 0 gracefully
   }
 
-  const title = `${pretty} Surf Forecast${count ? ` — ${count} Spots` : ''} | Stormy Petrel`;
-  const description = count
-    ? `Free surf forecasts for ${count} spots in ${pretty}. Wave height, swell, wind, and tide for every break.`
-    : `Free surf forecasts for ${pretty}. Wave height, swell, wind, and tide for every break.`;
+  const title = regionTitle(pretty);
+  const description = regionDescription(pretty, count);
   return {
     title: { absolute: title },
     description,
