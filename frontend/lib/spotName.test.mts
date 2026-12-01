@@ -49,8 +49,10 @@ eq('the row keeps its slug and everything else', withDisplayName(row), { id: 3, 
 check('an unchanged row is the same object', withDisplayName({ name: 'Rincon', state: 'California' }).name === 'Rincon');
 
 const queries = readFileSync(join(FRONTEND, 'lib', 'queries.ts'), 'utf8');
+// The import and four reads: fetchSpotBySlug, fetchSpotsBySlug, fetchAllSpots and (2026-12-01)
+// fetchSpotSearchList, the nav search's slim list.
 check('every spots read in lib/queries.ts gives the shown name',
-  (queries.match(/withDisplayName/g) ?? []).length === 4, String((queries.match(/withDisplayName/g) ?? []).length));
+  (queries.match(/withDisplayName/g) ?? []).length === 5, String((queries.match(/withDisplayName/g) ?? []).length));
 
 if (failures > 0) throw new Error(`spotName: ${failures} FAILURE(S)`);
 console.log('\nspotName: ALL PASS');

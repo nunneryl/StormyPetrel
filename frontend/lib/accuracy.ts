@@ -22,6 +22,7 @@
  * lib/accuracy.test.mts.
  */
 import { metersToFeet } from './formatting.ts';
+import { keysetAfter, nextCursor, type KeyCol } from './keyset.ts';
 
 /** Fewer pairs than this and a cell shows only its count (accuracy_report.py MIN_N). */
 export const MIN_PAIRS = 50;
@@ -169,19 +170,26 @@ export async function fetchAccuracyRows(): Promise<AccuracyRow[]> {
   const { supabaseUncached } = await import('./supabase');
   const start = windowStart(new Date().toISOString().slice(0, 10));
   const out: AccuracyRow[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabaseUncached
+  // Keyset paging (lib/keyset.ts). kind, point and measure are fixed by the filters, so the rest
+  // of the table's key, (day, source, region, lead_day), is unique and is the read order.
+  let after: KeyCol[] | null = null;
+  for (;;) {
+    let q = supabaseUncached
       .from('accuracy_daily')
       .select('day,kind,source,region,lead_day,n,sum_e,sum_abs_e')
       .eq('kind', 'buoy')
       .eq('point', '')
       .eq('measure', 'hs')
       .gte('day', start)
-      .order('day').order('kind').order('source').order('region').order('lead_day')
-      .range(from, from + PAGE - 1);
+      .order('day').order('source').order('region').order('lead_day')
+      .limit(PAGE);
+    if (after) q = q.or(keysetAfter(after));
+    const { data, error } = await q;
     if (error) throw new Error(`accuracy_daily: ${error.message}`);
-    out.push(...((data ?? []) as AccuracyRow[]));
-    if (!data || data.length < PAGE) break;
+    const rows = (data ?? []) as AccuracyRow[];
+    out.push(...rows);
+    after = nextCursor(rows, [{ col: 'day' }, { col: 'source' }, { col: 'region' }, { col: 'lead_day' }], PAGE);
+    if (!after) break;
   }
   return out;
 }

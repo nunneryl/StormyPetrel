@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { KEYSET_PAGE, keysetAfter, nextCursor, type KeyCol } from './keyset';
 
 export type ReportTrend = 'building' | 'steady' | 'fading';
 
@@ -119,24 +120,29 @@ export async function fetchReportsForDate(date: string): Promise<DailyReport[]> 
 export async function fetchReportIndex(sinceIso?: string): Promise<
   Array<{ region: string; report_date: string; generated_at: string }>
 > {
-  const PAGE = 1000;
-  const out: Array<{ region: string; report_date: string; generated_at: string }> = [];
-  for (let from = 0; ; from += PAGE) {
+  type Row = { region: string; report_date: string; generated_at: string };
+  const out: Row[] = [];
+  // Keyset paging (lib/keyset.ts) on (report_date DESC, region), the table's key in read order.
+  let after: KeyCol[] | null = null;
+  for (;;) {
     let q = supabase
       .from('daily_reports')
       .select('region, report_date, generated_at')
       .order('report_date', { ascending: false })
-      .order('region', { ascending: true });
+      .order('region', { ascending: true })
+      .limit(KEYSET_PAGE);
     if (sinceIso) q = q.gte('report_date', sinceIso);
-    const { data, error } = await q.range(from, from + PAGE - 1);
+    if (after) q = q.or(keysetAfter(after));
+    const { data, error } = await q;
     if (error) {
       // eslint-disable-next-line no-console
       console.error('fetchReportIndex', error);
       return out;
     }
-    const rows = (data ?? []) as Array<{ region: string; report_date: string; generated_at: string }>;
+    const rows = (data ?? []) as Row[];
     out.push(...rows);
-    if (rows.length < PAGE) return out;
+    after = nextCursor(rows, [{ col: 'report_date', desc: true }, { col: 'region' }]);
+    if (!after) return out;
   }
 }
 

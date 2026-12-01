@@ -583,21 +583,23 @@ function answer(table: string, q: URLSearchParams): unknown[] {
         return c.startsWith('gte.') ? v >= lim : c.startsWith('lte.') ? v <= lim : true;
       }));
     }
-    return (q.get('offset') ?? '0') === '0' ? SPOTS : [];
+    // Keyset paging (lib/keyset.ts): the fixture is one short page, so a request for the rows
+    // after a cursor (id=gt.N) has none.
+    return (q.get('id') ?? '').startsWith('gt.') ? [] : SPOTS;
   }
   if (table === 'accuracy_daily') {
     const wanted = q.get('point') === 'eq.' && q.get('measure') === 'eq.hs';
     const kind = q.get('kind');
     const rows = ACCURACY.filter((r) => kind === null || kind === `eq.${r.kind}`);
-    return wanted && (q.get('offset') ?? '0') === '0' ? rows : [];
+    return wanted && q.get('or') === null ? rows : [];
   }
   if (table === 'forecasts') {
     const id = q.get('spot_id');
     if (id === null) {
       // 20: the list pages' one query for every spot (lib/queries fetchLatestForecastPerSpot and
-      // fetchSparklineData): every spot's rows inside the valid_time window, by time, on the first
-      // page only, as PostgREST's offset paging would return them.
-      if ((q.get('offset') ?? '0') !== '0') return [];
+      // fetchSparklineData): every spot's rows inside the valid_time window, by time. The fixture
+      // is one short page, so a request for the rows after a keyset cursor (or=...) has none.
+      if (q.get('or') !== null) return [];
       let all = [...ROWS.values()].flat();
       for (const cond of q.getAll('valid_time')) {
         const at = Date.parse(cond.slice(4));

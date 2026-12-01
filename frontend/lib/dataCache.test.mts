@@ -20,7 +20,7 @@
  *      a day are rewritten when the day is re-scored, under the same URL.
  *      A new cached read fails here until it is added to this list with its reason.
  *   3. STATIC. Every page, and the sitemap, sets dynamic = 'force-static': the root layout reads
- *      the spots for the nav search past the cache, and that would otherwise render every page on
+ *      the spots for the nav search (fetchSpotSearchList) past the cache, and that would otherwise render every page on
  *      every request.
  *
  * The API route (app/api/reports, POST) is not in the Data Cache: a POST handler is dynamic.
@@ -61,7 +61,7 @@ function reads(rel: string): Record<string, string> {
 // 1 and 2.
 const all = { ...reads('lib/queries.ts'), ...reads('lib/cams.ts'), ...reads('lib/reports.ts'),
   ...reads('lib/accuracy.ts') };
-for (const fn of ['fetchSpotBySlug', 'fetchSpotsBySlug', 'fetchAllSpots', 'fetchCamsForSpot',
+for (const fn of ['fetchSpotBySlug', 'fetchSpotsBySlug', 'fetchAllSpots', 'fetchSpotSearchList', 'fetchCamsForSpot',
   'fetchAllActiveCams', 'fetchCamSlugSet', 'fetchAccuracyRows']) {
   check(`${fn} reads past the Data Cache`, all[fn] === 'fresh', String(all[fn]));
 }
@@ -103,7 +103,9 @@ for (const p of pages) {
   }
   check(`${p} is force-static`, read(p).includes("export const dynamic = 'force-static';"));
 }
-check('the root layout reads the spots for the nav search', read('app/layout.tsx').includes('await fetchAllSpots()'));
+// Since 2026-12-01 the layout reads the three search columns (fetchSpotSearchList), not every
+// spot column, past the cache like fetchAllSpots.
+check('the root layout reads the spots for the nav search', read('app/layout.tsx').includes('await fetchSpotSearchList()'));
 
 if (failures) {
   console.log(`\n${failures} check(s) failed`);

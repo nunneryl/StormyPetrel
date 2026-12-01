@@ -6,7 +6,7 @@ import { NOAA_SOURCES, RATED_SPOT_COUNT } from '@/lib/siteDescription';
 import { SiteNav } from '@/components/SiteNav';
 import { SpotSearchListProvider, type SpotSearchItem } from '@/components/SpotSearchList';
 import { SiteFooter } from '@/components/SiteFooter';
-import { fetchAllSpots } from '@/lib/queries';
+import { fetchSpotSearchList } from '@/lib/queries';
 import { analyticsEnabled, GA_ID } from '@/lib/analytics';
 
 const SITE_URL = siteUrl();
@@ -70,7 +70,8 @@ export default async function RootLayout({
   // renders without the search box in that case.
   let searchSpots: SpotSearchItem[] = [];
   try {
-    const all = await fetchAllSpots();
+    // Three columns, not the whole spots row: this runs once per page (lib/queries.ts).
+    const all = await fetchSpotSearchList();
     searchSpots = all.map((s) => ({ slug: s.slug, name: s.name, state: s.state }));
   } catch {
     // ignore — nav handles empty list

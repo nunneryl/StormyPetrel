@@ -176,7 +176,8 @@ check("migration 031: source 'spot' is kind 'spot', and ww3 and nwps are kind 'b
   readRepo('pipeline/migrations/031_accuracy_daily.sql').includes(
     "kind 'buoy', source 'ww3' or 'nwps'") &&
   readRepo('pipeline/migrations/031_accuracy_daily.sql').includes("kind 'spot', source 'spot'"));
-check('the read pages past 1,000 rows', lib.includes('.range(from, from + PAGE - 1)'));
+// Keyset paging since 2026-12-01 (lib/keyset.ts; lib/keyset.test.mts pins the cursor).
+check('the read pages past 1,000 rows', lib.includes('.limit(PAGE)') && lib.includes('q.or(keysetAfter(after))'));
 
 // --------------------------------------------------------------------------- //
 // 3. Unlisted                                                                 //
