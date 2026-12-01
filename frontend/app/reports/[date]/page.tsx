@@ -6,8 +6,7 @@ import {
   fetchReportsForDate,
   isAfterToday,
   prettyDate,
-  todayIso,
-} from '@/lib/reports';
+  todayIso, reportRobots } from '@/lib/reports';
 
 export const revalidate = 1800;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -35,6 +34,7 @@ export async function generateMetadata({
     title: { absolute: title },
     description,
     alternates: { canonical: `/reports/${date}` },
+    robots: reportRobots(date),
     openGraph: { title, description, type: 'website' },
   };
 }

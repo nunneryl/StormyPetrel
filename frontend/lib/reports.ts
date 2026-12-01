@@ -110,25 +110,37 @@ export async function fetchReportsForDate(date: string): Promise<DailyReport[]> 
 /** Lightweight index of every published report — for sitemap building.
  *  Only returns (region, report_date) so the sitemap doesn't pull
  *  summary text it isn't going to render. */
-export async function fetchReportIndex(): Promise<
+/**
+ * Every (date, region) report, newest first, PAGED. PostgREST serves at most 1,000 rows a request
+ * whatever .limit() asks for, so the single .limit(5000) read stopped at exactly 1,000 rows and the
+ * sitemap at 1,000 report URLs (Search Console, 2026-11). It now reads 1,000 at a time until a short
+ * page. *sinceIso* ("YYYY-MM-DD") keeps only reports on or after that date.
+ */
+export async function fetchReportIndex(sinceIso?: string): Promise<
   Array<{ region: string; report_date: string; generated_at: string }>
 > {
-  const { data, error } = await supabase
-    .from('daily_reports')
-    .select('region, report_date, generated_at')
-    .order('report_date', { ascending: false })
-    .limit(5000);
-  if (error) {
-    // eslint-disable-next-line no-console
-    console.error('fetchReportIndex', error);
-    return [];
+  const PAGE = 1000;
+  const out: Array<{ region: string; report_date: string; generated_at: string }> = [];
+  for (let from = 0; ; from += PAGE) {
+    let q = supabase
+      .from('daily_reports')
+      .select('region, report_date, generated_at')
+      .order('report_date', { ascending: false })
+      .order('region', { ascending: true });
+    if (sinceIso) q = q.gte('report_date', sinceIso);
+    const { data, error } = await q.range(from, from + PAGE - 1);
+    if (error) {
+      // eslint-disable-next-line no-console
+      console.error('fetchReportIndex', error);
+      return out;
+    }
+    const rows = (data ?? []) as Array<{ region: string; report_date: string; generated_at: string }>;
+    out.push(...rows);
+    if (rows.length < PAGE) return out;
   }
-  return (data ?? []) as Array<{
-    region: string;
-    report_date: string;
-    generated_at: string;
-  }>;
 }
+
+export { REPORT_INDEX_DAYS, oldestIndexedReportDate, reportIsIndexed, reportRobots } from './reportIndexing';
 
 /** Region-aware title prefix tuned for SEO targeting. Drives both the
  *  per-report page title and the share-sheet title. */
