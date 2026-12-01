@@ -253,9 +253,9 @@
       "note": "Position refinement from orientation_apply_manifest (2026-06-16)."
     },
     "Cape Hatteras Lighthouse": {
-      "lat": 35.22592,
-      "lng": -75.540748,
-      "note": "Position correction from spot_cleanup_manifest_2 (2026-06-16)."
+      "lat": 35.25462,
+      "lng": -75.52074,
+      "note": "Moved 2026-11-30 to the old lighthouse groins on the east-facing north side of Cape Point, where every guide puts the break: surfnerd.com/surf-forecast/cape-hatteras-lighthouse (35.25462, -75.52074, \"Faces ESE\"); realwatersports.com \"Cape Hatteras Lighthouse (Good North Side Indicator)\". Was 35.22592, -75.540748 on the south beach west of Cape Point (spot_cleanup_manifest_2, 2026-06-16)."
     },
     "Cape Kiwanda": {
       "lat": 45.220803,
@@ -1943,9 +1943,9 @@
       "note": "Position correction from spot_cleanup_manifest_2 (2026-06-16)."
     },
     "Table Tops Aguadilla": {
-      "lat": 18.434332,
-      "lng": -67.157171,
-      "note": "Position correction from spot_cleanup_manifest_2 (2026-06-16)."
+      "lat": 18.50813,
+      "lng": -67.13874,
+      "note": "Moved 2026-11-30 to the north coast at Ramey, next to Surfer's Beach, where every guide puts Table Top: surfnerd.com/surf-forecast/table-top (18.50813, -67.13874, \"Faces NNW\", \"just north of Surfer's Beach\"); surf-forecast.com/breaks/Table-Top (18.5088, -67.1504); wannasurf \"next to Surfer's Beach at the old Ramey Air Force Base\". Was 18.434332, -67.157171, a town_fallback geocode of 'Aguadilla, PR' on the west coast."
     },
     "Tamarack": {
       "lat": 33.146885,

@@ -34,13 +34,9 @@ JUSTIFIED_EXCEPTIONS: dict[str, str] = {
     "charlestown-town-beach": _BLOCK_ISLAND,
     "east-beach": _BLOCK_ISLAND,
     "breachway": _BLOCK_ISLAND,
-    "table-tops-aguadilla": (
-        "Wrong coordinates, not a wrong direction. The record sits at 18.434, -67.157 on Aguadilla's "
-        "west coast (geocode_confidence town_fallback); every guide puts Table Top on the north coast "
-        "at Ramey next to Surfer's Beach (surfnerd 18.508, -67.139; surf-forecast 18.509, -67.150), "
-        "facing NNW, where the stored best 350 (surf-forecast \"from the north\") faces open water. "
-        "The window is the west-coast point's. Fixed by moving the pin, after which this entry goes."),
 }
+# table-tops-aguadilla was listed here until its pin moved to the north coast at Ramey
+# (2026-11-30): its best 350 is inside the window cast there, [237-75].
 
 
 def _outside():

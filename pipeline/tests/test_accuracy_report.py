@@ -292,7 +292,7 @@ def test_the_committed_moves_carry_their_dates():
     # run 82's thirteen took effect with #353 (merged 00:44Z on 24 Nov); run 71's six on 12 Nov
     for slug in ("brookings-beach", "carolina-beach", "oregon-inlet", "nye-beach", "agate-beach-newport",
                  "indicators", "rincon-domes", "maria-s", "steps-beach-rincon", "tres-palmas",
-                 "table-tops-aguadilla", "gas-chambers-aguadilla", "crash-boat-beach"):
+                 "gas-chambers-aguadilla", "crash-boat-beach"):
         assert m[slug] == date(2026, 11, 24), slug
     assert m["pacifica-linda-mar"] == date(2026, 11, 12)
     # run 83's seven, from the day their PR merged
@@ -300,6 +300,9 @@ def test_the_committed_moves_carry_their_dates():
                  "long-beach-township", "sea-bright"):
         assert m[slug] == date(2026, 11, 25), slug
     assert "surfers-beach-aguadilla" not in m   # held after run 83
+    # the two whose pins moved (Table Tops Aguadilla's run-82 cell went with its old pin)
+    for slug in ("cape-hatteras-lighthouse", "table-tops-aguadilla"):
+        assert m[slug] == date(2026, 11, 30), slug
 
 
 def _moved_rows():

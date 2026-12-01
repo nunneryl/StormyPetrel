@@ -179,6 +179,16 @@ def _roster():
     return {s["name"]: s for s in json.loads(config.DEFAULT_ENRICHED_OUTPUT.read_text(encoding="utf-8"))}
 
 
+# Spots whose pin moved after run 75, so run 75's candidates are for the old position: the
+# values compute_nearest_buoy (the same rule, test_buoy_assigns_diagnose_agrees_with_the_rule)
+# gives at the new pin. 2026-11-30: Cape Hatteras Lighthouse to the old lighthouse groins, Table
+# Tops Aguadilla to the north coast at Ramey (as Surfers Beach Aguadilla next door, no buoy in reach).
+MOVED_SINCE_RUN_75 = {
+    "Cape Hatteras Lighthouse": ("41120", 21.27, ["41025", "44095"]),
+    "Table Tops Aguadilla": (None, None, []),
+}
+
+
 def test_the_committed_roster_is_run_75s_rule_plus_the_exceptions():
     rows, roster = _run_75(), _roster()
     assert len(rows) == len(roster) == 648
@@ -186,7 +196,7 @@ def test_the_committed_roster_is_run_75s_rule_plus_the_exceptions():
     for r in rows:
         s = roster[r["name"]]
         got = (s.get("nearest_buoy_id"), s.get("nearest_buoy_dist_km"), s.get("fallback_buoy_ids") or [])
-        if got != _expected(r):
+        if got != MOVED_SINCE_RUN_75.get(r["name"], _expected(r)):
             wrong.append((r["name"], got, _expected(r)))
     assert wrong == [], wrong[:5]
 
@@ -217,5 +227,5 @@ def test_db_import_keeps_every_pairing():
     recs = [{k: s.get(k) for k in ("name", "lat", "lng", "nearest_buoy_id",
                                    "nearest_buoy_dist_km", "fallback_buoy_ids")}
             for s in _roster().values() if s.get("nearest_buoy_id")]
-    assert len(recs) == 599
+    assert len(recs) == 598           # 599 until Table Tops Aguadilla's pin moved (2026-11-30)
     assert _validate_coord_derived(recs) == 0

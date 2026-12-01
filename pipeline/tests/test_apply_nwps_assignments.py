@@ -719,7 +719,6 @@ _R82 = {"brookings-beach": ((42.02959, -124.29412), 2.547, (42.02959, -124.27026
          "maria-s": ((18.36366, -67.30508), 3.721, (18.34742, -67.27119)),
          "steps-beach-rincon": ((18.34742, -67.30508), 4.004, (18.34742, -67.27119)),
          "tres-palmas": ((18.33119, -67.30508), 4.659, (18.34742, -67.27119)),
-         "table-tops-aguadilla": ((18.46106, -67.20339), 5.710, (18.42859, -67.16949)),
          "gas-chambers-aguadilla": ((18.46106, -67.20339), 3.832, (18.46106, -67.16949)),
          "crash-boat-beach": ((18.46106, -67.20339), 4.201, (18.46106, -67.16949))}
 # Five of the six neighbours #353 left out of its bar (their own points within 400 m of shore or on
@@ -734,7 +733,12 @@ _R83 = {"dogmans-rincon": ((18.34742, -67.30508), 5.066, (18.33119, -67.25424)),
          # 2026-11-24/25 phi cycles, each wet every hour of all four read
          "long-beach-township": ((39.59458, -74.17759), 2.838, (39.61079, -74.19828)),
          "sea-bright": ((40.35673, -73.95), 1.756, (40.35447, -73.96429))}
-_MOVES = {**_RUN50, **_RUN58, **_RUN67, **_V15, **_R82, **_R83}
+# Two spots whose PIN moved (2026-11-30: spot_coord_fixes.json), each given the nearest cell to the
+# new pin that meets the same rule, on two cycles read 2026-11-30 (mhx 30/00Z and 29/12Z, sju
+# 30/06Z and 30/00Z). Table Tops Aguadilla's run-82 cell was for its old west-coast pin.
+_PINS = {"cape-hatteras-lighthouse": ((35.24948, -75.49398), 2.496, (35.21685, -75.53313)),
+         "table-tops-aguadilla": ((18.526, -67.13559), 2.015, (18.42859, -67.16949))}
+_MOVES = {**_RUN50, **_RUN58, **_RUN67, **_V15, **_R82, **_R83, **_PINS}
 
 
 def test_live_overrides_are_run_50s_58s_and_67s_cells():

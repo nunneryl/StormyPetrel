@@ -62,6 +62,8 @@ EXPECTED = {
     "maria-s": 315.0,
     "tres-palmas": 315.0,
     "dogmans-rincon": 290.0,
+    # 2026-11-30, with its pin move (spot_coord_fixes.json)
+    "cape-hatteras-lighthouse": 67.5,
 }
 
 # The roster name each slug must resolve to. Four of the ten were proposed under a shorter
@@ -85,6 +87,7 @@ EXPECTED_NAMES = {
     "maria-s": "Maria's",
     "tres-palmas": "Tres Palmas",
     "dogmans-rincon": "Dogmans Rincon",
+    "cape-hatteras-lighthouse": "Cape Hatteras Lighthouse",
 }
 
 
@@ -424,6 +427,8 @@ RAYCAST_ARCS = {
     "maria-s": [{"min": 181, "max": 31, "span": 214}],
     "tres-palmas": [{"min": 181, "max": 7, "span": 190}],
     "dogmans-rincon": [{"min": 181, "max": 311, "span": 134}],
+    # cast at the moved pin, 2026-11-30
+    "cape-hatteras-lighthouse": [{"min": 21, "max": 183, "span": 166}],
 }
 
 # {slug: (arcs kept, arcs dropped)} — written as [min, max] pairs.
@@ -462,6 +467,8 @@ EXPECTED_PRUNE = {
     "maria-s": ([[181, 31]], []),
     "tres-palmas": ([[181, 7]], []),
     "dogmans-rincon": ([[181, 311]], []),
+    # optimal 67.5 inside [19-185]
+    "cape-hatteras-lighthouse": ([[21, 183]], []),
 }
 
 
@@ -483,9 +490,9 @@ COMMITTED_ARCS = {
     "crash-boat-beach": [[233, 339]],
     # [231-353]: optimal 315 inside.
     "gas-chambers-aguadilla": [[233, 351]],
-    # [243-329]: 350-329 = 21. The arc [245-251] that pruning dropped in run 13 is now the
-    # start of one arc reaching 327, so it is kept with it.
-    "table-tops-aguadilla": [[245, 327]],
+    # cast at the moved pin (north coast at Ramey, 2026-11-30): [235-77] holds 350. Before the
+    # move, [245-327] at the west-coast pin, 21 degrees short of it.
+    "table-tops-aguadilla": [[237, 75]],
     # held: the hand-set window W to N (spot_swell_window_holds.json, 2026-11-17); optimal 315
     # inside [270-0].
     "lovers-point": [[270, 0]],
@@ -499,6 +506,7 @@ COMMITTED_ARCS = {
     "maria-s": [[181, 31]],
     "tres-palmas": [[181, 7]],
     "dogmans-rincon": [[181, 311]],
+    "cape-hatteras-lighthouse": [[21, 183]],
 }
 
 # Spots held at a hand-set window (spot_swell_window_holds.json, 2026-11-17): enrich applies the

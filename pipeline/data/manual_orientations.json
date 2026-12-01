@@ -206,9 +206,9 @@
       }
     },
     "Table Tops Aguadilla": {
-      "orientation_deg": 282,
-      "source": "Aguadilla, PR",
-      "notes": "Shallow reef ledge facing NW",
+      "orientation_deg": 340,
+      "source": "Aguadilla, PR north coast at Ramey (moved 2026-11-30)",
+      "notes": "Reef faces NNW (surfnerd \"Faces NNW\"; the GSHHG shoreline normal at the new pin is 342). Was 282 at the west-coast pin, which was the wrong place.",
       "bu17": {
         "prior_manual_deg": 315,
         "adopted_deg": 282,

@@ -75,6 +75,11 @@ the North Carolina capes) are fixed before launch, each in its own PR. These wai
     good northeast swell", wannasurf lists SE, E and NE. Decided 2026-11-30: not enough to change
     it before launch. If fixed: best about 45 and the window opened to about 22.5, as at Cape
     Hatteras.
+- **Scan for a deeper Cape Hatteras Lighthouse cell.** The sample point chosen when the pin moved
+  (#379: 13 m, 2.5 km off the north-side beach) reads 0.70 of buoy 41120 in node-preview run 93,
+  against 1.05 of The Point Buxton's face. NWPS reads about -0.6 ft at the North Carolina buoys on
+  /accuracy, so the 0.70 is likely regional. Kept 2026-11-30; a deeper cell can be tried when the
+  ERDDAP depth lookups are not rate-limited.
 - **Malibu and Waimea Bay window edges** (found checking the Learn presets, `docs/learn_audit.md`
   §2.7): Malibu's window ends at 247 while the guides call W workable; Waimea's ends at 7 while
   they say NNE. Best directions agree.
