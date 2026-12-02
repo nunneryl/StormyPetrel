@@ -9,8 +9,8 @@ export function NavSearch({
   light = true,
   autoFocus = false,
 }: {
-  /** Light variant — input on white nav. Kept for symmetry with a future
-   *  inverse usage. Currently always light since the nav is white. */
+  /** Light: on a white panel (the phone's search panel, the 404 page). The navy header passes
+   *  false for its dark field. */
   light?: boolean;
   /** Focus the input on mount: the mobile header's search button opens straight into typing. */
   autoFocus?: boolean;

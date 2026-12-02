@@ -57,7 +57,7 @@ export function SiteNav() {
         </Link>
 
         <div className="hidden lg:flex flex-1 max-w-[460px]">
-          {hasSearch && <NavSearch />}
+          {hasSearch && <NavSearch light={false} />}
         </div>
 
         <nav className="hidden lg:flex items-center gap-1 text-[15px]" aria-label="Main">

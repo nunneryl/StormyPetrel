@@ -70,8 +70,10 @@ export function MyWeek({ ratings }: { ratings: HeroRatings }) {
         {weekHeadline(strips, today)}
       </p>
       <div className="mt-5 lg:mt-6" role="table" aria-label="Your spots, day by day">
-        <div role="row" className="grid grid-cols-[minmax(0,1.35fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 pb-1.5 text-[12px] lg:text-[13px] leading-4 text-sea-soft">
-          <span role="columnheader" className="sr-only">Spot</span>
+        <div role="row" className="grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 pb-1.5 text-[12px] lg:text-[13px] leading-4 text-sea-soft">
+          {/* The spot column's header: in the grid (an sr-only cell would leave it, shifting the
+              day labels left), read by screen readers, not shown. */}
+          <span role="columnheader" className="text-transparent select-none">Spot</span>
           {labels.map((l, i) => <span key={i} role="columnheader" className="text-center">{l}</span>)}
         </div>
         {spots.map((s, i) => (
@@ -94,9 +96,10 @@ function SpotRow({ slug, name, now, cells }: {
 }) {
   const [stars, ft, basis] = now ?? [null, null, null];
   return (
-    <div role="row" className="mine-row grid grid-cols-[minmax(0,1.35fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[52px] border-t border-sea-line" data-my-week-spot={slug}>
+    <div role="row" className="mine-row grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[52px] border-t border-sea-line" data-my-week-spot={slug}>
       <Link role="rowheader" href={`/spot/${slug}`} className="min-w-0 py-1 hover:underline underline-offset-2">
-        <span className="block font-semibold text-[15px] lg:text-[16px] leading-tight text-white truncate">{name}</span>
+        {/* Two lines for a long name on a phone ("Manasquan Inlet"), one on a wide screen. */}
+        <span className="block font-semibold text-[14px] lg:text-[16px] leading-[16px] lg:leading-tight text-white line-clamp-2 lg:line-clamp-1 break-words">{name}</span>
         <span className="block text-[12px] leading-tight text-sea-soft truncate">
           Now {fmtHeightRange(ft)} <HeightBasisMark basis={basis} inverse />, {scaleFor(stars).word.toLowerCase()}
         </span>
@@ -120,7 +123,7 @@ export function MyWeekPlaceholder() {
       <div className="mt-5 lg:mt-6 h-[22px]" />
       <div className="mine-rows">
         {Array.from({ length: MY_SPOTS_HOME_MAX }, (_, i) => (
-          <div key={i} className="mine-row grid grid-cols-[minmax(0,1.35fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[52px] border-t border-sea-line">
+          <div key={i} className="mine-row grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[52px] border-t border-sea-line">
             <span className="h-4 w-24 rounded bg-white/10" />
             {Array.from({ length: STRIP_LEN }, (_, j) => <span key={j} className="h-11 rounded-[3px] bg-white/10" />)}
           </div>
