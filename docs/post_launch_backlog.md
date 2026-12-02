@@ -28,6 +28,15 @@ Everything else waits for the **monthly accuracy batch**, one PR per item, in th
    - Add the calibrated height beside the raw one.
 3. **The other weekly-report items** raised in the review (the rest of each Monday's list,
    recorded in the batch's PR).
+4. **Is short-period swell over-rated at the SoCal calibrated spots?** (raised 2026-12-02, from
+   the swell bulletin examples). San Diego spots read 6-8ft from an 8-9 s SSW swell, and the
+   Southern California bulletin calls it Epic. In the live rows behind the bulletin's examples
+   (production pages, 2 Dec 03:00 UTC) the zone's best hours were 4-5★ on modest periods:
+   Imperial Beach 5★ at 6.9 ft calibrated from 11.7 s at 217°; PB Point and San Onofre 4★ at
+   6.7 ft calibrated on a 7.4 s wind sea; San Diego Blacks Beach 4★ at 6.8 ft calibrated from 7.2 s.
+   Check whether the calibration (model height scaled to CDIP) lifts short-period energy into
+   heights, and so stars, that the period does not support: compare stars and calibrated height
+   against MOP's and the buoys' period at those spots, hour by hour, before changing anything.
 
 ## NWPS direction trust labels (#192)
 

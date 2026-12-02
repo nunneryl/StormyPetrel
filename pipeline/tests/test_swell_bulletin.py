@@ -124,6 +124,44 @@ def test_a_scope_day_names_the_two_biggest_spots_at_the_best_rating():
     assert d["mean_face_ft"] == 5.88          # (5 + 6 + 7 + 5.5) / 4 = 5.875
 
 
+def _at(name, state, lat, lng):
+    return {"name": name, "slug": name.lower().replace(" ", "-"), "region_hint": state, "lat": lat, "lng": lng}
+
+
+@pytest.mark.parametrize("a, b, same", [
+    # one name inside the other, the state suffix dropped first (the roster's pins, 0.7 km apart)
+    (_at("Imperial Beach, California", "California", 32.585621, -117.13387),
+     _at("Imperial Beach Pier", "California", 32.5795694, -117.1348223), True),
+    # different names, 0.08 km apart (the roster's Backdoor and Banzai Pipeline pins)
+    (_at("Backdoor Pipeline", "Hawaii", 21.663331, -158.054423),
+     _at("Banzai Pipeline", "Hawaii", 21.664, -158.054), True),
+    # different names, 1.99 km apart along a meridian (0.0179 degrees of latitude): the same place
+    (_at("North Jetty", "Oregon", 45.000, -124.0), _at("South Cove", "Oregon", 45.0179, -124.0), True),
+    # different names, 3.3 km apart (0.03 degrees): two places
+    (_at("North Jetty", "Oregon", 45.000, -124.0), _at("South Cove", "Oregon", 45.030, -124.0), False),
+    # a shared word is not a contained name
+    (_at("Sunset Beach", "Hawaii", 21.68, -158.04), _at("Sunset Point", "Hawaii", 21.40, -157.70), False),
+])
+def test_same_place(a, b, same):
+    assert B.same_place(a, b) is same
+
+
+def test_a_scope_day_never_names_one_place_twice():
+    day = {"stars": 5, "face_ft": 6.0, "basis": "calibrated", "part": "all day", "tp": 11.7,
+           "dp": 217, "train": "swell"}
+    ib = _at("Imperial Beach, California", "California", 32.585621, -117.13387)
+    pier = _at("Imperial Beach Pier", "California", 32.5795694, -117.1348223)
+    blacks = _at("San Diego Blacks Beach", "California", 32.8800, -117.2530)
+    swamis = _at("Swamis", "California", 33.0340, -117.2930)
+    d = "2026-12-03"
+    two = B.scope_days([(ib, {d: dict(day, face_ft=6.9)}), (pier, {d: dict(day, face_ft=6.8)}),
+                        (blacks, {d: dict(day, face_ft=6.0)}), (swamis, {d: dict(day, face_ft=5.0)})])
+    assert [s["name"] for s in two[0]["spots"]] == ["Imperial Beach, California", "San Diego Blacks Beach"]
+    one = B.scope_days([(ib, {d: dict(day, face_ft=6.9)}), (pier, {d: dict(day, face_ft=6.8)}),
+                        (blacks, {d: dict(day, face_ft=6.0, stars=4)})])
+    assert [s["name"] for s in one[0]["spots"]] == ["Imperial Beach, California"]
+
+
 def test_build_writes_ten_zones_and_one_row_per_state():
     roster = [dict(HI), dict(NJ), dict(NJ, name="Test Georgia", region_hint="Georgia"),
               dict(NJ, name="Gone", is_valid_surf_spot=False)]

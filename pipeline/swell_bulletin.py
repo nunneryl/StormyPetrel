@@ -23,7 +23,9 @@ THE RULES, every one also in test_swell_bulletin.py:
     no height is not rated and is skipped.
   - Part of day: "morning" when every hour at that best rating is before noon, "afternoon" when
     every one is from noon, "all day" when there are some of each.
-  - A scope's day: its best spot day; the spots that reach that rating, biggest first, up to two;
+  - A scope's day: its best spot day; the spots that reach that rating, biggest first, up to two,
+    never two that are the same place (one's name contains the other's, or within 2 km: the next
+    distinct spot is named instead, or only one);
     how many of its spots had a rated hour that day; and the mean of their best heights (the
     site reads a rise of a foot or more as the swell building).
   - The swell train: the best hour's shown train (pipeline/forecast/shown_period.py, as the spot
@@ -39,6 +41,8 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
+import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -118,7 +122,7 @@ def scope_days(members: list[tuple[dict, dict[str, dict]]]) -> list[dict]:
         entries = [(spot, days[d]) for spot, days in members if d in days]
         entries.sort(key=lambda e: (-e[1]["stars"], -e[1]["face_ft"], e[0]["slug"]))
         top_spot, top = entries[0]
-        reaching = [e for e in entries if e[1]["stars"] == top["stars"]][:TOP_SPOTS]
+        reaching = _distinct([s for s, e in entries if e["stars"] == top["stars"]])
         out.append({
             "date": d,
             "stars": top["stars"],
@@ -129,10 +133,51 @@ def scope_days(members: list[tuple[dict, dict[str, dict]]]) -> list[dict]:
             "dp": top["dp"],
             "train": top["train"],
             "spots": [{"slug": s["slug"], "name": s["name"], "state": s.get("region_hint")}
-                      for s, _ in reaching],
+                      for s in reaching],
             "rated_spots": len(entries),
             "mean_face_ft": round(sum(e[1]["face_ft"] for e in entries) / len(entries), 2),
         })
+    return out
+
+
+SAME_PLACE_KM = 2.0
+
+
+def _bare_name(spot: dict) -> str:
+    """The spot's name as the site shows it (its state suffix dropped, frontend/lib/spotName.ts),
+    lower case, letters and digits only: "Imperial Beach, California" -> "imperial beach"."""
+    name, state = spot.get("name") or "", spot.get("region_hint") or ""
+    if state:
+        name = re.sub(rf"(?:,\s*|\s+){re.escape(state)}$", "", name, flags=re.I).strip() or name
+    return re.sub(r"[^a-z0-9]+", " ", name.lower()).strip()
+
+
+def _km(a: dict, b: dict) -> float:
+    la1, lo1, la2, lo2 = (math.radians(v) for v in (a["lat"], a["lng"], b["lat"], b["lng"]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(h))
+
+
+def same_place(a: dict, b: dict) -> bool:
+    """Two spots a bulletin should not name together: one's name contains the other's
+    ("Imperial Beach" and "Imperial Beach Pier"), or they are within SAME_PLACE_KM."""
+    na, nb = _bare_name(a), _bare_name(b)
+    if na and nb and (na in nb or nb in na):
+        return True
+    if None not in (a.get("lat"), a.get("lng"), b.get("lat"), b.get("lng")):
+        return _km(a, b) <= SAME_PLACE_KM
+    return False
+
+
+def _distinct(spots: list[dict]) -> list[dict]:
+    """Up to TOP_SPOTS of *spots*, in order, skipping any that is the same place as one already
+    named: the next distinct spot takes its place, or only one is named."""
+    out: list[dict] = []
+    for s in spots:
+        if all(not same_place(s, o) for o in out):
+            out.append(s)
+        if len(out) == TOP_SPOTS:
+            break
     return out
 
 
