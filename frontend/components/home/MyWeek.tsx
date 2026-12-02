@@ -99,7 +99,7 @@ function SpotRow({ slug, name, now, cells }: {
     <div role="row" className="mine-row grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[52px] border-t border-sea-line" data-my-week-spot={slug}>
       <Link role="rowheader" href={`/spot/${slug}`} className="min-w-0 py-1 hover:underline underline-offset-2">
         {/* Two lines for a long name on a phone ("Manasquan Inlet"), one on a wide screen. */}
-        <span className="block font-semibold text-[14px] lg:text-[16px] leading-[16px] lg:leading-tight text-white line-clamp-2 lg:line-clamp-1 break-words">{name}</span>
+        <span className="block font-semibold text-[14px] lg:text-[16px] leading-[16px] lg:leading-tight text-white line-clamp-2 lg:line-clamp-1">{name}</span>
         <span className="block text-[12px] leading-tight text-sea-soft truncate">
           Now {fmtHeightRange(ft)} <HeightBasisMark basis={basis} inverse />, {scaleFor(stars).word.toLowerCase()}
         </span>
