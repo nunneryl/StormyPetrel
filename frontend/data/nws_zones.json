@@ -1,0 +1,5103 @@
+{
+ "generated": "2026-12-02",
+ "source": "api.weather.gov /points (scripts/nws_spot_zones.py)",
+ "spots": {
+  "15th-street-del-mar": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "16th-street-south": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "3-mile": {
+   "state": "California",
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "30th-street-pier": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "32nd-street": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "38th-avenue": {
+   "state": "California",
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "4-mile": {
+   "state": "California",
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "56th-street": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "61st-street-galveston": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ438",
+    "TXC167"
+   ]
+  },
+  "a-street": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ333",
+    "FLC109"
+   ]
+  },
+  "abalone-street": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "agate-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ103",
+    "CAC023"
+   ]
+  },
+  "agate-beach-newport": {
+   "state": "Oregon",
+   "stepped_m": 500,
+   "zones": [
+    "ORZ103",
+    "ORC041"
+   ]
+  },
+  "ala-moana-bowls": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ033",
+    "HIC003"
+   ]
+  },
+  "amelia-island": {
+   "state": "Florida",
+   "stepped_m": 500,
+   "zones": [
+    "FLZ124",
+    "FLC089"
+   ]
+  },
+  "anahola-bay": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ030",
+    "HIC007"
+   ]
+  },
+  "andrew-molera-state-park": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "antonio-s": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "asbury-park": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "asilomar-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "assateague-island-md": {
+   "state": "Maryland",
+   "stepped_m": 250,
+   "zones": [
+    "MDZ025",
+    "MDC047"
+   ]
+  },
+  "atlantic-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ125",
+    "FLC031"
+   ]
+  },
+  "atlantic-beach-nc": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ195",
+    "NCC031"
+   ]
+  },
+  "atlantic-blvd": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ125",
+    "FLC031"
+   ]
+  },
+  "atlantic-city": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "avalanches": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "avalon-jetty": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "avalon-nj": {
+   "state": "New Jersey",
+   "stepped_m": 500,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "avalon-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "avila-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "aviones": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ002",
+    "PRC087"
+   ]
+  },
+  "avon-by-the-sea": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "avon-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "backdoor-pipeline": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "baileys-beach": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ007",
+    "RIC005"
+   ]
+  },
+  "bandon-beach": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ021",
+    "ORC011"
+   ]
+  },
+  "banyans": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ023",
+    "HIC001"
+   ]
+  },
+  "banzai-pipeline": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "barbers-point": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ034",
+    "HIC003"
+   ]
+  },
+  "barnegat-light": {
+   "state": "New Jersey",
+   "stepped_m": 500,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "bastendorff-beach": {
+   "state": "Oregon",
+   "stepped_m": 500,
+   "zones": [
+    "ORZ021",
+    "ORC011"
+   ]
+  },
+  "bath-house": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "bathtub-beach": {
+   "state": "Florida",
+   "zones": [
+    "FLZ164",
+    "FLC085"
+   ]
+  },
+  "bay-head": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "beach-haven": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "bellows-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ009",
+    "HIC003"
+   ]
+  },
+  "belmar": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "berts-bar": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "bethany-beach": {
+   "state": "Delaware",
+   "stepped_m": 250,
+   "zones": [
+    "DEZ004",
+    "DEC005"
+   ]
+  },
+  "big-beach-makena": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ049",
+    "HIC009"
+   ]
+  },
+  "bird-rock": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "black-pelican": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "black-rock-point": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ008",
+    "RIC009"
+   ]
+  },
+  "blackbeard-island": {
+   "state": "Georgia",
+   "zones": [
+    "GAZ241",
+    "GAC191"
+   ]
+  },
+  "blackies": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "bob-hall-pier": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ443",
+    "TXC355"
+   ]
+  },
+  "boca-raton-inlet": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "bolinas": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ505",
+    "CAC041"
+   ]
+  },
+  "bolsa-chica-state-beach": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "bombora": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ033",
+    "HIC003"
+   ]
+  },
+  "boneyard": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "boynton-beach-inlet": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "bradley-beach": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "breachway": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "breezy-point": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ178",
+    "NYC081"
+   ]
+  },
+  "brigantine": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "brigantine-jetty": {
+   "state": "New Jersey",
+   "stepped_m": 500,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "broadway-beach": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "brookings-beach": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ022",
+    "ORC015"
+   ]
+  },
+  "brooks-street": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "bruce-s-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "c-street-ventura": {
+   "state": "California",
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "cable-landing": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "cabrillo-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "caesars-pier": {
+   "state": "New Jersey",
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "campus-point-ucsb": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "cannon-beach": {
+   "state": "Oregon",
+   "zones": [
+    "ORZ101",
+    "ORC007"
+   ]
+  },
+  "canoes-waikiki": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ033",
+    "HIC003"
+   ]
+  },
+  "canova-beach-park": {
+   "state": "Florida",
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "cape-disappointment": {
+   "state": "Washington",
+   "zones": [
+    "WAZ201",
+    "WAC049"
+   ]
+  },
+  "cape-hatteras-lighthouse": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "cape-kiwanda": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ102",
+    "ORC057"
+   ]
+  },
+  "cape-san-blas": {
+   "state": "Florida",
+   "zones": [
+    "FLZ114",
+    "FLC045"
+   ]
+  },
+  "captiva": {
+   "state": "Florida",
+   "zones": [
+    "FLZ165",
+    "FLC071"
+   ]
+  },
+  "cardiff-reef": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "carlsbad-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "carmel-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "carolina-beach": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ108",
+    "NCC129"
+   ]
+  },
+  "carolina-beach-pier": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ108",
+    "NCC129"
+   ]
+  },
+  "carpinteria-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "caspar": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ109",
+    "CAC045"
+   ]
+  },
+  "cayucos-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "charlestown-town-beach": {
+   "state": "Rhode Island",
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "chart-house": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "cherry-grove-pier": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ054",
+    "SCC051"
+   ]
+  },
+  "chuns-reef": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "church": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "cisco-beach": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ024",
+    "MAC019"
+   ]
+  },
+  "coast-guard-beach": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ022",
+    "MAC001"
+   ]
+  },
+  "cocoa-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "commercial-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "conant-ave": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "coolidge": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ160",
+    "FLC115"
+   ]
+  },
+  "corolla-beach": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ102",
+    "NCC053"
+   ]
+  },
+  "corona-del-mar": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "coronado-shores": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "costellos": {
+   "state": "New Hampshire",
+   "stepped_m": 250,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "cottons": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "county-line": {
+   "state": "California",
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "cowell-s-beach-children-s-surfing-area": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "crash-boat-beach": {
+   "state": "Puerto Rico",
+   "zones": [
+    "PRZ008",
+    "PRC005"
+   ]
+  },
+  "crescent-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "crescent-city-beach": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ101",
+    "CAC015"
+   ]
+  },
+  "croatan-beach": {
+   "state": "Virginia",
+   "stepped_m": 250,
+   "zones": [
+    "VAZ098",
+    "VAC810"
+   ]
+  },
+  "cronkhite": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ505",
+    "CAC041"
+   ]
+  },
+  "crystal-cove": {
+   "state": "California",
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "cupsogue-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "d-street-encinitas": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "dana-point-california": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "dania-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 500,
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "davenport-landing": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "davis-park": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ080",
+    "NYC103"
+   ]
+  },
+  "daytona-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ141",
+    "FLC127"
+   ]
+  },
+  "deal": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "deep-hole": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "deerfield-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "del-mar-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "delray-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "destin-jetty": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ206",
+    "FLC091"
+   ]
+  },
+  "devereaux": {
+   "state": "Massachusetts",
+   "stepped_m": 750,
+   "zones": [
+    "MAZ007",
+    "MAC009"
+   ]
+  },
+  "devereux": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "dewees-island": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "dewey-beach": {
+   "state": "Delaware",
+   "stepped_m": 250,
+   "zones": [
+    "DEZ004",
+    "DEC005"
+   ]
+  },
+  "diamond-beach": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "diamond-head-cliffs": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ033",
+    "HIC003"
+   ]
+  },
+  "dillon-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ505",
+    "CAC041"
+   ]
+  },
+  "ditch-plains": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "dockweiler-beach": {
+   "state": "California",
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "dogmans-rincon": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "doheny-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "doran-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ505",
+    "CAC097"
+   ]
+  },
+  "drakes-island": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "duck-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "dunes-park": {
+   "state": "Rhode Island",
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "east-beach": {
+   "state": "Rhode Island",
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "east-matunuck-state-beach": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "edisto-beach": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ149",
+    "SCC029"
+   ]
+  },
+  "ehukai-beach-park": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "el-capitan-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ349",
+    "CAC083"
+   ]
+  },
+  "el-porto": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "electric-beach": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ006",
+    "HIC003"
+   ]
+  },
+  "emerald-isle": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ195",
+    "NCC031"
+   ]
+  },
+  "emma-wood-state-beach": {
+   "state": "California",
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "englewood": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ160",
+    "FLC115"
+   ]
+  },
+  "faria-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "fenwick-island": {
+   "state": "Delaware",
+   "zones": [
+    "DEZ004",
+    "DEC005"
+   ]
+  },
+  "fiji": {
+   "state": "Puerto Rico",
+   "stepped_m": 500,
+   "zones": [
+    "PRZ001",
+    "PRC127"
+   ]
+  },
+  "fire-island": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ080",
+    "NYC103"
+   ]
+  },
+  "first-beach": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ007",
+    "RIC005"
+   ]
+  },
+  "first-peak": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "first-street-jetty-vb": {
+   "state": "Virginia",
+   "stepped_m": 250,
+   "zones": [
+    "VAZ098",
+    "VAC810"
+   ]
+  },
+  "flagler-ave": {
+   "state": "Florida",
+   "zones": [
+    "FLZ141",
+    "FLC127"
+   ]
+  },
+  "flagler-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ138",
+    "FLC035"
+   ]
+  },
+  "flemings-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ017",
+    "HIC009"
+   ]
+  },
+  "florence-south-jetty": {
+   "state": "Oregon",
+   "stepped_m": 1000,
+   "zones": [
+    "ORZ103",
+    "ORC039"
+   ]
+  },
+  "flying-point-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "folly-beach-pier": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "folly-beach-washout": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "fort-clinch": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ124",
+    "FLC089"
+   ]
+  },
+  "fort-fisher": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ108",
+    "NCC129"
+   ]
+  },
+  "fort-lauderdale-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "fort-pierce-inlet": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ159",
+    "FLC111"
+   ]
+  },
+  "fort-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ006",
+    "CAC075"
+   ]
+  },
+  "fortunes-rocks": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "fox-hill": {
+   "state": "New Hampshire",
+   "stepped_m": 250,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "fripp-island": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ148",
+    "SCC013"
+   ]
+  },
+  "frisco-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "galveston-seawall": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ438",
+    "TXC167"
+   ]
+  },
+  "garbage-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "garden-city-pier": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ054",
+    "SCC051"
+   ]
+  },
+  "gas-chambers-aguadilla": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC005"
+   ]
+  },
+  "gasparilla": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ162",
+    "FLC015"
+   ]
+  },
+  "georgica-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "gilgo-beach": {
+   "state": "New York",
+   "zones": [
+    "NYZ080",
+    "NYC103"
+   ]
+  },
+  "gold-beach": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ022",
+    "ORC015"
+   ]
+  },
+  "gooch-s-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "good-harbor-beach": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ007",
+    "MAC009"
+   ]
+  },
+  "gordon-pond": {
+   "state": "Delaware",
+   "zones": [
+    "DEZ004",
+    "DEC005"
+   ]
+  },
+  "grant-street": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "green-harbor": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ019",
+    "MAC023"
+   ]
+  },
+  "grover-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "haggarty-s": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "haleiwa-ali-i-beach": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "half-moon-bay": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "half-moon-bay-jetty": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "hammonds": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "hampton-beach": {
+   "state": "New Hampshire",
+   "stepped_m": 500,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "hanalei-bay": {
+   "state": "Hawaii",
+   "stepped_m": 750,
+   "zones": [
+    "HIZ029",
+    "HIC007"
+   ]
+  },
+  "hapuna-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ026",
+    "HIC001"
+   ]
+  },
+  "harbor-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "harvey-cedars": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "hatteras-ferry-docks": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "haulover-inlet": {
+   "state": "Florida",
+   "zones": [
+    "FLZ173",
+    "FLC086"
+   ]
+  },
+  "hermosa-beach-california": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "hermosa-beach-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "higgins-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ024",
+    "MEC005"
+   ]
+  },
+  "hillsboro-beach": {
+   "state": "Florida",
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "hillsboro-inlet": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "hilton-head-island": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ148",
+    "SCC013"
+   ]
+  },
+  "hither-hills": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "ho-okipa": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ047",
+    "HIC009"
+   ]
+  },
+  "hobe-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ164",
+    "FLC085"
+   ]
+  },
+  "hobuck-beach": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ330",
+    "WAC009"
+   ]
+  },
+  "holden-beach": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ110",
+    "NCC019"
+   ]
+  },
+  "holyoke": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "honoli-i": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ053",
+    "HIC001"
+   ]
+  },
+  "honolua-bay": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ017",
+    "HIC009"
+   ]
+  },
+  "horace-caldwell-pier": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ443",
+    "TXC355"
+   ]
+  },
+  "horseneck-beach": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ020",
+    "MAC005"
+   ]
+  },
+  "hubbard-creek": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ021",
+    "ORC015"
+   ]
+  },
+  "humboldt-bay-jetty": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ103",
+    "CAC023"
+   ]
+  },
+  "hunting-island": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ148",
+    "SCC013"
+   ]
+  },
+  "huntington-beach-california": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "huntington-beach-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "huntington-cliffs": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "imperial-beach-california": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "imperial-beach-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "indialantic": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "indian-beach-ecola": {
+   "state": "Oregon",
+   "zones": [
+    "ORZ101",
+    "ORC007"
+   ]
+  },
+  "indian-river-inlet": {
+   "state": "Delaware",
+   "stepped_m": 1250,
+   "zones": [
+    "DEZ004",
+    "DEC005"
+   ]
+  },
+  "indian-rocks-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ050",
+    "FLC103"
+   ]
+  },
+  "indicators": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "isla-blanca-park": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ455",
+    "TXC061"
+   ]
+  },
+  "island-beach-state-park": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "isle-of-palms": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "jacksonville-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ125",
+    "FLC031"
+   ]
+  },
+  "jalama-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ349",
+    "CAC083"
+   ]
+  },
+  "jekyll-island": {
+   "state": "Georgia",
+   "zones": [
+    "GAZ154",
+    "GAC127"
+   ]
+  },
+  "jenner-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ505",
+    "CAC097"
+   ]
+  },
+  "jenness-beach": {
+   "state": "New Hampshire",
+   "stepped_m": 250,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "jennettes-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "jensen-beach": {
+   "state": "Florida",
+   "zones": [
+    "FLZ159",
+    "FLC111"
+   ]
+  },
+  "jetty-park-cocoa-beach": {
+   "state": "Florida",
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "jobos-beach-isabela": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC071"
+   ]
+  },
+  "jolly-roger-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ106",
+    "NCC141"
+   ]
+  },
+  "jones-beach": {
+   "state": "New York",
+   "stepped_m": 500,
+   "zones": [
+    "NYZ179",
+    "NYC059"
+   ]
+  },
+  "jp-luby-surf-park": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ443",
+    "TXC355"
+   ]
+  },
+  "jug-handle": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ109",
+    "CAC045"
+   ]
+  },
+  "juno-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "jupiter-inlet": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "kaisers": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ033",
+    "HIC003"
+   ]
+  },
+  "kalaloch-beach": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ330",
+    "WAC031"
+   ]
+  },
+  "kanaha-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ045",
+    "HIC009"
+   ]
+  },
+  "keaau-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ006",
+    "HIC003"
+   ]
+  },
+  "key-west": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ078",
+    "FLC087"
+   ]
+  },
+  "keyes-beach": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ022",
+    "MAC001"
+   ]
+  },
+  "kiahuna-beach": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ031",
+    "HIC007"
+   ]
+  },
+  "kiawah-island-beach": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "kill-devil-hills": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "kitty-hawk-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "kolekole-beach-park": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ053",
+    "HIC001"
+   ]
+  },
+  "kure-beach": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ108",
+    "NCC129"
+   ]
+  },
+  "la-jolla-shores": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "la-pared-luquillo": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ002",
+    "PRC089"
+   ]
+  },
+  "la-push-first-beach": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ330",
+    "WAC009"
+   ]
+  },
+  "la-push-second-beach": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ330",
+    "WAC009"
+   ]
+  },
+  "la-push-third-beach": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ330",
+    "WAC031"
+   ]
+  },
+  "lahaina-breakwall": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ018",
+    "HIC009"
+   ]
+  },
+  "lake-worth-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "laniakea": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "launiupoko": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ018",
+    "HIC009"
+   ]
+  },
+  "law-street": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "leadbetter-beach": {
+   "state": "California",
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "leo-carrillo-state-beach": {
+   "state": "California",
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "leucadia": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "lido-beach": {
+   "state": "New York",
+   "stepped_m": 500,
+   "zones": [
+    "NYZ179",
+    "NYC059"
+   ]
+  },
+  "lincoln-city-beach": {
+   "state": "Oregon",
+   "stepped_m": 500,
+   "zones": [
+    "ORZ103",
+    "ORC041"
+   ]
+  },
+  "log-cabins": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "long-beach-island": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "long-beach-ny": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ179",
+    "NYC059"
+   ]
+  },
+  "long-beach-township": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "long-beach-wa": {
+   "state": "Washington",
+   "stepped_m": 1000,
+   "zones": [
+    "WAZ201",
+    "WAC049"
+   ]
+  },
+  "long-branch": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "long-point": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ023",
+    "MAC007"
+   ]
+  },
+  "long-sands-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "lori-wilson-park": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "lovers-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "lower-trestles": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "lucy-vincent": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ023",
+    "MAC007"
+   ]
+  },
+  "lunada-bay": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "lymans": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ023",
+    "HIC001"
+   ]
+  },
+  "lynn-beach": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ007",
+    "MAC009"
+   ]
+  },
+  "mackerricher": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ109",
+    "CAC045"
+   ]
+  },
+  "madaket": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ024",
+    "MAC019"
+   ]
+  },
+  "madeira-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ050",
+    "FLC103"
+   ]
+  },
+  "main-beach-east-hampton": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "makaha": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ006",
+    "HIC003"
+   ]
+  },
+  "makapuu-beach-park": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ009",
+    "HIC003"
+   ]
+  },
+  "malibu-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "malibu-surfrider-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "manasquan-inlet": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "manhattan-beach-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "manresa-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "mantoloking": {
+   "state": "New Jersey",
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "marconi-beach": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ022",
+    "MAC001"
+   ]
+  },
+  "margate": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "margate-pier": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "maria-s": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "marina-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "marineland": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ138",
+    "FLC035"
+   ]
+  },
+  "marys": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "matagorda-beach": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ436",
+    "TXC321"
+   ]
+  },
+  "matanzas-inlet": {
+   "state": "Florida",
+   "stepped_m": 1750,
+   "zones": [
+    "FLZ333",
+    "FLC109"
+   ]
+  },
+  "matunuck": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "mavericks-california": {
+   "state": "California",
+   "stepped_m": 1000,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "mayport-poles": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ125",
+    "FLC031"
+   ]
+  },
+  "mecox-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "mendocino": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ109",
+    "CAC045"
+   ]
+  },
+  "mesa-lane": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "mexico-beach": {
+   "state": "Florida",
+   "stepped_m": 500,
+   "zones": [
+    "FLZ112",
+    "FLC005"
+   ]
+  },
+  "miacomet": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ024",
+    "MAC019"
+   ]
+  },
+  "middles": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "middles-isabela": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC071"
+   ]
+  },
+  "miramar": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "misquamicut-state-beach": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "mission-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "mitchell-s-cove": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "mole-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "monahans": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "mondos": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "monmouth": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "monster-hole": {
+   "state": "Florida",
+   "stepped_m": 500,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "montara-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "montauk-point": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "monterey-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "moody-point": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "moonlight-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "moonstone-beach-humboldt": {
+   "state": "California",
+   "zones": [
+    "CAZ103",
+    "CAC023"
+   ]
+  },
+  "moonstone-beach-ri": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "morro-rock": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "moss-landing": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "mussel-shoals": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "mustang-island": {
+   "state": "Texas",
+   "stepped_m": 500,
+   "zones": [
+    "TXZ443",
+    "TXC355"
+   ]
+  },
+  "myrtle-beach-state-park": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ054",
+    "SCC051"
+   ]
+  },
+  "nags-head-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "nahant-beach": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ007",
+    "MAC009"
+   ]
+  },
+  "nantasket-beach": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ019",
+    "MAC023"
+   ]
+  },
+  "nantucket-surf": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ024",
+    "MAC019"
+   ]
+  },
+  "naples-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ069",
+    "FLC021"
+   ]
+  },
+  "narragansett-beach": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "narrow-river": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "natural-bridges": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "nauset-beach": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ022",
+    "MAC001"
+   ]
+  },
+  "navarre-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ204",
+    "FLC113"
+   ]
+  },
+  "nelscott-reef": {
+   "state": "Oregon",
+   "stepped_m": 500,
+   "zones": [
+    "ORZ103",
+    "ORC041"
+   ]
+  },
+  "new-brighton-reef": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "new-smyrna-beach-inlet": {
+   "state": "Florida",
+   "stepped_m": 500,
+   "zones": [
+    "FLZ141",
+    "FLC127"
+   ]
+  },
+  "newport-beach-california": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "newport-jetties": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "newport-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "nobadeer": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ024",
+    "MAC019"
+   ]
+  },
+  "north-beach-rye": {
+   "state": "New Hampshire",
+   "stepped_m": 250,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "north-buxton": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "north-end-virginia-beach": {
+   "state": "Virginia",
+   "stepped_m": 250,
+   "zones": [
+    "VAZ098",
+    "VAC810"
+   ]
+  },
+  "north-jetty": {
+   "bearing_deg": 270,
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "north-ocean-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ006",
+    "CAC075"
+   ]
+  },
+  "north-pea-island": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "north-wildwood": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "nye-beach": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ103",
+    "ORC041"
+   ]
+  },
+  "oak-island-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ110",
+    "NCC019"
+   ]
+  },
+  "ocean-ave": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "ocean-bay-park": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ080",
+    "NYC103"
+   ]
+  },
+  "ocean-beach-pier-sd": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "ocean-beach-sf": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ006",
+    "CAC075"
+   ]
+  },
+  "ocean-city-md-28th-street": {
+   "state": "Maryland",
+   "stepped_m": 250,
+   "zones": [
+    "MDZ025",
+    "MDC047"
+   ]
+  },
+  "ocean-city-md-inlet": {
+   "state": "Maryland",
+   "stepped_m": 250,
+   "zones": [
+    "MDZ025",
+    "MDC047"
+   ]
+  },
+  "ocean-city-nj": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "ocean-grove": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "ocean-isle-beach": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ110",
+    "NCC019"
+   ]
+  },
+  "ocean-reef-park": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "ocean-shores": {
+   "state": "Washington",
+   "stepped_m": 1000,
+   "zones": [
+    "WAZ331",
+    "WAC027"
+   ]
+  },
+  "oceanside-harbor": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "oceanside-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "ocracoke-beach": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ204",
+    "NCC095"
+   ]
+  },
+  "off-the-wall": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "ogunquit": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "okaloosa-island-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ206",
+    "FLC091"
+   ]
+  },
+  "old-orchard-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "oregon-inlet": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "otter-rock": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ103",
+    "ORC041"
+   ]
+  },
+  "outer-banks-fishing-pier": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ203",
+    "NCC055"
+   ]
+  },
+  "oxnard-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "p-p-kea-hawaii": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "pacific-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "pacific-beach-wa": {
+   "state": "Washington",
+   "stepped_m": 500,
+   "zones": [
+    "WAZ331",
+    "WAC027"
+   ]
+  },
+  "pacific-city-beach": {
+   "state": "Oregon",
+   "stepped_m": 1000,
+   "zones": [
+    "ORZ102",
+    "ORC057"
+   ]
+  },
+  "pacifica-linda-mar": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "pakala": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ003",
+    "HIC007"
+   ]
+  },
+  "palm-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "palmetto-pavilion": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ168",
+    "FLC099"
+   ]
+  },
+  "palos-verdes-cove": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "panama-city-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ112",
+    "FLC005"
+   ]
+  },
+  "patrick-air-force-base-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "pawleys-island": {
+   "state": "South Carolina",
+   "zones": [
+    "SCZ056",
+    "SCC043"
+   ]
+  },
+  "pb-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "peahi-jaws": {
+   "state": "Hawaii",
+   "stepped_m": 750,
+   "zones": [
+    "HIZ047",
+    "HIC009"
+   ]
+  },
+  "pedro-point": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "pelican-beach": {
+   "state": "Florida",
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "pensacola-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ202",
+    "FLC033"
+   ]
+  },
+  "pescadero": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "piedras-blancas": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "pier-village": {
+   "state": "New Jersey",
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "pigeon-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "pilgrim-ave": {
+   "state": "Rhode Island",
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "pine-grove-beach": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ001",
+    "PRC031"
+   ]
+  },
+  "pine-point-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ024",
+    "MEC005"
+   ]
+  },
+  "pine-trees-hawaii": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ023",
+    "HIC001"
+   ]
+  },
+  "pipes": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "pirates-cove": {
+   "state": "New Hampshire",
+   "stepped_m": 250,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "pismo-beach-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "pitas-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "playa-guajataca": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC115"
+   ]
+  },
+  "playa-kikita": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ005",
+    "PRC051"
+   ]
+  },
+  "playa-manati": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ005",
+    "PRC091"
+   ]
+  },
+  "playalinda-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ447",
+    "FLC009"
+   ]
+  },
+  "pleasure-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "plum-island": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ007",
+    "MAC009"
+   ]
+  },
+  "point-arena": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ109",
+    "CAC045"
+   ]
+  },
+  "point-dume": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "point-judith": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "point-judith-south": {
+   "state": "Rhode Island",
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "point-lookout": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ179",
+    "NYC059"
+   ]
+  },
+  "point-pleasant-beach": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "point-reyes-north": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ505",
+    "CAC041"
+   ]
+  },
+  "poipu-beach": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ031",
+    "HIC007"
+   ]
+  },
+  "poles": {
+   "state": "New York",
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "polihale-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ029",
+    "HIC007"
+   ]
+  },
+  "pompano-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "ponce-inlet": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ141",
+    "FLC127"
+   ]
+  },
+  "ponquogue-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "ponte-vedra-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ233",
+    "FLC109"
+   ]
+  },
+  "ponto-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "pools": {
+   "state": "Puerto Rico",
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "popham-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ025",
+    "MEC023"
+   ]
+  },
+  "port-a-beach": {
+   "state": "Texas",
+   "stepped_m": 750,
+   "zones": [
+    "TXZ443",
+    "TXC355"
+   ]
+  },
+  "port-aransas-jetty": {
+   "bearing_deg": 270,
+   "state": "Texas",
+   "stepped_m": 500,
+   "zones": [
+    "TXZ443",
+    "TXC355"
+   ]
+  },
+  "port-hueneme": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "poverty-beach": {
+   "state": "New Jersey",
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "puaena-point": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "publics-waikiki": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ033",
+    "HIC003"
+   ]
+  },
+  "queen-street": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "queens-waikiki": {
+   "state": "Hawaii",
+   "stepped_m": 500,
+   "zones": [
+    "HIZ033",
+    "HIC003"
+   ]
+  },
+  "quincy-ave": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "radars": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "rat-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "redington-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ050",
+    "FLC103"
+   ]
+  },
+  "redondo-beach-california": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "redondo-breakwater": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "refugio-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ349",
+    "CAC083"
+   ]
+  },
+  "rehoboth-beach": {
+   "state": "Delaware",
+   "stepped_m": 250,
+   "zones": [
+    "DEZ004",
+    "DEC005"
+   ]
+  },
+  "reid-state-park": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ025",
+    "MEC023"
+   ]
+  },
+  "revere-beach": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ015",
+    "MAC025"
+   ]
+  },
+  "rialto-beach": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ330",
+    "WAC009"
+   ]
+  },
+  "richardson-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ053",
+    "HIC001"
+   ]
+  },
+  "rincon": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "rincon-domes": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "river-jetties": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "roads-end": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ103",
+    "ORC041"
+   ]
+  },
+  "robert-moses-state-park": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ080",
+    "NYC103"
+   ]
+  },
+  "rockaway-67th-street": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ178",
+    "NYC081"
+   ]
+  },
+  "rockaway-90th-street": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ178",
+    "NYC081"
+   ]
+  },
+  "rockaway-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ178",
+    "NYC081"
+   ]
+  },
+  "rockaway-beach-pacifica": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "rockpile": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "rockpile-laguna": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "rocky-point": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "rodanthe": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "ruggles": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ007",
+    "RIC005"
+   ]
+  },
+  "s-turns": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "salisbury": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ007",
+    "MAC009"
+   ]
+  },
+  "salmon-creek-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ505",
+    "CAC097"
+   ]
+  },
+  "salt-creek": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "saltaire": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ080",
+    "NYC103"
+   ]
+  },
+  "salty-brine": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "salvo": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "san-clemente-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "san-diego-blacks-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "san-elijo-state-beach": {
+   "state": "California",
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "san-onofre": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "san-simeon": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "sand-dollar-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ530",
+    "CAC053"
+   ]
+  },
+  "sandbridge-beach": {
+   "state": "Virginia",
+   "stepped_m": 250,
+   "zones": [
+    "VAZ098",
+    "VAC810"
+   ]
+  },
+  "sandspit": {
+   "state": "California",
+   "stepped_m": 750,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "sandy-beach": {
+   "state": "Puerto Rico",
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "sandy-beach-oahu": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ032",
+    "HIC003"
+   ]
+  },
+  "sandy-hook": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "santa-monica-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "santa-monica-pier": {
+   "state": "California",
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "satellite-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "scarborough": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "scarborough-beach": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ024",
+    "MEC005"
+   ]
+  },
+  "scituate": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ019",
+    "MAC023"
+   ]
+  },
+  "scotts-creek": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC087"
+   ]
+  },
+  "scripps-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "sea-bright": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "sea-girt": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "sea-island": {
+   "state": "Georgia",
+   "zones": [
+    "GAZ154",
+    "GAC127"
+   ]
+  },
+  "sea-isle-city": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "seal-beach-jetty": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "seal-beach-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "seaside-cove": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ101",
+    "ORC007"
+   ]
+  },
+  "seaside-heights": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "seaside-park": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "seaside-reef": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "seaside-road": {
+   "state": "New Jersey",
+   "stepped_m": 750,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "seaview-pier": {
+   "state": "North Carolina",
+   "zones": [
+    "NCZ199",
+    "NCC133"
+   ]
+  },
+  "sebastian-inlet": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "second-beach-newport": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ007",
+    "RIC005"
+   ]
+  },
+  "second-peak": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "sewer-peak": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "shacks-beach": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC005"
+   ]
+  },
+  "sharp-park": {
+   "state": "California",
+   "zones": [
+    "CAZ509",
+    "CAC081"
+   ]
+  },
+  "shell-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "shell-beach-north": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ340",
+    "CAC079"
+   ]
+  },
+  "shelter-cove": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ104",
+    "CAC023"
+   ]
+  },
+  "shi-shi-beach": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ330",
+    "WAC009"
+   ]
+  },
+  "shinnecock-inlet": {
+   "bearing_deg": 311,
+   "state": "New York",
+   "stepped_m": 500,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "ship-bottom": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "shitpipe": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "short-sands-beach-oswald-west": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ102",
+    "ORC057"
+   ]
+  },
+  "short-sands-beach-york": {
+   "state": "Maine",
+   "stepped_m": 250,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "siesta-key": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ160",
+    "FLC115"
+   ]
+  },
+  "silver-strand": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "smith-point-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "solana-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "south-beach-miami": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ173",
+    "FLC086"
+   ]
+  },
+  "south-beach-newport": {
+   "state": "Oregon",
+   "stepped_m": 500,
+   "zones": [
+    "ORZ103",
+    "ORC041"
+   ]
+  },
+  "south-beach-state-park": {
+   "state": "Massachusetts",
+   "zones": [
+    "MAZ023",
+    "MAC007"
+   ]
+  },
+  "south-end": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "south-island": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ056",
+    "SCC043"
+   ]
+  },
+  "south-ocean-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ006",
+    "CAC075"
+   ]
+  },
+  "south-padre-island": {
+   "state": "Texas",
+   "stepped_m": 500,
+   "zones": [
+    "TXZ455",
+    "TXC061"
+   ]
+  },
+  "spessard": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ747",
+    "FLC009"
+   ]
+  },
+  "spoils": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ172",
+    "FLC011"
+   ]
+  },
+  "spring-ave": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ155",
+    "FLC081"
+   ]
+  },
+  "spring-lake": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ014",
+    "NJC025"
+   ]
+  },
+  "squibnocket": {
+   "state": "Massachusetts",
+   "stepped_m": 250,
+   "zones": [
+    "MAZ023",
+    "MAC007"
+   ]
+  },
+  "st-andrews-park": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ112",
+    "FLC005"
+   ]
+  },
+  "st-augustine-beach-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ333",
+    "FLC109"
+   ]
+  },
+  "st-catherines-island": {
+   "state": "Georgia",
+   "stepped_m": 250,
+   "zones": [
+    "GAZ239",
+    "GAC179"
+   ]
+  },
+  "st-pete-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ050",
+    "FLC103"
+   ]
+  },
+  "st-simons-island": {
+   "state": "Georgia",
+   "stepped_m": 250,
+   "zones": [
+    "GAZ154",
+    "GAC127"
+   ]
+  },
+  "steamer-lane": {
+   "state": "California",
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "steps-beach-rincon": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "stinson-beach": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ505",
+    "CAC041"
+   ]
+  },
+  "stone-harbor": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "stone-steps": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "strands-beach": {
+   "state": "California",
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "strathmere": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "straws-point": {
+   "state": "New Hampshire",
+   "stepped_m": 250,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "suicide-s": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ026",
+    "HIC001"
+   ]
+  },
+  "sunny-isles": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ173",
+    "FLC086"
+   ]
+  },
+  "sunset-beach-hawaii": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "sunset-beach-nc": {
+   "state": "North Carolina",
+   "stepped_m": 500,
+   "zones": [
+    "NCZ110",
+    "NCC019"
+   ]
+  },
+  "sunset-cliffs": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "sunset-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "surf-beach-vandenberg": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ346",
+    "CAC083"
+   ]
+  },
+  "surf-city-nc": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ106",
+    "NCC141"
+   ]
+  },
+  "surf-city-nj": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "surfers-beach-aguadilla": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC005"
+   ]
+  },
+  "surfside-beach-sc": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ054",
+    "SCC051"
+   ]
+  },
+  "surfside-beach-tx": {
+   "state": "Texas",
+   "stepped_m": 250,
+   "zones": [
+    "TXZ437",
+    "TXC039"
+   ]
+  },
+  "surfside-california": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "surfside-jetty": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "swamis": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "t-street-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "table-tops-aguadilla": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC005"
+   ]
+  },
+  "tamarack": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "tarpits": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ350",
+    "CAC083"
+   ]
+  },
+  "ten-mile-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ109",
+    "CAC045"
+   ]
+  },
+  "terrace": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "thalia-street": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "the-cove": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "the-hook": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "the-k-s": {
+   "state": "Rhode Island",
+   "stepped_m": 250,
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "the-pier-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "the-point-buxton": {
+   "state": "North Carolina",
+   "stepped_m": 500,
+   "zones": [
+    "NCZ205",
+    "NCC055"
+   ]
+  },
+  "the-rocks": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "the-wall-hampton": {
+   "state": "New Hampshire",
+   "stepped_m": 250,
+   "zones": [
+    "NHZ014",
+    "NHC015"
+   ]
+  },
+  "the-wedge": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ552",
+    "CAC059"
+   ]
+  },
+  "third-beach-newport": {
+   "state": "Rhode Island",
+   "zones": [
+    "RIZ007",
+    "RIC005"
+   ]
+  },
+  "thousand-peaks-maui": {
+   "state": "Hawaii",
+   "stepped_m": 500,
+   "zones": [
+    "HIZ018",
+    "HIC009"
+   ]
+  },
+  "tijuana-slough": {
+   "state": "California",
+   "stepped_m": 750,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "toes-over": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "tokeland": {
+   "state": "Washington",
+   "stepped_m": 1000,
+   "zones": [
+    "WAZ201",
+    "WAC049"
+   ]
+  },
+  "topanga-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "topsail-beach": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ106",
+    "NCC141"
+   ]
+  },
+  "torrance-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "torrey-pines-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "tourmaline": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "trails": {
+   "state": "California",
+   "stepped_m": 500,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "treasure-island-fl": {
+   "state": "Florida",
+   "stepped_m": 500,
+   "zones": [
+    "FLZ050",
+    "FLC103"
+   ]
+  },
+  "tres-palmas": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ010",
+    "PRC117"
+   ]
+  },
+  "trestles": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "trinidad-state-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ103",
+    "CAC023"
+   ]
+  },
+  "tunnels-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ029",
+    "HIC007"
+   ]
+  },
+  "turtle-bay": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "turtle-cove-montauk": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ081",
+    "NYC103"
+   ]
+  },
+  "twin-piers": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ155",
+    "FLC081"
+   ]
+  },
+  "tybee-island": {
+   "state": "Georgia",
+   "stepped_m": 250,
+   "zones": [
+    "GAZ219",
+    "GAC051"
+   ]
+  },
+  "upper-trestles": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "velzyland": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "venice-beach-breakwater": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "venice-beach-fl": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ160",
+    "FLC115"
+   ]
+  },
+  "venice-beach-pier": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "ventnor-pier": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ025",
+    "NJC001"
+   ]
+  },
+  "ventura-harbor": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "ventura-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ354",
+    "CAC111"
+   ]
+  },
+  "vero-pier": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ154",
+    "FLC061"
+   ]
+  },
+  "vilano-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ233",
+    "FLC109"
+   ]
+  },
+  "virginia-beach-oceanfront": {
+   "state": "Virginia",
+   "stepped_m": 250,
+   "zones": [
+    "VAZ098",
+    "VAC810"
+   ]
+  },
+  "waddell-creek": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ509",
+    "CAC087"
+   ]
+  },
+  "waimea-bay": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ007",
+    "HIC003"
+   ]
+  },
+  "weekapaug": {
+   "state": "Rhode Island",
+   "zones": [
+    "RIZ006",
+    "RIC009"
+   ]
+  },
+  "wells-beach": {
+   "state": "Maine",
+   "stepped_m": 750,
+   "zones": [
+    "MEZ023",
+    "MEC031"
+   ]
+  },
+  "west-end-long-beach": {
+   "state": "New York",
+   "stepped_m": 250,
+   "zones": [
+    "NYZ179",
+    "NYC059"
+   ]
+  },
+  "westport": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ109",
+    "CAC045"
+   ]
+  },
+  "westport-jetty": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ331",
+    "WAC027"
+   ]
+  },
+  "westport-light-state-park": {
+   "state": "Washington",
+   "stepped_m": 250,
+   "zones": [
+    "WAZ331",
+    "WAC027"
+   ]
+  },
+  "whiskey-run-beach": {
+   "state": "Oregon",
+   "stepped_m": 250,
+   "zones": [
+    "ORZ021",
+    "ORC011"
+   ]
+  },
+  "white-plains-beach": {
+   "state": "Hawaii",
+   "stepped_m": 250,
+   "zones": [
+    "HIZ034",
+    "HIC003"
+   ]
+  },
+  "white-point": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ366",
+    "CAC037"
+   ]
+  },
+  "whitney-beach": {
+   "state": "Florida",
+   "stepped_m": 250,
+   "zones": [
+    "FLZ155",
+    "FLC081"
+   ]
+  },
+  "wilbur-by-the-sea": {
+   "state": "Florida",
+   "zones": [
+    "FLZ141",
+    "FLC127"
+   ]
+  },
+  "wild-dunes": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "wilderness": {
+   "state": "Puerto Rico",
+   "stepped_m": 250,
+   "zones": [
+    "PRZ008",
+    "PRC005"
+   ]
+  },
+  "wildwood": {
+   "state": "New Jersey",
+   "stepped_m": 500,
+   "zones": [
+    "NJZ024",
+    "NJC009"
+   ]
+  },
+  "will-rogers": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  },
+  "wind-and-sea": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ529",
+    "CAC087"
+   ]
+  },
+  "windansea-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ043",
+    "CAC073"
+   ]
+  },
+  "windjammer": {
+   "state": "South Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "SCZ150",
+    "SCC019"
+   ]
+  },
+  "winthrop-jetty": {
+   "state": "Massachusetts",
+   "stepped_m": 500,
+   "zones": [
+    "MAZ015",
+    "MAC025"
+   ]
+  },
+  "wooden-jetty": {
+   "state": "New Jersey",
+   "stepped_m": 250,
+   "zones": [
+    "NJZ026",
+    "NJC029"
+   ]
+  },
+  "wrightsville-beach": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ108",
+    "NCC129"
+   ]
+  },
+  "wrightsville-beach-south": {
+   "state": "North Carolina",
+   "stepped_m": 250,
+   "zones": [
+    "NCZ108",
+    "NCC129"
+   ]
+  },
+  "yokohama-bay": {
+   "state": "Hawaii",
+   "zones": [
+    "HIZ006",
+    "HIC003"
+   ]
+  },
+  "zuma-beach": {
+   "state": "California",
+   "stepped_m": 250,
+   "zones": [
+    "CAZ362",
+    "CAC037"
+   ]
+  }
+ },
+ "unresolved": []
+}

@@ -1,4 +1,8 @@
 import { RegionOutlook } from '@/components/SwellBulletin';
+import { RegionHazards } from '@/components/Hazards';
+import { fetchHazards } from '@/lib/hazards';
+import { forState } from '@/lib/hazardsCore';
+import { spotTimeZone } from '@/lib/spotTime';
 import { fetchStateBulletin } from '@/lib/bulletins';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -82,7 +86,13 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
   const stateLabel = inState[0].state ?? slug;
   // The state's swell outlook for the next five days (lib/swellBulletin.ts), from the facts the
   // full run stores; none until migration 036 is applied and a full run has written it.
-  const bulletin = inState[0].state ? await fetchStateBulletin(inState[0].state) : null;
+  const nowMs = Date.now();
+  const [bulletin, hazards] = await Promise.all([
+    inState[0].state ? fetchStateBulletin(inState[0].state) : Promise.resolve(null),
+    fetchHazards(nowMs),
+  ]);
+  // Active NWS surf hazards for this state's spots' zones (lib/hazardsCore.ts), above the outlook.
+  const stateHazards = inState[0].state ? forState(hazards, inState[0].state) : [];
   // The best three rated above flat at the current hour, for "Best right now".
   const best = inState.filter((s) => (s.latest?.stars ?? 0) > 0).slice(0, 3);
 
@@ -111,7 +121,9 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
         </p>
       </header>
 
-      <RegionOutlook bulletin={bulletin} nowMs={Date.now()} />
+      <RegionHazards hazards={stateHazards} nowMs={nowMs} tz={spotTimeZone(inState[0])} />
+
+      <RegionOutlook bulletin={bulletin} nowMs={nowMs} />
 
       <section aria-labelledby="best-now" className="space-y-2">
         <h2 id="best-now" className="text-lg font-semibold text-text-primary">Best right now</h2>
