@@ -13,10 +13,13 @@ import { analyticsEnabled, GA_ID } from '@/lib/analytics';
 const SITE_URL = siteUrl();
 
 // The 2026 design's type (lib/design.ts): Barlow for text, Barlow Condensed for headings and
-// numbers. next/font serves them from this site with a size-adjusted fallback, so text does not
-// shift when they load (docs/ux_principles.md, Doherty).
-const barlow = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-barlow', display: 'swap' });
-const barlowCondensed = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-barlow-condensed', display: 'swap' });
+// numbers. next/font serves them from this site and preloads them. display 'optional', not
+// 'swap': a font that arrives after the first paint is used from the next page on, never swapped
+// in under the reader, so nothing moves (docs/ux_principles.md, Doherty). With 'swap' the header's
+// links narrowed as Barlow arrived and moved the search box (a layout shift of 0.03 measured on
+// the preview, 2 Dec 2026); with 'optional' it is 0.
+const barlow = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-barlow', display: 'optional' });
+const barlowCondensed = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-barlow-condensed', display: 'optional' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -58,8 +58,10 @@ for (const [name, hex] of [['navy', COLORS.navy], ['ground', COLORS.ground], ['l
   check(`tailwind ${name} is ${hex}`, new RegExp(`${name}:\\s*'${hex}'`).test(tw));
 }
 const layout = readFileSync(join(root, 'app/layout.tsx'), 'utf8');
-check('Barlow and Barlow Condensed come from next/font (no layout shift)',
+check('Barlow and Barlow Condensed come from next/font',
   layout.includes("import { Barlow, Barlow_Condensed } from 'next/font/google';") && layout.includes('--font-barlow-condensed'));
+check('...never swapped in after the first paint (no layout shift)',
+  (layout.match(/display: 'optional'/g) ?? []).length === 2 && !layout.includes("display: 'swap'"));
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('design: all passed');
