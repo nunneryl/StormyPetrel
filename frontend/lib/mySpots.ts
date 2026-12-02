@@ -22,6 +22,8 @@
 
 export const MY_SPOTS_KEY = 'stormypetrel.mySpots.v1';
 export const MY_SPOTS_MAX = 50;
+/** How many saved spots the homepage lists (the most recently saved); /my-spots lists them all. */
+export const MY_SPOTS_HOME_MAX = 3;
 
 /** The same shape db_import's _slugify produces: lowercase words joined by single hyphens. */
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

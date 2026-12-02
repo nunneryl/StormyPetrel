@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { fmtHeightRange } from '@/lib/formatting';
-import { savedSpotsInOrder } from '@/lib/mySpots';
+import { MY_SPOTS_HOME_MAX, savedSpotsInOrder } from '@/lib/mySpots';
 import { useMySpots } from '@/lib/useMySpots';
 import { HeightBasisMark } from './HeightBasisMark';
 import type { HeroRatings } from './HeroSearch';
@@ -12,9 +12,10 @@ import { useSpotSearchList } from './SpotSearchList';
 import { StarRating } from './StarRating';
 
 /**
- * "My spots" on the homepage: the spots saved with the heart (lib/mySpots.ts), most recently
- * saved first, above "Best conditions right now". Each row shows the spot's current rating
- * and height, linked to its page, with the heart to unsave it.
+ * "My spots" on the homepage: the three most recently saved spots (lib/mySpots.ts
+ * MY_SPOTS_HOME_MAX), above "Best conditions right now", with a link to all of them on /my-spots.
+ * Each row shows the spot's current rating and height, linked to its page, with the heart to
+ * unsave it.
  *
  * NO EXTRA DATA. Names and states come from the one search list the layout already sends
  * (components/SpotSearchList), and ratings and heights from the `ratings` the homepage already
@@ -23,7 +24,8 @@ import { StarRating } from './StarRating';
  */
 export function MySpots({ ratings }: { ratings: HeroRatings }) {
   const { saved } = useMySpots();
-  const spots = savedSpotsInOrder(saved, useSpotSearchList());
+  // The three most recently saved; "All my spots" links to the rest (/my-spots).
+  const spots = savedSpotsInOrder(saved, useSpotSearchList()).slice(0, MY_SPOTS_HOME_MAX);
   if (spots.length === 0) return null;
 
   return (
