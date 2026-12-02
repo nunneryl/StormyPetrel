@@ -167,6 +167,11 @@
  *      HTML is the same for everyone: the spot page's heart is a button, unpressed, reading
  *      "Save"; a /region card's heart is unpressed, named for its spot, and outside the card's
  *      link; the homepage carries no saved list (its section is drawn by the client).
+ *  29. The swell bulletins (lib/swellBulletin.ts), served from the stand-in's swell_bulletins rows:
+ *      the homepage box worded from the template (a building long-period NW swell, the spot
+ *      linked, the height on the ladder with its basis mark), /region/california's outlook above
+ *      "Best right now" with its day strip, no outlook where there is no row (Florida), and none
+ *      on a spot page.
  *
  * NO EXPECTED VALUE COMES FROM THE CODE UNDER TEST. The expected hour is this file's own
  * arithmetic (the render time floored to the hour), the expected height is looked up in this
@@ -533,6 +538,21 @@ const asked: string[] = [];
 // Item 15: accuracy_daily region totals of wave height (lib/accuracy.ts reads point '' and
 // measure 'hs' for the 28 days before today).
 const isoDay = (offsetDays: number) => new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
+// 29: the swell bulletins (lib/swellBulletin.ts), as pipeline/swell_bulletin.py writes them: days
+// from tomorrow, UTC, so every one is still ahead whenever the build runs.
+function bulletinDay(offset: number, o: Record<string, unknown>) {
+  return { date: isoDay(offset), stars: 3, face_ft: 4.25, basis: 'model', part: 'morning', tp: 15, dp: 320,
+    train: 'swell', rated_spots: 2, mean_face_ft: 3, ...o };
+}
+const BULLETIN_BASE = { schema: 1, time_zone: 'UTC', generated_at: new Date().toISOString(), horizon_days: 5, spots: 2, rated_spots: 2 };
+const BULLETINS = [
+  { scope: 'zone:hawaii', payload: { ...BULLETIN_BASE, key: 'hawaii', label: 'Hawaii', days: [1, 2, 3, 4, 5].map((n) => bulletinDay(n, {
+    stars: n === 3 ? 4 : 3, face_ft: n === 3 ? 6 : 4.25, mean_face_ft: n === 3 ? 4.5 : 3, part: n === 3 ? 'all day' : 'morning',
+    spots: [{ slug: 'banzai-pipeline', name: 'Banzai Pipeline', state: 'Hawaii' }] })) } },
+  { scope: 'state:California', payload: { ...BULLETIN_BASE, key: 'California', label: 'California', days: [1, 2, 3, 4, 5].map((n) => bulletinDay(n, {
+    stars: n === 1 ? 2 : 1.5, face_ft: 2.4, part: 'afternoon',
+    spots: [{ slug: 'stamp-test-point', name: 'Stamp Test Point', state: 'California' }] })) } },
+];
 const acc = (day: string, kind: string, source: string, region: string, lead_day: number,
   n: number, sum_e: number, sum_abs_e: number) => ({ day, kind, source, region, lead_day, n, sum_e, sum_abs_e });
 const ACCURACY = [
@@ -586,6 +606,12 @@ function answer(table: string, q: URLSearchParams): unknown[] {
     // Keyset paging (lib/keyset.ts): the fixture is one short page, so a request for the rows
     // after a cursor (id=gt.N) has none.
     return (q.get('id') ?? '').startsWith('gt.') ? [] : SPOTS;
+  }
+  if (table === 'swell_bulletins') {
+    // 29: one zone (the homepage box) and California's state row (its region page outlook).
+    const scope = q.get('scope') ?? '';
+    return BULLETINS.filter((b) => (scope === 'like.zone:%' && b.scope.startsWith('zone:'))
+      || scope === `eq.${b.scope}`);
   }
   if (table === 'accuracy_daily') {
     const wanted = q.get('point') === 'eq.' && q.get('measure') === 'eq.hs';
@@ -1130,6 +1156,31 @@ async function main(): Promise<void> {
       && !new RegExp(`<a [^>]*href="/spot/${SEA_CLIFF.slug}"[^>]*>(?:(?!</a>)[\\s\\S])*data-save-spot`).test(ca));
     const home = await (await fetch(`${site}/`)).text();
     check('the served homepage carries no saved list', !home.includes('data-my-spots') && !home.includes('data-my-spot='));
+  }
+
+  // 29: the swell bulletins, served from the stand-in's swell_bulletins rows.
+  {
+    const home = (await (await fetch(`${site}/`)).text()).replace(/<!-- -->/g, '');
+    const box = home.slice(home.indexOf('data-swell-bulletin'), home.indexOf('Best conditions right now'));
+    // The sentence is split across spans (a spot link, a height); its words are read with the
+    // tags taken out.
+    const words = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ');
+    check('the homepage has the "This week\'s swell" box', home.includes('data-swell-bulletin') && home.includes('This week’s swell'));
+    check('...worded from the template: a building long-period NW swell',
+      words(box).includes('Hawaii: long-period NW swell builds, best all day ')
+      && words(box).includes(' at Banzai Pipeline (6-8ft model, Good).'));
+    check('...with the spot linked and the height on the ladder with its basis mark',
+      box.includes('href="/spot/banzai-pipeline"') && box.includes('>6-8ft<') && box.includes('>model<'));
+    const ca = (await (await fetch(`${site}/region/california`)).text()).replace(/<!-- -->/g, '');
+    check('/region/california has its outlook above "Best right now"',
+      ca.includes('data-region-outlook') && ca.indexOf('data-region-outlook') < ca.indexOf('id="best-now"'));
+    check('...a small week, worded so',
+      words(ca).includes('Small all week; the best is tomorrow afternoon at Stamp Test Point (2-3ft model, Poor to fair).'));
+    check('...and the day strip from tomorrow', ca.includes('>Tomorrow<'));
+    const fl = await (await fetch(`${site}/region/florida`)).text();
+    check('a region with no bulletin row shows no outlook', !fl.includes('data-region-outlook'));
+    const spotHtml = (await load(WITH_ROW.slug)).html;
+    check('spot pages carry no bulletin', !spotHtml.includes('data-swell-bulletin') && !spotHtml.includes('data-region-outlook'));
   }
 
   // 12: a blank NWPS hour, filled by the rater.

@@ -178,7 +178,10 @@ WORKFLOWS = {
         # ratings.json, ww3.json, the GRIB cache and the spots table; never a report
         "pipeline.accuracy_capture",
         # the tide cache's CI key and save decision; reads tides_run.json, imports only config
-        "pipeline.tide_cache"},
+        "pipeline.tide_cache",
+        # writes swell_bulletins after the push (migration 036); reads ratings.json and the roster
+        # and writes facts only; never a report (the import walk below covers what it imports)
+        "pipeline.swell_bulletin"},
     ".github/workflows/daily-report.yml": {"pipeline.daily_report", "pipeline.revalidate"},
     ".github/workflows/ecmwf-wam.yml": {"pipeline.ecmwf_wam"},
 }

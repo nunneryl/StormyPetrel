@@ -261,6 +261,16 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m pipeline.db_import --all
 
+      - name: Swell bulletins for the homepage and region pages
+        # pipeline/swell_bulletin.py: the next five days' facts per zone and per state, from the
+        # ratings.json just pushed, into swell_bulletins (migration 036). Before the revalidate
+        # step below, so the pages it regenerates read this run's bulletins. Facts only: the site
+        # words them with fixed templates (frontend/lib/swellBulletin.ts). Never stops the run, and
+        # without the table it logs a warning and writes nothing.
+        if: ${{ !cancelled() && steps.push.outcome == 'success' }}
+        continue-on-error: true
+        run: python -m pipeline.swell_bulletin
+
       - name: Revalidate ISR cache (home + map + regions + every spot page)
         id: revalidate
         run: python -m pipeline.revalidate --scope full --diff-from pipeline/forecast_data/ratings_snapshot.json --paths-out pipeline/forecast_data/revalidated_paths.json
