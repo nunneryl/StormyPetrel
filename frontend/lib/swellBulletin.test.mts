@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fmtHeightRange } from './formatting.ts';
 import {
-  bulletinKind, dayStrip, firstDay, homepageLines, scopeSentence, upcomingDays, whenPhrase,
+  STATE_ABBR, bulletinKind, dayStrip, firstDay, homepageLines, scopeSentence, upcomingDays, whenPhrase,
   type Bulletin, type BulletinDay, type Seg,
 } from './swellBulletin.ts';
 
@@ -97,6 +97,17 @@ eq('swell on the first day: no "builds"; the state is dropped from the name', tx
 eq('a mean rise under a foot is not "builds"', txt(scopeSentence(bulletin('Hawaii',
   DATES.map((d, i) => day(d, { stars: i === 2 ? 4 : 3, face_ft: 6, tp: 14, dp: 320, mean_face_ft: i === 2 ? 4.9 : 4 })), 'Pacific/Honolulu'), NOW)),
   'Long-period NW swell, best Friday morning at Manasquan Inlet (6-8ft model, Good).');
+
+const mixed = bulletin('Northern California and Oregon', DATES.map((d) => day(d, { stars: 5, face_ft: 6, tp: 15, dp: 290, part: 'all day',
+  spots: [{ slug: 'lincoln-city-beach', name: 'Lincoln City Beach', state: 'Oregon' }, { slug: 'point-arena', name: 'Point Arena', state: 'California' }] })), 'America/Los_Angeles');
+eq('spots in two states carry their abbreviations', txt(scopeSentence(mixed, NOW)),
+  'Long-period WNW swell, best all day today at Lincoln City Beach, OR and Point Arena, CA (6-8ft model, Epic).');
+eq('spots in one state do not', txt(scopeSentence(builds, NOW)).includes('Tunnels Beach and Backdoor Pipeline ('), true);
+const odd = bulletin('X', DATES.map((d) => day(d, { stars: 5, face_ft: 6, tp: 15, dp: 290, part: 'all day',
+  spots: [{ slug: 'a', name: 'A', state: 'Guam' }, { slug: 'b', name: 'B', state: 'Hawaii' }] })), 'Pacific/Honolulu');
+eq('a state with no abbreviation is written out', txt(scopeSentence(odd, NOW)).includes('at A, Guam and B, HI ('), true);
+check('every roster state has an abbreviation', JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'pipeline', 'spots_enriched.json'), 'utf8'))
+  .every((s: { region_hint?: string }) => !s.region_hint || s.region_hint in STATE_ABBR));
 
 // --- 3. the homepage --------------------------------------------------------------------------
 const lines = (zs: Bulletin[]) => homepageLines(zs, NOW).map(txt);

@@ -149,11 +149,27 @@ export function bestDay(days: readonly BulletinDay[]): BulletinDay | null {
   return best;
 }
 
+/** The postal abbreviations of the roster's states and territories. A state not listed is
+ *  written out in full rather than guessed. */
+export const STATE_ABBR: Readonly<Record<string, string>> = {
+  California: 'CA', Delaware: 'DE', Florida: 'FL', Georgia: 'GA', Hawaii: 'HI', Maine: 'ME',
+  Maryland: 'MD', Massachusetts: 'MA', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New York': 'NY',
+  'North Carolina': 'NC', Oregon: 'OR', 'Puerto Rico': 'PR', 'Rhode Island': 'RI',
+  'South Carolina': 'SC', Texas: 'TX', Virginia: 'VA', Washington: 'WA',
+};
+
+/** The spots, "A and B". When they are in different states each name carries its state's
+ *  abbreviation ("Lincoln City Beach, OR and Point Arena, CA"), so a zone spanning states says
+ *  where each one is. */
 function spotSegs(spots: readonly BulletinSpot[]): Seg[] {
+  const states = new Set(spots.map((s) => s.state ?? ''));
+  const tagged = states.size > 1;
   const segs: Seg[] = [];
   spots.forEach((s, i) => {
     if (i > 0) segs.push(text(' and '));
-    segs.push({ t: 'spot', slug: s.slug, name: displaySpotName(s.name, s.state) });
+    const name = displaySpotName(s.name, s.state);
+    const tag = tagged && s.state ? `, ${STATE_ABBR[s.state] ?? s.state}` : '';
+    segs.push({ t: 'spot', slug: s.slug, name: `${name}${tag}` });
   });
   return segs;
 }
