@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  MY_SPOTS_KEY, MY_SPOTS_MAX, isSaved, isSpotSlug, parseMySpots, readMySpots, savedSpotsInOrder,
+  MY_SPOTS_HOME_MAX, MY_SPOTS_KEY, MY_SPOTS_MAX, isSaved, isSpotSlug, parseMySpots, readMySpots, savedSpotsInOrder,
   serializeMySpots, toggleMySpot, writeMySpots, type StorageLike,
 } from './mySpots.ts';
 
@@ -104,6 +104,17 @@ const button = read('components/SaveSpotButton.tsx');
 check('the heart is a button with aria-pressed', button.includes('type="button"') && button.includes('aria-pressed={on}'));
 check('nothing but the hook touches localStorage',
   !/localStorage/.test(read('components/SaveSpotButton.tsx') + read('components/MySpots.tsx') + read('lib/mySpots.ts').replace(/\/\*[\s\S]*?\*\//g, '')));
+
+// --- 6b. the homepage lists three -----------------------------------------------------------------
+check('the homepage lists at most 3 saved spots', MY_SPOTS_HOME_MAX === 3);
+const homeSection = read('components/MySpots.tsx');
+check('...the most recently saved (the front of the list), linking to the rest',
+  homeSection.includes('savedSpotsInOrder(saved, useSpotSearchList()).slice(0, MY_SPOTS_HOME_MAX)')
+  && homeSection.includes('href="/my-spots"'));
+check('/my-spots lists them all', !read('components/MySpotsList.tsx').includes('MY_SPOTS_HOME_MAX'));
+const five = toggleMySpot(toggleMySpot(toggleMySpot(toggleMySpot(toggleMySpot([], 'a'), 'b'), 'c'), 'd'), 'e');
+check('five saves, newest first: the homepage shows the last three saved',
+  same(savedSpotsInOrder(five, ['a', 'b', 'c', 'd', 'e'].map((slug) => ({ slug }))).slice(0, MY_SPOTS_HOME_MAX).map((s) => s.slug), ['e', 'd', 'c']));
 
 // --- 7. /my-spots ----------------------------------------------------------------------------
 const myPage = read('app/my-spots/page.tsx');
