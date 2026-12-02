@@ -131,19 +131,21 @@ export default async function HomePage() {
           <HeroSearch ratings={ratings} />
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap justify-center">
+        {/* Pills keep their size; .tap-44 gives each a 44px tap area, and the 10px between rows
+            keeps those areas from overlapping (docs/ux_principles.md, Fitts). */}
+        <div className="flex items-center gap-x-2 gap-y-2.5 flex-wrap justify-center">
           {QUICK_REGIONS.filter((r) => byState.has(r)).map((region) => (
             <Link
               key={region}
               href={`/region/${regionSlug(region)}`}
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-ink-900 border border-ink-600 text-sm text-text-secondary hover:text-text-primary hover:border-cyan-500 transition"
+              className="tap-44 inline-flex items-center px-3.5 py-1.5 rounded-full bg-ink-900 border border-ink-600 text-sm text-text-secondary hover:text-text-primary hover:border-cyan-500 transition"
             >
               {region}
             </Link>
           ))}
           <Link
             href="/regions"
-            className="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm text-cyan-600 hover:underline"
+            className="tap-44 inline-flex items-center px-3.5 py-1.5 rounded-full text-sm text-cyan-600 hover:underline"
           >
             All regions →
           </Link>
