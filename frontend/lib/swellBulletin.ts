@@ -92,13 +92,13 @@ export function localDate(ms: number, tz: string): string {
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
-function addDays(date: string, n: number): string {
+export function addDays(date: string, n: number): string {
   const d = new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
 
-function weekday(date: string, style: 'long' | 'short'): string {
+export function weekday(date: string, style: 'long' | 'short'): string {
   return new Intl.DateTimeFormat('en-US', { weekday: style, timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 }
 
@@ -233,10 +233,7 @@ export function scopeSentence(b: Bulletin, nowMs: number): Seg[] {
  *  best zone is below FAIR, one "quiet week" line leads, naming where the best of it is; when the
  *  best zone is flat, one "flat everywhere" line is all. */
 export function homepageLines(zones: readonly Bulletin[], nowMs: number): Seg[][] {
-  const ranked = zones
-    .map((b) => ({ b, best: bestDay(upcomingDays(b, nowMs)) }))
-    .filter((z): z is { b: Bulletin; best: BulletinDay } => z.best !== null)
-    .sort((x, y) => y.best.stars - x.best.stars || y.best.face_ft - x.best.face_ft || x.b.label.localeCompare(y.b.label));
+  const ranked = rankedZones(zones, nowMs);
   if (ranked.length === 0) return [[text('No rated forecast hours anywhere right now. Check back after the next forecast run.')]];
   const line = (z: { b: Bulletin }) => [text(`${z.b.label}: `), ...lowerFirst(scopeSentence(z.b, nowMs))];
   const top = ranked[0];
@@ -275,5 +272,60 @@ export function dayStrip(b: Bulletin, nowMs: number): StripDay[] {
   const today = localDate(nowMs, b.time_zone);
   return upcomingDays(b, nowMs).map((d) => ({
     label: dayLabel(d.date, today), ft: d.face_ft, basis: d.basis, rating: ratingWords(d.stars), stars: d.stars,
+  }));
+}
+
+/** The zones with a rated day ahead, best first: rating, then height, then name. */
+export function rankedZones(zones: readonly Bulletin[], nowMs: number): { b: Bulletin; best: BulletinDay }[] {
+  return zones
+    .map((b) => ({ b, best: bestDay(upcomingDays(b, nowMs)) }))
+    .filter((z): z is { b: Bulletin; best: BulletinDay } => z.best !== null)
+    .sort((x, y) => y.best.stars - x.best.stars || y.best.face_ft - x.best.face_ft || x.b.label.localeCompare(y.b.label));
+}
+
+/**
+ * The homepage's "The week ahead" row and its best-swell card: the same facts and the same
+ * template choice as scopeSentence, in two short sentences, with the rating left to the row's
+ * coloured chip (which always carries the rating's word):
+ *   none    "No rated forecast hours right now."
+ *   flat    "Flat or nearly flat through <day>."
+ *   small   "Small all week. Best <when> at <spots>, <height>."
+ *           ("Small, short-period wind swell all week. Best ...")
+ *   poor    "Nothing rated fair or better this week. Best ..."
+ *           ("Short-period wind swell all week. Best ...")
+ *   wind    "Short-period wind swell only. Best ..."
+ *   swell   "<Long-period ><DIR> swell< builds>. Best <when> at <spots>, <height>."
+ */
+export function compactSentence(b: Bulletin, nowMs: number): Seg[] {
+  const days = upcomingDays(b, nowMs);
+  const today = localDate(nowMs, b.time_zone);
+  const best = bestDay(days);
+  const kind = bulletinKind(days);
+  if (kind === 'none' || !best) return [text('No rated forecast hours right now.')];
+  if (kind === 'flat') {
+    const last = days[days.length - 1].date;
+    const through = last === today ? 'today' : last === addDays(today, 1) ? 'tomorrow' : weekday(last, 'long');
+    return [text(`Flat or nearly flat through ${through}.`)];
+  }
+  const tail: Seg[] = [
+    text(` Best ${whenPhrase(best.date, best.part, today)} at `), ...spotSegs(best.spots), text(', '),
+    { t: 'height', ft: best.face_ft, basis: best.basis }, text('.'),
+  ];
+  const windAll = days.every(isWindSwell);
+  if (kind === 'small') return [text(windAll ? 'Small, short-period wind swell all week.' : 'Small all week.'), ...tail];
+  if (kind === 'poor') return [text(windAll ? 'Short-period wind swell all week.' : 'Nothing rated fair or better this week.'), ...tail];
+  if (kind === 'wind') return [text('Short-period wind swell only.'), ...tail];
+  const dir = best.dp === null ? '' : `${degToCardinal(best.dp)} `;
+  const long = best.tp !== null && best.tp >= LONG_PERIOD_TP ? 'long-period ' : '';
+  const builds = best.date !== days[0].date && best.mean_face_ft - days[0].mean_face_ft >= BUILDS_FT;
+  const lead = `${long}${dir}swell${builds ? ' builds' : ''}.`;
+  return [text(lead.charAt(0).toUpperCase() + lead.slice(1)), ...tail];
+}
+
+/** The best-swell card's strip: each upcoming day's best, labelled "Today" or "Thu". */
+export function zoneStrip(b: Bulletin, nowMs: number): { date: string; label: string; stars: number; ft: number; basis: HeightBasis | null }[] {
+  const today = localDate(nowMs, b.time_zone);
+  return upcomingDays(b, nowMs).map((d) => ({
+    date: d.date, label: d.date === today ? 'Today' : weekday(d.date, 'short'), stars: d.stars, ft: d.face_ft, basis: d.basis,
   }));
 }

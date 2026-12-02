@@ -1,134 +1,38 @@
 import Link from 'next/link';
-import { WaveGlyph } from './Logo';
 import { BUOY_UPDATES, FORECAST_UPDATES } from '@/lib/updateCadence';
 import { CONTACT_EMAIL, mailtoHref } from '@/lib/contact';
 
+/**
+ * The footer, in the 2026 design (lib/design.ts): the one-line description and the site's other
+ * pages (About, How forecasts work, Accuracy, Blog, Privacy, Terms; Blog and About moved here
+ * from the header), then the data sources each forecast is built on, credited and linked, and how
+ * often each updates (lib/updateCadence.ts). Every link is 44px tall to tap.
+ */
+const FOOT_LINKS = [
+  { href: '/about', label: 'About' },
+  { href: '/blog/methodology', label: 'How forecasts work' },
+  { href: '/accuracy', label: 'Accuracy' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-ink-600 bg-ink-900">
-      <div className="mx-auto max-w-7xl px-4 py-8 grid gap-8 md:grid-cols-[1.1fr_1fr_auto] md:items-start text-sm">
-        {/* Left: brand + tagline */}
-        <div>
-          <div className="flex items-center gap-2 text-text-primary">
-            <WaveGlyph className="text-cyan-500" size={20} />
-            <span className="font-bold tracking-tightish">Stormy Petrel</span>
-          </div>
-          <p className="mt-2 text-text-secondary leading-relaxed">
-            Free surf forecasts · No paywall, no ads.
-          </p>
-        </div>
-
-        {/* Center: data sources */}
-        <div>
-          <div className="text-text-secondary uppercase tracking-widest2 text-[11px] mb-2">
-            Data sources
-          </div>
-          <ul className="grid grid-cols-1 gap-1 text-text-secondary">
+    <footer className="border-t border-rule bg-ground font-barlow text-[14px] text-ink2-muted">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-6 lg:py-8 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-x-6 gap-y-1">
+          <p className="text-ink2-muted">Free surf forecasts from NOAA wave models, buoys and tides.</p>
+          <ul className="flex flex-wrap items-center gap-x-5">
+            {FOOT_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex items-center min-h-[44px] text-link hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
             <li>
-              <a
-                href="https://polar.ncep.noaa.gov/nwps/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-600"
-              >
-                NWPS
-              </a>{' '}
-              — nearshore wave model
-            </li>
-            <li>
-              <a
-                href="https://cdip.ucsd.edu/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-600"
-              >
-                CDIP
-              </a>{' '}
-              — California nearshore waves (Scripps)
-            </li>
-            <li>
-              <a
-                href="https://polar.ncep.noaa.gov/waves/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-600"
-              >
-                WAVEWATCH III
-              </a>{' '}
-              — spectral swell
-            </li>
-            <li>
-              <a
-                href="https://rapidrefresh.noaa.gov/hrrr/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-600"
-              >
-                HRRR
-              </a>{' '}
-              — 3 km wind
-            </li>
-            <li>
-              <a
-                href="https://www.ndbc.noaa.gov/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-600"
-              >
-                NDBC
-              </a>{' '}
-              — realtime buoys
-            </li>
-            <li>
-              <a
-                href="https://tidesandcurrents.noaa.gov/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-600"
-              >
-                CO-OPS
-              </a>{' '}
-              — tide predictions
-            </li>
-          </ul>
-        </div>
-
-        {/* Right: about / how / blog / github */}
-        <div>
-          <div className="text-text-secondary uppercase tracking-widest2 text-[11px] mb-2">
-            About
-          </div>
-          <ul className="space-y-1.5">
-            <li>
-              <Link href="/about" className="text-text-secondary hover:text-cyan-600">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/blog/methodology"
-                className="text-text-secondary hover:text-cyan-600"
-              >
-                How forecasts work
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog" className="text-text-secondary hover:text-cyan-600">
-                Blog
-              </Link>
-            </li>
-            <li>
-              <Link href="/privacy" className="text-text-secondary hover:text-cyan-600">
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="text-text-secondary hover:text-cyan-600">
-                Terms
-              </Link>
-            </li>
-            <li>
-              <a href={mailtoHref()} className="text-text-secondary hover:text-cyan-600 break-all">
+              <a href={mailtoHref()} className="inline-flex items-center min-h-[44px] text-link hover:underline break-all">
                 {CONTACT_EMAIL}
               </a>
             </li>
@@ -137,13 +41,55 @@ export function SiteFooter() {
                 href="https://github.com/nunneryl/StormyPetrel"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-text-secondary hover:text-cyan-600"
+                className="inline-flex items-center gap-1.5 min-h-[44px] text-link hover:underline"
               >
                 <GitHubIcon /> GitHub
               </a>
             </li>
           </ul>
-          <p className="mt-3 text-text-muted text-xs">
+        </div>
+
+        <div className="text-[13px] leading-relaxed">
+          <div className="font-semibold text-ink2">Data sources</div>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            <li>
+              <a href="https://polar.ncep.noaa.gov/nwps/" target="_blank" rel="noreferrer" className="text-link hover:underline">
+                NWPS
+              </a>{' '}
+              — nearshore wave model
+            </li>
+            <li>
+              <a href="https://cdip.ucsd.edu/" target="_blank" rel="noreferrer" className="text-link hover:underline">
+                CDIP
+              </a>{' '}
+              — California nearshore waves (Scripps)
+            </li>
+            <li>
+              <a href="https://polar.ncep.noaa.gov/waves/" target="_blank" rel="noreferrer" className="text-link hover:underline">
+                WAVEWATCH III
+              </a>{' '}
+              — spectral swell
+            </li>
+            <li>
+              <a href="https://rapidrefresh.noaa.gov/hrrr/" target="_blank" rel="noreferrer" className="text-link hover:underline">
+                HRRR
+              </a>{' '}
+              — 3 km wind
+            </li>
+            <li>
+              <a href="https://www.ndbc.noaa.gov/" target="_blank" rel="noreferrer" className="text-link hover:underline">
+                NDBC
+              </a>{' '}
+              — realtime buoys
+            </li>
+            <li>
+              <a href="https://tidesandcurrents.noaa.gov/" target="_blank" rel="noreferrer" className="text-link hover:underline">
+                CO-OPS
+              </a>{' '}
+              — tide predictions
+            </li>
+          </ul>
+          <p className="mt-2">
             Forecasts {FORECAST_UPDATES} · buoys {BUOY_UPDATES}
           </p>
         </div>

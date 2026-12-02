@@ -34,25 +34,6 @@ function Segs({ segs }: { segs: Seg[] }) {
   );
 }
 
-/** The homepage box: 3 to 5 lines, best zones first. Nothing when there is no bulletin yet. */
-export function HomeSwellBulletin({ zones, nowMs }: { zones: Bulletin[]; nowMs: number }) {
-  if (zones.length === 0) return null;
-  const lines = homepageLines(zones, nowMs);
-  return (
-    <section className="mb-10" data-swell-bulletin>
-      <SectionHeader title="This week&rsquo;s swell" />
-      <ul className="rounded-xl border border-ink-600 bg-white shadow-card divide-y divide-ink-600">
-        {lines.map((segs, i) => (
-          <li key={i} className="px-4 py-2.5 text-sm text-text-secondary leading-relaxed">
-            <Segs segs={segs} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/** A region page's outlook: one sentence and the day-by-day strip. Nothing without a bulletin. */
 export function RegionOutlook({ bulletin, nowMs }: { bulletin: Bulletin | null; nowMs: number }) {
   if (!bulletin) return null;
   const strip = dayStrip(bulletin, nowMs);

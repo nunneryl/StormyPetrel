@@ -112,3 +112,21 @@ export function savedSpotsInOrder<T extends { slug: string }>(list: readonly str
   }
   return out;
 }
+
+/**
+ * The homepage's pre-paint script (app/(home)/page.tsx, components/home/MyWeek.tsx): run inline
+ * before the band paints, it counts this browser's saved spots exactly as parseMySpots does (valid
+ * slugs, first occurrence), up to MY_SPOTS_HOME_MAX, marks <html data-my-spots="n"> so the CSS
+ * shows the returning side with n placeholder rows, and starts the one request for the strips. No
+ * saved spots, blocked storage or anything unreadable: it does nothing, and the first-visit side
+ * shows. Plain ES5, as old browsers parse it before anything else loads.
+ */
+export function prePaintScript(): string {
+  return `(function(){try{var a=JSON.parse(localStorage.getItem(${JSON.stringify(MY_SPOTS_KEY)})||'[]');`
+    + `if(!Array.isArray(a))return;var re=${SLUG_RE.toString()},seen={},n=0;`
+    + `for(var i=0;i<a.length&&n<${MY_SPOTS_HOME_MAX};i++){var v=a[i];`
+    + `if(typeof v==='string'&&v.length<=${SLUG_MAX_LEN}&&re.test(v)&&!seen[v]){seen[v]=1;n++;}}`
+    + `if(n>0){document.documentElement.setAttribute('data-my-spots',String(n));`
+    + `window.__spotDays=fetch('/spot-days.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}`
+    + `}catch(e){}})();`;
+}

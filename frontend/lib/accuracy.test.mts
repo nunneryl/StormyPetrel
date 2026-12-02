@@ -205,8 +205,10 @@ const linking = ['app', 'components', 'lib', 'content']
 // Three Learn articles link to it, decided 2026-11-29 (PR L): the page stays noindex and out of
 // the sitemap and nav, but a reader of the forecasts, wind and buoys guides is pointed at the
 // scores. Nothing else may: a new link is a decision, made by adding it here.
+// The footer links it too, decided 2026-12-02 with the approved 2026 design (its footer reads
+// "About · Accuracy · Blog · Privacy"): still noindex and out of the sitemap.
 const ALLOWED_LINKS = ['app/learn/buoys/page.tsx', 'app/learn/forecasts/page.tsx', 'app/learn/wind/page.tsx',
-  'lib/learnArticles.test.mts'];
+  'lib/learnArticles.test.mts', 'components/SiteFooter.tsx'];
 const unlisted = linking.filter((p) => !ALLOWED_LINKS.includes(p));
 check('no other page, component, Learn article or blog post links to /accuracy',
   unlisted.length === 0, unlisted.join(', '));

@@ -23,7 +23,7 @@ META = {
 NEW = {1: {"stars": 3.0, "face_ft": 4.0}, 2: {"stars": 2.0, "face_ft": 3.1}}
 OLD = {"1": {"stars": 2.0, "face_ft": 4.0}, "2": {"stars": 2.0, "face_ft": 3.0}}
 
-ALL = ["/", "/map", "/regions", "/region/california", "/region/maine", "/region/new-jersey",
+ALL = ["/", "/spot-days.json", "/map", "/regions", "/region/california", "/region/maine", "/region/new-jersey",
        "/region/oregon", "/spot/belmar", "/spot/dillon-beach", "/spot/scarborough-beach",
        "/spot/sharp-park"]
 

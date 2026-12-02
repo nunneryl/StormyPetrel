@@ -130,7 +130,7 @@ def test_an_unreachable_site_is_named_and_the_run_still_passes(tmp_path, capsys)
 
 # ---- revalidate.py --paths-out ------------------------------------------------------------- #
 META = {1: {"slug": "kanaha-beach", "state": "hawaii"}, 2: {"slug": "ho-okipa", "state": "hawaii"}}
-WRITTEN = ["/", "/map", "/regions", "/region/hawaii", "/spot/ho-okipa", "/spot/kanaha-beach"]
+WRITTEN = ["/", "/spot-days.json", "/map", "/regions", "/region/hawaii", "/spot/ho-okipa", "/spot/kanaha-beach"]
 
 
 def _revalidate(monkeypatch, tmp_path, answer):

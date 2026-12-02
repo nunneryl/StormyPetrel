@@ -110,8 +110,10 @@ check('the privacy policy takes the cap from lib/surfReport, not a typed number'
   privacy.includes("import { DAILY_REPORT_CAP } from '@/lib/surfReport'"));
 
 const footerLinks = read('components/SiteFooter.tsx');
-check('the footer links Privacy', footerLinks.includes('href="/privacy"'));
-check('the footer links Terms', footerLinks.includes('href="/terms"'));
+// A literal link, or an entry in the footer's link list (FOOT_LINKS).
+const footerLinksTo = (path: string) => footerLinks.includes(`href="${path}"`) || footerLinks.includes(`href: '${path}'`);
+check('the footer links Privacy', footerLinksTo('/privacy'));
+check('the footer links Terms', footerLinksTo('/terms'));
 check('the footer shows the contact address', footerLinks.includes('{CONTACT_EMAIL}') && footerLinks.includes('mailtoHref('));
 const sitemap = read('app/sitemap.ts');
 check('the sitemap lists /privacy and /terms', sitemap.includes('${SITE_URL}/privacy') && sitemap.includes('${SITE_URL}/terms'));

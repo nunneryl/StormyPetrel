@@ -400,7 +400,8 @@ for (const [rel, use] of [
   ['components/SwellChart.tsx', '{HEADLINE_HEIGHT_LABEL} is a single best estimate'],
   ['app/spot/[slug]/page.tsx', '<ChartCard title={`${HEADLINE_HEIGHT_LABEL} (ft) · next 48h`}>'],
   ['components/ForecastGrid.tsx', '<div className="text-right">{HEADLINE_HEIGHT_COLUMN}</div>'],
-  ['app/(home)/page.tsx', '<div className="text-right">{HEADLINE_HEIGHT_COLUMN}</div>'],
+  // (The homepage's "Good right now" list has no column headers in the 2026 design: each height
+  // is printed with its basis mark beside it, which the scan above holds.)
 ] as const) {
   check(`${rel} names the headline height with the constant: ${use}`, read(rel).includes(use));
 }

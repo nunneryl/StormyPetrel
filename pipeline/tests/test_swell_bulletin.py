@@ -186,6 +186,30 @@ def test_build_writes_ten_zones_and_one_row_per_state():
     assert all("Gone" not in json.dumps(v) for v in out.values())
 
 
+def test_each_state_row_carries_its_spots_six_day_strips():
+    hours = [f"2026-12-{d:02d}T22:00:00+00:00" for d in range(2, 10)]   # 12:00 Honolulu each day
+    ratings = {"Test Point": [row(h, 2 + (i % 3), 3.0 + i, swell_source="cdip") for i, h in enumerate(hours)],
+               "Test Inlet": [row("2026-12-03T17:00:00+00:00", 2, 2.5)]}
+    out = B.build(ratings, [dict(HI), dict(NJ), dict(NJ, name="No Rows")], NOW)
+    hi = out["state:Hawaii"]
+    assert hi["strip_days"] == 6 and list(hi["spot_days"]) == ["test-point"]
+    # Six days from today, each [date, stars, face_ft, basis], the best daylight hour by the
+    # bulletin's own rule: one spare day beyond the five the homepage shows.
+    assert hi["spot_days"]["test-point"] == [
+        ["2026-12-02", 2, 3.0, B.height_basis(ratings["Test Point"][0])],
+        ["2026-12-03", 3, 4.0, B.height_basis(ratings["Test Point"][1])],
+        ["2026-12-04", 4, 5.0, B.height_basis(ratings["Test Point"][2])],
+        ["2026-12-05", 2, 6.0, B.height_basis(ratings["Test Point"][3])],
+        ["2026-12-06", 3, 7.0, B.height_basis(ratings["Test Point"][4])],
+        ["2026-12-07", 4, 8.0, B.height_basis(ratings["Test Point"][5])]]
+    nj = out["state:New Jersey"]["spot_days"]
+    assert nj == {"test-inlet": [["2026-12-03", 2, 2.5, B.height_basis(ratings["Test Inlet"][0])]],
+                  "no-rows": []}                     # a spot with no rated hour: an empty strip
+    # The bulletins themselves are unchanged: five days, and no strips on a zone row.
+    assert len(hi["days"]) == 5 and hi["horizon_days"] == 5
+    assert all("spot_days" not in v for k, v in out.items() if k.startswith("zone:"))
+
+
 def test_a_missing_table_is_a_warning_not_a_failure(tmp_path, monkeypatch):
     ratings = tmp_path / "ratings.json"
     ratings.write_text(json.dumps({"Test Point": [row("2026-12-03T22:00:00+00:00", 4, 6.0)]}))

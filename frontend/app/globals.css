@@ -58,6 +58,16 @@ body {
   transform: translate(-50%, -50%);
 }
 
+/* The homepage's top band (app/(home)/page.tsx): which side shows is decided before the page
+   paints. A script there marks <html data-my-spots="1|2|3"> when this browser has saved spots, so
+   a returning visitor never sees the first-visit side flash first, and its placeholder already has
+   as many rows as there will be spots (components/home/MyWeek.tsx). */
+.band-mine { display: none; }
+html[data-my-spots] .band-mine { display: block; }
+html[data-my-spots] .band-first { display: none; }
+html[data-my-spots='1'] .mine-rows > .mine-row:nth-child(n + 2),
+html[data-my-spots='2'] .mine-rows > .mine-row:nth-child(n + 3) { display: none; }
+
 /* Loading shimmer pattern for skeleton placeholders. Uses light-grey
    shades so it sits on the new white background. */
 .skeleton {

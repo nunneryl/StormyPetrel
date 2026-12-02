@@ -305,7 +305,9 @@ def build_full_paths(client, snapshot_path: Path | None) -> tuple[list[str], dic
     # Every spot page and every state's region page, changed or not (see the module docstring).
     all_slugs = sorted({m["slug"] for m in spot_meta.values() if m.get("slug")})
     all_states = sorted({m["state"] for m in spot_meta.values() if m.get("state")})
-    paths: list[str] = ["/", "/map", "/regions"]
+    # /spot-days.json: the homepage's saved-spot strips (frontend/app/spot-days.json), from the
+    # state rows pipeline/swell_bulletin.py has just written.
+    paths: list[str] = ["/", "/spot-days.json", "/map", "/regions"]
     paths.extend(f"/region/{region_slug(st)}" for st in all_states)
     paths.extend(f"/spot/{s}" for s in all_slugs)
 
