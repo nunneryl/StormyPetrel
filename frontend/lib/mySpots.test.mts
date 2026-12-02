@@ -105,5 +105,18 @@ check('the heart is a button with aria-pressed', button.includes('type="button"'
 check('nothing but the hook touches localStorage',
   !/localStorage/.test(read('components/SaveSpotButton.tsx') + read('components/MySpots.tsx') + read('lib/mySpots.ts').replace(/\/\*[\s\S]*?\*\//g, '')));
 
+// --- 7. /my-spots ----------------------------------------------------------------------------
+const myPage = read('app/my-spots/page.tsx');
+check('/my-spots is noindex, follow (its HTML holds no saved spots: they live in the browser)',
+  myPage.includes('robots: { index: false, follow: true }'));
+check('/my-spots is not in the sitemap', !read('app/sitemap.ts').includes('my-spots'));
+check('the menu links /my-spots', read('components/SiteNav.tsx').includes("{ href: '/my-spots', label: 'My spots' }"));
+const myList = read('components/MySpotsList.tsx');
+check('the list waits for the browser\'s list before showing the empty state',
+  myList.indexOf('if (!ready)') > 0 && myList.indexOf('if (!ready)') < myList.indexOf('data-my-spots-empty'));
+check('the empty state says how to save a spot (the heart)', /Tap the heart/.test(myList));
+check('the list links each spot page', myList.includes('href={`/spot/${s.slug}`}'));
+check('/my-spots sends no request of its own from the browser', !/fetch\(|supabase/.test(myList));
+
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('mySpots: all passed');
