@@ -4,7 +4,8 @@
  *     node --experimental-strip-types frontend/lib/newsCore.test.mts
  *
  * The fixtures are shaped like the real feeds checked on 2 Dec 2026: Surfer's RSS (media:thumbnail
- * on every item), a WordPress feed with no feed image (Stab, Tracks), a feed with a stray blank
+ * on every item), WordPress feeds whose only picture is inside the item's content (Tracks, Carve) or
+ * that have none at all (Freesurf), a Joomla feed (Surfer Today), a feed with a stray blank
  * line before its XML declaration and an unescaped `&` in a URL, and an Atom feed. Every expected
  * value is written out.
  */
@@ -12,7 +13,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  MAX_ITEMS, OFF_TOPIC, chooseNews, decodeEntities, itemImage, offTopicReason, parseFeed, type NewsItem,
+  MAX_ITEMS, MAX_PER_SOURCE, OFF_TOPIC, OFF_TOPIC_CATEGORIES, chooseNews, contentImage, decodeEntities, itemImage,
+  offTopicReason, parseFeed, type NewsItem,
 } from './newsCore.ts';
 
 let failed = 0;
@@ -73,7 +75,7 @@ check('no article text is kept', !JSON.stringify(surfer).includes('Article text'
 const stab = parseFeed(NO_IMAGE, { id: 'stab', name: 'Stab' });
 eq('a blank line before the declaration, entities decoded; no date or no title is dropped', stab.map((i) => i.title),
   ['Kelly Slater & Quiksilver: ‘The Long Goodbye’']);
-eq('an image only inside the description is not a feed image', stab[0].image, null);
+eq('a picture only inside the description (escaped HTML) is used', stab[0].image, 'https://stabmag.com/inline.jpg');
 const messy = parseFeed(MESSY, { id: 'm', name: 'M' });
 eq('an unescaped & in a URL survives', messy.map((i) => i.link), ['https://example.org/a?x=1&y=2', 'https://example.org/b']);
 eq('an image enclosure', messy[0].image, 'https://example.org/i.jpg?a=1&b=2');
@@ -85,6 +87,24 @@ eq('Atom: title, alternate link, updated, category term, media:content by extens
   ['Atom & Swell', 'https://atom.example/post', '2026-12-01T10:00:00.000Z', ['Surf'], 'https://atom.example/p.webp']);
 eq('garbage is no items, not an error', parseFeed('<html>not a feed</html>', { id: 'x', name: 'X' }), []);
 eq('numeric entities', decodeEntities('&#8217;&#x2014;'), '’—');
+const TRACKS_ITEM = `<item><title>Southland</title><link>https://tracksmag.com.au/southland/</link>
+<pubDate>Sun, 29 Nov 2026 22:00:00 +0000</pubDate><category><![CDATA[News]]></category>
+<description><![CDATA[<p>Short summary.</p>]]></description>
+<content:encoded><![CDATA[<p><img src="https://secure.gravatar.com/avatar/abc?s=96" width="96" height="96"/>
+<img src="https://tracksmag.com.au/pixel.gif" width="1" height="1"/>
+<img decoding="async" width="1024" height="683" src="https://tracksmag.com.au/wp-content/uploads/2026/11/southland-4-1024x683.jpg" class="wp-image"/>
+<img src="https://tracksmag.com.au/wp-content/uploads/2026/11/second.jpg"/> Body text we never keep.</p>]]></content:encoded></item>`;
+const tracks = parseFeed(`<rss><channel>${TRACKS_ITEM}</channel></rss>`, { id: 'tracks', name: 'Tracks' });
+eq('no feed image: the first real picture in the item\'s own content (not the avatar or the pixel)', tracks[0].image,
+  'https://tracksmag.com.au/wp-content/uploads/2026/11/southland-4-1024x683.jpg');
+check('...and none of the content\'s text is kept', !JSON.stringify(tracks).includes('Body text') && !JSON.stringify(tracks).includes('Short summary'));
+eq('a feed image wins over a content picture', itemImage('<media:thumbnail url="https://a/t.jpg"/><content:encoded><![CDATA[<img src="https://a/c.jpg">]]></content:encoded>'), 'https://a/t.jpg');
+eq('content pictures: http, emoji, tiny and none are not used', [
+  contentImage('<description><![CDATA[<img src="http://a/x.jpg">]]></description>'),
+  contentImage('<description><![CDATA[<img src="https://s.w.org/images/core/emoji/15/72x72/1f30a.png">]]></description>'),
+  contentImage('<description><![CDATA[<img src="https://a/small.jpg" width="40" height="40">]]></description>'),
+  contentImage('<description><![CDATA[<p>The post appeared first on Freesurf.</p>]]></description>'),
+], [null, null, null, null]);
 eq('itemImage prefers the thumbnail', itemImage('<media:content url="https://a/c.jpg" medium="image"/><media:thumbnail url="https://a/t.jpg"/>'), 'https://a/t.jpg');
 
 // --- 2. off-topic -----------------------------------------------------------------------------
@@ -95,6 +115,14 @@ eq('another board sport, by category', offTopicReason(surfer[3]), 'snowboarding'
 eq('surf news is kept', offTopicReason(surfer[0]), null);
 eq('whole words only: "skier" is not "ski", "dealt" is not "deal"', offTopicReason({ title: 'Big-wave skier dealt a heavy hand', categories: [] }), null);
 eq('a source\'s own words', offTopicReason({ title: 'Podcast: episode 40', categories: [] }, ['podcast']), 'podcast');
+eq('a shopping category, by whole name (Freesurf\'s gear posts)', offTopicReason({ title: 'Rip Curl Elasto Wetsuit', categories: ['Gear & Accessories', 'Stuff We Like'] }), 'category: gear & accessories');
+eq('a guide category (Carve\'s gift list)', offTopicReason({ title: 'The Christmas Line-Up', categories: ['For my slider', 'Guide', 'News'] }), 'category: guide');
+eq('"gear" or "guide" in a headline is not a category', offTopicReason({ title: 'A Guide to Surviving Pipeline', categories: ['News'] }), null);
+eq('a source\'s category allow-list (Tracks: News or Film)', [
+  offTopicReason({ title: 'Remora Velocity Cover', categories: ['Journal'] }, [], ['News', 'Film']),
+  offTopicReason({ title: 'Maria Nilsson and the making of Atmosea', categories: ['General', 'Journal', 'news'] }, [], ['News', 'Film']),
+], ['not filed under News or Film', null]);
+check('the category list covers gear, apparel, guides and sponsored posts', ['gear', 'apparel', 'guide', 'sponsored', 'stuff we like'].every((w) => OFF_TOPIC_CATEGORIES.includes(w)));
 check('the list covers gift guides, deals, reviews and the other board sports',
   ['gift guide', 'deals', 'review', 'skate', 'snowboard', 'kite', 'wing foil', 'windsurf'].every((w) => OFF_TOPIC.includes(w)));
 
@@ -103,21 +131,23 @@ const NOW = Date.parse('2026-12-02T13:00:00Z');
 const surferSrc = { id: 'surfer', name: 'Surfer', url: '', images: true };
 eq('on topic, from the last 14 days, with an image', chooseNews([{ source: surferSrc, items: surfer }], NOW).map((i) => i.link.split('/').pop()),
   ['yago-dora-endless-surf']);
-eq('a source with no feed images shows nothing', chooseNews([{ source: { id: 'stab', name: 'Stab', url: '', images: true }, items: stab }], NOW), []);
-eq('...unless its images are turned off: then it shows, with no picture',
-  chooseNews([{ source: { id: 'stab', name: 'Stab', url: '', images: false }, items: stab }], NOW).map((i) => [i.source, i.image]), [['Stab', null]]);
 const many = (id: string, n: number, hour0: number): NewsItem[] => Array.from({ length: n }, (_, k) => ({
   sourceId: id, source: id, title: `${id} ${k}`, link: `https://${id}.example/${k}`,
   date: new Date(Date.parse('2026-12-02T00:00:00Z') - (hour0 + k) * 3_600_000).toISOString(),
   image: `https://${id}.example/${k}.jpg`, categories: [],
 }));
 const src = (id: string) => ({ id, name: id, url: '', images: true });
-eq('one source fills all six', chooseNews([{ source: src('a'), items: many('a', 9, 0) }], NOW).map((i) => i.title),
-  ['a 0', 'a 1', 'a 2', 'a 3', 'a 4', 'a 5']);
-eq('two sources: three each first, even when one is newer', chooseNews([{ source: src('a'), items: many('a', 9, 0) }, { source: src('b'), items: many('b', 9, 20) }], NOW).map((i) => i.title),
-  ['a 0', 'a 1', 'a 2', 'b 0', 'b 1', 'b 2']);
-eq('a thin second source: its one, then the first fills the rest', chooseNews([{ source: src('a'), items: many('a', 9, 0) }, { source: src('b'), items: many('b', 1, 20) }], NOW).map((i) => i.title),
-  ['a 0', 'a 1', 'a 2', 'a 3', 'a 4', 'b 0']);
+const bare = many('f', 3, 0).map((i) => ({ ...i, image: null }));
+eq('a source with no pictures at all shows nothing (Freesurf today)', chooseNews([{ source: src('f'), items: bare }], NOW), []);
+eq('...unless its images are turned off: then it shows, with no picture',
+  chooseNews([{ source: { ...src('f'), images: false }, items: bare }], NOW).map((i) => [i.title, i.image]), [['f 0', null], ['f 1', null]]);
+eq('one source: two cards, never more', chooseNews([{ source: src('a'), items: many('a', 9, 0) }], NOW).map((i) => i.title), ['a 0', 'a 1']);
+eq('four sources: two each at most, newest first, six in all', chooseNews([
+  { source: src('a'), items: many('a', 9, 0) }, { source: src('b'), items: many('b', 9, 0.5) },
+  { source: src('c'), items: many('c', 9, 10) }, { source: src('d'), items: many('d', 9, 30) },
+], NOW).map((i) => i.title), ['a 0', 'b 0', 'a 1', 'b 1', 'c 0', 'c 1']);
+eq('a source switched off shows nothing', chooseNews([{ source: { ...src('a'), enabled: false }, items: many('a', 3, 0) }, { source: src('b'), items: many('b', 1, 5) }], NOW).map((i) => i.title), ['b 0']);
+eq('two per source', MAX_PER_SOURCE, 2);
 eq('at most six', MAX_ITEMS, 6);
 const dupe = [{ source: src('a'), items: many('a', 1, 0) }, { source: src('b'), items: many('a', 1, 0).map((i) => ({ ...i, sourceId: 'b', source: 'b', link: 'https://b.example/x' })) }];
 eq('the same headline twice is shown once', chooseNews(dupe, NOW).length, 1);
@@ -130,6 +160,10 @@ check('feeds refresh once a day', news.includes('NEWS_REVALIDATE_S = 86_400') &&
 check('a feed has a timeout, and a failure is logged and skipped', news.includes('AbortSignal.timeout(FEED_TIMEOUT_MS)') && news.includes("'/feeds/news'") && news.includes('return [];'));
 const sources = read('lib/newsSources.ts');
 check('no Surfline', !/surfline/i.test(sources.replace(/\/\*[\s\S]*?\*\//g, '')));
+check('a switched-off source is not fetched', news.includes('.filter((s) => s.enabled !== false)'));
+const { NEWS_SOURCES } = await import('./newsSources.ts');
+eq('the sources', NEWS_SOURCES.map((s) => s.id), ['surfer', 'surfertoday', 'tracks', 'carve', 'freesurf']);
+check('every source is an https feed with the switches set', NEWS_SOURCES.every((s) => s.url.startsWith('https://') && typeof s.images === 'boolean'));
 const card = read('components/SurfNews.tsx');
 check('cards open in a new tab', card.includes('target="_blank"') && card.includes('rel="noopener noreferrer"'));
 check('images are lazy, fixed size, no referrer', card.includes('loading="lazy"') && card.includes('width={320}') && card.includes('height={180}') && card.includes('referrerPolicy="no-referrer"'));

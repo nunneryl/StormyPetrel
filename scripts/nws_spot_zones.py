@@ -8,8 +8,13 @@ spot. One api.weather.gov /points/{lat},{lon} request per spot gives its forecas
 A PIN JUST OFFSHORE. /points answers a point on the water with a MARINE zone (PZZ740) and no
 county, and surf and rip current alerts are not issued to marine zones. Such a pin is stepped
 toward land, against the spot's facing (orientation_deg + 180), 250 m at a time up to 3 km, until
-NWS gives a land zone and a county; the step used is recorded. A spot that never resolves is listed under
-"unresolved" and gets no alerts (logged, never silently dropped).
+NWS gives a land zone and a county; the step used is recorded.
+
+A PIN AT AN INLET. Landward from a jetty is up the inlet into a bay (Sebastian Inlet's north
+jetty, Shinnecock Inlet, Port Aransas), all marine zones. When the landward line finds no land, the
+point is searched in rings, 250 m to 3 km out, trying the bearings nearest landward first (45, 90,
+135 and 180 degrees off it, either side); the bearing used is recorded. A spot that still never
+resolves is listed under "unresolved" and gets no alerts (logged, never silently dropped).
 
 Re-run when spots are added or moved:
     python scripts/nws_spot_zones.py            # all spots; about 40 minutes (most pins sit just
@@ -67,23 +72,39 @@ def _offset(lat: float, lng: float, bearing_deg: float, metres: float) -> tuple[
     return math.degrees(la2), math.degrees(lo2)
 
 
-def zones_for(spot: dict) -> tuple[list[str], int] | None:
-    """([forecast zone, county], metres stepped inland) or None."""
+def _land_zones(lat: float, lng: float) -> list[str] | None:
+    """[forecast zone, county] when NWS answers this point with a land zone and a county."""
+    data = _get(API.format(lat=lat, lng=lng))
+    if PAUSE_S:
+        time.sleep(PAUSE_S)
+    if not data:
+        return None
+    p = data.get("properties") or {}
+    zone = (p.get("forecastZone") or "").rstrip("/").rsplit("/", 1)[-1]
+    county = (p.get("county") or "").rstrip("/").rsplit("/", 1)[-1]
+    # A point on the water answers with a MARINE zone and no county; surf and rip current
+    # alerts go to the land zone, so keep looking until both come back.
+    return [zone, county] if zone and county and not MARINE.match(zone) else None
+
+
+# The ring search's bearings, as offsets from landward: nearest landward first.
+RING_OFFSETS = (45, -45, 90, -90, 135, -135, 180)
+
+
+def zones_for(spot: dict) -> tuple[list[str], int, float | None] | None:
+    """([forecast zone, county], metres moved, bearing if off the landward line) or None."""
     landward = ((spot.get("orientation_deg") or 0.0) + 180.0) % 360.0
     for m in range(0, MAX_M + 1, STEP_M):
         lat, lng = (spot["lat"], spot["lng"]) if m == 0 else _offset(spot["lat"], spot["lng"], landward, m)
-        data = _get(API.format(lat=lat, lng=lng))
-        if PAUSE_S:
-            time.sleep(PAUSE_S)
-        if not data:
-            continue
-        p = data.get("properties") or {}
-        zone = (p.get("forecastZone") or "").rstrip("/").rsplit("/", 1)[-1]
-        county = (p.get("county") or "").rstrip("/").rsplit("/", 1)[-1]
-        # A point on the water answers with a MARINE zone and no county; surf and rip current
-        # alerts go to the land zone, so keep stepping inland until both come back.
-        if zone and county and not MARINE.match(zone):
-            return [zone, county], m
+        got = _land_zones(lat, lng)
+        if got:
+            return got, m, None
+    for m in range(STEP_M, MAX_M + 1, STEP_M):
+        for off in RING_OFFSETS:
+            bearing = (landward + off) % 360.0
+            got = _land_zones(*_offset(spot["lat"], spot["lng"], bearing, m))
+            if got:
+                return got, m, bearing
     return None
 
 
@@ -115,13 +136,27 @@ def run_selftest() -> int:
     _get, globals()["PAUSE_S"] = fake, 0
     try:
         got = zones_for({"lat": 33.0, "lng": -117.3, "orientation_deg": 270.0})   # faces west: step east
-        assert got == (["CAZ043", "CAC073"], 500), got
+        assert got == (["CAZ043", "CAC073"], 500, None), got
         assert asked[0] == API.format(lat=33.0, lng=-117.3)
         assert float(asked[2].rsplit(",", 1)[1]) > -117.3, asked[2]            # moved east, landward
         asked.clear()
         _get = lambda url: (asked.append(url), None)[1]                       # noqa: E731 never resolves
         assert zones_for({"lat": 33.0, "lng": -117.3, "orientation_deg": 270.0}) is None
-        assert len(asked) == MAX_M // STEP_M + 1, len(asked)                  # 0 m .. 3 km, then gives up
+        n_line, n_ring = MAX_M // STEP_M + 1, (MAX_M // STEP_M) * len(RING_OFFSETS)
+        assert len(asked) == n_line + n_ring, len(asked)                   # the line, then every ring
+        # An inlet: water all along the landward line (east, up the inlet); land 500 m out at
+        # landward - 45 degrees (north-east), and nowhere nearer.
+        def inlet(url: str) -> dict | None:
+            asked.append(url)
+            la, lo = (float(x) for x in url.rsplit("/", 1)[1].split(","))
+            land = la > 33.003 and lo > -117.297 and abs(la - 33.0) < 0.0035   # NE, about 500 m out
+            return ({"properties": {"forecastZone": "x/CAZ552", "county": "x/CAC059"}} if land
+                    else {"properties": {"forecastZone": "x/PZZ750", "county": None}})
+        asked.clear()
+        _get = inlet
+        got = zones_for({"lat": 33.0, "lng": -117.3, "orientation_deg": 270.0})
+        assert got == (["CAZ552", "CAC059"], 500, 45.0), got
+        assert len(asked) == n_line + len(RING_OFFSETS) + 2, len(asked)   # ring 250 m all water; 500 m: +45 (SE) water, -45 land
     finally:
         _get, globals()["PAUSE_S"] = real, pause
     print("nws_spot_zones selftest: ok")
@@ -149,9 +184,11 @@ def main(argv: list[str] | None = None) -> int:
             unresolved.append(slug)
             print(f"[{i + 1}/{len(roster)}] {slug}: UNRESOLVED", flush=True)
             continue
-        codes, stepped = got
-        spots[slug] = {"state": s.get("region_hint"), "zones": codes, **({"stepped_m": stepped} if stepped else {})}
-        print(f"[{i + 1}/{len(roster)}] {slug}: {codes}{f' (stepped {stepped} m)' if stepped else ''}", flush=True)
+        codes, stepped, bearing = got
+        spots[slug] = {"state": s.get("region_hint"), "zones": codes, **({"stepped_m": stepped} if stepped else {}),
+                       **({"bearing_deg": round(bearing)} if bearing is not None else {})}
+        how = f" (stepped {stepped} m{f' at {round(bearing)} deg' if bearing is not None else ''})" if stepped else ""
+        print(f"[{i + 1}/{len(roster)}] {slug}: {codes}{how}", flush=True)
     valid = {_slugify(s["name"]) for s in roster}
     spots = {k: v for k, v in sorted(spots.items()) if k in valid}
     out = {

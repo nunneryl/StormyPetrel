@@ -1,18 +1,31 @@
 import type { NewsSource } from './newsCore';
 
 /**
- * THE NEWS SOURCES (lib/newsCore.ts). Public RSS / Atom feeds only, never Surfline. A source is
- * listed only if its feed carries an image for each item (media:thumbnail, media:content or an
- * image enclosure); `images: false` turns a source's pictures off without dropping it.
+ * THE NEWS SOURCES (lib/newsCore.ts). Public RSS / Atom feeds only, never Surfline. Each card's
+ * picture is the publisher's own, hotlinked: the feed's image, else the first picture inside the
+ * item's own feed content.
  *
- * Checked 2 Dec 2026 (the PR that added this lists every candidate and why it is or is not here):
- *   Surfer      https://www.surfer.com/feed  (redirects to its .rss feed): 50 items, every one with
- *               a media:thumbnail; mostly news.
- * Not listed: Stab, Tracks, Carve, Free Surf, Wavelength and Surfer Today publish feeds without a
- * feed image (only images inside the article HTML); The Inertia and Swellnet serve an empty body
- * to feed readers; the WSL publishes no public feed; BeachGrit has feed images but much of it is
- * not surf news (kept off pending a decision).
+ * THE SWITCHES. `enabled: false` drops a source (its feed is not fetched); `images: false` keeps it
+ * and shows its stories without pictures. `categories` keeps only items filed under those feed
+ * categories; `offTopic` adds words to the shared off-topic list.
+ *
+ * Checked 2 Dec 2026 (the PR that added this lists every candidate and what the filter did):
+ *   Surfer        feed thumbnails on every item; news.
+ *   Surfer Today  its surfing feed; a picture in every item's content.
+ *   Tracks        a picture in every item's content; its "Journal"-only posts are brand features,
+ *                 so only News and Film are kept.
+ *   Carve         a picture in most items' content; its "Guide" posts (gift lists) and the plug for
+ *                 its own new issue are dropped.
+ *   Free Surf     on, but its feed carries no pictures at all (no thumbnail, no image in the
+ *                 content), so none of its stories can show until it adds them or its images are
+ *                 turned off here.
+ * Not listed: BeachGrit (much of it is not surf news); Wavelength (its feed answers with an error);
+ * Stab (no pictures); The Inertia and Swellnet (empty to feed readers); the WSL (no public feed).
  */
 export const NEWS_SOURCES: readonly NewsSource[] = [
   { id: 'surfer', name: 'Surfer', url: 'https://www.surfer.com/feed', images: true },
+  { id: 'surfertoday', name: 'Surfer Today', url: 'https://www.surfertoday.com/surfing?format=feed&type=rss', images: true },
+  { id: 'tracks', name: 'Tracks', url: 'https://tracksmag.com.au/feed/', images: true, categories: ['News', 'Film'] },
+  { id: 'carve', name: 'Carve', url: 'https://www.carvemag.com/feed/', images: true, offTopic: ['magazine issue'] },
+  { id: 'freesurf', name: 'Freesurf', url: 'https://freesurfmagazine.com/feed/', images: true },
 ];

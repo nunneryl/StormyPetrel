@@ -3,19 +3,22 @@
  * Atom feeds. Pure parsing, filtering and choosing; the fetching is lib/news.ts.
  *
  * WHAT A CARD CARRIES. The feed's headline, the source's name, the item's date, its link (opened
- * in a new tab) and the image the publisher put in the feed for that item (media:thumbnail,
- * media:content with an image, or an image enclosure). Never article text, the feed's summary, or
- * any text we write about it. An item with no feed image is skipped; a source can have its images
- * turned off (`images: false`), and then shows no picture.
+ * in a new tab) and the publisher's picture for that item, hotlinked: the feed's own image
+ * (media:thumbnail, media:content with an image, or an image enclosure), else the first picture
+ * inside the item's own feed content. Never article text, the feed's summary, or any text we write
+ * about it. An item with no picture is skipped; a source can have its pictures turned off
+ * (`images: false`, its stories then show without one) or be switched off (`enabled: false`).
  *
  * THE PARSER IS FORGIVING (docs/ux_principles.md, Postel): real feeds carry stray whitespace
  * before the XML declaration, HTML entities XML does not know, and unescaped `&` in URLs, which a
  * strict XML parser rejects. Items are found by their tags, values unwrapped from CDATA and their
  * entities decoded; anything without a title, an http(s) link and a date is dropped.
  *
- * OFF-TOPIC FILTER. A headline or category matching OFF_TOPIC is dropped: gift guides, deals and
- * sales, product reviews and buyer's guides, and other board sports (skate, snow, kite, wing,
- * windsurf). Each source may add its own words and category allow-list.
+ * OFF-TOPIC FILTER. An item is dropped when its headline or a category matches OFF_TOPIC (gift
+ * guides, deals and sales, product reviews and buyer's guides, and the other board sports: skate,
+ * snow, kite, wing, windsurf), when a category is one of OFF_TOPIC_CATEGORIES (gear, apparel,
+ * guides, sponsored), or, for a source with a category allow-list, when it is filed under none of
+ * them. Each source may add its own words.
  *
  * Import-free, so lib/newsCore.test.mts runs on bare Node.
  */
@@ -24,10 +27,15 @@ export type NewsSource = {
   id: string;
   name: string;
   url: string;
-  /** Show the feed's images for this source. */
+  /** Show this source at all (false: skipped, its feed not fetched). */
+  enabled?: boolean;
+  /** Show this source's pictures (false: its stories show with no picture). */
   images: boolean;
   /** Extra off-topic words for this source (matched like OFF_TOPIC). */
   offTopic?: readonly string[];
+  /** Keep only items filed under one of these feed categories (any case), for a source that
+   *  mixes its news with brand features under its own labels. */
+  categories?: readonly string[];
 };
 
 export type NewsItem = {
@@ -42,7 +50,7 @@ export type NewsItem = {
 };
 
 export const MAX_ITEMS = 6;
-export const MAX_PER_SOURCE = 3;
+export const MAX_PER_SOURCE = 2;
 export const MAX_AGE_DAYS = 14;
 
 /** Gift guides, deals, reviews and buyer's guides, and the other board sports. Whole words, any
@@ -86,14 +94,44 @@ function attrUrl(re: RegExp, block: string): string | null {
   return m ? decodeEntities(m[1]).trim() : null;
 }
 
-/** The publisher's image for an item: media:thumbnail, an image media:content, or an image
+/** The publisher's feed image for an item: media:thumbnail, an image media:content, or an image
  *  enclosure, in that order; https only (a page served over https cannot show http images). */
-export function itemImage(block: string): string | null {
+export function feedImage(block: string): string | null {
   const url = attrUrl(/<media:thumbnail\b[^>]*\burl="([^"]+)"/i, block)
     ?? attrUrl(/<media:content\b(?=[^>]*\bmedium="image")[^>]*\burl="([^"]+)"/i, block)
     ?? attrUrl(/<media:content\b[^>]*\burl="([^"]+\.(?:jpe?g|png|webp)(?:\?[^"]*)?)"/i, block)
     ?? attrUrl(/<enclosure\b(?=[^>]*\btype="image\/)[^>]*\burl="([^"]+)"/i, block);
   return url && /^https:\/\//i.test(url) ? url : null;
+}
+
+/** Not a story picture: tracking pixels, emoji, avatars, share buttons, feed badges. */
+const NOT_A_PICTURE = /(?:gravatar\.com|\/smilies\/|\/emoji\/|s\.w\.org|feedburner|pixel|spacer|blank\.gif|\/avatars?\/|\/icons?\/|share|logo)/i;
+
+/** The first picture inside the item's own feed content (content:encoded, else description): an
+ *  https <img> that is not a pixel, emoji, avatar or badge. The text around it is never kept. */
+export function contentImage(block: string): string | null {
+  for (const name of ['content:encoded', 'description', 'content', 'summary']) {
+    const m = new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`, 'i').exec(block);
+    if (!m) continue;
+    const cdata = /^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/.exec(m[1]);
+    const html = cdata ? cdata[1] : decodeEntities(m[1]);
+    for (const img of html.matchAll(/<img\b[^>]*>/gi)) {
+      const src = /\bsrc\s*=\s*["']([^"']+)["']/i.exec(img[0]);
+      if (!src) continue;
+      const url = decodeEntities(src[1]).trim();
+      const w = /\bwidth\s*=\s*["']?(\d+)/i.exec(img[0]);
+      const h = /\bheight\s*=\s*["']?(\d+)/i.exec(img[0]);
+      if (!/^https:\/\//i.test(url) || NOT_A_PICTURE.test(url)) continue;
+      if ((w && Number(w[1]) < 100) || (h && Number(h[1]) < 60)) continue;
+      return url;
+    }
+  }
+  return null;
+}
+
+/** The item's picture: the feed image, else the first picture in its own feed content. */
+export function itemImage(block: string): string | null {
+  return feedImage(block) ?? contentImage(block);
 }
 
 function itemLink(block: string): string | null {
@@ -126,45 +164,57 @@ function words(list: readonly string[]): RegExp {
   return new RegExp(`\\b(?:${esc.join('|')})\\b`, 'i');
 }
 
+/** Feed categories that mark shopping and brand content: matched against a whole category name,
+ *  any case (a headline saying "gear" or "guide" is not dropped for it). */
+export const OFF_TOPIC_CATEGORIES = [
+  'gear', 'gear & accessories', 'accessories', 'apparel', 'stuff we like', 'shop', 'shopping',
+  'product', 'products', 'guide', 'gift guide', 'sponsored', 'partner', 'partner content', 'advertorial',
+];
+
 const OFF_TOPIC_RE = words(OFF_TOPIC);
+const OFF_TOPIC_CATS = new Set(OFF_TOPIC_CATEGORIES);
 
 /** Why an item is dropped, or null when it is kept. */
-export function offTopicReason(item: Pick<NewsItem, 'title' | 'categories'>, extra: readonly string[] = []): string | null {
+export function offTopicReason(item: Pick<NewsItem, 'title' | 'categories'>, extra: readonly string[] = [],
+  allowCategories: readonly string[] = []): string | null {
   const re = extra.length ? words([...OFF_TOPIC, ...extra]) : OFF_TOPIC_RE;
   for (const text of [item.title, ...item.categories]) {
     const m = re.exec(text);
     if (m) return m[0].toLowerCase();
   }
+  const cats = item.categories.map((c) => c.toLowerCase().trim());
+  const cat = cats.find((c) => OFF_TOPIC_CATS.has(c));
+  if (cat) return `category: ${cat}`;
+  if (allowCategories.length && !cats.some((c) => allowCategories.some((a) => a.toLowerCase() === c))) {
+    return `not filed under ${allowCategories.join(' or ')}`;
+  }
   return null;
 }
 
 /**
- * The cards: on-topic items from the last MAX_AGE_DAYS with a feed image (or from a source whose
- * images are off), MAX_ITEMS in all, newest first. Variety first: up to MAX_PER_SOURCE from each
- * source, then any slots left are filled from whichever sources have more, newest first.
+ * The cards: on-topic items from the last MAX_AGE_DAYS with a picture (or from a source whose
+ * pictures are off), at most MAX_PER_SOURCE from any one publisher so none dominates, MAX_ITEMS
+ * in all, newest first.
  */
 export function chooseNews(bySource: ReadonlyArray<{ source: NewsSource; items: readonly NewsItem[] }>, nowMs: number): NewsItem[] {
   const oldest = nowMs - MAX_AGE_DAYS * 86_400_000;
   const seen = new Set<string>();
-  const eligible = bySource.map(({ source, items }) => items
-    .filter((i) => Date.parse(i.date) >= oldest && Date.parse(i.date) <= nowMs + 3_600_000)
-    .filter((i) => offTopicReason(i, source.offTopic) === null)
-    .filter((i) => !source.images || i.image !== null)
-    .map((i) => (source.images ? i : { ...i, image: null }))
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .filter((i) => {
-      const key = i.title.toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    }));
-  const first = eligible.flatMap((list) => list.slice(0, MAX_PER_SOURCE));
-  const rest = eligible.flatMap((list) => list.slice(MAX_PER_SOURCE)).sort((a, b) => b.date.localeCompare(a.date));
   const byDate = (a: NewsItem, b: NewsItem) => b.date.localeCompare(a.date);
-  const chosen = [...first].sort(byDate).slice(0, MAX_ITEMS);
-  for (const i of rest) {
-    if (chosen.length >= MAX_ITEMS) break;
-    chosen.push(i);
-  }
-  return chosen.sort(byDate);
+  return bySource
+    .filter(({ source }) => source.enabled !== false)
+    .flatMap(({ source, items }) => items
+      .filter((i) => Date.parse(i.date) >= oldest && Date.parse(i.date) <= nowMs + 3_600_000)
+      .filter((i) => offTopicReason(i, source.offTopic, source.categories) === null)
+      .filter((i) => !source.images || i.image !== null)
+      .map((i) => (source.images ? i : { ...i, image: null }))
+      .sort(byDate)
+      .filter((i) => {
+        const key = i.title.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0, MAX_PER_SOURCE))
+    .sort(byDate)
+    .slice(0, MAX_ITEMS);
 }

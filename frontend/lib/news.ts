@@ -59,7 +59,7 @@ async function fetchSource(source: NewsSource): Promise<NewsItem[]> {
 }
 
 export async function fetchNews(nowMs: number): Promise<NewsItem[]> {
-  const list = sources();
+  const list = sources().filter((s) => s.enabled !== false);
   const results = await Promise.all(list.map(async (source) => ({ source, items: await fetchSource(source) })));
   return chooseNews(results, nowMs);
 }

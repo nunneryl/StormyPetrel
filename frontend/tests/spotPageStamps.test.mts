@@ -652,8 +652,8 @@ function answer(table: string, q: URLSearchParams): unknown[] {
 // 30: a surf news feed and the NWS alerts, served by the stand-in. Dates are relative to now, as
 // the real ones are; the zones are real ones from data/nws_zones.json (CAZ043 is San Diego's
 // coast, HIZ007 Oahu's north shore; KSZ001 is in Kansas, where we have no spot).
-const T0 = Date.now();
-const hoursFromNow = (h: number) => new Date(T0 + h * 3_600_000);
+const NEWS_T0 = Date.now();
+const hoursFromNow = (h: number) => new Date(NEWS_T0 + h * 3_600_000);
 const NEWS_FEED = `
 <?xml version="1.0" encoding="UTF-8"?><rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0"><channel>
 <item><title><![CDATA[Stamp Test Swell Lights Up the Point]]></title><link>https://news.example/stamp-swell</link>
@@ -1276,7 +1276,7 @@ async function main(): Promise<void> {
     check('the homepage order: search, hazards, swell, best now, news', order.every((i, k) => i > -1 && (k === 0 || i > order[k - 1]))
       && home.indexOf('type="search"') < order[0], order.join(','));
     const news = home.slice(home.indexOf('data-surf-news'));
-    const cards = news.match(/data-news-item/g) ?? [];
+    const cards = news.match(/<a\b[^>]*\bdata-news-item\b/g) ?? [];
     check('two news cards: the gift guide and the item with no picture left out', cards.length === 2
       && words(news).includes('Stamp Test Swell Lights Up the Point') && words(news).includes('Second Stamp & Story')
       && !news.includes('Gift Guide') && !news.includes('No Picture'), `${cards.length} cards`);
