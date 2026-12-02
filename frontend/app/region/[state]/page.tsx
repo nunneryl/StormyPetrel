@@ -1,3 +1,5 @@
+import { RegionOutlook } from '@/components/SwellBulletin';
+import { fetchStateBulletin } from '@/lib/bulletins';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { fetchAllSpots, fetchSpotsWithLatest, fetchSparklineData } from '@/lib/queries';
@@ -78,6 +80,9 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
   // Best first; FLAT (0) above a spot with no rating (-1 here), which sorts last and shows "No data".
   inState.sort((a, b) => (b.latest?.stars ?? -1) - (a.latest?.stars ?? -1));
   const stateLabel = inState[0].state ?? slug;
+  // The state's swell outlook for the next five days (lib/swellBulletin.ts), from the facts the
+  // full run stores; none until migration 036 is applied and a full run has written it.
+  const bulletin = inState[0].state ? await fetchStateBulletin(inState[0].state) : null;
   // The best three rated above flat at the current hour, for "Best right now".
   const best = inState.filter((s) => (s.latest?.stars ?? 0) > 0).slice(0, 3);
 
@@ -105,6 +110,8 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
           one to five stars. Pick a spot for its full forecast, buoy readings and tide chart.
         </p>
       </header>
+
+      <RegionOutlook bulletin={bulletin} nowMs={Date.now()} />
 
       <section aria-labelledby="best-now" className="space-y-2">
         <h2 id="best-now" className="text-lg font-semibold text-text-primary">Best right now</h2>

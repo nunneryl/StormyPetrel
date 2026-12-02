@@ -5,6 +5,8 @@ import type { Metadata } from 'next';
 import { fetchSpotsWithLatest } from '@/lib/queries';
 import { HeroSearch, type HeroRatings } from '@/components/HeroSearch';
 import { MySpots } from '@/components/MySpots';
+import { HomeSwellBulletin } from '@/components/SwellBulletin';
+import { fetchZoneBulletins } from '@/lib/bulletins';
 import { StarRating } from '@/components/StarRating';
 import { ReportCard } from '@/components/ReportCard';
 import { CamBadge } from '@/components/CamBadge';
@@ -46,10 +48,11 @@ export const metadata: Metadata = {
 const QUICK_REGIONS = ['California', 'Hawaii', 'New Jersey', 'New York'];
 
 export default async function HomePage() {
-  const [spots, reports, camSlugs] = await Promise.all([
+  const [spots, reports, camSlugs, bulletins] = await Promise.all([
     fetchSpotsWithLatest(),
     fetchLatestReports(),
     fetchCamSlugSet(),
+    fetchZoneBulletins(),
   ]);
 
   // The 10 best RATED spots — even if they're all FAIR / POOR, we show them. A spot with no
@@ -134,6 +137,10 @@ export default async function HomePage() {
           localStorage), so it is absent from the static HTML and appears only when something is
           saved (components/MySpots). */}
       <MySpots ratings={ratings} />
+
+      {/* "This week's swell": the next five days' best, zone by zone, worded with fixed templates
+          from the facts the full run stores (lib/swellBulletin.ts, pipeline/swell_bulletin.py). */}
+      <HomeSwellBulletin zones={bulletins} nowMs={Date.now()} />
 
       {/* FUTURE: Featured content / cam of the day goes here.
           When that ships, this also flips to a two-column desktop
