@@ -166,7 +166,9 @@
  *  28. "My spots" (lib/mySpots.ts), served. The saved list lives only in the browser, so the
  *      HTML is the same for everyone: the spot page's heart is a button, unpressed, reading
  *      "Save"; a /region card's heart is unpressed, named for its spot, and outside the card's
- *      link; the homepage carries no saved list (its section is drawn by the client).
+ *      link; the homepage carries no saved list (its section is drawn by the client). /my-spots
+ *      answers 200, noindex, follow, is out of the sitemap and in the menu, and its HTML holds no
+ *      saved spot and no empty state, only every spot's row for the browser to pick from.
  *  29. The swell bulletins (lib/swellBulletin.ts), served from the stand-in's swell_bulletins rows:
  *      the homepage box worded from the template (a building long-period NW swell, the spot
  *      linked, the height on the ladder with its basis mark), /region/california's outlook above
@@ -1156,6 +1158,19 @@ async function main(): Promise<void> {
       && !new RegExp(`<a [^>]*href="/spot/${SEA_CLIFF.slug}"[^>]*>(?:(?!</a>)[\\s\\S])*data-save-spot`).test(ca));
     const home = await (await fetch(`${site}/`)).text();
     check('the served homepage carries no saved list', !home.includes('data-my-spots') && !home.includes('data-my-spot='));
+    // /my-spots: served, noindex, out of the sitemap, in the menu, and its HTML holds no saved
+    // spot (the list is drawn by the browser) but does carry every spot's row for it to pick from.
+    const mine = await fetch(`${site}/my-spots`);
+    const mineHtml = (await mine.text()).replace(/<!-- -->/g, '');
+    eq('/my-spots answers 200', mine.status, 200);
+    check('/my-spots is noindex, follow', /<meta name="robots" content="noindex, follow"/.test(mineHtml));
+    check('...and has its heading', mineHtml.includes('>My spots</h1>'));
+    check('...and no saved spot or empty state in its HTML (both are the browser\'s)',
+      !mineHtml.includes('data-my-spot=') && !mineHtml.includes('data-my-spots-empty'));
+    check('...but every spot\'s row for the browser to pick from', mineHtml.includes(WITH_ROW.slug));
+    check('the menu links /my-spots', home.includes('href="/my-spots"'));
+    const sitemapXml = await (await fetch(`${site}/sitemap.xml`)).text();
+    check('/my-spots is not in the sitemap', !sitemapXml.includes('/my-spots'));
   }
 
   // 29: the swell bulletins, served from the stand-in's swell_bulletins rows.

@@ -30,7 +30,11 @@ export function MySpots({ ratings }: { ratings: HeroRatings }) {
     <section className="mb-10" data-my-spots>
       <SectionHeader
         title="My spots"
-        right={<span className="text-xs text-text-muted">Saved on this device</span>}
+        right={
+          <Link href="/my-spots" className="text-xs text-text-secondary hover:text-cyan-600">
+            All my spots &rarr;
+          </Link>
+        }
       />
       <div className="rounded-xl border border-ink-600 bg-white shadow-card overflow-hidden">
         {spots.map((s) => {

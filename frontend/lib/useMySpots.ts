@@ -59,17 +59,23 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
+const noSubscribe = () => () => {};
+
 export function useMySpots(): {
   saved: string[];
+  /** False on the server and during hydration, when `saved` is the empty server snapshot whatever
+   *  the browser holds; true once the browser's own list has been read. */
+  ready: boolean;
   /** Saves or unsaves *slug*; false when this browser would not store it. */
   toggle: (slug: string) => boolean;
 } {
   const saved = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const ready = useSyncExternalStore(noSubscribe, () => true, () => false);
   const toggle = useCallback((slug: string) => {
     const s = storage();
     const ok = writeMySpots(s, toggleMySpot(readMySpots(s), slug));
     if (ok) window.dispatchEvent(new Event(CHANGED));
     return ok;
   }, []);
-  return { saved, toggle };
+  return { saved, ready, toggle };
 }

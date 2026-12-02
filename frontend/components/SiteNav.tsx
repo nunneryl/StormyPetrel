@@ -9,6 +9,7 @@ import { NavSearch } from './NavSearch';
 import { useSpotSearchList } from './SpotSearchList';
 
 const NAV_LINKS = [
+  { href: '/my-spots', label: 'My spots' },
   { href: '/map', label: 'Map' },
   { href: '/cams', label: 'Cams' },
   { href: '/reports', label: 'Reports' },

@@ -16,8 +16,10 @@
 --                       valid_time, source): most of the table's recent rows, about four times a day.
 --   buoy_observations   every hourly run re-upserts the last 24 hours of every buoy's readings
 --                       (pipeline/forecast/buoys.py): about 23 rewrites for each new reading.
---   tide_predictions    every tide fetch re-upserts each station's 7-day prediction window
---                       (pipeline/forecast/tides.py): six days of it already stored.
+--   tide_predictions    re-upserted with each station's 7-day prediction window when written. NOTE
+--                       (corrected 2026-12-02): no scheduled run writes it any more: db_import --all
+--                       leaves it out and only a manual --tides-only does, so today it makes no
+--                       dead rows and the setting costs nothing. It stays set for when it is written.
 --   forecast_leads      the scoreboard capture (migration 030). Each full run's newer issue
 --   model_at_buoys      overwrites the same (point, hour, lead day): up to three rewrites a day.
 -- Left at the defaults, with the reason:
