@@ -174,6 +174,13 @@
  *      linked, the height on the ladder with its basis mark), /region/california's outlook above
  *      "Best right now" with its day strip, no outlook where there is no row (Florida), and none
  *      on a spot page.
+ *  30. Surf news and NWS surf hazards (lib/news.ts, lib/hazards.ts), from the stand-in's feed and
+ *      /alerts/active: the homepage's hazard strip (most severe first) right under the search,
+ *      its sections in order (strip, swell, best now, news), the news cards (headline, source,
+ *      date, a lazy fixed-size picture, a new tab, never the feed's text; the gift guide and the
+ *      item with no picture left out), a feed that fails logged to site_errors under
+ *      /feeds/news without breaking the page, /region/california's warning list beside its
+ *      outlook with the NWS text linked, and no list in Florida, where none is active.
  *
  * NO EXPECTED VALUE COMES FROM THE CODE UNDER TEST. The expected hour is this file's own
  * arithmetic (the render time floored to the hour), the expected height is looked up in this
@@ -642,10 +649,59 @@ function answer(table: string, q: URLSearchParams): unknown[] {
   return [];
 }
 
+// 30: a surf news feed and the NWS alerts, served by the stand-in. Dates are relative to now, as
+// the real ones are; the zones are real ones from data/nws_zones.json (CAZ043 is San Diego's
+// coast, HIZ007 Oahu's north shore; KSZ001 is in Kansas, where we have no spot).
+const NEWS_T0 = Date.now();
+const hoursFromNow = (h: number) => new Date(NEWS_T0 + h * 3_600_000);
+const NEWS_FEED = `
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0"><channel>
+<item><title><![CDATA[Stamp Test Swell Lights Up the Point]]></title><link>https://news.example/stamp-swell</link>
+<pubDate>${hoursFromNow(-5).toUTCString()}</pubDate><description><![CDATA[<p>Feed body text never shown.</p>]]></description>
+<media:thumbnail url="https://news.example/stamp-swell.jpg"/></item>
+<item><title>Holiday Gift Guide for Stamp Testers</title><link>https://news.example/gifts</link>
+<pubDate>${hoursFromNow(-6).toUTCString()}</pubDate><media:thumbnail url="https://news.example/gifts.jpg"/></item>
+<item><title>A Story With No Picture</title><link>https://news.example/no-picture</link>
+<pubDate>${hoursFromNow(-7).toUTCString()}</pubDate></item>
+<item><title>Second Stamp &amp; Story</title><link>https://news.example/second</link>
+<pubDate>${hoursFromNow(-30).toUTCString()}</pubDate><enclosure url="https://news.example/second.jpg" type="image/jpeg" length="1"/></item>
+</channel></rss>`;
+const nwsAlert = (id: string, event: string, ugc: string[], endsH: number, extra: Record<string, unknown> = {}) => ({
+  type: 'Feature', properties: {
+    '@id': `https://api.weather.gov/alerts/${id}`, id, event, status: 'Actual', messageType: 'Alert',
+    sent: hoursFromNow(-2).toISOString(), ends: hoursFromNow(endsH).toISOString(), expires: hoursFromNow(endsH).toISOString(),
+    headline: `${event} issued by NWS stamp test`, areaDesc: `${ugc.join(', ')} Coastal Areas`,
+    geocode: { UGC: ugc }, affectedZones: ugc.map((z) => `https://api.weather.gov/zones/forecast/${z}`), parameters: {}, ...extra,
+  },
+});
+const NWS_ALERTS = { type: 'FeatureCollection', features: [
+  nwsAlert('urn:stamp-ca', 'High Surf Advisory', ['CAZ043'], 30, { parameters: { AWIPSidentifier: ['CFWSGX'] }, areaDesc: 'San Diego County Coastal Areas' }),
+  nwsAlert('urn:stamp-hi', 'High Surf Warning', ['HIZ007'], 20, { areaDesc: 'Oahu North Shore' }),
+  nwsAlert('urn:stamp-ks', 'High Surf Warning', ['KSZ001'], 20),
+  nwsAlert('urn:stamp-over', 'High Surf Warning', ['CAZ043'], -1),
+] };
+const nwsAsked: string[] = [];
+
 // 22: RPC calls are POSTs to /rest/v1/rpc/<name>; each one's name and body is kept here.
 const rpcCalls: { fn: string; body: Record<string, unknown> }[] = [];
 const stub = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://stub');
+  if (url.pathname === '/alerts/active') {
+    nwsAsked.push(url.search);
+    res.writeHead(200, { 'content-type': 'application/geo+json' });
+    res.end(JSON.stringify(NWS_ALERTS));
+    return;
+  }
+  if (url.pathname === '/feeds/news.xml') {
+    res.writeHead(200, { 'content-type': 'application/rss+xml' });
+    res.end(NEWS_FEED);
+    return;
+  }
+  if (url.pathname === '/feeds/broken.xml') {
+    res.writeHead(503, { 'content-type': 'text/plain' });
+    res.end('down');
+    return;
+  }
   const rpc = /^\/rest\/v1\/rpc\/([a-z_]+)$/.exec(url.pathname)?.[1];
   if (rpc) {
     let raw = '';
@@ -818,6 +874,12 @@ async function main(): Promise<void> {
     REVALIDATE_SECRET: SECRET,
     ADMIN_PASSWORD,
     NEXT_TELEMETRY_DISABLED: '1',
+    // 30: news and NWS alerts from the stand-in, never the real services.
+    NWS_API_BASE: stubUrl,
+    NEWS_FEEDS_JSON: JSON.stringify([
+      { id: 'stamp', name: 'Stamp News', url: `${stubUrl}/feeds/news.xml`, images: true },
+      { id: 'broken', name: 'Broken News', url: `${stubUrl}/feeds/broken.xml`, images: true },
+    ]),
     NO_PROXY: '127.0.0.1,localhost',
     no_proxy: '127.0.0.1,localhost',
   };
@@ -1196,6 +1258,45 @@ async function main(): Promise<void> {
     check('a region with no bulletin row shows no outlook', !fl.includes('data-region-outlook'));
     const spotHtml = (await load(WITH_ROW.slug)).html;
     check('spot pages carry no bulletin', !spotHtml.includes('data-swell-bulletin') && !spotHtml.includes('data-region-outlook'));
+  }
+
+  // 30: surf news and NWS surf hazards.
+  {
+    const home = (await (await fetch(`${site}/`)).text()).replace(/<!-- -->/g, '');
+    const words = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    check('the stand-in was asked for the three hazard kinds, once',
+      nwsAsked.length >= 1 && nwsAsked.every((q) => q.includes('High%20Surf%20Warning') && q.includes('Rip%20Current%20Statement')), nwsAsked.join(' | '));
+    const strip = home.slice(home.indexOf('data-hazard-strip'), home.indexOf('</section>', home.indexOf('data-hazard-strip')));
+    check('the homepage shows the hazard strip', home.includes('data-hazard-strip'));
+    check('...the warning before the advisory, linked to the region pages',
+      strip.indexOf('High surf warning') > -1 && strip.indexOf('High surf warning') < strip.indexOf('High surf advisory')
+      && strip.includes('href="/region/hawaii#hazards"') && strip.includes('href="/region/california#hazards"'));
+    check('...and not the Kansas warning or the one that has ended', !home.includes('KSZ001') && (strip.match(/<li/g) ?? []).length === 2);
+    const order = ['data-hazard-strip', 'data-swell-bulletin', 'Best conditions right now', 'data-surf-news'].map((m) => home.indexOf(m));
+    check('the homepage order: search, hazards, swell, best now, news', order.every((i, k) => i > -1 && (k === 0 || i > order[k - 1]))
+      && home.indexOf('type="search"') < order[0], order.join(','));
+    const news = home.slice(home.indexOf('data-surf-news'));
+    const cards = news.match(/<a\b[^>]*\bdata-news-item\b/g) ?? [];
+    check('two news cards: the gift guide and the item with no picture left out', cards.length === 2
+      && words(news).includes('Stamp Test Swell Lights Up the Point') && words(news).includes('Second Stamp & Story')
+      && !news.includes('Gift Guide') && !news.includes('No Picture'), `${cards.length} cards`);
+    check('...headline, source and date, never the feed\'s text', words(news).includes('Stamp News ·') && !home.includes('Feed body text'));
+    check('...each opening in a new tab', news.includes('href="https://news.example/stamp-swell" target="_blank" rel="noopener noreferrer"'));
+    check('...with a lazy, fixed-size picture sent no referrer',
+      /<img src="https:\/\/news\.example\/stamp-swell\.jpg"[^>]*width="320"[^>]*height="180"[^>]*loading="lazy"/.test(news) && /referrerpolicy="no-referrer"/i.test(news));
+    check('the failing feed was logged under /feeds/news and the page still answered',
+      rpcCalls.some((c) => c.fn === 'record_site_error' && c.body.p_route === '/feeds/news' && String(c.body.p_message).includes('news feed broken: HTTP 503')));
+    const ca = (await (await fetch(`${site}/region/california`)).text()).replace(/<!-- -->/g, '');
+    const list = ca.slice(ca.indexOf('data-region-hazards'), ca.indexOf('data-region-outlook'));
+    check('/region/california lists its warning just above the outlook',
+      ca.includes('data-region-hazards') && ca.indexOf('data-region-hazards') < ca.indexOf('data-region-outlook'));
+    check('...NWS\'s headline and area, the end time, the NWS text linked in a new tab',
+      words(list).includes('High Surf Advisory issued by NWS stamp test') && words(list).includes('San Diego County Coastal Areas')
+      && /High surf advisory, until \d/.test(words(list))
+      && list.includes('href="https://forecast.weather.gov/product.php?site=SGX&amp;issuedby=SGX&amp;product=CFW" target="_blank"'));
+    check('...and not the ended one', (list.match(/<li/g) ?? []).length === 1);
+    const flHtml = await (await fetch(`${site}/region/florida`)).text();
+    check('/region/florida, with no active warning, shows no list', !flHtml.includes('data-region-hazards'));
   }
 
   // 12: a blank NWPS hour, filled by the rater.

@@ -7,6 +7,10 @@ import { HeroSearch, type HeroRatings } from '@/components/HeroSearch';
 import { MySpots } from '@/components/MySpots';
 import { HomeSwellBulletin } from '@/components/SwellBulletin';
 import { fetchZoneBulletins } from '@/lib/bulletins';
+import { HazardStrip } from '@/components/Hazards';
+import { SurfNews } from '@/components/SurfNews';
+import { fetchHazards } from '@/lib/hazards';
+import { fetchNews } from '@/lib/news';
 import { StarRating } from '@/components/StarRating';
 import { ReportCard } from '@/components/ReportCard';
 import { CamBadge } from '@/components/CamBadge';
@@ -48,12 +52,25 @@ export const metadata: Metadata = {
 const QUICK_REGIONS = ['California', 'Hawaii', 'New Jersey', 'New York'];
 
 export default async function HomePage() {
-  const [spots, reports, camSlugs, bulletins] = await Promise.all([
+  const nowMs = Date.now();
+  const [spots, reports, camSlugs, bulletins, hazards, news] = await Promise.all([
     fetchSpotsWithLatest(),
     fetchLatestReports(),
     fetchCamSlugSet(),
     fetchZoneBulletins(),
+    fetchHazards(nowMs),
+    fetchNews(nowMs),
   ]);
+  // Each state's time zone, its spots' most common one, for the hazard strip's end times.
+  const tzCount = new Map<string, Map<string, number>>();
+  for (const s of spots) {
+    if (!s.state || !s.time_zone) continue;
+    const m = tzCount.get(s.state) ?? new Map<string, number>();
+    m.set(s.time_zone, (m.get(s.time_zone) ?? 0) + 1);
+    tzCount.set(s.state, m);
+  }
+  const tzByState: Record<string, string> = {};
+  for (const [state, m] of tzCount) tzByState[state] = [...m].sort((a, b) => b[1] - a[1])[0][0];
 
   // The 10 best RATED spots — even if they're all FAIR / POOR, we show them. A spot with no
   // rating cannot be among the best, so it is left out (lib/ratings topRated), and when nothing is
@@ -138,11 +155,16 @@ export default async function HomePage() {
       {/* "My spots": the spots this visitor saved with the heart, first. Client-only (it reads
           localStorage), so it is absent from the static HTML and appears only when something is
           saved (components/MySpots). */}
+      {/* PAGE ORDER (docs/ux_principles.md, serial position): search, then an active NWS hazard
+          strip (only while one is active), the visitor's own spots, the week's swell, the best
+          right now, surf news, today's reports, and the region grid as the next step. */}
+      <HazardStrip hazards={hazards} nowMs={nowMs} tzByState={tzByState} />
+
       <MySpots ratings={ratings} />
 
       {/* "This week's swell": the next five days' best, zone by zone, worded with fixed templates
           from the facts the full run stores (lib/swellBulletin.ts, pipeline/swell_bulletin.py). */}
-      <HomeSwellBulletin zones={bulletins} nowMs={Date.now()} />
+      <HomeSwellBulletin zones={bulletins} nowMs={nowMs} />
 
       {/* FUTURE: Featured content / cam of the day goes here.
           When that ships, this also flips to a two-column desktop
@@ -233,6 +255,9 @@ export default async function HomePage() {
           })}
         </div>
       </section>
+
+      {/* Surf news: links out to surf publications, from their feeds (lib/newsCore.ts). */}
+      <SurfNews items={news} />
 
       {/* Today's surf reports — horizontal-scroll rail on mobile,
           fixed grid on desktop. Each card links to the full report
