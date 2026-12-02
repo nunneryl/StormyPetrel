@@ -9,7 +9,7 @@ import { useMySpots } from '@/lib/useMySpots';
  *
  * `labelled` (the spot page header) reads "Save" / "Saved" beside the heart; `icon` (the region
  * list cards) is the heart alone, with the spot's name in its accessible label. Both are a real
- * <button> with aria-pressed, at least 40 px square to tap. On a card it sits beside the card's
+ * <button> with aria-pressed, 44 px tall (the icon 44 px square) to tap. On a card it sits beside the card's
  * link, never inside it (a button inside a link is invalid and opens the page on tap).
  */
 export function SaveSpotButton({
@@ -39,12 +39,12 @@ export function SaveSpotButton({
       onClick={() => setBlocked(!toggle(slug))}
       className={
         variant === 'labelled'
-          ? `inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border text-sm font-medium transition ${
+          ? `inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full border text-sm font-medium transition ${
               on
                 ? 'border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100'
                 : 'border-ink-600 bg-white text-text-secondary hover:text-text-primary hover:border-cyan-500'
             } ${className}`
-          : `inline-flex items-center justify-center h-10 w-10 rounded-full transition hover:bg-ink-700 ${
+          : `inline-flex items-center justify-center h-11 w-11 rounded-full transition hover:bg-ink-700 ${
               on ? 'text-rose-600' : 'text-text-muted hover:text-text-primary'
             } ${className}`
       }

@@ -60,7 +60,7 @@ export function RegionList({
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${
+              className={`tap-44 px-3 py-1.5 rounded-full text-xs font-medium transition ${
                 active
                   ? 'bg-cyan-500 text-ink-950'
                   : 'bg-ink-800 text-text-secondary hover:text-text-primary hover:bg-ink-700'

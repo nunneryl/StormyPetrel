@@ -42,6 +42,22 @@ body {
   display: none;
 }
 
+/* A tap area at least 44 x 44 px around a smaller control (docs/ux_principles.md, Fitts): the
+   pill keeps its size and look, and an invisible box centred on it takes the tap. Its neighbours
+   are spaced so the boxes do not overlap. */
+.tap-44 {
+  position: relative;
+}
+.tap-44::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 /* Loading shimmer pattern for skeleton placeholders. Uses light-grey
    shades so it sits on the new white background. */
 .skeleton {

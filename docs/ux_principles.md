@@ -52,9 +52,10 @@ reason not to.
   whole spot card is the link to its page, not just its name.
 - Nothing important lives only on hover.
 
-**Known gaps (to fix in the next frontend PR):** the save heart is 40px (`SaveSpotButton`,
-`h-10`); the region filter pills (`RegionList`, about 30px tall) and the homepage's region pills
-(about 32px) are under 44px.
+How: a control that is 44px is simply sized so (the save heart, `h-11`); a pill that would look
+bloated at 44px keeps its size and takes the `.tap-44` class (`app/globals.css`), an invisible
+44px box centred on it, with its neighbours spaced so the boxes do not overlap. The region filter
+pills and the homepage's region pills use it. `lib/tapTargets.test.mts` holds these to it.
 
 ## 5. Doherty threshold: respond in under 400 ms, nothing jumps
 
