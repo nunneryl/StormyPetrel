@@ -27,8 +27,8 @@ const PAIRS: [string, string, string][] = [
   ['secondary text on white (the lists)', COLORS.muted, COLORS.white],
   ['links on the ground', COLORS.link, COLORS.ground],
   ['links on white', COLORS.link, COLORS.white],
-  ['white on the navy band', COLORS.white, COLORS.navy],
-  ['soft text on the navy band', COLORS.navySoft, COLORS.navy],
+  ['white on the navy header', COLORS.white, COLORS.navy],
+  ['soft text on the navy header', COLORS.navySoft, COLORS.navy],
   ['soft text on a navy card', COLORS.navySoft, COLORS.navyCard],
   ['hazard text on the hazard bar', COLORS.hazardText, COLORS.hazardBg],
   ...Object.entries(SCALE).map(([k, v]) => [`the ${k} chip's text`, v.text, v.hex] as [string, string, string]),
@@ -62,6 +62,14 @@ check('Barlow and Barlow Condensed come from next/font',
   layout.includes("import { Barlow, Barlow_Condensed } from 'next/font/google';") && layout.includes('--font-barlow-condensed'));
 check('...never swapped in after the first paint (no layout shift)',
   (layout.match(/display: 'optional'/g) ?? []).length === 2 && !layout.includes("display: 'swap'"));
+
+// --- 5. navy is the site header's alone (3 Dec 2026): the homepage's top band sits on the page ---
+const home = readFileSync(join(root, 'app/(home)/page.tsx'), 'utf8');
+const band = ['components/home/MyWeek.tsx', 'components/home/BestSwellCard.tsx', 'components/home/SegText.tsx', 'components/home/DayChip.tsx']
+  .map((p) => readFileSync(join(root, p), 'utf8')).join('\n') + home;
+check('the top band is on the light ground with dark text', home.includes('<section className="bg-ground text-ink2" data-top-band>'));
+check('...with no navy, navy-band text or inverse marks left in it', !/sea-navy|sea-soft|sea-line|sea-field|text-white|\binverse\b/.test(band));
+check('the best-swell card is a white card with a thin border', /className="rounded-\[4px\] border border-rule bg-white px-4 py-3\.5 lg:px-5 lg:py-4" data-best-swell/.test(band));
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('design: all passed');
