@@ -141,11 +141,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
 const home = read('app/(home)/page.tsx');
 // The 2026 homepage: the best zone's card in the top band beside the visitor's spots, and every
-// zone in "The week ahead" beside "Good right now".
+// zone in "Swell outlook" beside "Good right now".
 check('the homepage shows the best zone in the top band, after the visitor\'s spots',
   home.indexOf('<MyWeek') > 0 && home.indexOf('<MyWeek') < home.indexOf('<BestSwellCard zone={bestZone}'));
-check('...and the week ahead beside "Good right now"', home.indexOf('data-right-now') > 0
-  && home.indexOf('data-right-now') < home.indexOf('<WeekAhead zones={bulletins} reports={reports}'));
+check('...and the swell outlook beside "Good right now"', home.indexOf('data-right-now') > 0
+  && home.indexOf('data-right-now') < home.indexOf('<SwellOutlook zones={bulletins} reports={reports}'));
 check('the best zone is the ranked first', home.includes('const bestZone = rankedZones(bulletins, nowMs)[0]?.b ?? null;'));
 const region = read('app/region/[state]/page.tsx');
 check('the region page shows its outlook above "Best right now"',

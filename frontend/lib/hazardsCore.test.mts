@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  HOME_MAX, forState, parseAlerts, productLink, statesByZone, stillActive, untilText, type ZoneIndex,
+  HOME_MAX, forState, hazardTitle, parseAlerts, productLink, stateList, statesByZone, stillActive, untilText, type ZoneIndex,
 } from './hazardsCore.ts';
 
 let failed = 0;
@@ -99,6 +99,15 @@ eq('expired since the page was built: hidden', stillActive(got, Date.parse('2026
 eq('until text, in the spot\'s time zone', [untilText('2026-12-03T06:00:00.000Z', 'America/Los_Angeles'), untilText('2026-12-03T06:30:00.000Z', 'America/Los_Angeles'),
   untilText('2026-12-04T04:00:00.000Z', 'Pacific/Honolulu')], ['until 10 PM Wed', 'until 10:30 PM Wed', 'until 6 PM Thu']);
 eq('the homepage shows three at most', HOME_MAX, 3);
+
+// --- 2b. the homepage bar's words: the most severe kind counted, the states named, no areas -------
+eq('one kind in one state', hazardTitle([got[1]]), '1 high surf advisory in California');
+eq('several kinds and states, most severe first', hazardTitle(got), '1 high surf warning and 2 more in Hawaii, California and New Jersey');
+eq('four of one kind', hazardTitle([got[1], got[1], got[1], got[1]]), '4 high surf advisories in California');
+eq('state lists', [stateList(['California']), stateList(['California', 'Hawaii']), stateList(['A', 'B', 'C', 'D'])],
+  ['California', 'California and Hawaii', 'A, B, C and D']);
+const bar = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'components/home/HazardBar.tsx'), 'utf8');
+check('the bar names no areas (they were cut off on a wide screen)', !/\.area\b/.test(bar) && bar.includes('{hazardTitle(active)}</span>, {until}.'));
 
 // --- 3. wiring --------------------------------------------------------------------------------
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');

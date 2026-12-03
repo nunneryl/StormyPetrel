@@ -10,7 +10,7 @@ import { SurfNews } from '@/components/SurfNews';
 import { HazardBar } from '@/components/home/HazardBar';
 import { BestSwellCard } from '@/components/home/BestSwellCard';
 import { MyWeek } from '@/components/home/MyWeek';
-import { WeekAhead } from '@/components/home/WeekAhead';
+import { SwellOutlook } from '@/components/home/SwellOutlook';
 import { HomeHeading } from '@/components/home/HomeHeading';
 import { HeightBasisMark } from '@/components/HeightBasisMark';
 import { fmtHeightRange, fmtSec, msToMph } from '@/lib/formatting';
@@ -45,6 +45,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** The first visit's region buttons under the search, in this order, then "All regions". */
+const POPULAR_REGIONS = ['California', 'Hawaii', 'New Jersey', 'Florida', 'New York'];
+
 /** "Good right now": how many spots, and the rating the first must reach to be called good. */
 const RIGHT_NOW_MAX = 6;
 const GOOD_STARS = 4;
@@ -54,7 +57,7 @@ const GOOD_STARS = 4;
  *   the header (components/SiteNav), the one-line NWS hazard bar while a warning is active, the
  *   navy top band (a returning visitor's saved spots and their week, or for a first visit the
  *   search and a prompt to save spots; beside either, the best swell in the country this week),
- *   "Good right now" beside "The week ahead" (stacked on a phone), surf news, and the states with
+ *   "Good right now" beside "Swell outlook" (stacked on a phone), surf news, and the states with
  *   their spot counts, then the footer.
  *
  * docs/ux_principles.md: serial position (what people come for first: their spots, then the best
@@ -122,6 +125,21 @@ export default async function HomePage() {
               <div className="mt-5 lg:mt-6 max-w-[560px]">
                 <HeroSearch ratings={ratings} />
               </div>
+              {/* The popular regions, one tap from the first screen; each 44px tall. */}
+              <ul className="mt-4 flex flex-wrap gap-2 max-w-[560px]" aria-label="Popular regions" data-popular-regions>
+                {POPULAR_REGIONS.filter((r) => counts.has(r)).map((r) => (
+                  <li key={r}>
+                    <Link href={`/region/${regionSlug(r)}`} className="inline-flex items-center h-11 px-4 rounded-[4px] border border-sea-line bg-sea-card text-[15px] font-medium text-white hover:bg-sea-field hover:border-white/60 transition">
+                      {r}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/regions" className="inline-flex items-center h-11 px-4 rounded-[4px] border border-sea-line text-[15px] font-medium text-white underline-offset-4 hover:underline hover:border-white/60 transition">
+                    All regions
+                  </Link>
+                </li>
+              </ul>
               <SavePrompt className="hidden lg:flex mt-5" />
             </div>
             <div className="band-mine">
@@ -187,7 +205,7 @@ export default async function HomePage() {
             </div>
           </section>
 
-          <WeekAhead zones={bulletins} reports={reports} nowMs={nowMs} />
+          <SwellOutlook zones={bulletins} reports={reports} nowMs={nowMs} />
         </div>
 
         {/* Surf news: links out to surf publications, from their feeds (lib/newsCore.ts). */}

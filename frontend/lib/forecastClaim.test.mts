@@ -87,17 +87,8 @@ function violations(file: string, line: number, text: string): Finding[] {
 // --------------------------------------------------------------------------- //
 // Copy extraction lives in copyScan.ts, shared with the update-cadence guard.  //
 // --------------------------------------------------------------------------- //
-// THE ONE EXCEPTION: the homepage section the 2026 design names "The week ahead"
-// (components/home/WeekAhead.tsx). It is a section title over the zones' bulletins, each of which
-// names its own days ("best all day Saturday"); it states no forecast length. Exact text, exact
-// file: the same words anywhere else are still caught.
-const ALLOWED: readonly { file: string; text: string }[] = [
-  { file: 'components/home/WeekAhead.tsx', text: 'The week ahead' },
-];
-
 function scanFile(rel: string): Finding[] {
   return copyOf(rel, readFileSync(join(FRONTEND, rel), 'utf8'))
-    .filter((s) => !ALLOWED.some((a) => a.file === rel && a.text === s.text.trim()))
     .flatMap((s) => violations(rel, s.line, s.text));
 }
 

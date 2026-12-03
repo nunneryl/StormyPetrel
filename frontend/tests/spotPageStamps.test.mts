@@ -171,13 +171,13 @@
  *      saved spot and no empty state, only every spot's row for the browser to pick from.
  *  29. The swell bulletins (lib/swellBulletin.ts), served from the stand-in's swell_bulletins rows:
  *      the homepage's best-swell card (the best zone, its sentence with the height on the ladder
- *      and its basis mark, its five days as chips with their words), "The week ahead" (one row per
+ *      and its basis mark, its five days as chips with their words), "Swell outlook" (one row per
  *      zone with its best day's chip), /spot-days.json (each spot's days from the state rows),
  *      /region/california's outlook above "Best right now" with its day strip, no outlook where
  *      there is no row (Florida), and none on a spot page.
  *  30. Surf news and NWS surf hazards (lib/news.ts, lib/hazards.ts), from the stand-in's feed and
  *      /alerts/active: the homepage's one-line hazard bar (the most severe kind counted, "Details"
- *      to its region), its sections in order (hazard bar, top band, best now, the week ahead,
+ *      to its region), its sections in order (hazard bar, top band, best now, swell outlook,
  *      news, regions), the news cards (headline, source,
  *      date, a lazy fixed-size picture, a new tab, never the feed's text; the gift guide and the
  *      item with no picture left out), a feed that fails logged to site_errors under
@@ -1234,6 +1234,10 @@ async function main(): Promise<void> {
       !home.includes('data-my-week-spot=') && home.includes('data-my-week-placeholder') && !home.includes('data-my-week='));
     check('...and the first-visit side, with the search and how to save a spot',
       home.includes('data-first-visit') && home.includes('Tap the heart on any spot to save it.'));
+    const popular = home.slice(home.indexOf('data-popular-regions'), home.indexOf('</ul>', home.indexOf('data-popular-regions')));
+    check('...and the popular region buttons under the search, 44px, then "All regions"',
+      popular.includes('href="/region/california"') && popular.includes('href="/region/hawaii"') && popular.includes('href="/region/florida"')
+      && popular.includes('href="/regions"') && (popular.match(/h-11 px-4/g) ?? []).length >= 4, popular.slice(0, 300));
     // /my-spots: served, noindex, out of the sitemap, in the menu, and its HTML holds no saved
     // spot (the list is drawn by the browser) but does carry every spot's row for it to pick from.
     const mine = await fetch(`${site}/my-spots`);
@@ -1265,8 +1269,8 @@ async function main(): Promise<void> {
       JSON.stringify(chips) === JSON.stringify(['fair', 'fair', 'good', 'fair', 'fair']) && (card.match(/>Good</g) ?? []).length >= 1
       && (card.match(/>Fair</g) ?? []).length >= 4, JSON.stringify(chips));
     check('...linked to its state\'s forecast', card.includes('href="/region/hawaii"') && words(card).includes('Hawaii forecast'));
-    const ahead = home.slice(home.indexOf('data-week-ahead'), home.indexOf('</section>', home.indexOf('data-week-ahead')));
-    check('"The week ahead" lists each zone with a rated day: Hawaii, its best day\'s chip and sentence',
+    const ahead = home.slice(home.indexOf('data-swell-outlook'), home.indexOf('</section>', home.indexOf('data-swell-outlook')));
+    check('"Swell outlook" lists each zone with a rated day: Hawaii, its best day\'s chip and sentence',
       ahead.includes('data-week-zone="hawaii"') && words(ahead).includes('Long-period NW swell builds. Best all day ')
       && /aria-label="Best [A-Za-z]+: good"/.test(ahead));
     const days = await (await fetch(`${site}/spot-days.json`)).json() as { tz: Record<string, string>; days: Record<string, unknown[]> };
@@ -1293,14 +1297,14 @@ async function main(): Promise<void> {
       nwsAsked.length >= 1 && nwsAsked.every((q) => q.includes('High%20Surf%20Warning') && q.includes('Rip%20Current%20Statement')), nwsAsked.join(' | '));
     const bar = home.slice(home.indexOf('data-hazard-bar'), home.indexOf('</section>', home.indexOf('data-hazard-bar')));
     check('the homepage shows the one-line hazard bar', home.includes('data-hazard-bar'));
-    check('...counting the most severe kind first, with where: "1 high surf warning and 1 more in Hawaii and California"',
-      words(bar).includes('1 high surf warning and 1 more in Hawaii and California'), words(bar).slice(0, 200));
-    check('...NWS\'s own area, its end time, and "Details" to the warning\'s region',
-      words(bar).includes('Oahu North Shore') && /until \d/.test(words(bar)) && bar.includes('href="/region/hawaii#hazards"') && words(bar).includes('Details'));
+    check('...the short form: the most severe kind counted, the states, until when: "1 high surf warning and 1 more in Hawaii and California, until ..."',
+      /1 high surf warning and 1 more in Hawaii and California , until \d+(?::\d\d)? [AP]M [A-Z][a-z]{2}\./.test(words(bar)), words(bar).slice(0, 200));
+    check('...no area names, and "Details" to the warning\'s region',
+      !words(bar).includes('Oahu North Shore') && !words(bar).includes('Coastal Areas') && bar.includes('href="/region/hawaii#hazards"') && words(bar).includes('Details'));
     check('...and not the Kansas warning or the one that has ended', !home.includes('KSZ001') && !/\b3 high surf/.test(words(bar)));
-    const order = ['data-site-header', 'data-hazard-bar', 'data-top-band', 'data-right-now', 'data-week-ahead', 'data-surf-news', 'data-browse-regions']
+    const order = ['data-site-header', 'data-hazard-bar', 'data-top-band', 'data-right-now', 'data-swell-outlook', 'data-surf-news', 'data-browse-regions']
       .map((m) => home.indexOf(m));
-    check('the homepage order: header, hazard bar, top band, good right now, the week ahead, news, regions',
+    check('the homepage order: header, hazard bar, top band, good right now, swell outlook, news, regions',
       order.every((i, k) => i > -1 && (k === 0 || i > order[k - 1])), order.join(','));
     check('no all-caps section labels, no mascot hero, no "Today\'s surf reports" cards',
       !home.includes('uppercase') && !home.includes('logo-home.png" alt="Stormy Petrel"') && !home.includes('Today&#x27;s surf reports'));
@@ -1476,7 +1480,7 @@ async function main(): Promise<void> {
     check('/region/alaska: its one spot reads "No data"', akHtml.includes('data-rating="none"') && !akHtml.includes('>FLAT<'));
 
     const home = (await (await fetch(`${site}/`)).text()).replace(/<!-- -->/g, '');
-    const best = home.slice(home.indexOf('data-right-now'), home.indexOf('data-week-ahead'));
+    const best = home.slice(home.indexOf('data-right-now'), home.indexOf('data-swell-outlook'));
     check('homepage: "Good right now" has rows', /data-right-now-spot="/.test(best));
     check('homepage: no spot without a rating in "Good right now"',
       !best.includes(NO_DATA_OR.slug) && !best.includes(NO_DATA_AK.slug) && !best.includes('No data'));

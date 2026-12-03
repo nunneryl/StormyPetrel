@@ -284,7 +284,7 @@ export function rankedZones(zones: readonly Bulletin[], nowMs: number): { b: Bul
 }
 
 /**
- * The homepage's "The week ahead" row and its best-swell card: the same facts and the same
+ * The homepage's "Swell outlook" row and its best-swell card: the same facts and the same
  * template choice as scopeSentence, in two short sentences, with the rating left to the row's
  * coloured chip (which always carries the rating's word):
  *   none    "No rated forecast hours right now."

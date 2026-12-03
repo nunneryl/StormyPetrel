@@ -137,3 +137,29 @@ export function untilText(iso: string, tz: string): string {
   const day = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(d);
   return `until ${time} ${day}`;
 }
+
+const PLURAL: Record<HazardEvent, [string, string]> = {
+  'High Surf Warning': ['high surf warning', 'high surf warnings'],
+  'High Surf Advisory': ['high surf advisory', 'high surf advisories'],
+  'Rip Current Statement': ['rip current statement', 'rip current statements'],
+};
+
+/** "California", "California and Hawaii", "California, Oregon and Hawaii". */
+export function stateList(xs: readonly string[]): string {
+  if (xs.length <= 2) return xs.join(' and ');
+  return `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+}
+
+/** The homepage hazard bar's words (components/home/HazardBar.tsx), from hazards sorted most
+ *  severe first: how many of the most severe kind, how many more of the others, and the states,
+ *  never the areas: "4 high surf advisories in California", "1 high surf warning and 2 more in
+ *  Hawaii, Oregon and California". */
+export function hazardTitle(active: readonly Hazard[]): string {
+  const top = active[0];
+  const same = active.filter((h) => h.event === top.event).length;
+  const [one, many] = PLURAL[top.event];
+  const rest = active.length - same;
+  const states = [...new Set(active.flatMap((h) => h.states))];
+  const what = `${same} ${same === 1 ? one : many}${rest > 0 ? ` and ${rest} more` : ''}`;
+  return `${what} in ${stateList(states)}`;
+}

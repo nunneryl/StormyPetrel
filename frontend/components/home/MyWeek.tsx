@@ -82,7 +82,7 @@ export function MyWeek({ ratings }: { ratings: HeroRatings }) {
       </div>
       <StripLegend bases={strips.flat().map((c) => c.basis)} inverse />
       <Link href="/my-spots" className="inline-flex items-center min-h-[44px] text-[15px] text-white underline-offset-4 hover:underline">
-        {all.length > spots.length ? `All ${all.length} saved spots` : 'Your saved spots'} &rarr;
+        {all.length > spots.length ? `All ${all.length} saved spots` : 'Your saved spots'}
       </Link>
     </div>
   );

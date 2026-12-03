@@ -4,14 +4,13 @@ import { CONTACT_EMAIL, mailtoHref } from '@/lib/contact';
 
 /**
  * The footer, in the 2026 design (lib/design.ts): the one-line description and the site's other
- * pages (About, How forecasts work, Accuracy, Blog, Privacy, Terms; Blog and About moved here
+ * pages (About, How forecasts work, Blog, Privacy, Terms; Blog and About moved here
  * from the header), then the data sources each forecast is built on, credited and linked, and how
  * often each updates (lib/updateCadence.ts). Every link is 44px tall to tap.
  */
 const FOOT_LINKS = [
   { href: '/about', label: 'About' },
   { href: '/blog/methodology', label: 'How forecasts work' },
-  { href: '/accuracy', label: 'Accuracy' },
   { href: '/blog', label: 'Blog' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
@@ -90,7 +89,7 @@ export function SiteFooter() {
             </li>
           </ul>
           <p className="mt-2">
-            Forecasts {FORECAST_UPDATES} · buoys {BUOY_UPDATES}
+            Forecasts {FORECAST_UPDATES}, buoys {BUOY_UPDATES}
           </p>
         </div>
       </div>

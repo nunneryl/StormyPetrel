@@ -39,7 +39,7 @@ export function BestSwellCard({ zone, nowMs }: { zone: Bulletin | null; nowMs: n
       <StripLegend bases={strip.map((d) => d.basis)} inverse />
       {state && (
         <Link href={`/region/${regionSlug(state)}`} className="mt-2 inline-flex items-center min-h-[44px] text-[15px] text-white underline-offset-4 hover:underline">
-          {state} forecast &rarr;
+          {state} forecast
         </Link>
       )}
     </div>

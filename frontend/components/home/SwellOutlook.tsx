@@ -7,8 +7,8 @@ import { HomeHeading } from './HomeHeading';
 import { SegText } from './SegText';
 
 /**
- * "The week ahead": the swell bulletins and the daily reports in one list. One row per zone with a
- * rated day ahead, best first (lib/swellBulletin.ts rankedZones), at most WEEK_AHEAD_MAX: a chip
+ * "Swell outlook": the swell bulletins and the daily reports in one list. One row per zone with a
+ * rated day ahead, best first (lib/swellBulletin.ts rankedZones), at most SWELL_OUTLOOK_MAX: a chip
  * with the zone's best day and that day's rating (its colour and its word), the zone's name, its
  * bulletin sentence (compactSentence: the rating is on the chip), and the whole row links to the
  * zone's latest daily report (or, before the first report, to its main state's region page).
@@ -16,14 +16,14 @@ import { SegText } from './SegText';
  * docs/ux_principles.md: cognitive load (six rows), Fitts (each row is one big link), proximity
  * (the chip, the name and the sentence in one row).
  */
-export const WEEK_AHEAD_MAX = 6;
+export const SWELL_OUTLOOK_MAX = 6;
 
-export function WeekAhead({ zones, reports, nowMs }: { zones: Bulletin[]; reports: DailyReport[]; nowMs: number }) {
-  const rows = rankedZones(zones, nowMs).slice(0, WEEK_AHEAD_MAX);
+export function SwellOutlook({ zones, reports, nowMs }: { zones: Bulletin[]; reports: DailyReport[]; nowMs: number }) {
+  const rows = rankedZones(zones, nowMs).slice(0, SWELL_OUTLOOK_MAX);
   const reportOf = new Map(reports.map((r) => [r.region, r] as const));
   return (
-    <section data-week-ahead aria-labelledby="week-ahead-h">
-      <HomeHeading id="week-ahead-h" title="The week ahead" href="/reports" link="Today's reports" shortLink="Reports" />
+    <section data-swell-outlook aria-labelledby="swell-outlook-h">
+      <HomeHeading id="swell-outlook-h" title="Swell outlook" href="/reports" link="Today's reports" shortLink="Reports" />
       {rows.length === 0 ? (
         <p className="py-6 text-[15px] text-ink2-muted">No rated forecast hours anywhere right now. Check back after the next forecast run.</p>
       ) : (

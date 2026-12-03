@@ -1,5 +1,5 @@
 /**
- * Pins for the homepage's week strips and headline (lib/spotWeek.ts), the week-ahead sentence
+ * Pins for the homepage's week strips and headline (lib/spotWeek.ts), the swell outlook sentence
  * (lib/swellBulletin.ts compactSentence, zoneStrip), and the strips' wiring.
  *
  *     node --experimental-strip-types frontend/lib/spotWeek.test.mts
@@ -65,7 +65,7 @@ eq('the best across spots: rating, then height, then the earliest', weekHeadline
 eq('spots label: one state', spotsLabel(['New Jersey', 'New Jersey']), 'Your spots, New Jersey');
 eq('spots label: two states', spotsLabel(['New Jersey', 'New York']), 'Your spots');
 
-// --- 3. the week-ahead sentence and the best-swell strip -----------------------------------
+// --- 3. the swell outlook sentence and the best-swell strip -----------------------------------
 const day = (date: string, o: Partial<BulletinDay> = {}): BulletinDay => ({
   date, stars: 2, face_ft: 3, basis: 'model', part: 'all day', tp: 14, dp: 315, train: 'swell',
   spots: [{ slug: 'tunnels-beach', name: 'Tunnels Beach', state: 'Hawaii' }, { slug: 'backdoor-pipeline', name: 'Backdoor Pipeline', state: 'Hawaii' }],
