@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { regionSlug } from '@/lib/regionSlug';
-import { HAZARD_EVENTS, hazardTitle, stillActive, untilText, type Hazard } from '@/lib/hazardsCore';
+import { HAZARD_EVENTS, hazardTitleParts, stillActive, untilText, type Hazard } from '@/lib/hazardsCore';
 
 /**
  * The homepage's one-line NWS hazard bar, under the header: only while a High Surf Warning, High
@@ -20,18 +20,19 @@ export function HazardBar({ hazards, nowMs, tzByState }: { hazards: Hazard[]; no
   const top = active[0];
   const state = top.states[0];
   const until = untilText(top.until, tzByState[state] ?? 'UTC');
+  const [count, words] = hazardTitleParts(active);
   return (
     <section aria-label="Surf hazard warnings" className="bg-hazard-bg border-b border-hazard-line font-barlow" data-hazard-bar>
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-2.5 lg:py-0 lg:min-h-[44px] flex items-start lg:items-center gap-2.5 text-[14px] lg:text-[15px] leading-snug text-hazard-text">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden className="shrink-0 mt-px lg:mt-0 text-hazard-icon">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-2 lg:py-0 lg:min-h-[36px] flex items-start lg:items-center gap-2 text-[14px] leading-snug text-hazard-text">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden className="shrink-0 mt-px lg:mt-0 text-hazard-icon">
           <path d="M12 3 2 20h20L12 3z" />
           <path d="M12 10v4M12 17v.5" strokeLinecap="round" />
         </svg>
         <p className="min-w-0">
-          <span className="font-semibold">{hazardTitle(active)}</span>, {until}.{' '}
+          <strong className="font-semibold">{count}</strong> {words}, {until}.{' '}
           <Link
             href={`/region/${regionSlug(state)}#hazards`}
-            className="tap-44 font-semibold underline underline-offset-2 hover:no-underline whitespace-nowrap"
+            className="tap-44 underline underline-offset-2 hover:no-underline whitespace-nowrap"
           >
             Details
           </Link>

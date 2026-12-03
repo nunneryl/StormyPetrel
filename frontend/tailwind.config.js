@@ -95,8 +95,8 @@ module.exports = {
           poorfair: '#B4D0DB',
           fair:     '#6FB3C6',
           good:     '#1E7F96',  // white text
-          goodepic: '#F5C27A',
-          epic:     '#EE9B2F',
+          goodepic: '#FBE1BD',
+          epic:     '#F6BE74',
         },
         // Text scale for *light* backgrounds.
         text: {

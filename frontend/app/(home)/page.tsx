@@ -117,30 +117,30 @@ export default async function HomePage() {
           for a first visit the search and how to save spots; app/globals.css shows one side.
           Right: the best swell in the country this week. */}
       <section className="bg-sea-navy text-white" data-top-band>
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-7 pb-9 lg:pt-11 lg:pb-12 grid gap-8 lg:gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-5 pb-6 lg:pt-7 lg:pb-8 grid gap-6 lg:gap-12 lg:grid-cols-2 lg:items-start">
           <div className="min-w-0">
             <div className="band-first" data-first-visit>
               <p className="text-[14px] lg:text-[15px] leading-5 text-sea-soft">Free forecasts for {RATED_SPOT_COUNT} US surf spots</p>
-              <h1 className="mt-1 font-cond font-bold text-[34px] lg:text-[48px] leading-[1.02]">Where&rsquo;s the surf this week?</h1>
-              <div className="mt-5 lg:mt-6 max-w-[560px]">
+              <h1 className="mt-1 font-cond font-bold text-[24px] lg:text-[32px] leading-[1.05]">Where&rsquo;s the surf this week?</h1>
+              <div className="mt-3 lg:mt-4 max-w-[560px]">
                 <HeroSearch ratings={ratings} />
               </div>
               {/* The popular regions, one tap from the first screen; each 44px tall. */}
-              <ul className="mt-4 flex flex-wrap gap-2 max-w-[560px]" aria-label="Popular regions" data-popular-regions>
+              <ul className="mt-3 flex flex-wrap gap-2 max-w-[600px]" aria-label="Popular regions" data-popular-regions>
                 {POPULAR_REGIONS.filter((r) => counts.has(r)).map((r) => (
                   <li key={r}>
-                    <Link href={`/region/${regionSlug(r)}`} className="inline-flex items-center h-11 px-4 rounded-[4px] border border-sea-line bg-sea-card text-[15px] font-medium text-white hover:bg-sea-field hover:border-white/60 transition">
+                    <Link href={`/region/${regionSlug(r)}`} className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-sea-line text-[14px] font-medium text-white hover:bg-sea-field hover:border-white/60 transition">
                       {r}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link href="/regions" className="inline-flex items-center h-11 px-4 rounded-[4px] border border-sea-line text-[15px] font-medium text-white underline-offset-4 hover:underline hover:border-white/60 transition">
+                  <Link href="/regions" className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-sea-line text-[14px] font-medium text-white underline-offset-4 hover:underline hover:border-white/60 transition">
                     All regions
                   </Link>
                 </li>
               </ul>
-              <SavePrompt className="hidden lg:flex mt-5" />
+              <SavePrompt className="hidden lg:flex mt-3" />
             </div>
             <div className="band-mine">
               {/* Its placeholder is in the static HTML; the browser fills it (MyWeek). */}
@@ -150,7 +150,7 @@ export default async function HomePage() {
           <div className="min-w-0">
             <BestSwellCard zone={bestZone} nowMs={nowMs} />
             <div className="band-first lg:hidden">
-              <SavePrompt className="flex mt-5" />
+              <SavePrompt className="flex mt-4" />
             </div>
           </div>
         </div>
@@ -240,7 +240,7 @@ export default async function HomePage() {
 /** The first-visit prompt: tap the heart on a spot to see its week here. */
 function SavePrompt({ className = '' }: { className?: string }) {
   return (
-    <p className={`items-start gap-2.5 text-[15px] leading-snug text-sea-soft ${className}`}>
+    <p className={`items-start gap-2 text-[14px] leading-snug text-sea-soft ${className}`}>
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden className="shrink-0 mt-0.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
         <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" />
       </svg>

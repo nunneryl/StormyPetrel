@@ -151,14 +151,20 @@ export function stateList(xs: readonly string[]): string {
 
 /** The homepage hazard bar's words (components/home/HazardBar.tsx), from hazards sorted most
  *  severe first: how many of the most severe kind, how many more of the others, and the states,
- *  never the areas: "4 high surf advisories in California", "1 high surf warning and 2 more in
- *  Hawaii, Oregon and California". */
-export function hazardTitle(active: readonly Hazard[]): string {
+ *  never the areas. The count apart, so the bar can set only it in bold: [4, "high surf
+ *  advisories in California"], [1, "high surf warning and 2 more in Hawaii, Oregon and
+ *  California"]. */
+export function hazardTitleParts(active: readonly Hazard[]): [number, string] {
   const top = active[0];
   const same = active.filter((h) => h.event === top.event).length;
   const [one, many] = PLURAL[top.event];
   const rest = active.length - same;
   const states = [...new Set(active.flatMap((h) => h.states))];
-  const what = `${same} ${same === 1 ? one : many}${rest > 0 ? ` and ${rest} more` : ''}`;
-  return `${what} in ${stateList(states)}`;
+  return [same, `${same === 1 ? one : many}${rest > 0 ? ` and ${rest} more` : ''} in ${stateList(states)}`];
+}
+
+/** The same words in one string: "4 high surf advisories in California". */
+export function hazardTitle(active: readonly Hazard[]): string {
+  const [n, words] = hazardTitleParts(active);
+  return `${n} ${words}`;
 }

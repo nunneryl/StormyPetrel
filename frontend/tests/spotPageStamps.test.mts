@@ -1240,7 +1240,7 @@ async function main(): Promise<void> {
     const popular = home.slice(home.indexOf('data-popular-regions'), home.indexOf('</ul>', home.indexOf('data-popular-regions')));
     check('...and the popular region buttons under the search, 44px, then "All regions"',
       popular.includes('href="/region/california"') && popular.includes('href="/region/hawaii"') && popular.includes('href="/region/florida"')
-      && popular.includes('href="/regions"') && (popular.match(/h-11 px-4/g) ?? []).length >= 4, popular.slice(0, 300));
+      && popular.includes('href="/regions"') && (popular.match(/h-11 px-3.5/g) ?? []).length >= 4, popular.slice(0, 300));
     // /my-spots: served, noindex, out of the sitemap, in the menu, and its HTML holds no saved
     // spot (the list is drawn by the browser) but does carry every spot's row for it to pick from.
     const mine = await fetch(`${site}/my-spots`);
@@ -1301,7 +1301,7 @@ async function main(): Promise<void> {
     const bar = home.slice(home.indexOf('data-hazard-bar'), home.indexOf('</section>', home.indexOf('data-hazard-bar')));
     check('the homepage shows the one-line hazard bar', home.includes('data-hazard-bar'));
     check('...the short form: the most severe kind counted, the states, until when: "1 high surf warning and 3 more in Hawaii and California, until ..."',
-      /1 high surf warning and 3 more in Hawaii and California , until \d+(?::\d\d)? [AP]M [A-Z][a-z]{2}\./.test(words(bar)), words(bar).slice(0, 200));
+      /1 high surf warning and 3 more in Hawaii and California ?, until \d+(?::\d\d)? [AP]M [A-Z][a-z]{2}\./.test(words(bar)), words(bar).slice(0, 200));
     check('...no area names, and "Details" to the warning\'s region',
       !words(bar).includes('Oahu North Shore') && !words(bar).includes('Coastal Areas') && bar.includes('href="/region/hawaii#hazards"') && words(bar).includes('Details'));
     check('...and not the Kansas warning or the one that has ended', !home.includes('KSZ001') && !/\b3 high surf/.test(words(bar)));

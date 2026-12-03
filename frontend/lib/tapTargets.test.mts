@@ -47,7 +47,7 @@ const home = read('app/(home)/page.tsx');
 check('the homepage\'s region list rows are 44 px', /data-region-card[\s\S]{0,40}|min-h-\[44px\] group"\s*\n\s*data-region-card/.test(home)
   && home.includes('className="flex items-center justify-between gap-2 min-h-[44px] group"'));
 check('"Good right now" rows are at least 64 px', home.includes('min-h-[64px] lg:min-h-[69px]'));
-check('the first visit\'s region buttons are 44 px (h-11)', (home.slice(home.indexOf('data-popular-regions')).match(/inline-flex items-center h-11 px-4/g) ?? []).length === 2);
+check('the first visit\'s region buttons are 44 px (h-11)', (home.slice(home.indexOf('data-popular-regions')).match(/inline-flex items-center h-11 px-3.5/g) ?? []).length === 2);
 check('the hazard bar\'s "Details" carries .tap-44', /tap-44[^"]*"\s*>\s*Details/.test(read('components/home/HazardBar.tsx')));
 const nav = read('components/SiteNav.tsx');
 check('the header\'s links and buttons are 44 px', nav.includes("px-3.5 min-h-[44px] flex items-center")

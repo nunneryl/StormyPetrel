@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  forState, hazardTitle, parseAlerts, productLink, stateList, statesByZone, stillActive, untilText, type ZoneIndex,
+  forState, hazardTitle, hazardTitleParts, parseAlerts, productLink, stateList, statesByZone, stillActive, untilText, type ZoneIndex,
 } from './hazardsCore.ts';
 
 let failed = 0;
@@ -103,10 +103,11 @@ eq('until text, in the spot\'s time zone', [untilText('2026-12-03T06:00:00.000Z'
 eq('one kind in one state', hazardTitle([got[1]]), '1 high surf advisory in California');
 eq('several kinds and states, most severe first', hazardTitle(got), '1 high surf warning and 2 more in Hawaii, California and New Jersey');
 eq('four of one kind', hazardTitle([got[1], got[1], got[1], got[1]]), '4 high surf advisories in California');
+eq('the bar\'s count apart, for bold', hazardTitleParts([got[1], got[1], got[1], got[1]]), [4, 'high surf advisories in California']);
 eq('state lists', [stateList(['California']), stateList(['California', 'Hawaii']), stateList(['A', 'B', 'C', 'D'])],
   ['California', 'California and Hawaii', 'A, B, C and D']);
 const bar = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'components/home/HazardBar.tsx'), 'utf8');
-check('the bar names no areas (they were cut off on a wide screen)', !/\.area\b/.test(bar) && bar.includes('{hazardTitle(active)}</span>, {until}.'));
+check('the bar names no areas (they were cut off on a wide screen)', !/\.area\b/.test(bar) && bar.includes('<strong className="font-semibold">{count}</strong> {words}, {until}.'));
 
 // --- 3. wiring --------------------------------------------------------------------------------
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
