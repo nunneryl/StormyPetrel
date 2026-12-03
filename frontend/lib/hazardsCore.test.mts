@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  HOME_MAX, forState, hazardTitle, parseAlerts, productLink, stateList, statesByZone, stillActive, untilText, type ZoneIndex,
+  forState, hazardTitle, parseAlerts, productLink, stateList, statesByZone, stillActive, untilText, type ZoneIndex,
 } from './hazardsCore.ts';
 
 let failed = 0;
@@ -98,7 +98,6 @@ eq('forState', [forState(got, 'California').map((h) => h.id), forState(got, 'Ore
 eq('expired since the page was built: hidden', stillActive(got, Date.parse('2026-12-03T02:00:00Z')).map((h) => h.id), ['urn:hfo', 'urn:sgx']);
 eq('until text, in the spot\'s time zone', [untilText('2026-12-03T06:00:00.000Z', 'America/Los_Angeles'), untilText('2026-12-03T06:30:00.000Z', 'America/Los_Angeles'),
   untilText('2026-12-04T04:00:00.000Z', 'Pacific/Honolulu')], ['until 10 PM Wed', 'until 10:30 PM Wed', 'until 6 PM Thu']);
-eq('the homepage shows three at most', HOME_MAX, 3);
 
 // --- 2b. the homepage bar's words: the most severe kind counted, the states named, no areas -------
 eq('one kind in one state', hazardTitle([got[1]]), '1 high surf advisory in California');
@@ -117,9 +116,18 @@ check('hourly, with a timeout; a failure is logged and shows nothing',
   lib.includes('HAZARDS_REVALIDATE_S = 3_600') && lib.includes('AbortSignal.timeout(ALERTS_TIMEOUT_MS)') && lib.includes("'/feeds/nws'") && lib.includes('return [];'));
 check('one request for the three kinds', lib.includes('event=${HAZARD_EVENTS.map(encodeURIComponent)'));
 const ui = read('components/Hazards.tsx');
-check('the strip and the list recheck expiry at render', (ui.match(/stillActive\(hazards, nowMs\)/g) ?? []).length === 2);
+check('the homepage bar and the region list recheck expiry at render',
+  /stillActive\(hazards, nowMs\)/.test(ui) && /stillActive\(hazards, nowMs\)/.test(read('components/home/HazardBar.tsx')));
 check('the NWS text opens in a new tab', ui.includes('target="_blank"') && ui.includes('rel="noopener noreferrer"'));
-check('tap targets are 44px', (ui.match(/min-h-\[44px\]/g) ?? []).length === 3);
+// The region list (components/Hazards.tsx): kind and end in bold, the areas, the NWS link; not the
+// long NWS headline; two shown, the rest behind a native "Show all N".
+check('each warning: "<kind> until <end>" in bold, then the areas, then the link',
+  ui.includes('<div className="font-semibold">{EVENT_SHORT[h.event]} {untilText(h.until, tz)}</div>')
+  && ui.includes('<div className="mt-0.5 text-amber-900">{h.area}</div>') && ui.includes('Read the NWS statement\n'));
+check('...never NWS\'s long headline', !ui.includes('h.headline'));
+check('two shown, the rest behind "Show all N" (a <details>, no script)', ui.includes('export const REGION_HAZARDS_SHOWN = 2;')
+  && ui.includes('<details') && ui.includes('Show all {active.length}') && !ui.includes("'use client'"));
+check('the link and the button are 44px', ui.includes('tap-44 inline-block') && ui.includes('min-h-[44px] px-4'));
 const zones = JSON.parse(read('data/nws_zones.json')) as { spots: ZoneIndex; unresolved: string[] };
 const roster = Object.keys(zones.spots);
 check('the zone map covers the roster', roster.length > 600, `${roster.length} spots`);
