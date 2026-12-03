@@ -174,7 +174,10 @@ function Day({
       style={{ ['--cols' as string]: n } as React.CSSProperties}
       data-forecast-day={day.key}
     >
-      <div style={{ height: ROW.day }} className="flex items-end px-2 pb-1 text-[13px] font-semibold text-ink2 whitespace-nowrap">{day.label}</div>
+      <div style={{ height: ROW.day }} className="flex items-end px-2 pb-1 text-[13px] font-semibold text-ink2 whitespace-nowrap">
+        {/* A day of one or two slots (the rest of today) is too narrow for the date: the weekday alone. */}
+        {n <= 2 ? day.label.split(',')[0] : day.label}
+      </div>
 
       {/* Column highlights: the chosen slot, or the hour picked on the 48-hour charts. */}
       {scrubCol !== null && chosenCol === null && (
