@@ -167,8 +167,11 @@ function Day({
   return (
     <div
       ref={refCb}
-      className="relative shrink-0 snap-start w-[calc(100%-28px)] sm:w-auto sm:shrink sm:min-w-[calc(var(--cols)*26px)] border-l border-rule first:border-l-0"
-      style={{ flexGrow: n, flexBasis: 0, ['--cols' as string]: n } as React.CSSProperties}
+      // Phone: a full day (8 slots) is the scroller's width less a 28 px peek of the next day, and a
+      // part day gets its share, so every slot is the same width. From sm up the days share the
+      // width by their number of slots.
+      className="relative shrink-0 grow-0 snap-start basis-[calc((100%-28px)*var(--cols)/8)] sm:shrink sm:basis-0 sm:[flex-grow:var(--cols)] sm:min-w-[calc(var(--cols)*26px)] border-l border-rule first:border-l-0"
+      style={{ ['--cols' as string]: n } as React.CSSProperties}
       data-forecast-day={day.key}
     >
       <div style={{ height: ROW.day }} className="flex items-end px-2 pb-1 text-[13px] font-semibold text-ink2 whitespace-nowrap">{day.label}</div>
@@ -218,13 +221,14 @@ function Day({
         {day.turns.map((tr) => {
           const top = 14 + (1 - tr.y) * 34;
           // The label stays inside the day; the dot sits on the curve.
-          const labelLeft = Math.min(90, Math.max(10, tr.x * 100));
+          // Shifting the label left by its own width times x keeps it inside the day at both edges.
+          const labelLeft = tr.x * 100;
           return (
             <span key={tr.text + tr.x} className="pointer-events-none" data-tide-turn={tr.kind}>
               <span className="absolute block w-[5px] h-[5px] -ml-[2.5px] -mt-[2.5px] rounded-full bg-[#0F766E]" style={{ left: `${tr.x * 100}%`, top }} />
               <span
-                className="absolute whitespace-nowrap text-[10px] leading-3 font-semibold text-[#0F766E] -translate-x-1/2"
-                style={{ left: `${labelLeft}%`, top: tr.kind === 'high' ? Math.max(0, top - 15) : Math.min(ROW.tide - 12, top + 4) }}
+                className="absolute whitespace-nowrap text-[10px] leading-3 font-semibold text-[#0F766E]"
+                style={{ left: `${labelLeft}%`, transform: `translateX(-${labelLeft}%)`, top: tr.kind === 'high' ? Math.max(0, top - 15) : Math.min(ROW.tide - 12, top + 4) }}
               >
                 {tr.text}
               </span>

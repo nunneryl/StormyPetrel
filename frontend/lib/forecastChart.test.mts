@@ -69,7 +69,7 @@ const read = (p: string) => readFileSync(join(root, p), 'utf8');
 const ui = read('components/ForecastChart.tsx');
 check('the readout has a fixed height (no layout shift)', ui.includes('className="h-[66px] sm:h-[46px]'));
 check('the chosen column is an overlay', ui.includes('pointer-events-none absolute bottom-0 bg-sea-navy/[0.08]'));
-check('phones swipe a day at a time, the next day peeking', ui.includes('snap-x snap-mandatory sm:snap-none') && ui.includes('snap-start w-[calc(100%-28px)]'));
+check('phones swipe a day at a time, the next day peeking', ui.includes('snap-x snap-mandatory sm:snap-none') && ui.includes('snap-start basis-[calc((100%-28px)*var(--cols)/8)]'));
 check('hover (mouse), tap (touch) and keys', ui.includes("e.pointerType === 'mouse'") && ui.includes("pressType.current !== 'mouse'")
   && ['ArrowRight', 'ArrowLeft', 'PageDown', 'Home', 'End', 'Escape'].every((k) => ui.includes(k)) && ui.includes('tabIndex={0}'));
 const toggle = read('components/ForecastTableToggle.tsx');

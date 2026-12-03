@@ -113,7 +113,7 @@ export function buildForecastChart(
   const end = shown.length ? Date.parse(shown[shown.length - 1].valid_time) + STEP : 0;
   const tidePts = hourly
     .map((r) => ({ t: Date.parse(r.valid_time), v: tideOf(r) }))
-    .filter((p): p is { t: number; v: number } => p.v !== null && p.v !== undefined && Number.isFinite(p.v) && p.t < end);
+    .filter((p): p is { t: number; v: number } => p.v !== null && p.v !== undefined && Number.isFinite(p.v) && p.t <= end);
   const tLo = Math.min(...tidePts.map((p) => p.v));
   const tHi = Math.max(...tidePts.map((p) => p.v));
   const ty = (v: number) => (tHi > tLo ? (v - tLo) / (tHi - tLo) : 0.5);
