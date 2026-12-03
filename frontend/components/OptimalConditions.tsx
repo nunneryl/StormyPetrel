@@ -14,9 +14,9 @@ import { optimalConditionsRows } from '@/lib/spotInfo';
 export function OptimalConditions({ spot }: { spot: Spot }) {
   return (
     <div className="rounded-[4px] border border-rule bg-white p-4">
-      <div className="text-[13px] font-semibold text-ink2-muted mb-3">
+      <h3 className="font-cond font-bold text-[17px] leading-tight text-ink2 mb-2">
         Optimal conditions
-      </div>
+      </h3>
       <div className="space-y-2 text-sm">
         {optimalConditionsRows(spot).map((r) => (
           <div key={r.label} className="flex items-center justify-between gap-3">

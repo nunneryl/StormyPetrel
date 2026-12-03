@@ -50,10 +50,10 @@ export function SwellPartitions({
   return (
     <section className="rounded-[4px] border border-rule bg-white">
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
-        <h3 className="text-[11px] uppercase tracking-widest2 text-text-secondary">
+        <h3 className="font-cond font-bold text-[17px] leading-tight text-ink2">
           Swell breakdown
         </h3>
-        <span className="text-[10px] uppercase tracking-widest text-text-muted">
+        <span className="text-[12px] text-ink2-muted">
           {SOURCE_LABEL[forecast.swell_source ?? ''] ?? forecast.swell_source ?? '—'}
         </span>
       </div>

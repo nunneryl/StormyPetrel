@@ -143,7 +143,7 @@ export function CurrentConditions({
         icon={<CompassArrow deg={current?.wind_dir ?? null} size={22} variant="wind" showLabel={false} />}
         badge={
           wQ !== 'unknown' && (
-            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest2 ${windQualityClass(wQ)}`}>
+            <span className={`px-1.5 py-0.5 rounded-[3px] text-[12px] font-semibold ${windQualityClass(wQ)}`}>
               {windQualityLabel(wQ)}
             </span>
           )
@@ -187,7 +187,7 @@ export function CurrentConditions({
         <p className="mt-2 text-xs text-text-secondary">
           {HEIGHT_BASIS_NOTE[basis]}{' '}
           <Link href={HEIGHT_METHOD_HREF} className="text-link hover:underline whitespace-nowrap">
-            {HEIGHT_METHOD_LINK_TEXT} →
+            {HEIGHT_METHOD_LINK_TEXT}
           </Link>
         </p>
       )}

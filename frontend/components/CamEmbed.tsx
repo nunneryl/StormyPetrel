@@ -100,7 +100,7 @@ function CamEmbedCard({
               rel="noopener noreferrer"
               className="text-xs font-bold text-link hover:underline whitespace-nowrap"
             >
-              Watch live →
+              Watch live
             </a>
           )}
         </div>
@@ -152,7 +152,7 @@ function CamLinkCard({ cam }: { cam: Cam }) {
           </span>
         </div>
         <span className="text-xs font-bold text-link group-hover:underline">
-          Watch live →
+          Watch live
         </span>
       </div>
     </a>
@@ -183,7 +183,7 @@ function OfflinePane({
             rel="noopener noreferrer"
             className="mt-2 inline-block text-xs font-bold text-link hover:underline"
           >
-            Check the {providerName} channel →
+            Check the {providerName} channel
           </a>
         )}
       </div>

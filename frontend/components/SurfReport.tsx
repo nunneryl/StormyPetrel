@@ -186,7 +186,7 @@ export function SurfReportPanel() {
       className="rounded-[4px] border border-rule bg-white p-4 space-y-3"
     >
       <div>
-        <h2 id="surf-report-heading" className="text-sm font-semibold text-text-primary">
+        <h2 id="surf-report-heading" className="font-cond font-bold text-[17px] leading-tight text-ink2">
           Surfed here today? How big were most waves?
         </h2>
         <p className="mt-0.5 text-xs text-text-muted max-w-prose">

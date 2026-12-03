@@ -9,9 +9,14 @@ import { SwellCompass } from './SwellCompass';
 import { CamBadge } from './CamBadge';
 import { HeightBasisMark } from './HeightBasisMark';
 import { Sparkline } from './Sparkline';
+import { COLORS } from '@/lib/design';
+
+/** One quiet colour for every row's 48-hour sparkline: the rating already has its stars, and the
+ *  old tier colours (red for poor) read as a warning on the new light rows. */
+const SPARK_COLOR = COLORS.link;
 import { SaveSpotButton } from './SaveSpotButton';
 import { degToCardinal, fmtHeightRange, fmtMph, fmtSec } from '@/lib/formatting';
-import { ratingState, tierFromStars } from '@/lib/ratings';
+import { ratingState } from '@/lib/ratings';
 
 type Filter = 'all' | 'fair' | 'good';
 
@@ -82,7 +87,6 @@ export function RegionList({
       ) : (
         <div className="space-y-2">
           {filtered.map((s) => {
-            const tier = tierFromStars(s.stars);
             const series = sparks[s.id] ?? [];
             return (
               // The heart sits beside the card's link, not in it (components/SaveSpotButton); the
@@ -90,24 +94,24 @@ export function RegionList({
               <div key={s.id} className="relative">
                 <Link
                   href={`/spot/${s.slug}`}
-                  className="grid grid-cols-[1fr_auto] gap-3 items-center rounded-[4px] border border-rule bg-white hover:border-cyan-500 hover:bg-ink-700/60 transition p-3 pr-14 group"
+                  className="grid grid-cols-[1fr_auto] gap-3 items-center rounded-[4px] border border-rule bg-white hover:border-link transition p-3 pr-14 group"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-text-primary group-hover:text-link transition-colors inline-flex items-center gap-1.5">
+                      <span className="font-bold text-ink2 group-hover:text-link transition-colors inline-flex items-center gap-1.5">
                         {s.name}
                         <CamBadge hasCam={camSet.has(s.slug)} size={12} />
                       </span>
                       <StarRating score={s.stars} size="sm" />
                       {s.breakLabel && (
-                        <span className="text-xs text-text-muted">
+                        <span className="text-xs text-ink2-muted">
                           {s.breakLabel}
                         </span>
                       )}
                     </div>
-                    <div className="mt-1 flex items-center gap-3 text-xs text-text-secondary flex-wrap">
+                    <div className="mt-1 flex items-center gap-3 text-xs text-ink2-muted flex-wrap">
                       <span className="inline-flex items-baseline gap-1">
-                        <span className="font-bold text-text-primary tabular-nums">
+                        <span className="font-bold text-ink2 tabular-nums">
                           {fmtHeightRange(s.faceFt)}
                         </span>
                         <HeightBasisMark basis={s.basis} />
@@ -120,11 +124,11 @@ export function RegionList({
                           deg={s.dp}
                           size={16}
                         />
-                        <span className="font-mono text-[11px] text-text-secondary tabular-nums">
+                        <span className="font-mono text-[11px] text-ink2-muted tabular-nums">
                           {degToCardinal(s.dp)}
                         </span>
                       </span>
-                      <span className="flex items-center gap-1 text-text-muted">
+                      <span className="flex items-center gap-1 text-ink2-muted">
                         <CompassArrow
                           deg={s.windDir}
                           size={12}
@@ -137,7 +141,7 @@ export function RegionList({
                   </div>
                   {series.length > 1 && (
                     <div className="hidden sm:block w-28">
-                      <Sparkline values={series} color={tier.hex} height={32} />
+                      <Sparkline values={series} color={SPARK_COLOR} height={32} />
                     </div>
                   )}
                 </Link>

@@ -209,7 +209,7 @@ export function ForecastGrid({
                       </span>
                       <span className="text-text-muted">mph</span>
                       {wQ !== 'unknown' && (
-                        <span className={`px-1 rounded text-[9px] font-medium uppercase tracking-wider ${windQualityClass(wQ)}`}>
+                        <span className={`px-1 rounded-[3px] text-[11px] font-medium ${windQualityClass(wQ)}`}>
                           {windQualityLabel(wQ)}
                         </span>
                       )}
@@ -237,9 +237,9 @@ export function ForecastGrid({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="w-full px-4 py-3 text-sm font-bold text-link hover:bg-ink-800 border-t border-ink-600 transition"
+          className="w-full px-4 py-3 text-sm font-bold text-link min-h-[44px] hover:bg-ground border-t border-rule transition"
         >
-          Show full {CLAIMED_FORECAST_LABEL} forecast →
+          Show full {CLAIMED_FORECAST_LABEL} forecast
         </button>
       )}
       {expanded && (
