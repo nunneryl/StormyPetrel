@@ -8,7 +8,7 @@
  * THE RATING SCALE. Six colours, always shown with the rating's word, never colour alone
  * (docs/ux_principles.md, Von Restorff and accessibility):
  *   Poor #DCE5EA, Poor to fair #B4D0DB, Fair #6FB3C6, Good #1E7F96 (white text),
- *   Good to epic #F5C27A, Epic #EE9B2F.
+ *   Good to epic #FBE1BD, Epic #F6BE74 (softened 3 Dec 2026 from #F5C27A / #EE9B2F).
  * The site's rating ladder (lib/ratings.ts) has two more words than the scale has colours: FLAT
  * takes Poor's colour and FAIR TO GOOD takes Fair's; each keeps its own word, so nothing reads as
  * something it is not. No rating at all is an outline, never a filled colour.
@@ -38,8 +38,10 @@ export const SCALE: Readonly<Record<ScaleKey, { hex: string; text: string }>> = 
   poorfair: { hex: '#B4D0DB', text: COLORS.text },
   fair: { hex: '#6FB3C6', text: COLORS.text },
   good: { hex: '#1E7F96', text: COLORS.white },
-  goodepic: { hex: '#F5C27A', text: COLORS.text },
-  epic: { hex: '#EE9B2F', text: COLORS.text },
+  // Softer warm fills with dark text (3 Dec 2026): still the warmest steps, so they stand out,
+  // without large areas of saturated orange.
+  goodepic: { hex: '#FBE1BD', text: COLORS.text },
+  epic: { hex: '#F6BE74', text: COLORS.text },
 };
 
 /** Tailwind classes for each scale step (literal, so Tailwind sees them: lib/ is in its content). */

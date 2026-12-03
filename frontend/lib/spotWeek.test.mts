@@ -105,7 +105,7 @@ const revalidate = readFileSync(join(root, '..', 'pipeline', 'revalidate.py'), '
 check('the full run revalidates it with the homepage', revalidate.includes('paths: list[str] = ["/", "/spot-days.json", "/map", "/regions"]'));
 const week = read('components/home/MyWeek.tsx');
 check('the browser asks for it once, reusing the pre-paint request', week.includes("w.__spotDays ??= fetch('/spot-days.json')"));
-check('the placeholder and the rows are the same height (52 px)', (week.match(/h-\[52px\]/g) ?? []).length === 2);
+check('the placeholder and the rows are the same height (44 px)', (week.match(/h-\[44px\]/g) ?? []).length === 2);
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('spotWeek: all passed');
