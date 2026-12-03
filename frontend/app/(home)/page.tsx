@@ -117,7 +117,7 @@ export default async function HomePage() {
           for a first visit the search and how to save spots; app/globals.css shows one side.
           Right: the best swell in the country this week. */}
       <section className="bg-sea-navy text-white" data-top-band>
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-5 pb-6 lg:pt-7 lg:pb-8 grid gap-6 lg:gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-4 pb-5 lg:pt-5 lg:pb-6 grid gap-5 lg:gap-12 lg:grid-cols-2 lg:items-start">
           <div className="min-w-0">
             <div className="band-first" data-first-visit>
               <p className="text-[14px] lg:text-[15px] leading-5 text-sea-soft">Free forecasts for {RATED_SPOT_COUNT} US surf spots</p>
