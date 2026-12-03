@@ -21,7 +21,8 @@ import { CamSection } from '@/components/CamEmbed';
 import { WeekStrip } from '@/components/WeekStrip';
 import { daysFromRows, weekStrip } from '@/lib/spotWeek';
 import { SurfReportProvider, SurfReportPanel } from '@/components/SurfReport';
-import { degToCardinal, fmtSec } from '@/lib/formatting';
+import { degToCardinal, fmtSec, msToMph } from '@/lib/formatting';
+import { ChartScrubProvider, type ScrubPoint } from '@/components/ChartScrub';
 import { fmtStamp, spotTimeZone } from '@/lib/spotTime';
 import { buoyBox, kmBetween, recentSince, type BackupBuoy, type BuoyReading } from '@/lib/buoyDisplay';
 import { HEADLINE_HEIGHT_LABEL } from '@/lib/heightBasis';
@@ -287,6 +288,15 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
   // current-hour fix moves only the hero tiles; the charts and the grid keep the forward
   // window they had.
   const chartForecasts = chartWindow(forecasts, nowMs);
+  // The charts' rows, slimmed for the picked-hour readout (components/ChartScrub).
+  const scrubPoints: ScrubPoint[] = chartForecasts.map((r) => ({
+    t: Date.parse(r.valid_time),
+    face: r.face_ft ?? null,
+    mph: msToMph(r.wind_speed),
+    dir: r.wind_dir ?? null,
+    tide: timingOnly ? null : (r.tide_level_ft ?? null),
+    tideNorm: r.tide_norm ?? null,
+  }));
 
   // Structured data for rich search results. Kept inline so the JSON-LD
   // ships in the initial HTML payload that crawlers parse — Next.js'
@@ -422,16 +432,11 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         </div>
       </div>
 
-      {/* THE FORECAST: the best of each of the next five days as slim chips (components/WeekStrip,
-          the same rule as the homepage strips: lib/spotWeek.ts daysFromRows), right above the
-          hour-by-hour grid, which defaults to the next 48 hours with an in-grid expand button.
-          Straight after the current conditions: it is what the page is for. */}
-      <section className="space-y-3" data-spot-forecast>
-        <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">{`${CLAIMED_FORECAST_LABEL} forecast`}</h2>
-        <WeekStrip days={weekDays} ariaLabel="Best surf each day" />
-        <ForecastGrid forecasts={upcoming} offshoreDeg={spot.offshore_wind_deg} windowArcs={spot.swell_window_arcs} facingDeg={spot.orientation_deg} timeZone={timeZone} />
-      </section>
-
+      {/* ONE PICKED HOUR across the three 48-hour charts and the forecast table (components/ChartScrub):
+          hover, focus, tap or drag on a chart draws a line at that hour on all three, with a readout,
+          and highlights the table row. Charts and the info cards sit above the forecast. */}
+      <ChartScrubProvider points={scrubPoints} offshoreDeg={spot.offshore_wind_deg ?? null} timeZone={timeZone} timingOnly={timingOnly}>
+      <div className="space-y-6">
       {/* Charts — next 48h only so curves stay legible */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Titled for the quantity it plots. It said "Swell components" while the
@@ -508,6 +513,18 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         </InfoBlock>
       </section>
 
+      {/* THE FORECAST: the best of each of the next five days as slim chips (components/WeekStrip,
+          the same rule as the homepage strips: lib/spotWeek.ts daysFromRows), right above the
+          hour-by-hour grid, which defaults to the next 48 hours with an in-grid expand button.
+          After the 48-hour charts and the info cards. */}
+      <section className="space-y-3" data-spot-forecast>
+        <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">{`${CLAIMED_FORECAST_LABEL} forecast`}</h2>
+        <WeekStrip days={weekDays} ariaLabel="Best surf each day" />
+        <ForecastGrid forecasts={upcoming} offshoreDeg={spot.offshore_wind_deg} windowArcs={spot.swell_window_arcs} facingDeg={spot.orientation_deg} timeZone={timeZone} />
+      </section>
+
+      </div>
+      </ChartScrubProvider>
       {/* Footer breadcrumbs */}
       <div className="flex items-center justify-between flex-wrap gap-x-5 gap-y-1 pt-2 text-[14px] text-ink2-muted">
         <div className="flex items-center gap-3">

@@ -129,10 +129,10 @@ check('the browser asks for it once, reusing the pre-paint request', week.includ
 check('the placeholder and the rows are the same height (44 px)', (week.match(/h-\[44px\]/g) ?? []).length === 2);
 
 const spotPage = read('app/spot/[slug]/page.tsx');
-check('the spot page: the five-day strip right above the hour-by-hour grid, both straight after the current conditions',
+// The section order around it (charts and info cards first) is pinned in lib/chartScrub.test.mts.
+check('the spot page: the five-day strip right above the hour-by-hour grid',
   spotPage.indexOf('<WeekStrip days={weekDays}') > 0 && spotPage.indexOf('<WeekStrip days={weekDays}') < spotPage.indexOf('<ForecastGrid ')
-  && spotPage.indexOf('data-forecast-block') < spotPage.indexOf('<WeekStrip days={weekDays}')
-  && spotPage.indexOf('<ForecastGrid ') < spotPage.indexOf('<SwellChart '));
+  && spotPage.indexOf('data-forecast-block') < spotPage.indexOf('<WeekStrip days={weekDays}'));
 check('...from the page\'s own rows (no extra read)', spotPage.includes('weekStrip(daysFromRows(forecasts, nowMs, timeZone), nowMs, timeZone)'));
 check('the region outlook uses the same strip', read('components/SwellBulletin.tsx').includes('<WeekStrip days={strip.map('));
 

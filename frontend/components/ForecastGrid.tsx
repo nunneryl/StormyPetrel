@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Forecast, Spot } from '@/lib/types';
+import { rowHolds, useScrubTime } from './ChartScrub';
 import { CLAIMED_FORECAST_DAYS, CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
 import { tierFromStars, classifyWind, windQualityClass, windQualityLabel } from '@/lib/ratings';
 import { degToCardinal, fmtSec, msToMph } from '@/lib/formatting';
@@ -69,6 +70,8 @@ export function ForecastGrid({
   timeZone: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  // The hour picked on the 48-hour charts (components/ChartScrub): its 3-hour row is highlighted.
+  const scrubT = useScrubTime();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const moreToTheRight = useMoreToTheRight(scrollRef);
   // The column header's real height, so each day header sticks right under it: on a phone a
@@ -158,11 +161,13 @@ export function ForecastGrid({
 
                 // Row stripe — alternating zebra, MSW-style. White rows
                 // and #F8FAFC (ink-900 in the new palette) every other row.
-                const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-ink-900';
+                const picked = rowHolds(new Date(r.valid_time).getTime(), null, scrubT);
+                const rowBg = picked ? 'bg-[#E1EEF3]' : idx % 2 === 0 ? 'bg-white' : 'bg-ink-900';
 
                 return (
                   <div
                     key={r.valid_time}
+                    data-scrub-row={picked ? '' : undefined}
                     className={`relative grid grid-cols-[80px_120px_minmax(56px,1fr)_minmax(56px,1fr)_minmax(140px,2.2fr)_minmax(160px,2.8fr)_minmax(80px,1.2fr)] gap-2 px-3 py-1 border-b border-ink-600 text-xs leading-tight ${rowBg} hover:bg-ink-800 transition-colors`}
                     style={
                       best
