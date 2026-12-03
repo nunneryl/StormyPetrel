@@ -65,12 +65,12 @@ export function MyWeek({ ratings }: { ratings: HeroRatings }) {
 
   return (
     <div data-my-week>
-      <p className="text-[14px] lg:text-[15px] leading-5 text-sea-soft">{spotsLabel(spots.map((s) => s.state))}</p>
-      <p className="mt-1 font-cond font-bold text-[22px] lg:text-[30px] leading-[1.02] text-white min-h-[2.04em]" data-week-headline>
+      <p className="text-[14px] lg:text-[15px] leading-5 text-ink2-muted">{spotsLabel(spots.map((s) => s.state))}</p>
+      <p className="mt-1 font-cond font-bold text-[22px] lg:text-[30px] leading-[1.02] text-ink2 min-h-[2.04em]" data-week-headline>
         {weekHeadline(strips, today)}
       </p>
       <div className="mt-2" role="table" aria-label="Your spots, day by day">
-        <div role="row" className="grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 pb-1 text-[12px] leading-4 text-sea-soft">
+        <div role="row" className="grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 pb-1 text-[12px] leading-4 text-ink2-muted">
           {/* The spot column's header: in the grid (an sr-only cell would leave it, shifting the
               day labels left), read by screen readers, not shown. */}
           <span role="columnheader" className="text-transparent select-none">Spot</span>
@@ -83,8 +83,8 @@ export function MyWeek({ ratings }: { ratings: HeroRatings }) {
       {/* The basis legend and the link to every saved spot share one line; the link's tap area is
           44px (.tap-44) though it reads as a line of text. */}
       <div className="mt-2 min-h-[20px] flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <StripLegend bases={strips.flat().map((c) => c.basis)} inverse className="" />
-        <Link href="/my-spots" className="tap-44 text-[14px] leading-5 text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">
+        <StripLegend bases={strips.flat().map((c) => c.basis)} className="" />
+        <Link href="/my-spots" className="tap-44 text-[14px] leading-5 text-link underline underline-offset-4 decoration-link/40 hover:decoration-link">
           {all.length > spots.length ? `All ${all.length} saved spots` : 'Your saved spots'}
         </Link>
       </div>
@@ -100,12 +100,12 @@ function SpotRow({ slug, name, now, cells }: {
 }) {
   const [stars, ft, basis] = now ?? [null, null, null];
   return (
-    <div role="row" className="mine-row grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[44px] border-t border-sea-line" data-my-week-spot={slug}>
+    <div role="row" className="mine-row grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[44px] border-t border-rule" data-my-week-spot={slug}>
       <Link role="rowheader" href={`/spot/${slug}`} className="min-w-0 py-1 hover:underline underline-offset-2">
         {/* Two lines for a long name on a phone ("Manasquan Inlet"), one on a wide screen. */}
-        <span className="block font-semibold text-[14px] lg:text-[16px] leading-[16px] lg:leading-tight text-white line-clamp-2 lg:line-clamp-1">{name}</span>
-        <span className="block text-[12px] leading-tight text-sea-soft truncate">
-          Now {fmtHeightRange(ft)} <HeightBasisMark basis={basis} inverse />, {scaleFor(stars).word.toLowerCase()}
+        <span className="block font-semibold text-[14px] lg:text-[16px] leading-[16px] lg:leading-tight text-ink2 line-clamp-2 lg:line-clamp-1">{name}</span>
+        <span className="block text-[12px] leading-tight text-ink2-muted truncate">
+          Now {fmtHeightRange(ft)} <HeightBasisMark basis={basis} />, {scaleFor(stars).word.toLowerCase()}
         </span>
       </Link>
       {cells.map((c) => (
@@ -122,14 +122,14 @@ function SpotRow({ slug, name, now, cells }: {
 export function MyWeekPlaceholder() {
   return (
     <div aria-hidden data-my-week-placeholder>
-      <div className="h-5 w-40 rounded bg-white/10" />
-      <div className="mt-1 text-[22px] lg:text-[30px] h-[2.04em] w-[85%] rounded bg-white/10" />
+      <div className="h-5 w-40 rounded bg-rule/70" />
+      <div className="mt-1 text-[22px] lg:text-[30px] h-[2.04em] w-[85%] rounded bg-rule/70" />
       <div className="mt-2 h-[20px]" />
       <div className="mine-rows">
         {Array.from({ length: MY_SPOTS_HOME_MAX }, (_, i) => (
-          <div key={i} className="mine-row grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[44px] border-t border-sea-line">
-            <span className="h-4 w-24 rounded bg-white/10" />
-            {Array.from({ length: STRIP_LEN }, (_, j) => <span key={j} className="h-10 rounded-[3px] bg-white/10" />)}
+          <div key={i} className="mine-row grid grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] lg:grid-cols-[150px_repeat(5,minmax(0,1fr))] gap-1.5 lg:gap-2 items-center h-[44px] border-t border-rule">
+            <span className="h-4 w-24 rounded bg-rule/70" />
+            {Array.from({ length: STRIP_LEN }, (_, j) => <span key={j} className="h-10 rounded-[3px] bg-rule/70" />)}
           </div>
         ))}
       </div>

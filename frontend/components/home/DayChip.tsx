@@ -47,16 +47,16 @@ export function DayChip({ label, stars, ft, basis, wide = false }: {
 }
 
 /** Under a strip: the chips' unit and the basis of their heights, from the days shown. */
-export function StripLegend({ bases, inverse = false, className = 'mt-2' }: { bases: readonly (HeightBasis | null)[]; inverse?: boolean; className?: string }) {
+export function StripLegend({ bases, className = 'mt-2' }: { bases: readonly (HeightBasis | null)[]; className?: string }) {
   const shown = [...new Set(bases.filter((b): b is HeightBasis => b !== null))];
   if (shown.length === 0) return null;
   return (
-    <p className={`${className} text-[12px] leading-[18px] flex flex-wrap items-center gap-x-1.5 ${inverse ? 'text-sea-soft' : 'text-ink2-muted'}`}>
+    <p className={`${className} text-[12px] leading-[18px] flex flex-wrap items-center gap-x-1.5 text-ink2-muted`}>
       <span>Face height in feet:</span>
       {shown.map((b, i) => (
         <span key={b} className="inline-flex items-center gap-1.5">
           {i > 0 && <span aria-hidden>·</span>}
-          <HeightBasisMark basis={b} inverse={inverse} />
+          <HeightBasisMark basis={b} />
         </span>
       ))}
     </p>

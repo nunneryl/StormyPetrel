@@ -5,14 +5,14 @@ import { SkeletonBlock, SkeletonLine } from '@/components/Skeleton';
 export default function HomeLoading() {
   return (
     <div className="bg-ground">
-      <section className="bg-sea-navy">
+      <section className="bg-ground">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-7 pb-9 lg:pt-11 lg:pb-12 grid gap-8 lg:gap-12 lg:grid-cols-2">
           <div className="space-y-4">
-            <div className="h-5 w-56 rounded bg-white/10" />
-            <div className="h-16 lg:h-24 w-[85%] rounded bg-white/10" />
-            <div className="h-14 max-w-[560px] rounded-xl bg-white/10" />
+            <div className="h-5 w-56 rounded bg-rule/70" />
+            <div className="h-16 lg:h-24 w-[85%] rounded bg-rule/70" />
+            <div className="h-14 max-w-[560px] rounded-xl bg-rule/70" />
           </div>
-          <div className="h-[300px] rounded-[4px] bg-white/10" />
+          <div className="h-[300px] rounded-[4px] bg-rule/70" />
         </div>
       </section>
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-9 lg:pt-12 pb-12 grid gap-11 lg:gap-12 lg:grid-cols-2">

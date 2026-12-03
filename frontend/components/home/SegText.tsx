@@ -6,7 +6,7 @@ import { HeightBasisMark } from '../HeightBasisMark';
  * A bulletin sentence (lib/swellBulletin.ts): its words, its spots as plain names (the row or card
  * around it is the link), and its height on the site's ladder with the height's basis beside it.
  */
-export function SegText({ segs, inverse = false }: { segs: Seg[]; inverse?: boolean }) {
+export function SegText({ segs }: { segs: Seg[] }) {
   return (
     <>
       {segs.map((s, i) => {
@@ -14,7 +14,7 @@ export function SegText({ segs, inverse = false }: { segs: Seg[]; inverse?: bool
         if (s.t === 'spot') return <span key={i}>{s.name}</span>;
         return (
           <span key={i} className="whitespace-nowrap">
-            {fmtHeightRange(s.ft)} <HeightBasisMark basis={s.basis} inverse={inverse} />
+            {fmtHeightRange(s.ft)} <HeightBasisMark basis={s.basis} />
           </span>
         );
       })}

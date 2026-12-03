@@ -55,7 +55,7 @@ const GOOD_STARS = 4;
 /**
  * THE HOMEPAGE, in the 2026 design (lib/design.ts, the approved mockups), top to bottom:
  *   the header (components/SiteNav), the one-line NWS hazard bar while a warning is active, the
- *   navy top band (a returning visitor's saved spots and their week, or for a first visit the
+ *   top band on the light page background (a returning visitor's saved spots and their week, or for a first visit the
  *   search and a prompt to save spots; beside either, the best swell in the country this week),
  *   "Good right now" beside "Swell outlook" (stacked on a phone), surf news, and the states with
  *   their spot counts, then the footer.
@@ -116,11 +116,11 @@ export default async function HomePage() {
       {/* THE TOP BAND. Left: a returning visitor's spots and week (components/home/MyWeek), or
           for a first visit the search and how to save spots; app/globals.css shows one side.
           Right: the best swell in the country this week. */}
-      <section className="bg-sea-navy text-white" data-top-band>
+      <section className="bg-ground text-ink2" data-top-band>
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-4 pb-5 lg:pt-5 lg:pb-6 grid gap-5 lg:gap-12 lg:grid-cols-2 lg:items-start">
           <div className="min-w-0">
             <div className="band-first" data-first-visit>
-              <p className="text-[14px] lg:text-[15px] leading-5 text-sea-soft">Free forecasts for {RATED_SPOT_COUNT} US surf spots</p>
+              <p className="text-[14px] lg:text-[15px] leading-5 text-ink2-muted">Free forecasts for {RATED_SPOT_COUNT} US surf spots</p>
               <h1 className="mt-1 font-cond font-bold text-[24px] lg:text-[32px] leading-[1.05]">Where&rsquo;s the surf this week?</h1>
               <div className="mt-3 lg:mt-4 max-w-[560px]">
                 <HeroSearch ratings={ratings} />
@@ -129,13 +129,13 @@ export default async function HomePage() {
               <ul className="mt-3 flex flex-wrap gap-2 max-w-[600px]" aria-label="Popular regions" data-popular-regions>
                 {POPULAR_REGIONS.filter((r) => counts.has(r)).map((r) => (
                   <li key={r}>
-                    <Link href={`/region/${regionSlug(r)}`} className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-sea-line text-[14px] font-medium text-white hover:bg-sea-field hover:border-white/60 transition">
+                    <Link href={`/region/${regionSlug(r)}`} className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-rule bg-white text-[14px] font-medium text-ink2 hover:border-link hover:text-link transition">
                       {r}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link href="/regions" className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-sea-line text-[14px] font-medium text-white underline-offset-4 hover:underline hover:border-white/60 transition">
+                  <Link href="/regions" className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-rule bg-white text-[14px] font-medium text-ink2 underline-offset-4 hover:underline hover:border-link hover:text-link transition">
                     All regions
                   </Link>
                 </li>
@@ -240,8 +240,8 @@ export default async function HomePage() {
 /** The first-visit prompt: tap the heart on a spot to see its week here. */
 function SavePrompt({ className = '' }: { className?: string }) {
   return (
-    <p className={`items-start gap-2 text-[14px] leading-snug text-sea-soft ${className}`}>
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden className="shrink-0 mt-0.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <p className={`items-start gap-2 text-[14px] leading-snug text-ink2-muted ${className}`}>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden className="shrink-0 mt-0.5 text-link" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
         <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" />
       </svg>
       <span>
