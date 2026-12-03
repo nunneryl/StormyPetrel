@@ -6,6 +6,9 @@ import { supabaseUncached } from '@/lib/supabase';
 import { fetchAllSpots, fetchSpotBySlug } from '@/lib/queries';
 import type { Forecast, BuoyObservation } from '@/lib/types';
 import { ForecastGrid } from '@/components/ForecastGrid';
+import { ForecastChart } from '@/components/ForecastChart';
+import { ForecastTableToggle } from '@/components/ForecastTableToggle';
+import { buildForecastChart } from '@/lib/forecastChart';
 import { SwellChart } from '@/components/SwellChart';
 import { WindChart } from '@/components/WindChart';
 import { TideChart } from '@/components/TideChart';
@@ -251,6 +254,11 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
     buoyShown = buoyBox({ ...buoyInput, backups: await loadBackups(spot, nowMs) });
   }
   const upcoming = forecasts.filter((r) => new Date(r.valid_time).getTime() >= nowMs);
+  // The compact 5-day chart's columns, bars, tide curve and readouts, from the same rows.
+  const forecastChart = buildForecastChart(upcoming, {
+    timeZone, offshoreDeg: spot.offshore_wind_deg ?? null, windowArcs: spot.swell_window_arcs,
+    facingDeg: spot.orientation_deg, timingOnly,
+  });
   // The strip above the hour-by-hour grid: the best of each of the next five days, by the
   // homepage strips' own rule (lib/spotWeek.ts).
   const weekDays = weekStrip(daysFromRows(forecasts, nowMs, timeZone), nowMs, timeZone)
@@ -520,7 +528,12 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
       <section className="space-y-3" data-spot-forecast>
         <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">{`${CLAIMED_FORECAST_LABEL} forecast`}</h2>
         <WeekStrip days={weekDays} ariaLabel="Best surf each day" />
-        <ForecastGrid forecasts={upcoming} offshoreDeg={spot.offshore_wind_deg} windowArcs={spot.swell_window_arcs} facingDeg={spot.orientation_deg} timeZone={timeZone} />
+        {/* The compact 5-day chart (components/ForecastChart, lib/forecastChart.ts); the
+            hour-by-hour table stays in the page behind "Show table". */}
+        <ForecastChart data={forecastChart} />
+        <ForecastTableToggle>
+          <ForecastGrid forecasts={upcoming} offshoreDeg={spot.offshore_wind_deg} windowArcs={spot.swell_window_arcs} facingDeg={spot.orientation_deg} timeZone={timeZone} />
+        </ForecastTableToggle>
       </section>
 
       </div>
