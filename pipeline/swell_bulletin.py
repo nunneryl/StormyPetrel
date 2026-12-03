@@ -31,6 +31,14 @@ THE RULES, every one also in test_swell_bulletin.py:
   - The swell train: the best hour's shown train (pipeline/forecast/shown_period.py, as the spot
     page shows it): period, direction, and whether it is swell or wind sea.
 
+EACH SPOT'S DAYS, for the homepage's saved-spot strips. Every state row also carries
+"spot_days": for each of its spots, by slug, its best daylight hour on each of the next
+STRIP_DAYS local days as [date, stars, face_ft, basis] (the same rule as above: rating, then
+height). Six days, one more than the bulletins, so the homepage still has five ahead when a spot's
+local day rolls over before the next run. The site serves them as one cached file
+(frontend/app/spot-days.json) that a returning visitor's browser reads for its saved spots; no
+other table and no migration.
+
 Runs after db_import in the full pipeline. If the table is not there yet (migration 036 not
 applied) it logs a warning and exits 0: nothing else depends on it.
 
@@ -58,6 +66,7 @@ log = logging.getLogger("pipeline.swell_bulletin")
 TABLE = "swell_bulletins"
 SCHEMA = 1
 HORIZON_DAYS = 5
+STRIP_DAYS = 6                     # the homepage strips: one spare day (EACH SPOT'S DAYS above)
 DAY_FROM, DAY_TO = 6, 18          # frontend/lib/seoMeta.ts
 NOON = 12
 TOP_SPOTS = 2
@@ -74,14 +83,14 @@ def _num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
-def spot_days(rows: list[dict], spot: dict, now: datetime) -> dict[str, dict]:
-    """{local date: the spot's best daylight hour that day} for the next HORIZON_DAYS days."""
+def spot_days(rows: list[dict], spot: dict, now: datetime, horizon: int = HORIZON_DAYS) -> dict[str, dict]:
+    """{local date: the spot's best daylight hour that day} for the next *horizon* days."""
     tz = ZoneInfo(spot.get("time_zone") or "UTC")
     local_now = now.astimezone(tz)
     # A day whose daylight is over is not one of the five: from 18:00 the window starts tomorrow
     # (frontend/lib/swellBulletin.ts firstDay is the same rule).
     today = local_now.date() + timedelta(days=1 if local_now.hour >= DAY_TO else 0)
-    last = today + timedelta(days=HORIZON_DAYS - 1)
+    last = today + timedelta(days=horizon - 1)
     from_hour = now.replace(minute=0, second=0, microsecond=0)
     by_day: dict[str, list[tuple[datetime, dict]]] = defaultdict(list)
     for r in rows:
@@ -143,6 +152,11 @@ def scope_days(members: list[tuple[dict, dict[str, dict]]]) -> list[dict]:
 SAME_PLACE_KM = 2.0
 
 
+def strip(days: dict[str, dict]) -> list[list]:
+    """A spot's days as the homepage strip reads them: [[date, stars, face_ft, basis], ...]."""
+    return [[d, v["stars"], v["face_ft"], v["basis"]] for d, v in sorted(days.items())]
+
+
 def _bare_name(spot: dict) -> str:
     """The spot's name as the site shows it (its state suffix dropped, frontend/lib/spotName.ts),
     lower case, letters and digits only: "Imperial Beach, California" -> "imperial beach"."""
@@ -193,6 +207,7 @@ def build(ratings: dict[str, list[dict]], roster: list[dict], now: datetime) -> 
     spots = [dict(s, slug=_slug(s["name"]), state=s.get("region_hint")) for s in roster
              if s.get("is_valid_surf_spot") is not False and s.get("name")]
     days = {s["name"]: spot_days(ratings.get(s["name"]) or [], s, now) for s in spots}
+    strips = {s["name"]: strip(spot_days(ratings.get(s["name"]) or [], s, now, STRIP_DAYS)) for s in spots}
     generated = now.astimezone(timezone.utc).isoformat()
 
     def payload(key: str, label: str, members: list[dict]) -> dict:
@@ -214,7 +229,8 @@ def build(ratings: dict[str, list[dict]], roster: list[dict], now: datetime) -> 
         out[f"zone:{z.key}"] = payload(z.key, ZONE_LABELS.get(z.key, z.label), members)
     for state in sorted({s.get("region_hint") for s in spots if s.get("region_hint")}):
         members = [s for s in spots if s.get("region_hint") == state]
-        out[f"state:{state}"] = payload(state, state, members)
+        out[f"state:{state}"] = dict(payload(state, state, members), strip_days=STRIP_DAYS,
+                                     spot_days={s["slug"]: strips[s["name"]] for s in members})
     return out
 
 

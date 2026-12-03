@@ -1,0 +1,67 @@
+/**
+ * The 2026 design's tokens (lib/design.ts): every text/background pairing the homepage uses meets
+ * 4.5:1 (docs/ux_principles.md), the rating scale maps every rating to a colour AND its word,
+ * and the Tailwind config holds the same values.
+ *
+ *     node --experimental-strip-types frontend/lib/design.test.mts
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { COLORS, SCALE, contrast, scaleFor } from './design.ts';
+
+let failed = 0;
+function check(name: string, ok: boolean, detail = '') {
+  if (ok) console.log(`  PASS  ${name}`);
+  else { failed++; console.log(`  FAIL  ${name}${detail ? ` — ${detail}` : ''}`); }
+}
+
+// --- 1. the contrast maths -------------------------------------------------------------------
+check('black on white is 21:1', Math.abs(contrast('#000000', '#FFFFFF') - 21) < 0.01);
+check('a colour on itself is 1:1', contrast('#6FB3C6', '#6FB3C6') === 1);
+
+// --- 2. every pairing in use ------------------------------------------------------------------
+const PAIRS: [string, string, string][] = [
+  ['text on the ground', COLORS.text, COLORS.ground],
+  ['secondary text on the ground', COLORS.muted, COLORS.ground],
+  ['secondary text on white (the lists)', COLORS.muted, COLORS.white],
+  ['links on the ground', COLORS.link, COLORS.ground],
+  ['links on white', COLORS.link, COLORS.white],
+  ['white on the navy band', COLORS.white, COLORS.navy],
+  ['soft text on the navy band', COLORS.navySoft, COLORS.navy],
+  ['soft text on a navy card', COLORS.navySoft, COLORS.navyCard],
+  ['hazard text on the hazard bar', COLORS.hazardText, COLORS.hazardBg],
+  ...Object.entries(SCALE).map(([k, v]) => [`the ${k} chip's text`, v.text, v.hex] as [string, string, string]),
+];
+for (const [name, fg, bg] of PAIRS) {
+  const r = contrast(fg, bg);
+  check(`${name}: ${r.toFixed(2)}:1, at least 4.5`, r >= 4.5);
+}
+
+// --- 3. the scale ----------------------------------------------------------------------------
+const words = [null, 0, 1, 2, 3, 3.75, 4, 4.5, 5].map((s) => scaleFor(s));
+check('every rating has its word, in sentence case', JSON.stringify(words.map((w) => w.word)) === JSON.stringify(
+  ['No data', 'Flat', 'Poor', 'Poor to fair', 'Fair', 'Fair to good', 'Good', 'Good to epic', 'Epic']), JSON.stringify(words.map((w) => w.word)));
+check('...and its colour: flat takes poor\'s, fair to good takes fair\'s, no rating none',
+  JSON.stringify(words.map((w) => w.key)) === JSON.stringify(['none', 'poor', 'poor', 'poorfair', 'fair', 'fair', 'good', 'goodepic', 'epic']));
+check('the short words for a narrow chip', JSON.stringify(words.map((w) => w.short)) === JSON.stringify(
+  ['No data', 'Flat', 'Poor', 'Poor+', 'Fair', 'Fair+', 'Good', 'Good+', 'Epic']));
+check('Good is the one step with white text', words.filter((w) => w.className.includes('text-white')).every((w) => w.key === 'good')
+  && scaleFor(4).className.includes('text-white'));
+check('no rating is an outline, never a fill', scaleFor(null).className.includes('border-dashed') && !scaleFor(null).className.includes('bg-scale'));
+
+// --- 4. the Tailwind config holds the same values --------------------------------------------
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const tw = readFileSync(join(root, 'tailwind.config.js'), 'utf8');
+for (const [k, v] of Object.entries(SCALE)) check(`tailwind scale.${k} is ${v.hex}`, new RegExp(`${k}:\\s*'${v.hex}'`).test(tw));
+for (const [name, hex] of [['navy', COLORS.navy], ['ground', COLORS.ground], ['link', COLORS.link], ['rule', COLORS.rule]] as const) {
+  check(`tailwind ${name} is ${hex}`, new RegExp(`${name}:\\s*'${hex}'`).test(tw));
+}
+const layout = readFileSync(join(root, 'app/layout.tsx'), 'utf8');
+check('Barlow and Barlow Condensed come from next/font',
+  layout.includes("import { Barlow, Barlow_Condensed } from 'next/font/google';") && layout.includes('--font-barlow-condensed'));
+check('...never swapped in after the first paint (no layout shift)',
+  (layout.match(/display: 'optional'/g) ?? []).length === 2 && !layout.includes("display: 'swap'"));
+
+if (failed) { console.log(`${failed} failed`); process.exit(1); }
+console.log('design: all passed');

@@ -12,13 +12,14 @@ import {
  * label is its tooltip. `basis` must come from heightBasis() on the SAME row whose height it
  * follows — heightBasis.test.mts fails on a hard-coded one.
  */
-export function HeightBasisMark({ basis }: { basis: HeightBasis | null }) {
+export function HeightBasisMark({ basis, inverse = false }: { basis: HeightBasis | null; inverse?: boolean }) {
   if (basis === null) return null;
+  // `inverse`: on the navy band (lib/design.ts), where the usual greys and blues would not read.
   return (
     <span
       title={HEIGHT_BASIS_LABEL[basis]}
       className="text-[10px] font-medium leading-none whitespace-nowrap"
-      style={{ color: HEIGHT_BASIS_COLOR[basis] }}
+      style={{ color: inverse ? '#B9CCD8' : HEIGHT_BASIS_COLOR[basis] }}
     >
       {HEIGHT_BASIS_MARK[basis]}
     </span>

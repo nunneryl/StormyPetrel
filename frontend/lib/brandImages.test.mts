@@ -44,10 +44,12 @@ check('homepage logo under 120 KB', home.bytes < 120_000, String(home.bytes));
 // 2. Where they are used: through the optimizer, with the shown size as width/height.
 const navSrc = read('components/SiteNav.tsx');
 const homeSrc = read('app/(home)/page.tsx');
-check('the nav uses the 2x monogram', navSrc.includes('src="/brand/sp-initials-nav.png"'));
-check('...at 26x32, its shown size (53x64 halved)', /width=\{26\}\s+height=\{32\}/.test(navSrc));
-check('the homepage uses the 2x logo', homeSrc.includes('src="/brand/logo-home.png"'));
-check('...at 139x120, its desktop size (279x240 halved)', /width=\{139\}\s+height=\{120\}/.test(homeSrc));
+// The 2026 header shows the petrel (logo-home.png, 279x240) on a white tile at 37x32, which the
+// image optimizer serves at 1x and 2x from the one file; the homepage no longer has the big
+// mascot hero (the approved design).
+check('the header uses the petrel artwork', navSrc.includes('src="/brand/logo-home.png"'));
+check('...at 37x32, its shown size (279x240 scaled to 32 tall)', /width=\{37\}\s+height=\{32\}/.test(navSrc));
+check('the homepage no longer shows the big mascot', !homeSrc.includes('logo-home.png'));
 for (const [label, src] of [['components/SiteNav.tsx', navSrc], ['app/(home)/page.tsx', homeSrc]] as const) {
   check(`${label}: no image skips the optimizer`, !/\bunoptimized\b/.test(src));
   check(`${label}: the full-size artwork is not loaded`,

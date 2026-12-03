@@ -8,15 +8,15 @@ import { usePathname } from 'next/navigation';
 import { NavSearch } from './NavSearch';
 import { useSpotSearchList } from './SpotSearchList';
 
+// The 2026 header (lib/design.ts): six places, in the design's order. Blog and About are in the
+// footer (components/SiteFooter.tsx).
 const NAV_LINKS = [
   { href: '/my-spots', label: 'My spots' },
   { href: '/map', label: 'Map' },
   { href: '/cams', label: 'Cams' },
   { href: '/reports', label: 'Reports' },
-  { href: '/learn', label: 'Learn' },
   { href: '/regions', label: 'Regions' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'About' },
+  { href: '/learn', label: 'Learn' },
 ];
 
 export function SiteNav() {
@@ -41,30 +41,26 @@ export function SiteNav() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-ink-600">
-      <div className="mx-auto max-w-7xl px-4 h-14 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 bg-sea-navy text-white font-barlow" data-site-header>
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 h-14 lg:h-[70px] flex items-center justify-between gap-6">
         <Link
           href="/"
-          className="flex items-center shrink-0"
+          className="flex items-center gap-2.5 shrink-0 min-h-[44px]"
           aria-label="Stormy Petrel home"
         >
-          {/* 53x64 source, 2x the 26x32 it is shown at (public/brand/sp-initials-nav.png, cut from
-              sp-initials.png), served through the image optimizer. width/height are the shown
-              size, so the space is held before it loads. */}
-          <Image
-            src="/brand/sp-initials-nav.png"
-            alt="Stormy Petrel"
-            width={26}
-            height={32}
-            priority
-          />
+          {/* The petrel on a white tile (public/brand/logo-home.png, 279x240), shown at 37x32 and
+              resized by the image optimizer; width/height hold its space before it loads. */}
+          <span className="flex items-center justify-center w-9 h-9 lg:w-11 lg:h-11 rounded-[4px] bg-white overflow-hidden">
+            <Image src="/brand/logo-home.png" alt="" width={37} height={32} priority className="w-[30px] lg:w-[37px] h-auto" />
+          </span>
+          <span className="font-cond font-bold text-[22px] lg:text-[26px] leading-none tracking-[0.005em]">Stormy Petrel</span>
         </Link>
 
-        <div className="hidden md:flex flex-1 justify-center max-w-xl">
-          {hasSearch && <NavSearch />}
+        <div className="hidden lg:flex flex-1 max-w-[460px]">
+          {hasSearch && <NavSearch light={false} />}
         </div>
 
-        <nav className="hidden sm:flex items-center gap-1 text-sm">
+        <nav className="hidden lg:flex items-center gap-1 text-[15px]" aria-label="Main">
           {NAV_LINKS.map((l) => (
             <NavLink key={l.href} href={l.href} pathname={pathname}>
               {l.label}
@@ -72,7 +68,7 @@ export function SiteNav() {
           ))}
         </nav>
 
-        <div className="sm:hidden flex items-center -mr-2">
+        <div className="lg:hidden flex items-center -mr-2">
           {hasSearch && (
             <button
               type="button"
@@ -86,7 +82,7 @@ export function SiteNav() {
                 flushSync(() => { setSearchOpen(opening); setMobileOpen(false); });
                 if (opening) document.querySelector<HTMLInputElement>('[data-mobile-search-panel] input')?.focus();
               }}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-md text-text-primary hover:bg-ink-800"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-md text-white hover:bg-white/10"
             >
               {searchOpen ? <CloseIcon /> : <SearchGlyph />}
             </button>
@@ -96,7 +92,7 @@ export function SiteNav() {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             onClick={() => { setMobileOpen((v) => !v); setSearchOpen(false); }}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-md text-text-primary hover:bg-ink-800"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-md text-white hover:bg-white/10"
           >
             {mobileOpen ? <CloseIcon /> : <BurgerIcon />}
           </button>
@@ -104,27 +100,27 @@ export function SiteNav() {
       </div>
 
       {searchOpen && (
-        <div className="sm:hidden border-t border-ink-600 bg-white px-4 py-3" data-mobile-search-panel>
+        <div className="lg:hidden border-t border-sea-line bg-sea-navy px-4 py-3" data-mobile-search-panel>
           <NavSearch light autoFocus />
         </div>
       )}
 
       {mobileOpen && (
-        <div className="sm:hidden border-t border-ink-600 bg-white">
+        <div className="lg:hidden border-t border-sea-line bg-sea-navy">
           {hasSearch && (
-            <div className="px-4 py-3 border-b border-ink-600">
+            <div className="px-4 py-3 border-b border-sea-line">
               <NavSearch light />
             </div>
           )}
-          <nav className="px-4 py-2 flex flex-col">
+          <nav className="px-4 py-2 flex flex-col" aria-label="Main">
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`px-2 py-3 text-base rounded-md ${
+                className={`px-2 min-h-[48px] flex items-center text-[17px] rounded-md ${
                   pathname === l.href || pathname?.startsWith(`${l.href}/`)
-                    ? 'text-cyan-600 bg-ink-800'
-                    : 'text-text-primary hover:bg-ink-800'
+                    ? 'text-white bg-white/10 font-semibold'
+                    : 'text-white hover:bg-white/10'
                 }`}
               >
                 {l.label}
@@ -150,10 +146,9 @@ function NavLink({
   return (
     <Link
       href={href}
-      className={`px-3 py-1.5 rounded-md transition ${
-        active
-          ? 'text-cyan-600'
-          : 'text-text-secondary hover:text-text-primary hover:bg-ink-800'
+      aria-current={active ? 'page' : undefined}
+      className={`px-3.5 min-h-[44px] flex items-center rounded-md transition ${
+        active ? 'text-white font-semibold underline underline-offset-[6px] decoration-2' : 'text-white/90 hover:text-white hover:bg-white/10'
       }`}
     >
       {children}

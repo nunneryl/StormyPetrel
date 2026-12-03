@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { Barlow, Barlow_Condensed } from 'next/font/google';
 import './globals.css';
 import { siteUrl } from '@/lib/site-url';
 import { NOAA_SOURCES, RATED_SPOT_COUNT } from '@/lib/siteDescription';
@@ -10,6 +11,15 @@ import { fetchSpotSearchList } from '@/lib/queries';
 import { analyticsEnabled, GA_ID } from '@/lib/analytics';
 
 const SITE_URL = siteUrl();
+
+// The 2026 design's type (lib/design.ts): Barlow for text, Barlow Condensed for headings and
+// numbers. next/font serves them from this site and preloads them. display 'optional', not
+// 'swap': a font that arrives after the first paint is used from the next page on, never swapped
+// in under the reader, so nothing moves (docs/ux_principles.md, Doherty). With 'swap' the header's
+// links narrowed as Barlow arrived and moved the search box (a layout shift of 0.03 measured on
+// the preview, 2 Dec 2026); with 'optional' it is 0.
+const barlow = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-barlow', display: 'optional' });
+const barlowCondensed = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-barlow-condensed', display: 'optional' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF', // matches the new white nav bar
+  themeColor: '#0E2C40', // the navy header (lib/design.ts)
   width: 'device-width',
   initialScale: 1,
 };
@@ -78,7 +88,9 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the homepage marks <html data-my-spots> before React loads
+    // (lib/mySpots.ts prePaintScript), an attribute the server never renders.
+    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-ink-950 text-text-primary antialiased flex flex-col">
         {/* The one search list, for the nav's search and the homepage's (components/SpotSearchList). */}
         <SpotSearchListProvider spots={searchSpots}>

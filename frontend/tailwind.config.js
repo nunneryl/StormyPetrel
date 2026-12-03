@@ -66,6 +66,38 @@ module.exports = {
           cross:    '#CA8A04',
           onshore:  '#DC2626',
         },
+        // THE 2026 DESIGN (homepage first; spot and region pages follow): lib/design.ts holds the
+        // same values for code that needs a hex, and lib/design.test.mts checks each pairing's
+        // contrast (docs/ux_principles.md: 4.5:1).
+        sea: {
+          navy:   '#0E2C40',  // header, top band
+          card:   '#123850',  // a card on the navy band
+          line:   '#24506B',  // its border, the header search's
+          field:  '#163F58',  // the header search box
+          soft:   '#B9CCD8',  // secondary text on navy
+        },
+        ground: '#F3F7F9',    // page background
+        ink2: {
+          DEFAULT: '#10212C', // text
+          muted:   '#51636F', // secondary text
+        },
+        link: '#13627A',
+        rule: '#D8E2E8',
+        hazard: {
+          bg:   '#FDF0DB',
+          line: '#F2D3A2',
+          text: '#6B3D00',
+          icon: '#B45309',
+        },
+        // The rating scale for strips, pills and day chips, always with the rating's word.
+        scale: {
+          poor:     '#DCE5EA',
+          poorfair: '#B4D0DB',
+          fair:     '#6FB3C6',
+          good:     '#1E7F96',  // white text
+          goodepic: '#F5C27A',
+          epic:     '#EE9B2F',
+        },
         // Text scale for *light* backgrounds.
         text: {
           primary:   '#0F172A',
@@ -83,6 +115,10 @@ module.exports = {
         sans: [
           'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif',
         ],
+        // Barlow for text, Barlow Condensed for headings and numbers (next/font in app/layout.tsx,
+        // which sets these variables; its size-adjusted fallback keeps text from shifting).
+        barlow: ['var(--font-barlow)', 'system-ui', 'sans-serif'],
+        cond: ['var(--font-barlow-condensed)', 'var(--font-barlow)', 'system-ui', 'sans-serif'],
         mono: [
           'ui-monospace', 'SF Mono', 'SFMono-Regular', 'Menlo', 'monospace',
         ],

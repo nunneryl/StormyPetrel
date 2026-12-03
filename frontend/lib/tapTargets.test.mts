@@ -41,11 +41,21 @@ check('...in a single row, 8 px apart', /<div className="flex items-center gap-2
 check('the card\'s link keeps room for the 44 px heart (pr-14 = 56 px, the heart sits 8 px in)',
   region.includes('p-3 pr-14 group') && region.includes('className="absolute right-2 top-1/2 -translate-y-1/2"'));
 
+// The 2026 homepage has no region pills (the approved design lists the states instead); its own
+// targets are each at least 44 px.
 const home = read('app/(home)/page.tsx');
-const pills = [...home.matchAll(/<Link[^>]*href=\{?[`"]\/region[s]?[^>]*className="([^"]*rounded-full[^"]*)"/g)].map((m) => m[1]);
-check('the homepage\'s region pills and "All regions" carry .tap-44', pills.length === 2 && pills.every((c) => /\btap-44\b/.test(c)), JSON.stringify(pills));
-check('...their rows are 10 px apart, so the 44 px boxes of a 34 px pill do not overlap',
-  home.includes('className="flex items-center gap-x-2 gap-y-2.5 flex-wrap justify-center"'));
+check('the homepage\'s region list rows are 44 px', /data-region-card[\s\S]{0,40}|min-h-\[44px\] group"\s*\n\s*data-region-card/.test(home)
+  && home.includes('className="flex items-center justify-between gap-2 min-h-[44px] group"'));
+check('"Good right now" rows are at least 64 px', home.includes('min-h-[64px] lg:min-h-[69px]'));
+check('the first visit\'s region buttons are 44 px (h-11)', (home.slice(home.indexOf('data-popular-regions')).match(/inline-flex items-center h-11 px-4/g) ?? []).length === 2);
+check('the hazard bar\'s "Details" carries .tap-44', /tap-44[^"]*"\s*>\s*Details/.test(read('components/home/HazardBar.tsx')));
+const nav = read('components/SiteNav.tsx');
+check('the header\'s links and buttons are 44 px', nav.includes("px-3.5 min-h-[44px] flex items-center")
+  && (nav.match(/w-11 h-11/g) ?? []).length === 2);
+const heading = read('components/home/HomeHeading.tsx');
+check('a section heading\'s link is 44 px', heading.includes('min-h-[44px]'));
+const footer = read('components/SiteFooter.tsx');
+check('every footer link is 44 px', (footer.match(/min-h-\[44px\]/g) ?? []).length === 3);
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('tapTargets: all passed');

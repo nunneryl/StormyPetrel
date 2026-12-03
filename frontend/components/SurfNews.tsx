@@ -1,16 +1,16 @@
 import type { NewsItem } from '@/lib/newsCore';
-import { SectionHeader } from './SectionHeader';
+import { HomeHeading } from './home/HomeHeading';
 
 /**
  * The homepage's surf news (lib/newsCore.ts): links out to the publishers, never their text.
  *
  * docs/ux_principles.md:
  *   Jakob: a swipeable row of cards on a phone, as news apps do, the next card's edge showing so
- *     it is clear there are more; no auto-rotation. Three to a row on a wide screen.
- *   Doherty: every image has a fixed 16:9 box (nothing shifts as it loads) and loads lazily; the
+ *     it is clear there are more; no auto-rotation. Four across on a wide screen.
+ *   Doherty: every image has a fixed 16:10 box (nothing shifts as it loads) and loads lazily; the
  *     images are the publishers' own, hotlinked, with no referrer sent.
- *   Cognitive load: six at most, headline, source and date only.
- *   Serial position: last on the page, below the forecast content people come for.
+ *   Cognitive load: six at most (four on a wide screen), headline, source and date only.
+ *   Serial position: below the forecast content people come for.
  *   Fitts: the whole card is the link.
  */
 function fmtDate(iso: string): string {
@@ -20,17 +20,17 @@ function fmtDate(iso: string): string {
 export function SurfNews({ items }: { items: NewsItem[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="mb-10" data-surf-news>
-      <SectionHeader title="Surf news" />
+    <section data-surf-news aria-labelledby="surf-news-h">
+      <HomeHeading id="surf-news-h" title="Surf news" />
       <div className="-mx-4 px-4 sm:mx-0 sm:px-0">
-        <ul className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:overflow-visible">
+        <ul className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 lg:gap-5 sm:overflow-visible lg:[&>li:nth-child(n+5)]:hidden">
           {items.map((n) => (
             <li key={n.link} className="w-[78%] shrink-0 snap-start sm:w-auto">
               <a
                 href={n.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block h-full rounded-xl border border-ink-600 bg-white shadow-card overflow-hidden hover:border-cyan-500 transition group"
+                className="block h-full group"
                 data-news-item
               >
                 {n.image && (
@@ -43,13 +43,13 @@ export function SurfNews({ items }: { items: NewsItem[] }) {
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="block w-full aspect-[16/9] object-cover bg-ink-800"
+                    className="block w-full aspect-[16/10] object-cover rounded-[3px] bg-rule"
                   />
                 )}
-                <div className="p-3">
-                  <div className="font-semibold text-sm text-text-primary leading-snug line-clamp-3 group-hover:text-cyan-600">{n.title}</div>
-                  <div className="mt-1.5 text-xs text-text-muted">
-                    {n.source} · {fmtDate(n.date)}
+                <div className="pt-2.5">
+                  <div className="font-semibold text-[16px] text-ink2 leading-snug line-clamp-3 group-hover:text-link group-hover:underline underline-offset-2">{n.title}</div>
+                  <div className="mt-1 text-[14px] text-ink2-muted">
+                    {n.source}, {fmtDate(n.date)}
                   </div>
                 </div>
               </a>

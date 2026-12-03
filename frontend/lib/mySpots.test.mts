@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  MY_SPOTS_HOME_MAX, MY_SPOTS_KEY, MY_SPOTS_MAX, isSaved, isSpotSlug, parseMySpots, readMySpots, savedSpotsInOrder,
+  MY_SPOTS_HOME_MAX, MY_SPOTS_KEY, MY_SPOTS_MAX, isSaved, isSpotSlug, parseMySpots, prePaintScript, readMySpots, savedSpotsInOrder,
   serializeMySpots, toggleMySpot, writeMySpots, type StorageLike,
 } from './mySpots.ts';
 
@@ -97,24 +97,58 @@ const linkClose = region.indexOf('</Link>');
 const heart = region.indexOf('<SaveSpotButton');
 check('the region cards have a heart, after (outside) the card link', linkClose > 0 && heart > linkClose);
 const home = read('app/(home)/page.tsx');
-check('the homepage lists My spots above the best-now table',
-  home.indexOf('<MySpots ratings={ratings} />') > 0 &&
-  home.indexOf('<MySpots ratings={ratings} />') < home.indexOf('title="Best conditions right now"'));
+check('the homepage shows the saved spots first, in the top band (components/home/MyWeek)',
+  home.indexOf('<MyWeek ratings={ratings} />') > 0 && home.indexOf('<MyWeek ratings={ratings} />') < home.indexOf('data-right-now'));
 const button = read('components/SaveSpotButton.tsx');
 check('the heart is a button with aria-pressed', button.includes('type="button"') && button.includes('aria-pressed={on}'));
 check('nothing but the hook touches localStorage',
-  !/localStorage/.test(read('components/SaveSpotButton.tsx') + read('components/MySpots.tsx') + read('lib/mySpots.ts').replace(/\/\*[\s\S]*?\*\//g, '')));
+  !/localStorage/.test(read('components/SaveSpotButton.tsx') + read('components/home/MyWeek.tsx')));
+// ...apart from the homepage's pre-paint script, which only reads it (lib/mySpots.ts).
+const lib = read('lib/mySpots.ts').replace(/\/\*[\s\S]*?\*\//g, '');
+check('...the pre-paint script only reads it', (lib.match(/localStorage/g) ?? []).length === 1
+  && /localStorage\.getItem\(/.test(prePaintScript()) && !/setItem|removeItem|clear\(/.test(prePaintScript()));
 
 // --- 6b. the homepage lists three -----------------------------------------------------------------
 check('the homepage lists at most 3 saved spots', MY_SPOTS_HOME_MAX === 3);
-const homeSection = read('components/MySpots.tsx');
+const homeSection = read('components/home/MyWeek.tsx');
 check('...the most recently saved (the front of the list), linking to the rest',
-  homeSection.includes('savedSpotsInOrder(saved, useSpotSearchList()).slice(0, MY_SPOTS_HOME_MAX)')
+  homeSection.includes('const all = savedSpotsInOrder(saved, useSpotSearchList());')
+  && homeSection.includes('const spots = all.slice(0, MY_SPOTS_HOME_MAX);')
   && homeSection.includes('href="/my-spots"'));
 check('/my-spots lists them all', !read('components/MySpotsList.tsx').includes('MY_SPOTS_HOME_MAX'));
 const five = toggleMySpot(toggleMySpot(toggleMySpot(toggleMySpot(toggleMySpot([], 'a'), 'b'), 'c'), 'd'), 'e');
 check('five saves, newest first: the homepage shows the last three saved',
   same(savedSpotsInOrder(five, ['a', 'b', 'c', 'd', 'e'].map((slug) => ({ slug }))).slice(0, MY_SPOTS_HOME_MAX).map((s) => s.slug), ['e', 'd', 'c']));
+
+// --- 6c. the pre-paint script counts as parseMySpots does ------------------------------------------
+{
+  const vm = await import('node:vm');
+  const run = (stored: string | null, throws = false) => {
+    const attrs: Record<string, string> = {};
+    let fetched = 0;
+    const ctx = {
+      localStorage: { getItem: (k: string) => { if (throws) throw new Error('blocked'); return k === MY_SPOTS_KEY ? stored : null; } },
+      document: { documentElement: { setAttribute: (k: string, v: string) => { attrs[k] = v; } } },
+      window: {} as Record<string, unknown>,
+      fetch: () => { fetched++; return { then: () => ({ catch: () => null }) }; },
+      JSON, Array, String,
+    };
+    vm.runInNewContext(prePaintScript(), ctx);
+    return { n: attrs['data-my-spots'] ?? null, fetched };
+  };
+  const cases: (string | null)[] = [null, '', 'not json', '{}', '[]', '["a"]', '["a","b","c","d","e"]',
+    '["a","a","b"]', '["Bad Slug","a",5,null,"b--c","b"]', JSON.stringify(['x'.repeat(81), 'ok'])];
+  const wrong = cases.filter((c) => {
+    const want = Math.min(MY_SPOTS_HOME_MAX, parseMySpots(c).length);
+    const got = run(c);
+    return got.n !== (want ? String(want) : null) || got.fetched !== (want ? 1 : 0);
+  });
+  check('the pre-paint script marks as many as parseMySpots finds, at most three, and fetches only then',
+    wrong.length === 0, JSON.stringify(wrong));
+  check('...and does nothing when storage is blocked', run('["a"]', true).n === null);
+  check('the homepage runs it before the band', home.indexOf('prePaintScript()') > 0
+    && home.indexOf('prePaintScript()') < home.indexOf('data-top-band'));
+}
 
 // --- 7. /my-spots ----------------------------------------------------------------------------
 const myPage = read('app/my-spots/page.tsx');
