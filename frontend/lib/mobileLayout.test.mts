@@ -26,13 +26,15 @@ check('the table scrolls both ways inside a box on a phone', grid.includes('over
 check('...says so while there is more to the right, over its header', grid.includes('<MoreToTheRight state={moreToTheRight} at="top" />') && grid.includes('useMoreToTheRight(scrollRef)'));
 check('the swipe words go after the first swipe; the fade stays while there is more',
   read('components/WideScroll.tsx').includes('{!state.swiped && <div') && read('components/WideScroll.tsx').includes('if (!state.more) return null;'));
-check('the column header sticks', grid.includes('sticky top-0 lg:top-14 z-20 grid'));
+check('the column header sticks, under the 70 px desktop header', grid.includes('sticky top-0 lg:top-[70px] z-20 grid'));
 check('each day header sticks right under it, at its measured height',
-  grid.includes('sticky top-[var(--grid-head)] lg:top-[calc(3.5rem+var(--grid-head))] z-[15]')
-  && grid.includes("'--grid-head': `${headH}px`") && grid.includes('<div ref={headRef} className="sticky top-0 lg:top-14 z-20 grid'));
+  // Under the 70 px desktop header (components/SiteNav.tsx lg:h-[70px]).
+  grid.includes('sticky top-[var(--grid-head)] lg:top-[calc(70px+var(--grid-head))] z-[15]')
+  && grid.includes("'--grid-head': `${headH}px`") && grid.includes('<div ref={headRef} className="sticky top-0 lg:top-[70px] z-20 grid')
+  && read('components/SiteNav.tsx').includes('lg:h-[70px]'));
 check('the day label stays in view when scrolled sideways', grid.includes('<span className="sticky left-3">'));
 check('the outer box clips without becoming a scroll container (overflow-clip, not -hidden)',
-  /rounded-xl border border-ink-600 bg-white overflow-clip shadow-card/.test(grid));
+  /rounded-\[4px\] border border-rule bg-white overflow-clip/.test(grid) && !/overflow-hidden/.test(grid.slice(0, grid.indexOf('overflow-clip') + 20)));
 
 // #16 the surf-report card: every control at least 44 px tall; the cam after it on a phone.
 const card = read('components/SurfReport.tsx');

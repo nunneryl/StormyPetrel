@@ -13,15 +13,15 @@ import { optimalConditionsRows } from '@/lib/spotInfo';
 
 export function OptimalConditions({ spot }: { spot: Spot }) {
   return (
-    <div className="rounded-xl border border-ink-600 bg-ink-800/60 p-4">
-      <div className="text-[10px] uppercase tracking-widest2 text-text-secondary mb-3">
+    <div className="rounded-[4px] border border-rule bg-white p-4">
+      <div className="text-[13px] font-semibold text-ink2-muted mb-3">
         Optimal conditions
       </div>
       <div className="space-y-2 text-sm">
         {optimalConditionsRows(spot).map((r) => (
           <div key={r.label} className="flex items-center justify-between gap-3">
-            <span className="text-text-secondary">{r.label}</span>
-            <span className="text-text-primary text-right truncate tabular-nums">
+            <span className="text-ink2-muted">{r.label}</span>
+            <span className="text-ink2 text-right truncate tabular-nums">
               {r.value}
             </span>
           </div>

@@ -62,12 +62,12 @@ export function RegionList({
               onClick={() => setFilter(f.id)}
               className={`tap-44 px-3 py-1.5 rounded-full text-xs font-medium transition ${
                 active
-                  ? 'bg-cyan-500 text-ink-950'
-                  : 'bg-ink-800 text-text-secondary hover:text-text-primary hover:bg-ink-700'
+                  ? 'bg-sea-navy text-white border border-sea-navy'
+                  : 'bg-white border border-rule text-ink2-muted hover:text-ink2 hover:border-link'
               }`}
             >
               {f.label}{' '}
-              <span className={`ml-1 tabular-nums ${active ? 'text-ink-950/70' : 'text-text-muted'}`}>
+              <span className={`ml-1 tabular-nums ${active ? 'text-white/80' : 'text-ink2-muted'}`}>
                 {count}
               </span>
             </button>
@@ -76,7 +76,7 @@ export function RegionList({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-ink-600 bg-ink-800/60 p-8 text-center text-text-muted text-sm">
+        <div className="rounded-[4px] border border-rule bg-white p-8 text-center text-text-muted text-sm">
           Nothing rates that high right now in this region. Try a lower filter.
         </div>
       ) : (
@@ -90,11 +90,11 @@ export function RegionList({
               <div key={s.id} className="relative">
                 <Link
                   href={`/spot/${s.slug}`}
-                  className="grid grid-cols-[1fr_auto] gap-3 items-center rounded-xl border border-ink-600 bg-ink-800/60 hover:border-cyan-500 hover:bg-ink-700/60 transition p-3 pr-14 group"
+                  className="grid grid-cols-[1fr_auto] gap-3 items-center rounded-[4px] border border-rule bg-white hover:border-cyan-500 hover:bg-ink-700/60 transition p-3 pr-14 group"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-text-primary group-hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5">
+                      <span className="font-bold text-text-primary group-hover:text-link transition-colors inline-flex items-center gap-1.5">
                         {s.name}
                         <CamBadge hasCam={camSet.has(s.slug)} size={12} />
                       </span>

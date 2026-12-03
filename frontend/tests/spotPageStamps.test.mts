@@ -758,7 +758,7 @@ function metaTags(html: string, name: string): Tag[] {
 
 /** The value in the Surf height tile: the page's headline height. */
 function surfHeightTile(html: string): string | null {
-  const m = /Surf height<\/span>[\s\S]*?<span class="text-2xl[^"]*">([^<]*)<\/span>/.exec(html);
+  const m = /Surf height<\/span>[\s\S]*?<span class="font-cond text-\[28px\][^"]*">([^<]*)<\/span>/.exec(html);
   return m ? m[1] : null;
 }
 
@@ -766,13 +766,13 @@ function surfHeightTile(html: string): string | null {
  *  empty comment between adjacent text nodes ("tide: <!-- -->low"), so those are removed. */
 function sourcedFacts(html: string) {
   const text = (v: string | undefined) => (v === undefined ? null : v.replace(/<!-- -->/g, ''));
-  const chip = /<span class="inline-flex items-center px-2 py-0\.5 rounded-full bg-ink-800 border border-ink-600 text-text-primary text-xs">([^<]*)<\/span>/.exec(html);
+  const chip = /<span class="inline-flex items-center px-2 py-0\.5 rounded-\[3px\] bg-white border border-rule text-ink2 text-\[13px\]">([^<]*)<\/span>/.exec(html);
   const tideChip = /<span>tide: (?:<!-- -->)?([^<]*)<\/span>/.exec(html);
   const infoRow = (k: string) => new RegExp(
-    `<span class="text-text-secondary shrink-0">${k}</span><span class="text-text-primary text-right truncate">([^<]*)</span>`,
+    `<span class="text-ink2-muted shrink-0">${k}</span><span class="text-ink2 text-right truncate">([^<]*)</span>`,
   ).exec(html)?.[1];
   const optimalRow = (k: string) => new RegExp(
-    `<span class="text-text-secondary">${k}</span><span class="text-text-primary text-right truncate tabular-nums">([^<]*)</span>`,
+    `<span class="text-ink2-muted">${k}</span><span class="text-ink2 text-right truncate tabular-nums">([^<]*)</span>`,
   ).exec(html)?.[1];
   return {
     breakChip: text(chip?.[1]) ?? '(none)',
@@ -790,13 +790,13 @@ function zonesOn(html: string): string {
 
 /** The Nearest buoy card's Reading row. */
 function buoyReading(html: string): string | null {
-  return /<span class="text-text-secondary shrink-0">Reading<\/span><span class="text-text-primary text-right truncate">([^<]*)<\/span>/
+  return /<span class="text-ink2-muted shrink-0">Reading<\/span><span class="text-ink2 text-right truncate">([^<]*)<\/span>/
     .exec(html)?.[1] ?? null;
 }
 
 /** The Nearest buoy card's Buoy row. */
 function buoyTitle(html: string): string | null {
-  return /<span class="text-text-secondary shrink-0">Buoy<\/span><span class="text-text-primary text-right truncate">([^<]*)<\/span>/
+  return /<span class="text-ink2-muted shrink-0">Buoy<\/span><span class="text-ink2 text-right truncate">([^<]*)<\/span>/
     .exec(html)?.[1] ?? null;
 }
 
@@ -807,7 +807,7 @@ function buoyLast(html: string): string | null {
 
 /** A Nearest buoy card row by its label: "Hs", "Last wave reading", ... */
 function buoyRow(html: string, k: string): string | null {
-  return new RegExp(`<span class="text-text-secondary shrink-0">${k}</span><span class="text-text-primary text-right truncate">([^<]*)</span>`)
+  return new RegExp(`<span class="text-ink2-muted shrink-0">${k}</span><span class="text-ink2 text-right truncate">([^<]*)</span>`)
     .exec(html)?.[1] ?? null;
 }
 

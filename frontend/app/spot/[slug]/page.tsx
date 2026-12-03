@@ -18,7 +18,8 @@ import { CurrentHero } from '@/components/CurrentHero';
 import { ModelRunAge } from '@/components/ModelRunAge';
 import { OptimalConditions } from '@/components/OptimalConditions';
 import { CamSection } from '@/components/CamEmbed';
-import { SectionHeader } from '@/components/SectionHeader';
+import { WeekStrip } from '@/components/WeekStrip';
+import { daysFromRows, weekStrip } from '@/lib/spotWeek';
 import { SurfReportProvider, SurfReportPanel } from '@/components/SurfReport';
 import { degToCardinal, fmtSec } from '@/lib/formatting';
 import { fmtStamp, spotTimeZone } from '@/lib/spotTime';
@@ -249,6 +250,10 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
     buoyShown = buoyBox({ ...buoyInput, backups: await loadBackups(spot, nowMs) });
   }
   const upcoming = forecasts.filter((r) => new Date(r.valid_time).getTime() >= nowMs);
+  // The strip above the hour-by-hour grid: the best of each of the next five days, by the
+  // homepage strips' own rule (lib/spotWeek.ts).
+  const weekDays = weekStrip(daysFromRows(forecasts, nowMs, timeZone), nowMs, timeZone)
+    .map((c) => ({ key: c.date, label: c.label, stars: c.stars, ft: c.ft, basis: c.basis }));
   // THE TILES NO LONGER USE `upcoming[0]`. That is the next hour BOUNDARY at server-render
   // time, and these routes are statically generated with `revalidate = 3600` below, so it
   // could be up to an hour old before anyone read it. CurrentConditions and CurrentHero
@@ -303,7 +308,9 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+    // The 2026 design (lib/design.ts): the ground colour, Barlow, white cards with thin rules.
+    <div className="bg-ground font-barlow text-ink2">
+    <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-5 sm:py-7 space-y-6">
       <meta name="sp-rendered-at" content={renderedAt} />
       {headlineHour && <meta name="sp-headline-hour" content={headlineHour} />}
       <script
@@ -314,7 +321,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
       {/* Header */}
       <header className="flex items-start justify-between gap-4 flex-wrap">
         <div className="min-w-0">
-          <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">
+          <div className="text-[14px] text-ink2-muted">
             {(() => {
               const s = (spot.state ?? '').trim();
               const r = (spot.region ?? '').trim();
@@ -325,15 +332,15 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           </div>
           {/* The heart saves the spot to "My spots" on this device (components/SaveSpotButton). */}
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
+            <h1 className="font-cond font-bold text-[32px] sm:text-[40px] leading-tight text-ink2">
               {spot.name}
             </h1>
             <SaveSpotButton slug={spot.slug} name={spot.name} variant="labelled" />
           </div>
-          <div className="mt-1 text-sm text-text-secondary flex items-center gap-2 flex-wrap">
+          <div className="mt-1 text-[14px] text-ink2-muted flex items-center gap-2 flex-wrap">
             {/* Marked "(unverified)" unless break_type_source is trusted (lib/provenance). */}
             {spot.break_type && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-ink-800 border border-ink-600 text-text-primary text-xs">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-[3px] bg-white border border-rule text-ink2 text-[13px]">
                 {breakTypeShown(spot)}
               </span>
             )}
@@ -358,10 +365,10 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           unprocessed spots don't show a gap. The names in its "Nearby spots" sentence link to
           those spots' pages (lib/spotDescription); the page lists nearby spots nowhere else. */}
       {spot.description && (
-        <p className="text-text-secondary text-base leading-relaxed" data-spot-description>
+        <p className="text-ink2-muted text-[16px] leading-relaxed max-w-4xl" data-spot-description>
           {descriptionParts(spot.description, nearbySpots, spot.slug).map((part, i) =>
             part.slug ? (
-              <Link key={i} href={`/spot/${part.slug}`} className="text-cyan-400 hover:underline">
+              <Link key={i} href={`/spot/${part.slug}`} className="text-link hover:underline">
                 {part.text}
               </Link>
             ) : (
@@ -414,6 +421,16 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           </CurrentHourProvider>
         </div>
       </div>
+
+      {/* THE FORECAST: the best of each of the next five days as slim chips (components/WeekStrip,
+          the same rule as the homepage strips: lib/spotWeek.ts daysFromRows), right above the
+          hour-by-hour grid, which defaults to the next 48 hours with an in-grid expand button.
+          Straight after the current conditions: it is what the page is for. */}
+      <section className="space-y-3" data-spot-forecast>
+        <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">{`${CLAIMED_FORECAST_LABEL} forecast`}</h2>
+        <WeekStrip days={weekDays} ariaLabel="Best surf each day" />
+        <ForecastGrid forecasts={upcoming} offshoreDeg={spot.offshore_wind_deg} windowArcs={spot.swell_window_arcs} facingDeg={spot.orientation_deg} timeZone={timeZone} />
+      </section>
 
       {/* Charts — next 48h only so curves stay legible */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -491,24 +508,16 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         </InfoBlock>
       </section>
 
-      {/* Forecast grid — moved to the bottom as the detailed reference
-          view; the charts above carry the at-a-glance trend. Defaults
-          to the next 48 hours with an in-grid expand button. */}
-      <section>
-        <SectionHeader title={`${CLAIMED_FORECAST_LABEL} forecast`} />
-        <ForecastGrid forecasts={upcoming} offshoreDeg={spot.offshore_wind_deg} windowArcs={spot.swell_window_arcs} facingDeg={spot.orientation_deg} timeZone={timeZone} />
-      </section>
-
       {/* Footer breadcrumbs */}
-      <div className="flex items-center justify-between flex-wrap gap-2 pt-2 text-xs text-text-muted">
+      <div className="flex items-center justify-between flex-wrap gap-x-5 gap-y-1 pt-2 text-[14px] text-ink2-muted">
         <div className="flex items-center gap-3">
-          <Link href="/map" className="hover:text-cyan-400">
-            ← Back to map
+          <Link href="/map" className="tap-44 text-link hover:underline">
+            Back to map
           </Link>
           {spot.state && (
             <Link
               href={`/region/${regionSlug(spot.state)}`}
-              className="hover:text-cyan-400"
+              className="tap-44 text-link hover:underline"
             >
               More spots in {spot.state}
             </Link>
@@ -518,7 +527,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
             (lib/contact.ts). The spot's name is in the subject and its slug and page in the body. */}
         <a
           href={spotReportHref(spot.name, spot.slug, `${base}/spot/${spot.slug}`)}
-          className="hover:text-cyan-400"
+          className="tap-44 text-link hover:underline"
         >
           Report incorrect data
         </a>
@@ -535,13 +544,13 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           so every hour this page shows is a model estimate or a calibrated one; the credit is for
           the MOP data the pipeline reads for this spot. */}
       {showsCdipCredit(spot, forecasts) && (
-        <p className="pt-1 text-xs text-text-muted">
+        <p className="pt-1 text-[13px] text-ink2-muted">
           CDIP MOP data for this spot courtesy of{' '}
           <a
             href={CDIP_HOMEPAGE}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-cyan-400"
+            className="text-link hover:underline"
           >
             CDIP, Scripps Institution of Oceanography
           </a>
@@ -549,15 +558,16 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         </p>
       )}
     </div>
+    </div>
   );
 }
 
 function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-ink-600 bg-ink-800/60 p-3.5">
-      <div className="text-[10px] uppercase tracking-widest2 text-text-secondary mb-2">
+    <div className="rounded-[4px] border border-rule bg-white p-4">
+      <h3 className="font-cond font-bold text-[17px] leading-tight text-ink2 mb-2">
         {title}
-      </div>
+      </h3>
       {children}
     </div>
   );
@@ -565,10 +575,10 @@ function ChartCard({ title, children }: { title: string; children: React.ReactNo
 
 function InfoBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-ink-600 bg-ink-800/60 p-4">
-      <div className="text-[10px] uppercase tracking-widest2 text-text-secondary mb-2">
+    <div className="rounded-[4px] border border-rule bg-white p-4">
+      <h3 className="font-cond font-bold text-[17px] leading-tight text-ink2 mb-2">
         {title}
-      </div>
+      </h3>
       <div className="space-y-1.5">{children}</div>
     </div>
   );
@@ -580,9 +590,9 @@ function NdbcLink({ id }: { id: string }) {
       href={`https://www.ndbc.noaa.gov/station_page.php?station=${id}`}
       target="_blank"
       rel="noreferrer"
-      className="inline-block mt-2 text-xs text-cyan-400 hover:underline"
+      className="tap-44 inline-block mt-2 text-[13px] text-link hover:underline"
     >
-      View NDBC station page →
+      View NDBC station page
     </a>
   );
 }
@@ -590,8 +600,8 @@ function NdbcLink({ id }: { id: string }) {
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex items-center justify-between text-sm gap-3">
-      <span className="text-text-secondary shrink-0">{k}</span>
-      <span className="text-text-primary text-right truncate">{v}</span>
+      <span className="text-ink2-muted shrink-0">{k}</span>
+      <span className="text-ink2 text-right truncate">{v}</span>
     </div>
   );
 }

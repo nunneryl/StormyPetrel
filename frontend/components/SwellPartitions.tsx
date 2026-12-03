@@ -48,7 +48,7 @@ export function SwellPartitions({
   const caption = compassCaption(optimalDeg, windowArcs);
 
   return (
-    <section className="rounded-xl border border-ink-600 bg-white shadow-card">
+    <section className="rounded-[4px] border border-rule bg-white">
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
         <h3 className="text-[11px] uppercase tracking-widest2 text-text-secondary">
           Swell breakdown

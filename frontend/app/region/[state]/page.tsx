@@ -15,9 +15,9 @@ import { regionSlug } from '@/lib/regionSlug';
 import { fmtHeightRange } from '@/lib/formatting';
 import { heightBasis } from '@/lib/heightBasis';
 import { HeightBasisMark } from '@/components/HeightBasisMark';
-import { tierFromStars } from '@/lib/ratings';
 import { CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
 import Link from 'next/link';
+import { scaleFor } from '@/lib/design';
 
 export const revalidate = 3600;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -108,13 +108,15 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
   const camSlugArr = Array.from(camSlugs);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-7 space-y-6">
+    // The 2026 design (lib/design.ts): the ground colour, Barlow, white cards with thin rules.
+    <div className="bg-ground font-barlow text-ink2">
+    <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-6 sm:py-7 space-y-7">
       <header>
-        <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">Region</div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
+        <div className="text-[14px] text-ink2-muted">Region</div>
+        <h1 className="font-cond font-bold text-[32px] sm:text-[40px] leading-tight text-ink2">
           {stateLabel} Surf Report &amp; Forecast
         </h1>
-        <p className="mt-2 max-w-3xl text-text-secondary text-sm leading-relaxed">
+        <p className="mt-2 max-w-3xl text-ink2-muted text-[15px] leading-relaxed">
           An hour-by-hour {CLAIMED_FORECAST_LABEL} surf forecast for {inState.length} spots in{' '}
           {stateLabel}: wave height, swell period and direction, wind and tide, each hour rated from
           one to five stars. Pick a spot for its full forecast, buoy readings and tide chart.
@@ -125,34 +127,42 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
 
       <RegionOutlook bulletin={bulletin} nowMs={nowMs} />
 
-      <section aria-labelledby="best-now" className="space-y-2">
-        <h2 id="best-now" className="text-lg font-semibold text-text-primary">Best right now</h2>
+      <section aria-labelledby="best-now" className="space-y-3">
+        <h2 id="best-now" className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">Best right now</h2>
         {best.length === 0 ? (
-          <p className="text-sm text-text-secondary">Nothing in {stateLabel} is rated above flat this hour.</p>
+          <p className="text-[15px] text-ink2-muted">Nothing in {stateLabel} is rated above flat this hour.</p>
         ) : (
           <ol className="grid gap-2 sm:grid-cols-3">
-            {best.map((s) => (
-              <li key={s.id} className="rounded-lg border border-ink-700 px-3 py-2">
-                <Link href={`/spot/${s.slug}`} className="font-medium text-text-primary hover:underline">
-                  {s.name}
-                </Link>
-                <div className="text-sm text-text-secondary">
-                  {fmtHeightRange(s.latest?.face_ft)}
-                  <HeightBasisMark basis={heightBasis(s.latest)} /> · {tierFromStars(s.latest?.stars).label.toLowerCase()}{' '}
-                  ({s.latest?.stars}/5)
-                </div>
-              </li>
-            ))}
+            {best.map((s) => {
+              const step = scaleFor(s.latest?.stars);
+              return (
+                <li key={s.id}>
+                  <Link href={`/spot/${s.slug}`} className="flex items-center justify-between gap-3 rounded-[4px] border border-rule bg-white px-4 py-3 min-h-[64px] hover:border-link group">
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-[16px] text-ink2 group-hover:text-link truncate">{s.name}</span>
+                      <span className={`mt-1 inline-flex items-center px-2 h-[24px] rounded-[3px] text-[13px] font-semibold ${step.className}`}>
+                        {step.word} ({s.latest?.stars}/5)
+                      </span>
+                    </span>
+                    <span className="flex flex-col items-end gap-0.5 font-cond shrink-0">
+                      <span className="font-bold text-[22px] leading-none tabular-nums text-ink2">{fmtHeightRange(s.latest?.face_ft)}</span>
+                      <HeightBasisMark basis={heightBasis(s.latest)} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ol>
         )}
       </section>
 
-      <h2 className="text-lg font-semibold text-text-primary">
+      <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">
         All {inState.length} spots in {stateLabel}, best first
       </h2>
 
       {/* Slim items, not spot rows and forecast rows (lib/listSpot.ts). */}
       <RegionList spots={inState.map(toListSpot)} sparks={sparks} camSlugs={camSlugArr} />
+    </div>
     </div>
   );
 }

@@ -32,9 +32,9 @@
  *
  * Import-free apart from the site's own pure helpers, so lib/spotWeek.test.mts runs on bare Node.
  */
-import type { HeightBasis } from './heightBasis.ts';
+import { heightBasis, type HeightBasis, type HeightBasisRow } from './heightBasis.ts';
 import { tierFromStars } from './ratings.ts';
-import { addDays, firstDay, localDate, weekday } from './swellBulletin.ts';
+import { DAY_TO, addDays, firstDay, localDate, weekday } from './swellBulletin.ts';
 
 export const STRIP_LEN = 5;
 export const FLAT_FT = 1;
@@ -135,4 +135,43 @@ function ratingWord(stars: number): string {
 export function spotsLabel(states: readonly (string | null | undefined)[]): string {
   const set = new Set(states.filter(Boolean));
   return set.size === 1 ? `Your spots, ${[...set][0]}` : 'Your spots';
+}
+
+/** Daylight, as the pipeline and the spot titles count it: 06:00 to 18:00 local, both included. */
+export const DAY_FROM = 6;
+
+function localParts(ms: number, tz: string): { date: string; hour: number } {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date(ms));
+  const get = (k: string) => p.find((x) => x.type === k)?.value ?? '';
+  return { date: `${get('year')}-${get('month')}-${get('day')}`, hour: Number(get('hour')) };
+}
+
+/**
+ * A spot page's own days, from the hourly rows it already has: for each of the next STRIP_LEN
+ * local days, the best daylight hour still ahead (rating, then height), exactly as
+ * pipeline/swell_bulletin.py spot_days picks it for the homepage strips, so a spot reads the same
+ * on its page and on the homepage. Hours already past, outside 06:00-18:00, or with no rating or
+ * height are skipped.
+ */
+export function daysFromRows(
+  rows: readonly (HeightBasisRow & { valid_time: string; stars?: number | null })[],
+  nowMs: number,
+  tz: string,
+): SpotDayTuple[] {
+  const first = firstDay(nowMs, tz);
+  const last = addDays(first, STRIP_LEN - 1);
+  const fromHour = Math.floor(nowMs / 3_600_000) * 3_600_000;
+  const best = new Map<string, { stars: number; ft: number; basis: HeightBasis | null }>();
+  for (const r of rows) {
+    const t = Date.parse(r.valid_time);
+    const stars = r.stars;
+    const ft = r.face_ft;
+    if (!Number.isFinite(t) || t < fromHour || stars === null || stars === undefined || ft === null || ft === undefined) continue;
+    const { date, hour } = localParts(t, tz);
+    if (date < first || date > last || hour < DAY_FROM || hour > DAY_TO) continue;
+    const cur = best.get(date);
+    if (!cur || stars > cur.stars || (stars === cur.stars && ft > cur.ft)) best.set(date, { stars, ft, basis: heightBasis(r) });
+  }
+  return [...best].sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => [d, v.stars, v.ft, v.basis]);
 }

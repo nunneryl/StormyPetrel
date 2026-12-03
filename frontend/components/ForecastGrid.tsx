@@ -107,7 +107,7 @@ export function ForecastGrid({
   return (
     // overflow-clip, not overflow-hidden: hidden would make this box the sticky headers' scroll
     // container and they would never stick to the page on a wide screen.
-    <div className="rounded-xl border border-ink-600 bg-white overflow-clip shadow-card">
+    <div className="rounded-[4px] border border-rule bg-white overflow-clip">
       {/* PHONES: the table is wider than the screen, so it is a box that scrolls both ways (at
           most 70% of the screen tall), the column header and each day's header sticking at its
           top, with a hint while there is more to the right. WIDE SCREENS: it fits, nothing
@@ -116,7 +116,7 @@ export function ForecastGrid({
       <div ref={scrollRef} className="overflow-auto max-h-[70vh] lg:max-h-none lg:overflow-visible scrollbar-hidden" data-forecast-scroll>
         <div className="min-w-[760px] w-full">
           {/* Header row */}
-          <div ref={headRef} className="sticky top-0 lg:top-14 z-20 grid grid-cols-[80px_120px_minmax(56px,1fr)_minmax(56px,1fr)_minmax(140px,2.2fr)_minmax(160px,2.8fr)_minmax(80px,1.2fr)] gap-2 px-3 py-2 text-[10px] uppercase tracking-widest2 text-text-secondary border-b border-ink-600 bg-ink-900">
+          <div ref={headRef} className="sticky top-0 lg:top-[70px] z-20 grid grid-cols-[80px_120px_minmax(56px,1fr)_minmax(56px,1fr)_minmax(140px,2.2fr)_minmax(160px,2.8fr)_minmax(80px,1.2fr)] gap-2 px-3 py-2 text-[13px] font-semibold text-ink2-muted border-b border-ink-600 bg-ink-900">
             <div className="sticky left-0 z-10 bg-ink-900 -ml-3 pl-3">Time</div>
             <div className="sticky left-[80px] z-10 bg-ink-900">Rating</div>
             <div className="text-right">{HEADLINE_HEIGHT_COLUMN}</div>
@@ -128,7 +128,7 @@ export function ForecastGrid({
 
           {days.map(({ day, rows }) => (
             <div key={day}>
-              <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest2 text-text-secondary bg-ink-800 border-b border-ink-600 sticky top-[var(--grid-head)] lg:top-[calc(3.5rem+var(--grid-head))] z-[15]" data-day-header>
+              <div className="px-3 py-1.5 text-[13px] font-semibold text-ink2-muted bg-ground border-b border-ink-600 sticky top-[var(--grid-head)] lg:top-[calc(70px+var(--grid-head))] z-[15]" data-day-header>
                 {/* Pinned left too, so the day stays in view when the table is scrolled sideways. */}
                 <span className="sticky left-3">
                 {fmtDay(rows[0].valid_time, timeZone)}
@@ -237,7 +237,7 @@ export function ForecastGrid({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="w-full px-4 py-3 text-sm font-bold text-cyan-600 hover:bg-ink-800 border-t border-ink-600 transition"
+          className="w-full px-4 py-3 text-sm font-bold text-link hover:bg-ink-800 border-t border-ink-600 transition"
         >
           Show full {CLAIMED_FORECAST_LABEL} forecast →
         </button>
@@ -246,7 +246,7 @@ export function ForecastGrid({
         <button
           type="button"
           onClick={() => setExpanded(false)}
-          className="w-full px-4 py-3 text-sm font-bold text-text-secondary hover:bg-ink-800 hover:text-cyan-600 border-t border-ink-600 transition"
+          className="w-full px-4 py-3 text-sm font-bold text-text-secondary hover:bg-ink-800 hover:text-link border-t border-ink-600 transition"
         >
           Show only next 48 hours
         </button>

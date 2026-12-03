@@ -59,7 +59,7 @@ function CamEmbedCard({
   const channelUrl = youtubeChannelUrl(cam);
   const { isDark, sunriseLabel } = camDarkness(lat, lng, timeZone);
   return (
-    <div className="rounded-xl overflow-hidden border border-ink-600 bg-black shadow-card">
+    <div className="rounded-[4px] overflow-hidden border border-rule bg-black">
       {live ? (
         <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
           <iframe
@@ -98,7 +98,7 @@ function CamEmbedCard({
               href={cam.attribution_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-cyan-600 hover:underline whitespace-nowrap"
+              className="text-xs font-bold text-link hover:underline whitespace-nowrap"
             >
               Watch live →
             </a>
@@ -129,7 +129,7 @@ function CamLinkCard({ cam }: { cam: Cam }) {
       href={watchUrl ?? '#'}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-stretch rounded-xl border border-ink-600 bg-white shadow-card hover:border-cyan-500 transition overflow-hidden group"
+      className="flex items-stretch rounded-[4px] border border-rule bg-white hover:border-cyan-500 transition overflow-hidden group"
     >
       <div className="relative w-32 sm:w-44 shrink-0 bg-ink-800 flex items-center justify-center">
         {thumb ? (
@@ -151,7 +151,7 @@ function CamLinkCard({ cam }: { cam: Cam }) {
             {' '}— via {source}
           </span>
         </div>
-        <span className="text-xs font-bold text-cyan-600 group-hover:underline">
+        <span className="text-xs font-bold text-link group-hover:underline">
           Watch live →
         </span>
       </div>
@@ -181,7 +181,7 @@ function OfflinePane({
             href={channelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block text-xs font-bold text-cyan-400 hover:underline"
+            className="mt-2 inline-block text-xs font-bold text-link hover:underline"
           >
             Check the {providerName} channel →
           </a>

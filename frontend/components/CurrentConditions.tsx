@@ -161,9 +161,9 @@ export function CurrentConditions({
         hint={tideTimingOnly ? (tideTrend ? 'height not shown' : null) : tideTrend ?? null}
         icon={
           tideTrend === 'rising' ? (
-            <span className="text-cyan-400 text-xl leading-none">↑</span>
+            <span className="text-link text-xl leading-none">↑</span>
           ) : tideTrend === 'falling' ? (
-            <span className="text-cyan-400 text-xl leading-none">↓</span>
+            <span className="text-link text-xl leading-none">↓</span>
           ) : null
         }
       />
@@ -186,7 +186,7 @@ export function CurrentConditions({
       {basis && (
         <p className="mt-2 text-xs text-text-secondary">
           {HEIGHT_BASIS_NOTE[basis]}{' '}
-          <Link href={HEIGHT_METHOD_HREF} className="text-cyan-600 hover:underline whitespace-nowrap">
+          <Link href={HEIGHT_METHOD_HREF} className="text-link hover:underline whitespace-nowrap">
             {HEIGHT_METHOD_LINK_TEXT} →
           </Link>
         </p>
@@ -207,16 +207,16 @@ function BigTile({
   action,
 }: Tile & { badge?: React.ReactNode; valueClass?: string; sub?: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-ink-600 bg-ink-800/60 p-3.5">
+    <div className="rounded-[4px] border border-rule bg-white p-3.5">
       <div className="flex items-start justify-between mb-2">
-        <span className="text-[10px] uppercase tracking-widest2 text-text-secondary">
+        <span className="text-[13px] font-semibold text-ink2-muted">
           {label}
         </span>
         {badge}
       </div>
       <div className="flex items-center gap-2">
         {icon}
-        <span className={`text-2xl font-bold tabular-nums tracking-tightish ${valueClass || 'text-text-primary'}`}>
+        <span className={`font-cond text-[28px] leading-none font-bold tabular-nums ${valueClass || 'text-ink2'}`}>
           {value}
         </span>
       </div>

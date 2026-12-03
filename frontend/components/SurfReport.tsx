@@ -167,12 +167,12 @@ export function SurfReportPanel() {
   if (submitted) {
     // The reporter can still correct themselves: a repeat replaces the earlier answer.
     return (
-      <section className="rounded-xl border border-cyan-900/60 bg-ink-800/60 px-4 py-3 text-sm">
-        <span className="text-cyan-400">Thanks — your report is logged.</span>{' '}
+      <section className="rounded-[4px] border border-rule bg-white px-4 py-3 text-sm">
+        <span className="text-link">Thanks — your report is logged.</span>{' '}
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="min-h-[44px] px-1 text-text-muted hover:text-cyan-400 underline underline-offset-2"
+          className="min-h-[44px] px-1 text-text-muted hover:text-link underline underline-offset-2"
         >
           change it
         </button>
@@ -183,7 +183,7 @@ export function SurfReportPanel() {
   return (
     <section
       aria-labelledby="surf-report-heading"
-      className="rounded-xl border border-cyan-900/60 bg-ink-800/60 p-4 space-y-3"
+      className="rounded-[4px] border border-rule bg-white p-4 space-y-3"
     >
       <div>
         <h2 id="surf-report-heading" className="text-sm font-semibold text-text-primary">
