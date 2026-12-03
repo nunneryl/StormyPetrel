@@ -19,7 +19,6 @@
 
 export const HAZARD_EVENTS = ['High Surf Warning', 'High Surf Advisory', 'Rip Current Statement'] as const;
 export type HazardEvent = (typeof HAZARD_EVENTS)[number];
-export const HOME_MAX = 3;
 
 export type Hazard = {
   id: string;

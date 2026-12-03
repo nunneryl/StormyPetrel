@@ -687,6 +687,9 @@ const nwsAlert = (id: string, event: string, ugc: string[], endsH: number, extra
 });
 const NWS_ALERTS = { type: 'FeatureCollection', features: [
   nwsAlert('urn:stamp-ca', 'High Surf Advisory', ['CAZ043'], 30, { parameters: { AWIPSidentifier: ['CFWSGX'] }, areaDesc: 'San Diego County Coastal Areas' }),
+  // Two more in California (Orange County, Ventura), so its region page shows two and "Show all 3".
+  nwsAlert('urn:stamp-ca2', 'High Surf Advisory', ['CAZ552'], 32, { areaDesc: 'Orange County Coastal' }),
+  nwsAlert('urn:stamp-ca3', 'High Surf Advisory', ['CAZ354'], 34, { areaDesc: 'Ventura County Beaches' }),
   nwsAlert('urn:stamp-hi', 'High Surf Warning', ['HIZ007'], 20, { areaDesc: 'Oahu North Shore' }),
   nwsAlert('urn:stamp-ks', 'High Surf Warning', ['KSZ001'], 20),
   nwsAlert('urn:stamp-over', 'High Surf Warning', ['CAZ043'], -1),
@@ -1297,8 +1300,8 @@ async function main(): Promise<void> {
       nwsAsked.length >= 1 && nwsAsked.every((q) => q.includes('High%20Surf%20Warning') && q.includes('Rip%20Current%20Statement')), nwsAsked.join(' | '));
     const bar = home.slice(home.indexOf('data-hazard-bar'), home.indexOf('</section>', home.indexOf('data-hazard-bar')));
     check('the homepage shows the one-line hazard bar', home.includes('data-hazard-bar'));
-    check('...the short form: the most severe kind counted, the states, until when: "1 high surf warning and 1 more in Hawaii and California, until ..."',
-      /1 high surf warning and 1 more in Hawaii and California , until \d+(?::\d\d)? [AP]M [A-Z][a-z]{2}\./.test(words(bar)), words(bar).slice(0, 200));
+    check('...the short form: the most severe kind counted, the states, until when: "1 high surf warning and 3 more in Hawaii and California, until ..."',
+      /1 high surf warning and 3 more in Hawaii and California , until \d+(?::\d\d)? [AP]M [A-Z][a-z]{2}\./.test(words(bar)), words(bar).slice(0, 200));
     check('...no area names, and "Details" to the warning\'s region',
       !words(bar).includes('Oahu North Shore') && !words(bar).includes('Coastal Areas') && bar.includes('href="/region/hawaii#hazards"') && words(bar).includes('Details'));
     check('...and not the Kansas warning or the one that has ended', !home.includes('KSZ001') && !/\b3 high surf/.test(words(bar)));
@@ -1321,13 +1324,17 @@ async function main(): Promise<void> {
       rpcCalls.some((c) => c.fn === 'record_site_error' && c.body.p_route === '/feeds/news' && String(c.body.p_message).includes('news feed broken: HTTP 503')));
     const ca = (await (await fetch(`${site}/region/california`)).text()).replace(/<!-- -->/g, '');
     const list = ca.slice(ca.indexOf('data-region-hazards'), ca.indexOf('data-region-outlook'));
-    check('/region/california lists its warning just above the outlook',
+    check('/region/california lists its warnings just above the outlook',
       ca.includes('data-region-hazards') && ca.indexOf('data-region-hazards') < ca.indexOf('data-region-outlook'));
-    check('...NWS\'s headline and area, the end time, the NWS text linked in a new tab',
-      words(list).includes('High Surf Advisory issued by NWS stamp test') && words(list).includes('San Diego County Coastal Areas')
-      && /High surf advisory, until \d/.test(words(list))
-      && list.includes('href="https://forecast.weather.gov/product.php?site=SGX&amp;issuedby=SGX&amp;product=CFW" target="_blank"'));
-    check('...and not the ended one', (list.match(/<li/g) ?? []).length === 1);
+    const firstTwo = list.slice(0, list.indexOf('data-region-hazards-more'));
+    check('...each one: "High surf advisory until <end>" in bold, its areas, the NWS statement linked in a new tab',
+      /<div class="font-semibold">High surf advisory until \d+(?::\d\d)? [AP]M [A-Z][a-z]{2}<\/div>/.test(firstTwo)
+      && words(firstTwo).includes('San Diego County Coastal Areas')
+      && /href="https:\/\/forecast\.weather\.gov\/product\.php\?site=SGX&amp;issuedby=SGX&amp;product=CFW" target="_blank"[^>]*>Read the NWS statement</.test(firstTwo));
+    check('...never NWS\'s long headline', !list.includes('issued by NWS stamp test'));
+    check('...two shown, then "Show all 3" opening the third (not the ended one)',
+      (firstTwo.match(/data-region-hazard(?!s)/g) ?? []).length === 2 && list.includes('<details') && words(list).includes('Show all 3')
+      && (list.match(/data-region-hazard(?!s)/g) ?? []).length === 3 && words(list).includes('Ventura County Beaches'));
     const flHtml = await (await fetch(`${site}/region/florida`)).text();
     check('/region/florida, with no active warning, shows no list', !flHtml.includes('data-region-hazards'));
   }
