@@ -13,10 +13,10 @@ import { SegText } from './SegText';
  * bulletin sentence (compactSentence: the rating is on the chip), and the whole row links to the
  * zone's latest daily report (or, before the first report, to its main state's region page).
  *
- * docs/ux_principles.md: cognitive load (six rows), Fitts (each row is one big link), proximity
+ * docs/ux_principles.md: cognitive load (five rows), Fitts (each row is one big link), proximity
  * (the chip, the name and the sentence in one row).
  */
-export const SWELL_OUTLOOK_MAX = 6;
+export const SWELL_OUTLOOK_MAX = 5;
 
 export function SwellOutlook({ zones, reports, nowMs }: { zones: Bulletin[]; reports: DailyReport[]; nowMs: number }) {
   const rows = rankedZones(zones, nowMs).slice(0, SWELL_OUTLOOK_MAX);

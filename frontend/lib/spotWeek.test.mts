@@ -1,6 +1,6 @@
 /**
  * Pins for the homepage's week strips and headline (lib/spotWeek.ts), the swell outlook sentence
- * (lib/swellBulletin.ts compactSentence, zoneStrip), and the strips' wiring.
+ * (lib/swellBulletin.ts compactSentence), and the strips' wiring.
  *
  *     node --experimental-strip-types frontend/lib/spotWeek.test.mts
  *
@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { daysFromRows, spotsLabel, weekHeadline, weekStrip, type SpotDayTuple, type StripCell } from './spotWeek.ts';
-import { compactSentence, rankedZones, zoneStrip, type Bulletin, type BulletinDay, type Seg } from './swellBulletin.ts';
+import { compactSentence, rankedZones, type Bulletin, type BulletinDay, type Seg } from './swellBulletin.ts';
 import { fmtHeightRange } from './formatting.ts';
 
 let failed = 0;
@@ -65,7 +65,7 @@ eq('the best across spots: rating, then height, then the earliest', weekHeadline
 eq('spots label: one state', spotsLabel(['New Jersey', 'New Jersey']), 'Your spots, New Jersey');
 eq('spots label: two states', spotsLabel(['New Jersey', 'New York']), 'Your spots');
 
-// --- 3. the swell outlook sentence and the best-swell strip -----------------------------------
+// --- 3. the swell outlook sentence -----------------------------------
 const day = (date: string, o: Partial<BulletinDay> = {}): BulletinDay => ({
   date, stars: 2, face_ft: 3, basis: 'model', part: 'all day', tp: 14, dp: 315, train: 'swell',
   spots: [{ slug: 'tunnels-beach', name: 'Tunnels Beach', state: 'Hawaii' }, { slug: 'backdoor-pipeline', name: 'Backdoor Pipeline', state: 'Hawaii' }],
@@ -89,8 +89,6 @@ eq('the rating is left to the chip', /Epic|Poor|Good/.test(words(compactSentence
 eq('flat', words(compactSentence(zone('f', 'F', NY, [day('2026-12-02', { stars: 0, face_ft: 0.5 }), day('2026-12-04', { stars: 0, face_ft: 0.5 })]), NOW)),
   'Flat or nearly flat through Friday.');
 eq('ranked: Hawaii before New Jersey', rankedZones([nj, hi], NOW).map((z) => z.b.key), ['hawaii', 'mid_atlantic']);
-eq('the best-swell strip: Today then the short weekday', zoneStrip(hi, NOW).map((d) => `${d.label} ${fmtHeightRange(d.ft)} ${d.stars}`),
-  ['Today 6-8ft 4.5', 'Thu 6-8ft 5', 'Fri 8-10ft 5', 'Sat 8-10ft 5', 'Sun 8-10ft 5']);
 
 // --- 3b. a spot page's own days (daysFromRows): the homepage strips' rule on the page's rows ----
 {

@@ -284,7 +284,7 @@ export function rankedZones(zones: readonly Bulletin[], nowMs: number): { b: Bul
 }
 
 /**
- * The homepage's "Swell outlook" row and its best-swell card: the same facts and the same
+ * The homepage's "Swell outlook" row: the same facts and the same
  * template choice as scopeSentence, in two short sentences, with the rating left to the row's
  * coloured chip (which always carries the rating's word):
  *   none    "No rated forecast hours right now."
@@ -320,12 +320,4 @@ export function compactSentence(b: Bulletin, nowMs: number): Seg[] {
   const builds = best.date !== days[0].date && best.mean_face_ft - days[0].mean_face_ft >= BUILDS_FT;
   const lead = `${long}${dir}swell${builds ? ' builds' : ''}.`;
   return [text(lead.charAt(0).toUpperCase() + lead.slice(1)), ...tail];
-}
-
-/** The best-swell card's strip: each upcoming day's best, labelled "Today" or "Thu". */
-export function zoneStrip(b: Bulletin, nowMs: number): { date: string; label: string; stars: number; ft: number; basis: HeightBasis | null }[] {
-  const today = localDate(nowMs, b.time_zone);
-  return upcomingDays(b, nowMs).map((d) => ({
-    date: d.date, label: d.date === today ? 'Today' : weekday(d.date, 'short'), stars: d.stars, ft: d.face_ft, basis: d.basis,
-  }));
 }

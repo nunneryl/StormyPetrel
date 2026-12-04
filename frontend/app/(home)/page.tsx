@@ -8,7 +8,6 @@ import { fetchHazards } from '@/lib/hazards';
 import { fetchNews } from '@/lib/news';
 import { SurfNews } from '@/components/SurfNews';
 import { HazardBar } from '@/components/home/HazardBar';
-import { BestSwellCard } from '@/components/home/BestSwellCard';
 import { MyWeek } from '@/components/home/MyWeek';
 import { SwellOutlook } from '@/components/home/SwellOutlook';
 import { HomeHeading } from '@/components/home/HomeHeading';
@@ -22,7 +21,7 @@ import { NOAA_SOURCES, RATED_SPOT_COUNT } from '@/lib/siteDescription';
 import { topRated } from '@/lib/ratings';
 import { scaleFor } from '@/lib/design';
 import { prePaintScript } from '@/lib/mySpots';
-import { rankedZones, STATE_ABBR } from '@/lib/swellBulletin';
+import { STATE_ABBR } from '@/lib/swellBulletin';
 
 export const revalidate = 900;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -49,16 +48,17 @@ export const metadata: Metadata = {
 const POPULAR_REGIONS = ['California', 'Hawaii', 'New Jersey', 'Florida', 'New York'];
 
 /** "Good right now": how many spots, and the rating the first must reach to be called good. */
-const RIGHT_NOW_MAX = 6;
+const RIGHT_NOW_MAX = 5;
 const GOOD_STARS = 4;
 
 /**
  * THE HOMEPAGE, in the 2026 design (lib/design.ts, the approved mockups), top to bottom:
  *   the header (components/SiteNav), the one-line NWS hazard bar while a warning is active, the
- *   top band on the light page background (a returning visitor's saved spots and their week, or for a first visit the
- *   search and a prompt to save spots; beside either, the best swell in the country this week),
- *   "Good right now" beside "Swell outlook" (stacked on a phone), surf news, and the states with
- *   their spot counts, then the footer.
+ *   top band on the light page background (a returning visitor's saved spots and their week across
+ *   the band's full width; for a first visit the headline, search, region buttons and a prompt to
+ *   save spots, compact), "Good right now" beside "Swell outlook" (five rows each, stacked on a
+ *   phone), surf news, and the states with their spot counts, then the footer. The top band no
+ *   longer carries a best-swell card: it repeated the first "Swell outlook" row.
  *
  * docs/ux_principles.md: serial position (what people come for first: their spots, then the best
  * now and the week), Doherty (static, and the band decides its side before it paints), Fitts
@@ -104,8 +104,6 @@ export default async function HomePage() {
     ratings[s.slug] = [s.latest.stars ?? null, face === null || face === undefined ? null : Math.round(face * 100) / 100, heightBasis(s.latest)];
   }
 
-  const bestZone = rankedZones(bulletins, nowMs)[0]?.b ?? null;
-
   return (
     <div className="font-barlow bg-ground text-ink2">
       <HazardBar hazards={hazards} nowMs={nowMs} tzByState={tzByState} />
@@ -113,45 +111,45 @@ export default async function HomePage() {
       {/* Decides the band's side before it paints (lib/mySpots.ts prePaintScript). */}
       <script dangerouslySetInnerHTML={{ __html: prePaintScript() }} />
 
-      {/* THE TOP BAND. Left: a returning visitor's spots and week (components/home/MyWeek), or
-          for a first visit the search and how to save spots; app/globals.css shows one side.
-          Right: the best swell in the country this week. */}
+      {/* THE TOP BAND: a returning visitor's spots and week across the band's full width
+          (components/home/MyWeek), or for a first visit the headline, search, region buttons and
+          how to save spots; app/globals.css shows one side, decided before paint. */}
       <section className="bg-ground text-ink2" data-top-band>
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-4 pb-5 lg:pt-5 lg:pb-6 grid gap-5 lg:gap-12 lg:grid-cols-2 lg:items-start">
-          <div className="min-w-0">
-            <div className="band-first" data-first-visit>
-              <p className="text-[14px] lg:text-[15px] leading-5 text-ink2-muted">Free forecasts for {RATED_SPOT_COUNT} US surf spots</p>
-              <h1 className="mt-1 font-cond font-bold text-[24px] lg:text-[32px] leading-[1.05]">Where&rsquo;s the surf this week?</h1>
-              <div className="mt-3 lg:mt-4 max-w-[560px]">
-                <HeroSearch ratings={ratings} />
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 pt-4 pb-5 lg:pt-5 lg:pb-6">
+          <div className="band-first" data-first-visit>
+            {/* Desktop: the headline and search on the left, the regions and the save prompt on
+                the right, both on one baseline, so the band stays short. Phone: one column. */}
+            <div className="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-end">
+              <div className="min-w-0">
+                <p className="text-[14px] lg:text-[15px] leading-5 text-ink2-muted">Free forecasts for {RATED_SPOT_COUNT} US surf spots</p>
+                <h1 className="mt-1 font-cond font-bold text-[24px] lg:text-[32px] leading-[1.05]">Where&rsquo;s the surf this week?</h1>
+                <div className="mt-3 lg:mt-4 max-w-[560px]">
+                  <HeroSearch ratings={ratings} />
+                </div>
               </div>
-              {/* The popular regions, one tap from the first screen; each 44px tall. */}
-              <ul className="mt-3 flex flex-wrap gap-2 max-w-[600px]" aria-label="Popular regions" data-popular-regions>
-                {POPULAR_REGIONS.filter((r) => counts.has(r)).map((r) => (
-                  <li key={r}>
-                    <Link href={`/region/${regionSlug(r)}`} className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-rule bg-white text-[14px] font-medium text-ink2 hover:border-link hover:text-link transition">
-                      {r}
+              <div className="min-w-0">
+                {/* The popular regions, one tap from the first screen; each 44px tall. */}
+                <ul className="mt-3 lg:mt-0 flex flex-wrap gap-2" aria-label="Popular regions" data-popular-regions>
+                  {POPULAR_REGIONS.filter((r) => counts.has(r)).map((r) => (
+                    <li key={r}>
+                      <Link href={`/region/${regionSlug(r)}`} className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-rule bg-white text-[14px] font-medium text-ink2 hover:border-link hover:text-link transition">
+                        {r}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/regions" className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-rule bg-white text-[14px] font-medium text-ink2 underline-offset-4 hover:underline hover:border-link hover:text-link transition">
+                      All regions
                     </Link>
                   </li>
-                ))}
-                <li>
-                  <Link href="/regions" className="inline-flex items-center h-11 px-3.5 rounded-[4px] border border-rule bg-white text-[14px] font-medium text-ink2 underline-offset-4 hover:underline hover:border-link hover:text-link transition">
-                    All regions
-                  </Link>
-                </li>
-              </ul>
-              <SavePrompt className="hidden lg:flex mt-3" />
-            </div>
-            <div className="band-mine">
-              {/* Its placeholder is in the static HTML; the browser fills it (MyWeek). */}
-              <MyWeek ratings={ratings} />
+                </ul>
+                <SavePrompt className="flex mt-3" />
+              </div>
             </div>
           </div>
-          <div className="min-w-0">
-            <BestSwellCard zone={bestZone} nowMs={nowMs} />
-            <div className="band-first lg:hidden">
-              <SavePrompt className="flex mt-4" />
-            </div>
+          <div className="band-mine">
+            {/* Its placeholder is in the static HTML; the browser fills it (MyWeek). */}
+            <MyWeek ratings={ratings} />
           </div>
         </div>
       </section>
