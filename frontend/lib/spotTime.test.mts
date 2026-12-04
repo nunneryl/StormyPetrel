@@ -153,12 +153,11 @@ check('no toLocale*String without a timeZone', unzoned.length === 0, unzoned.joi
 const USES: [string, string[]][] = [
   ['components/ForecastGrid.tsx', ['isThreeHourMark(r.valid_time, timeZone)', 'dayKey(r.valid_time, timeZone)',
     'fmtDay(rows[0].valid_time, timeZone)', 'fmtShortTime(r.valid_time, timeZone)']],
-  ['components/TideChart.tsx', ['fmtDayTimeTick(new Date(v as number).toISOString(), timeZone)',
-    'fmtTooltipTime(new Date(v as number).toISOString(), timeZone)']],
-  ['components/WindChart.tsx', ['fmtDayTimeTick(new Date(v as number).toISOString(), timeZone)',
-    'fmtTooltipTime(new Date(v as number).toISOString(), timeZone)']],
-  ['components/SwellChart.tsx', ['fmtDayTimeTick(new Date(ms).toISOString(), timeZone)',
-    'fmtTooltipTime(new Date(v as number).toISOString(), timeZone)']],
+  ['components/TideChart.tsx', ['fmtDayTimeTick(new Date(v as number).toISOString(), timeZone)']],
+  ['components/WindChart.tsx', ['fmtDayTimeTick(new Date(v as number).toISOString(), timeZone)']],
+  ['components/SwellChart.tsx', ['fmtDayTimeTick(new Date(ms).toISOString(), timeZone)']],
+  // The three charts' shared readout (one for all three, in place of recharts' tooltips).
+  ['lib/chartScrub.ts', ['fmtTooltipTime(new Date(p.t).toISOString(), timeZone)']],
   ['components/SurfReport.tsx', ['{hourOptionLabel(iso, i, timeZone)}']],
   ['lib/reportUi.ts', ['${fmtShortTime(iso, timeZone)} ${zoneAbbr(iso, timeZone)}']],
   ['components/CamEmbed.tsx', ['camDarkness(lat, lng, timeZone)']],

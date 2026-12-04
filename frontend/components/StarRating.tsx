@@ -34,7 +34,11 @@ export function StarRating({
   size = 'md',
   showScore = false,
   className = '',
+  tone,
 }: {
+  /** Star colours for a cell filled with a rating colour (the forecast table): ink or white
+   *  stars, so they read on every step of the scale. Gold on grey otherwise. */
+  tone?: 'ink' | 'white';
   /** 0..5, half-step granularity. 0 → FLAT; null/undefined → "No data". */
   score: number | null | undefined;
   size?: Size;
@@ -44,6 +48,9 @@ export function StarRating({
 }) {
   const px = SIZE_PX[size];
   const state = ratingState(score);
+  const filled = tone === 'ink' ? '#10212C' : tone === 'white' ? '#FFFFFF' : FILLED;
+  const empty = tone === 'ink' ? 'rgba(16,33,44,0.28)' : tone === 'white' ? 'rgba(255,255,255,0.4)' : EMPTY;
+  const flatColor = tone ? filled : FLAT_COLOR;
 
   if (state === 'none') {
     return (
@@ -63,7 +70,7 @@ export function StarRating({
     return (
       <span
         className={`inline-flex items-center font-bold uppercase tracking-widest2 ${className}`}
-        style={{ color: FLAT_COLOR, fontSize: Math.max(10, px * 0.65) }}
+        style={{ color: flatColor, fontSize: Math.max(10, px * 0.65) }}
       >
         FLAT
       </span>
@@ -80,7 +87,7 @@ export function StarRating({
     >
       {[0, 1, 2, 3, 4].map((i) => {
         const fill = Math.max(0, Math.min(1, rounded - i));
-        return <Star key={i} fill={fill > 0 && fill < 1 ? 0.5 : (fill >= 1 ? 1 : 0)} size={px} />;
+        return <Star key={i} fill={fill > 0 && fill < 1 ? 0.5 : (fill >= 1 ? 1 : 0)} size={px} filled={filled} empty={empty} />;
       })}
       {showScore && (
         <span
@@ -94,9 +101,9 @@ export function StarRating({
   );
 }
 
-function Star({ fill, size }: { fill: 0 | 0.5 | 1; size: number }) {
-  if (fill === 1) return <StarSvg size={size} color={FILLED} />;
-  if (fill === 0) return <StarSvg size={size} color={EMPTY} />;
+function Star({ fill, size, filled, empty }: { fill: 0 | 0.5 | 1; size: number; filled: string; empty: string }) {
+  if (fill === 1) return <StarSvg size={size} color={filled} />;
+  if (fill === 0) return <StarSvg size={size} color={empty} />;
   return (
     <span
       style={{
@@ -108,10 +115,10 @@ function Star({ fill, size }: { fill: 0 | 0.5 | 1; size: number }) {
       }}
     >
       <span style={{ position: 'absolute', inset: 0 }}>
-        <StarSvg size={size} color={EMPTY} />
+        <StarSvg size={size} color={empty} />
       </span>
       <span style={{ position: 'absolute', inset: 0, clipPath: 'inset(0 50% 0 0)' }}>
-        <StarSvg size={size} color={FILLED} />
+        <StarSvg size={size} color={filled} />
       </span>
     </span>
   );
@@ -130,20 +137,4 @@ function StarSvg({ size, color }: { size: number; color: string }) {
       <path d="M12 2 L14.6 8.6 L21.6 9.2 L16.3 13.8 L18 20.6 L12 16.9 L6 20.6 L7.7 13.8 L2.4 9.2 L9.4 8.6 Z" />
     </svg>
   );
-}
-
-/**
- * Rating-cell tint used in the forecast grid. Single function so the
- * forecast grid + any future leaderboard share the same buckets:
- *   4+   green tint
- *   2.5+ amber tint
- *   1+   red tint
- *   else gray
- */
-export function ratingCellBg(score: number | null | undefined): string {
-  const s = score ?? 0;
-  if (s >= 4) return '#DCFCE7';   // green-100
-  if (s >= 2.5) return '#FEF3C7'; // amber-100
-  if (s >= 1) return '#FEE2E2';   // red-100
-  return '#F3F4F6';               // gray-100
 }

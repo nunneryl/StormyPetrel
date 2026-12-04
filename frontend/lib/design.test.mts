@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COLORS, SCALE, contrast, scaleFor } from './design.ts';
+import { COLORS, SCALE, WIND_SOFT, contrast, luminance, scaleFor } from './design.ts';
 
 let failed = 0;
 function check(name: string, ok: boolean, detail = '') {
@@ -70,6 +70,31 @@ const band = ['components/home/MyWeek.tsx', 'components/home/BestSwellCard.tsx',
 check('the top band is on the light ground with dark text', home.includes('<section className="bg-ground text-ink2" data-top-band>'));
 check('...with no navy, navy-band text or inverse marks left in it', !/sea-navy|sea-soft|sea-line|sea-field|text-white|\binverse\b/.test(band));
 check('the best-swell card is a white card with a thin border', /className="rounded-\[4px\] border border-rule bg-white px-4 py-3\.5 lg:px-5 lg:py-4" data-best-swell/.test(band));
+
+// --- 6. the 5-day chart's wind colours, and the table's rating cells ----------------------------
+// Chroma (max minus min channel, 0 to 1): how far from grey. HSL saturation reads every pale
+// colour as saturated, so it is the wrong measure here. The old colours were 0.42 to 0.78.
+function chroma(hex: string): number {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return (Math.max(...c) - Math.min(...c)) / 255;
+}
+for (const kind of ['bar', 'arrow'] as const) {
+  const w = WIND_SOFT[kind];
+  check(`wind ${kind}s step dark to light: offshore, cross, onshore`, luminance(w.offshore) < luminance(w.cross) && luminance(w.cross) < luminance(w.onshore));
+  check(`...each step at least 1.35:1 from the next, so they part by lightness alone (${kind})`,
+    contrast(w.offshore, w.cross) >= 1.35 && contrast(w.cross, w.onshore) >= 1.35,
+    `${contrast(w.offshore, w.cross).toFixed(2)} ${contrast(w.cross, w.onshore).toFixed(2)}`);
+  check(`...and soft: chroma at most 0.40 (${kind})`, [w.offshore, w.cross, w.onshore].every((h) => chroma(h) <= 0.4));
+}
+check('...the old loud wind colours are gone from the chart', !/#15803D|#CA8A04|#DC2626|WIND_HEX/.test(readFileSync(join(root, 'components/ForecastChart.tsx'), 'utf8')));
+for (const [k, v] of Object.entries(SCALE)) {
+  const star = k === 'good' ? '#FFFFFF' : '#10212C';
+  check(`table stars read on the ${k} cell (3:1 for a graphic)`, contrast(star, v.hex) >= 3, contrast(star, v.hex).toFixed(2));
+}
+const grid = readFileSync(join(root, 'components/ForecastGrid.tsx'), 'utf8');
+check('table rating cells use the rating scale, not the old tints', grid.includes('scaleFor(r.stars).className') && !grid.includes('ratingCellBg'));
+check('table day headers read "Thu, Dec 3, PST"', grid.includes("{', '}") && !grid.includes("{' · '}"));
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('design: all passed');

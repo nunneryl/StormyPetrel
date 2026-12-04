@@ -4,14 +4,15 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
+  ReferenceLine,
   ResponsiveContainer,
-  Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
 import type { Forecast } from '@/lib/types';
 import { metersToFeet } from '@/lib/formatting';
-import { fmtDayTimeTick, fmtTooltipTime } from '@/lib/spotTime';
+import { fmtDayTimeTick } from '@/lib/spotTime';
+import { SCRUB_LINE, ScrubLayer, useScrubTime } from './ChartScrub';
 import { HEADLINE_HEIGHT_LABEL } from '@/lib/heightBasis';
 
 type Pt = {
@@ -86,11 +87,13 @@ export function SwellChart({
   timeZone: string;
 }) {
   const data = buildSeries(forecasts);
+  const scrubT = useScrubTime();
+  const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
   const tickLabel = (ms: number) => fmtDayTimeTick(new Date(ms).toISOString(), timeZone);
 
   return (
     <>
-      <div className="h-48 w-full">
+      <div className="h-48 w-full relative">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
             <defs>
@@ -122,30 +125,6 @@ export function SwellChart({
               axisLine={false}
               tickLine={false}
             />
-            <Tooltip
-              contentStyle={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
-                borderRadius: 8,
-                fontSize: 12,
-                color: '#0F172A',
-                boxShadow: '0 8px 24px -8px rgba(15,23,42,0.18)',
-              }}
-              labelStyle={{ color: '#475569', fontWeight: 600 }}
-              labelFormatter={(v) => fmtTooltipTime(new Date(v as number).toISOString(), timeZone)}
-              formatter={(value, name) => [
-                // `name` is the series' name= prop, i.e. LABEL - recharts passes
-                // it here as the second argument. It used to be the dataKey,
-                // because no series set a name, so this formatter carried its own
-                // copy of the labels to translate it; one list is enough, and
-                // keeping two let the legend drift from the tooltip. Returning
-                // `name` untouched also keeps a null hour labelled: recharts skips
-                // the formatter when the value is null (DefaultTooltipContent
-                // line 65), falling back to the same name= this reuses.
-                typeof value === 'number' ? `${value.toFixed(1)} ft` : value,
-                name,
-              ]}
-            />
             {/* ONE SERIES, AND IF A SECOND IS EVER ADDED BACK, ADD IT AS AN ARRAY
                 ITEM AND NOT INSIDE A FRAGMENT. Recharts collects its series by
                 walking these children through util/ReactUtils.toArray, which
@@ -174,10 +153,12 @@ export function SwellChart({
               fill="url(#face-fill)"
               isAnimationActive={false}
             />
+            {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
             {/* No <Legend>. A one-entry legend reading "Surf height" under a card
                 already titled "Surf height (ft)" is the same word twice. */}
           </AreaChart>
         </ResponsiveContainer>
+        <ScrubLayer id="surf" domain={domain} plotLeft={42} plotRight={12} label={`${HEADLINE_HEIGHT_LABEL} chart`} />
       </div>
       {/* The old copy said "The range shown above it spans the uncertainty in that
           estimate". With the stack drawn there WAS something above the line and a

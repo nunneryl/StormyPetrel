@@ -5,13 +5,14 @@ import {
   AreaChart,
   CartesianGrid,
   ReferenceDot,
+  ReferenceLine,
   ResponsiveContainer,
-  Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
 import type { Forecast } from '@/lib/types';
-import { fmtClock, fmtDayTimeTick, fmtTooltipTime } from '@/lib/spotTime';
+import { fmtClock, fmtDayTimeTick } from '@/lib/spotTime';
+import { SCRUB_LINE, ScrubLayer, useScrubTime } from './ChartScrub';
 import { tideTurns, timingSeries } from '@/lib/tideTiming';
 
 type Pt = { t: number; iso: string; level: number | null };
@@ -53,8 +54,9 @@ export function TideChart({
    *  high and low times labelled, no feet, and this sentence under it. */
   timingOnlyCaption?: string;
 }) {
+  const scrubT = useScrubTime();
   if (timingOnlyCaption !== undefined) {
-    return <TimingOnlyChart forecasts={forecasts} timeZone={timeZone} caption={timingOnlyCaption} />;
+    return <TimingOnlyChart forecasts={forecasts} timeZone={timeZone} caption={timingOnlyCaption} scrubT={scrubT} />;
   }
   const data = buildSeries(forecasts);
   if (data.length === 0) {
@@ -65,8 +67,9 @@ export function TideChart({
     );
   }
 
+  const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
   return (
-    <div className="h-48 w-full">
+    <div className="h-48 w-full relative">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 16, right: 12, bottom: 0, left: 0 }}>
           <defs>
@@ -96,18 +99,6 @@ export function TideChart({
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip
-            contentStyle={{
-              background: '#FFFFFF',
-              border: '1px solid #E2E8F0',
-              borderRadius: 8,
-              fontSize: 12,
-              color: '#0F172A',
-              boxShadow: '0 8px 24px -8px rgba(15,23,42,0.18)',
-            }}
-            labelFormatter={(v) => fmtTooltipTime(new Date(v as number).toISOString(), timeZone)}
-            formatter={(value) => [`${(value as number).toFixed(1)} ft`, 'Tide']}
-          />
           <Area
             type="monotone"
             dataKey="level"
@@ -116,16 +107,19 @@ export function TideChart({
             fill="url(#tide-fill)"
             isAnimationActive={false}
           />
+          {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
         </AreaChart>
       </ResponsiveContainer>
+      <ScrubLayer id="tide" domain={domain} plotLeft={42} plotRight={12} label="Tide chart" />
     </div>
   );
 }
 
 /** The tide's position between its predicted low and high, with the high and low times on it.
  *  No feet anywhere: the station is too far away for its height to be this spot's. */
-function TimingOnlyChart({ forecasts, timeZone, caption }: { forecasts: Forecast[]; timeZone: string; caption: string }) {
+function TimingOnlyChart({ forecasts, timeZone, caption, scrubT }: { forecasts: Forecast[]; timeZone: string; caption: string; scrubT: number | null }) {
   const data = timingSeries(forecasts);
+  const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
   const turns = tideTurns(data);
   return (
     <div data-tide-timing-only>
@@ -134,7 +128,7 @@ function TimingOnlyChart({ forecasts, timeZone, caption }: { forecasts: Forecast
           No tide times for these hours.
         </div>
       ) : (
-        <div className="h-48 w-full">
+        <div className="h-48 w-full relative">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 22, right: 16, bottom: 0, left: 0 }}>
               <defs>
@@ -191,8 +185,10 @@ function TimingOnlyChart({ forecasts, timeZone, caption }: { forecasts: Forecast
                   }}
                 />
               ))}
+              {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
             </AreaChart>
           </ResponsiveContainer>
+          <ScrubLayer id="tide" domain={domain} plotLeft={34} plotRight={16} label="Tide times chart" />
         </div>
       )}
       <p className="mt-2 text-xs leading-snug text-text-muted" data-tide-timing-caption>{caption}</p>

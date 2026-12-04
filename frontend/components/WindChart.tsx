@@ -4,14 +4,15 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
+  ReferenceLine,
   ResponsiveContainer,
-  Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
 import type { Forecast } from '@/lib/types';
-import { degToCardinal, msToMph } from '@/lib/formatting';
-import { fmtDayTimeTick, fmtTooltipTime } from '@/lib/spotTime';
+import { msToMph } from '@/lib/formatting';
+import { fmtDayTimeTick } from '@/lib/spotTime';
+import { SCRUB_LINE, ScrubLayer, useScrubTime } from './ChartScrub';
 import { classifyWind } from '@/lib/ratings';
 
 type Pt = {
@@ -62,6 +63,8 @@ export function WindChart({
   timeZone: string;
 }) {
   const data = buildSeries(forecasts, offshoreDeg ?? null);
+  const scrubT = useScrubTime();
+  const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
 
   return (
     <div className="h-48 w-full relative">
@@ -102,21 +105,6 @@ export function WindChart({
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip
-            contentStyle={{
-              background: '#FFFFFF',
-              border: '1px solid #E2E8F0',
-              borderRadius: 8,
-              fontSize: 12,
-              color: '#0F172A',
-              boxShadow: '0 8px 24px -8px rgba(15,23,42,0.18)',
-            }}
-            labelFormatter={(v) => fmtTooltipTime(new Date(v as number).toISOString(), timeZone)}
-            formatter={(value, _key, item) => {
-              const dir = (item?.payload as Pt | undefined)?.dir;
-              return [`${(value as number).toFixed(0)} mph ${degToCardinal(dir)}`, 'Wind'];
-            }}
-          />
           <Area
             type="monotone"
             dataKey="mph"
@@ -139,8 +127,10 @@ export function WindChart({
             })()}
             isAnimationActive={false}
           />
+          {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
         </AreaChart>
       </ResponsiveContainer>
+      <ScrubLayer id="wind" domain={domain} plotLeft={32} plotRight={12} label="Wind speed chart" />
     </div>
   );
 }

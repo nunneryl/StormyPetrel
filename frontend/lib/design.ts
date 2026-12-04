@@ -98,6 +98,20 @@ export function scaleFor(stars: number | null | undefined): ScaleStep {
   return { key, word, short: SHORT[label], className: CLASSES[key] };
 }
 
+// ---- wind quality on the 5-day chart --------------------------------------------------------- //
+
+/**
+ * The 5-day chart's wind colours: soft, so the wind row sits behind the surf bars, and stepping
+ * from dark (offshore) through mid (cross) to light (onshore), so the three read apart by lightness
+ * alone for a reader who cannot tell green from red. The arrows are one step darker than the bars
+ * so they hold their shape on white. The speed is always written beside them, and the readout
+ * names the quality, so colour is never the only cue. lib/design.test.mts pins the order.
+ */
+export const WIND_SOFT = {
+  bar: { offshore: '#4E8166', cross: '#BC9C67', onshore: '#F1B8A9', unknown: '#C9D2D8' },
+  arrow: { offshore: '#2B684B', cross: '#A37B41', onshore: '#D58777', unknown: '#8B99A3' },
+} as const;
+
 // ---- contrast (WCAG 2) ---------------------------------------------------------------------- //
 
 function channel(c: number): number {
