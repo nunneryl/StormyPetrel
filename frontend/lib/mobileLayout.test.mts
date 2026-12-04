@@ -23,9 +23,9 @@ check('/map is dvh tall, with vh as the fallback',
 // #12 the forecast table: a hint while it scrolls sideways, and headers that stick.
 const grid = read('components/ForecastGrid.tsx');
 check('the table scrolls both ways inside a box on a phone', grid.includes('overflow-auto max-h-[70vh] lg:max-h-none lg:overflow-visible'));
-check('...says so while there is more to the right, over its header', grid.includes('<MoreToTheRight state={moreToTheRight} at="top" />') && grid.includes('useMoreToTheRight(scrollRef)'));
+check('...says so in a phone-only line above it, never over its header', grid.includes('lg:hidden px-3 py-1.5') && grid.includes('{SWIPE_HINT}') && grid.includes('<MoreToTheRight state={moreToTheRight} at="none" />') && grid.includes('useMoreToTheRight(scrollRef)'));
 check('the swipe words go after the first swipe; the fade stays while there is more',
-  read('components/WideScroll.tsx').includes('{!state.swiped && <div') && read('components/WideScroll.tsx').includes('if (!state.more) return null;'));
+  read('components/WideScroll.tsx').includes("{!state.swiped && at !== 'none' && <div") && read('components/WideScroll.tsx').includes('if (!state.more) return null;'));
 check('the column header sticks, under the 70 px desktop header', grid.includes('sticky top-0 lg:top-[70px] z-20 grid'));
 check('each day header sticks right under it, at its measured height',
   // Under the 70 px desktop header (components/SiteNav.tsx lg:h-[70px]).

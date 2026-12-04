@@ -17,14 +17,16 @@ import { useMemo, useRef, useState } from 'react';
 import type { ChartDay, ForecastChartData, WindKind } from '@/lib/forecastChart';
 import { readoutText } from '@/lib/forecastChart';
 import { CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
+import { WIND_SOFT } from '@/lib/design';
 import { rowHolds, useScrubTime } from './ChartScrub';
 
 const SCALE_BG: Record<string, string> = {
   poor: 'bg-scale-poor', poorfair: 'bg-scale-poorfair', fair: 'bg-scale-fair', good: 'bg-scale-good',
   goodepic: 'bg-scale-goodepic', epic: 'bg-scale-epic', none: 'bg-transparent border border-dashed border-ink2-muted/50',
 };
-// The wind quality colours the rest of the page uses (tailwind wind_q).
-const WIND_HEX: Record<WindKind, string> = { offshore: '#15803D', cross: '#CA8A04', onshore: '#DC2626', unknown: '#94A3B8' };
+// Soft wind colours, dark to light by quality (lib/design.ts WIND_SOFT).
+const WIND_BAR: Record<WindKind, string> = WIND_SOFT.bar;
+const WIND_ARROW: Record<WindKind, string> = WIND_SOFT.arrow;
 
 // Row heights, shared by the label gutter and the days so the rows line up.
 const ROW = { day: 24, time: 16, rating: 10, surf: 60, wind: 52, tide: 64 } as const;
@@ -205,12 +207,12 @@ function Day({
         {day.cols.map((c) => (
           <div key={c.t} className="flex flex-col items-center justify-end h-full pb-1">
             {c.windDir !== null && (
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className="mb-0.5" style={{ transform: `rotate(${(c.windDir + 180) % 360}deg)`, color: WIND_HEX[c.windKind] }}>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className="mb-0.5" style={{ transform: `rotate(${(c.windDir + 180) % 360}deg)`, color: WIND_ARROW[c.windKind] }}>
                 <path d="M6 1 L10 9 L6 7 L2 9 Z" fill="currentColor" />
               </svg>
             )}
             <span className="text-[10px] leading-3 text-ink2 tabular-nums mb-0.5">{c.windText}</span>
-            {c.wind !== null && <div className="w-full rounded-t-[2px]" style={{ height: Math.max(2, Math.round(c.wind * 18)), background: WIND_HEX[c.windKind], opacity: 0.75 }} />}
+            {c.wind !== null && <div className="w-full rounded-t-[2px]" style={{ height: Math.max(2, Math.round(c.wind * 18)), background: WIND_BAR[c.windKind] }} />}
           </div>
         ))}
       </Cols>

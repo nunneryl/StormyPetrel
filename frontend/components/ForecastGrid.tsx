@@ -10,9 +10,10 @@ import { dayKey, fmtDay, fmtShortTime, isThreeHourMark, zoneAbbrs } from '@/lib/
 import { shownTrain } from '@/lib/shownPeriod';
 import { HEADLINE_HEIGHT_COLUMN } from '@/lib/heightBasis';
 import { CompassArrow } from './CompassArrow';
-import { StarRating, ratingCellBg } from './StarRating';
+import { StarRating } from './StarRating';
+import { scaleFor } from '@/lib/design';
 import { SwellCompass } from './SwellCompass';
-import { MoreToTheRight, useMoreToTheRight } from './WideScroll';
+import { MoreToTheRight, SWIPE_HINT, useMoreToTheRight } from './WideScroll';
 
 // 3-hour buckets matching MSW's row density. interpret writes hourly
 // rows; sample every 3rd LOCAL hour (midnight, 3am, 6am, ... at the spot) so the grid is
@@ -115,6 +116,12 @@ export function ForecastGrid({
           most 70% of the screen tall), the column header and each day's header sticking at its
           top, with a hint while there is more to the right. WIDE SCREENS: it fits, nothing
           scrolls inside it, and the headers stick to the page under the 56 px site header. */}
+      {/* PHONES: the table is wider than the screen; say so in a line of its own above it, so the
+          words never sit over a header (they used to float over "Surf (ft)"). It is always there
+          below lg, where the table is always wider than the screen, so nothing moves. */}
+      <div className="lg:hidden px-3 py-1.5 text-right text-[12px] font-medium text-ink2-muted border-b border-rule" data-swipe-hint>
+        {SWIPE_HINT}
+      </div>
       <div className="relative" style={{ '--grid-head': `${headH}px` } as React.CSSProperties}>
       <div ref={scrollRef} className="overflow-auto max-h-[70vh] lg:max-h-none lg:overflow-visible scrollbar-hidden" data-forecast-scroll>
         <div className="min-w-[760px] w-full">
@@ -135,7 +142,7 @@ export function ForecastGrid({
                 {/* Pinned left too, so the day stays in view when the table is scrolled sideways. */}
                 <span className="sticky left-3">
                 {fmtDay(rows[0].valid_time, timeZone)}
-                {' · '}
+                {', '}
                 {zoneAbbrs(rows.map((r) => r.valid_time), timeZone).join(' / ')}
                 </span>
               </div>
@@ -181,11 +188,10 @@ export function ForecastGrid({
                       {fmtShortTime(r.valid_time, timeZone)}
                     </div>
                     <div className={`sticky left-[80px] z-10 ${rowBg} flex items-center`}>
-                      <span
-                        className="flex items-center justify-center w-full h-5 rounded"
-                        style={{ background: ratingCellBg(r.stars) }}
-                      >
-                        <StarRating score={r.stars} size="sm" />
+                      {/* The site's rating scale (lib/design.ts scaleFor), with ink stars, or
+                          white on the dark "good" step, so they read on every colour. */}
+                      <span className={`flex items-center justify-center w-full h-5 rounded-[3px] ${scaleFor(r.stars).className}`} data-rating-cell={scaleFor(r.stars).key}>
+                        <StarRating score={r.stars} size="sm" tone={scaleFor(r.stars).key === 'good' ? 'white' : 'ink'} />
                       </span>
                     </div>
                     <div className="text-right font-bold tabular-nums text-text-primary flex items-center justify-end">
@@ -233,7 +239,7 @@ export function ForecastGrid({
           ))}
         </div>
       </div>
-      <MoreToTheRight state={moreToTheRight} at="top" />
+      <MoreToTheRight state={moreToTheRight} at="none" />
       </div>
 
       {/* Show-full toggle. Hidden when there's no extra data beyond the
