@@ -14,6 +14,7 @@
 import { useEffect, useState } from 'react';
 
 import { StarRating } from './StarRating';
+import { scaleFor } from '@/lib/design';
 import { selectCurrentHour } from '@/lib/currentHour';
 import { modelRunLabel } from '@/lib/modelRunAge';
 import type { Forecast } from '@/lib/types';
@@ -35,9 +36,15 @@ export function CurrentHero({
   const selection = selectCurrentHour(rows, nowMs);
   return (
     <div className="flex flex-col items-end gap-1 shrink-0">
-      {/* No current row, or a row with no stars: "No data", not FLAT (lib/ratings ratingState). */}
-      <StarRating score={selection.row?.stars} size="xl" showScore />
-      <span className="text-[10px] uppercase tracking-widest2 text-text-muted">
+      {/* The rating's word on its colour (lib/design.ts), then the stars. No current row, or a row
+          with no stars: "No data", not FLAT (lib/ratings ratingState). */}
+      <div className="flex items-center gap-3">
+        <span className={`inline-flex items-center px-2.5 h-8 rounded-[3px] font-cond font-bold text-[18px] ${scaleFor(selection.row?.stars).className}`} data-hero-rating>
+          {scaleFor(selection.row?.stars).word}
+        </span>
+        <StarRating score={selection.row?.stars} size="xl" showScore />
+      </div>
+      <span className="text-[12px] text-ink2-muted">
         {selection.state === 'absent'
           ? 'No current hour'
           : modelRunLabel(rows, nowMs)}

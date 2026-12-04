@@ -5,7 +5,7 @@ import { HeightBasisMark } from '../HeightBasisMark';
 
 /**
  * A day's chip: its height and its rating's word on the rating's colour (lib/design.ts: never
- * colour alone). One slim size, 40px tall, in the saved-spot strips and the best-swell card (and
+ * colour alone). One slim size, 40px tall, in the saved-spot strips (and
  * the spot and region pages as they move to this design). `wide` shows the full word on a wide
  * screen ("Good to epic"); otherwise the short word ("Good+"), so five fit across a phone.
  *

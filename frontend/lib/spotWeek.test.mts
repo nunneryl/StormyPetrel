@@ -10,7 +10,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spotsLabel, weekHeadline, weekStrip, type SpotDayTuple, type StripCell } from './spotWeek.ts';
+import { daysFromRows, spotsLabel, weekHeadline, weekStrip, type SpotDayTuple, type StripCell } from './spotWeek.ts';
 import { compactSentence, rankedZones, type Bulletin, type BulletinDay, type Seg } from './swellBulletin.ts';
 import { fmtHeightRange } from './formatting.ts';
 
@@ -90,6 +90,27 @@ eq('flat', words(compactSentence(zone('f', 'F', NY, [day('2026-12-02', { stars: 
   'Flat or nearly flat through Friday.');
 eq('ranked: Hawaii before New Jersey', rankedZones([nj, hi], NOW).map((z) => z.b.key), ['hawaii', 'mid_atlantic']);
 
+// --- 3b. a spot page's own days (daysFromRows): the homepage strips' rule on the page's rows ----
+{
+  // New York is UTC-5 in December. NOW is 15:00 there on Wed 2 Dec.
+  const row = (utc: string, stars: number | null, face: number | null, raw?: number) =>
+    ({ valid_time: utc, stars, face_ft: face, face_ft_raw: raw ?? face, swell_source: 'nwps', face_correction_version: null });
+  const rows = [
+    row('2026-12-02T19:00:00Z', 5, 9),            // 14:00, already past: skipped
+    row('2026-12-02T20:00:00Z', 2, 2.5),          // 15:00, this hour
+    row('2026-12-02T23:00:00Z', 3, 3.1),          // 18:00, still daylight: the day's best
+    row('2026-12-03T00:00:00Z', 5, 8),            // 19:00, dark: skipped
+    row('2026-12-03T14:00:00Z', 3, 4, 5),         // Thu 09:00, calibrated (raw differs)
+    row('2026-12-03T17:00:00Z', 3, 4.2, 5),       // Thu 12:00, same stars, bigger: the best
+    row('2026-12-03T18:00:00Z', null, 9),         // no rating: skipped
+    row('2026-12-04T15:00:00Z', 1, 1.2),          // Fri
+  ];
+  eq('the best daylight hour still ahead, by rating then height, each day', daysFromRows(rows, NOW, NY),
+    [['2026-12-02', 3, 3.1, 'model'], ['2026-12-03', 3, 4.2, 'calibrated'], ['2026-12-04', 1, 1.2, 'model']]);
+  eq('...as the homepage strip reads it', weekStrip(daysFromRows(rows, NOW, NY), NOW, NY).map((c) => [c.label, c.ft]),
+    [['Today', 3.1], ['Thu', 4.2], ['Fri', 1.2], ['Sat', null], ['Sun', null]]);
+}
+
 // --- 4. wiring --------------------------------------------------------------------------------
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
@@ -104,6 +125,14 @@ check('the full run revalidates it with the homepage', revalidate.includes('path
 const week = read('components/home/MyWeek.tsx');
 check('the browser asks for it once, reusing the pre-paint request', week.includes("w.__spotDays ??= fetch('/spot-days.json')"));
 check('the placeholder and the rows are the same height (44 px)', (week.match(/h-\[44px\]/g) ?? []).length === 2);
+
+const spotPage = read('app/spot/[slug]/page.tsx');
+// The section order around it (charts and info cards first) is pinned in lib/chartScrub.test.mts.
+check('the spot page: the five-day strip right above the hour-by-hour grid',
+  spotPage.indexOf('<WeekStrip days={weekDays}') > 0 && spotPage.indexOf('<WeekStrip days={weekDays}') < spotPage.indexOf('<ForecastGrid ')
+  && spotPage.indexOf('data-forecast-block') < spotPage.indexOf('<WeekStrip days={weekDays}'));
+check('...from the page\'s own rows (no extra read)', spotPage.includes('weekStrip(daysFromRows(forecasts, nowMs, timeZone), nowMs, timeZone)'));
+check('the region outlook uses the same strip', read('components/SwellBulletin.tsx').includes('<WeekStrip days={strip.map('));
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('spotWeek: all passed');

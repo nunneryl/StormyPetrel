@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Forecast, Spot } from '@/lib/types';
+import { rowHolds, useScrubTime } from './ChartScrub';
 import { CLAIMED_FORECAST_DAYS, CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
 import { tierFromStars, classifyWind, windQualityClass, windQualityLabel } from '@/lib/ratings';
 import { degToCardinal, fmtSec, msToMph } from '@/lib/formatting';
@@ -9,9 +10,10 @@ import { dayKey, fmtDay, fmtShortTime, isThreeHourMark, zoneAbbrs } from '@/lib/
 import { shownTrain } from '@/lib/shownPeriod';
 import { HEADLINE_HEIGHT_COLUMN } from '@/lib/heightBasis';
 import { CompassArrow } from './CompassArrow';
-import { StarRating, ratingCellBg } from './StarRating';
+import { StarRating } from './StarRating';
+import { scaleFor } from '@/lib/design';
 import { SwellCompass } from './SwellCompass';
-import { MoreToTheRight, useMoreToTheRight } from './WideScroll';
+import { MoreToTheRight, SWIPE_HINT, useMoreToTheRight } from './WideScroll';
 
 // 3-hour buckets matching MSW's row density. interpret writes hourly
 // rows; sample every 3rd LOCAL hour (midnight, 3am, 6am, ... at the spot) so the grid is
@@ -69,6 +71,8 @@ export function ForecastGrid({
   timeZone: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  // The hour picked on the 48-hour charts (components/ChartScrub): its 3-hour row is highlighted.
+  const scrubT = useScrubTime();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const moreToTheRight = useMoreToTheRight(scrollRef);
   // The column header's real height, so each day header sticks right under it: on a phone a
@@ -107,16 +111,22 @@ export function ForecastGrid({
   return (
     // overflow-clip, not overflow-hidden: hidden would make this box the sticky headers' scroll
     // container and they would never stick to the page on a wide screen.
-    <div className="rounded-xl border border-ink-600 bg-white overflow-clip shadow-card">
+    <div className="rounded-[4px] border border-rule bg-white overflow-clip">
       {/* PHONES: the table is wider than the screen, so it is a box that scrolls both ways (at
           most 70% of the screen tall), the column header and each day's header sticking at its
           top, with a hint while there is more to the right. WIDE SCREENS: it fits, nothing
           scrolls inside it, and the headers stick to the page under the 56 px site header. */}
+      {/* PHONES: the table is wider than the screen; say so in a line of its own above it, so the
+          words never sit over a header (they used to float over "Surf (ft)"). It is always there
+          below lg, where the table is always wider than the screen, so nothing moves. */}
+      <div className="lg:hidden px-3 py-1.5 text-right text-[12px] font-medium text-ink2-muted border-b border-rule" data-swipe-hint>
+        {SWIPE_HINT}
+      </div>
       <div className="relative" style={{ '--grid-head': `${headH}px` } as React.CSSProperties}>
       <div ref={scrollRef} className="overflow-auto max-h-[70vh] lg:max-h-none lg:overflow-visible scrollbar-hidden" data-forecast-scroll>
         <div className="min-w-[760px] w-full">
           {/* Header row */}
-          <div ref={headRef} className="sticky top-0 lg:top-14 z-20 grid grid-cols-[80px_120px_minmax(56px,1fr)_minmax(56px,1fr)_minmax(140px,2.2fr)_minmax(160px,2.8fr)_minmax(80px,1.2fr)] gap-2 px-3 py-2 text-[10px] uppercase tracking-widest2 text-text-secondary border-b border-ink-600 bg-ink-900">
+          <div ref={headRef} className="sticky top-0 lg:top-[70px] z-20 grid grid-cols-[80px_120px_minmax(56px,1fr)_minmax(56px,1fr)_minmax(140px,2.2fr)_minmax(160px,2.8fr)_minmax(80px,1.2fr)] gap-2 px-3 py-2 text-[13px] font-semibold text-ink2-muted border-b border-ink-600 bg-ink-900">
             <div className="sticky left-0 z-10 bg-ink-900 -ml-3 pl-3">Time</div>
             <div className="sticky left-[80px] z-10 bg-ink-900">Rating</div>
             <div className="text-right">{HEADLINE_HEIGHT_COLUMN}</div>
@@ -128,11 +138,11 @@ export function ForecastGrid({
 
           {days.map(({ day, rows }) => (
             <div key={day}>
-              <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest2 text-text-secondary bg-ink-800 border-b border-ink-600 sticky top-[var(--grid-head)] lg:top-[calc(3.5rem+var(--grid-head))] z-[15]" data-day-header>
+              <div className="px-3 py-1.5 text-[13px] font-semibold text-ink2-muted bg-ground border-b border-ink-600 sticky top-[var(--grid-head)] lg:top-[calc(70px+var(--grid-head))] z-[15]" data-day-header>
                 {/* Pinned left too, so the day stays in view when the table is scrolled sideways. */}
                 <span className="sticky left-3">
                 {fmtDay(rows[0].valid_time, timeZone)}
-                {' · '}
+                {', '}
                 {zoneAbbrs(rows.map((r) => r.valid_time), timeZone).join(' / ')}
                 </span>
               </div>
@@ -158,11 +168,13 @@ export function ForecastGrid({
 
                 // Row stripe — alternating zebra, MSW-style. White rows
                 // and #F8FAFC (ink-900 in the new palette) every other row.
-                const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-ink-900';
+                const picked = rowHolds(new Date(r.valid_time).getTime(), null, scrubT);
+                const rowBg = picked ? 'bg-[#E1EEF3]' : idx % 2 === 0 ? 'bg-white' : 'bg-ink-900';
 
                 return (
                   <div
                     key={r.valid_time}
+                    data-scrub-row={picked ? '' : undefined}
                     className={`relative grid grid-cols-[80px_120px_minmax(56px,1fr)_minmax(56px,1fr)_minmax(140px,2.2fr)_minmax(160px,2.8fr)_minmax(80px,1.2fr)] gap-2 px-3 py-1 border-b border-ink-600 text-xs leading-tight ${rowBg} hover:bg-ink-800 transition-colors`}
                     style={
                       best
@@ -176,11 +188,10 @@ export function ForecastGrid({
                       {fmtShortTime(r.valid_time, timeZone)}
                     </div>
                     <div className={`sticky left-[80px] z-10 ${rowBg} flex items-center`}>
-                      <span
-                        className="flex items-center justify-center w-full h-5 rounded"
-                        style={{ background: ratingCellBg(r.stars) }}
-                      >
-                        <StarRating score={r.stars} size="sm" />
+                      {/* The site's rating scale (lib/design.ts scaleFor), with ink stars, or
+                          white on the dark "good" step, so they read on every colour. */}
+                      <span className={`flex items-center justify-center w-full h-5 rounded-[3px] ${scaleFor(r.stars).className}`} data-rating-cell={scaleFor(r.stars).key}>
+                        <StarRating score={r.stars} size="sm" tone={scaleFor(r.stars).key === 'good' ? 'white' : 'ink'} />
                       </span>
                     </div>
                     <div className="text-right font-bold tabular-nums text-text-primary flex items-center justify-end">
@@ -209,7 +220,7 @@ export function ForecastGrid({
                       </span>
                       <span className="text-text-muted">mph</span>
                       {wQ !== 'unknown' && (
-                        <span className={`px-1 rounded text-[9px] font-medium uppercase tracking-wider ${windQualityClass(wQ)}`}>
+                        <span className={`px-1 rounded-[3px] text-[11px] font-medium ${windQualityClass(wQ)}`}>
                           {windQualityLabel(wQ)}
                         </span>
                       )}
@@ -228,7 +239,7 @@ export function ForecastGrid({
           ))}
         </div>
       </div>
-      <MoreToTheRight state={moreToTheRight} at="top" />
+      <MoreToTheRight state={moreToTheRight} at="none" />
       </div>
 
       {/* Show-full toggle. Hidden when there's no extra data beyond the
@@ -237,16 +248,16 @@ export function ForecastGrid({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="w-full px-4 py-3 text-sm font-bold text-cyan-600 hover:bg-ink-800 border-t border-ink-600 transition"
+          className="w-full px-4 py-3 text-sm font-bold text-link min-h-[44px] hover:bg-ground border-t border-rule transition"
         >
-          Show full {CLAIMED_FORECAST_LABEL} forecast →
+          Show full {CLAIMED_FORECAST_LABEL} forecast
         </button>
       )}
       {expanded && (
         <button
           type="button"
           onClick={() => setExpanded(false)}
-          className="w-full px-4 py-3 text-sm font-bold text-text-secondary hover:bg-ink-800 hover:text-cyan-600 border-t border-ink-600 transition"
+          className="w-full px-4 py-3 text-sm font-bold text-text-secondary hover:bg-ink-800 hover:text-link border-t border-ink-600 transition"
         >
           Show only next 48 hours
         </button>

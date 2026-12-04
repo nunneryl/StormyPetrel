@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { fmtHeightRange } from '@/lib/formatting';
 import { dayStrip, homepageLines, scopeSentence, type Bulletin, type Seg } from '@/lib/swellBulletin';
-import { tierFromStars } from '@/lib/ratings';
 import { HeightBasisMark } from './HeightBasisMark';
-import { SectionHeader } from './SectionHeader';
+import { WeekStrip } from './WeekStrip';
 
 /**
  * The swell bulletins on the page: the homepage's "This week's swell" box and a region page's
@@ -18,14 +17,14 @@ function Segs({ segs }: { segs: Seg[] }) {
         if (s.t === 'text') return <span key={i}>{s.text}</span>;
         if (s.t === 'spot') {
           return (
-            <Link key={i} href={`/spot/${s.slug}`} className="font-medium text-text-primary hover:text-cyan-600 hover:underline">
+            <Link key={i} href={`/spot/${s.slug}`} className="font-medium text-ink2 hover:text-link hover:underline">
               {s.name}
             </Link>
           );
         }
         return (
           <span key={i} className="whitespace-nowrap">
-            <span className="font-bold tabular-nums text-text-primary">{fmtHeightRange(s.ft)}</span>{' '}
+            <span className="font-bold tabular-nums text-ink2">{fmtHeightRange(s.ft)}</span>{' '}
             <HeightBasisMark basis={s.basis} />
           </span>
         );
@@ -38,23 +37,13 @@ export function RegionOutlook({ bulletin, nowMs }: { bulletin: Bulletin | null; 
   if (!bulletin) return null;
   const strip = dayStrip(bulletin, nowMs);
   return (
-    <section aria-labelledby="outlook" className="space-y-2" data-region-outlook>
-      <h2 id="outlook" className="text-lg font-semibold text-text-primary">This week&rsquo;s swell</h2>
-      <p className="text-sm text-text-secondary leading-relaxed max-w-3xl">
+    <section aria-labelledby="outlook" className="space-y-3" data-region-outlook>
+      <h2 id="outlook" className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">This week&rsquo;s swell</h2>
+      <p className="text-[15px] text-ink2-muted leading-relaxed max-w-3xl">
         <Segs segs={scopeSentence(bulletin, nowMs)} />
       </p>
-      {strip.length > 0 && (
-        <ol className="flex flex-wrap gap-2" aria-label="Best surf each day">
-          {strip.map((d) => (
-            <li key={d.label} className="rounded-lg border border-ink-600 bg-white px-2.5 py-1.5 text-xs text-text-secondary">
-              <span className="font-semibold text-text-primary">{d.label}</span>{' '}
-              <span className="font-bold tabular-nums text-text-primary">{fmtHeightRange(d.ft)}</span>{' '}
-              <HeightBasisMark basis={d.basis} />{' '}
-              <span className="font-medium" style={{ color: tierFromStars(d.stars).hex }}>{d.rating}</span>
-            </li>
-          ))}
-        </ol>
-      )}
+      {/* Each day's best as the same slim chips as the homepage and the spot pages. */}
+      <WeekStrip days={strip.map((d) => ({ key: d.label, label: d.label, stars: d.stars, ft: d.ft, basis: d.basis }))} ariaLabel="Best surf each day" />
     </section>
   );
 }
