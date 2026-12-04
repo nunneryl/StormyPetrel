@@ -65,11 +65,11 @@ check('...never swapped in after the first paint (no layout shift)',
 
 // --- 5. navy is the site header's alone (3 Dec 2026): the homepage's top band sits on the page ---
 const home = readFileSync(join(root, 'app/(home)/page.tsx'), 'utf8');
-const band = ['components/home/MyWeek.tsx', 'components/home/BestSwellCard.tsx', 'components/home/SegText.tsx', 'components/home/DayChip.tsx']
+const band = ['components/home/MyWeek.tsx', 'components/home/SegText.tsx', 'components/home/DayChip.tsx']
   .map((p) => readFileSync(join(root, p), 'utf8')).join('\n') + home;
 check('the top band is on the light ground with dark text', home.includes('<section className="bg-ground text-ink2" data-top-band>'));
 check('...with no navy, navy-band text or inverse marks left in it', !/sea-navy|sea-soft|sea-line|sea-field|text-white|\binverse\b/.test(band));
-check('the best-swell card is a white card with a thin border', /className="rounded-\[4px\] border border-rule bg-white px-4 py-3\.5 lg:px-5 lg:py-4" data-best-swell/.test(band));
+check('the top band has no best-swell card (it repeated the first outlook row)', !band.includes('data-best-swell') && !band.includes('BestSwellCard'));
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('design: all passed');

@@ -140,13 +140,17 @@ eq('the day strip: Today, Tomorrow, then short weekdays, each day\'s best',
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
 const home = read('app/(home)/page.tsx');
-// The 2026 homepage: the best zone's card in the top band beside the visitor's spots, and every
-// zone in "Swell outlook" beside "Good right now".
-check('the homepage shows the best zone in the top band, after the visitor\'s spots',
-  home.indexOf('<MyWeek') > 0 && home.indexOf('<MyWeek') < home.indexOf('<BestSwellCard zone={bestZone}'));
+// The homepage: every zone in "Swell outlook" beside "Good right now"; no best-swell card in the
+// top band (4 Dec 2026: it repeated the outlook's first row).
+check('the homepage has no best-swell card', !home.includes('BestSwellCard') && !home.includes('bestZone'));
 check('...and the swell outlook beside "Good right now"', home.indexOf('data-right-now') > 0
   && home.indexOf('data-right-now') < home.indexOf('<SwellOutlook zones={bulletins} reports={reports}'));
-check('the best zone is the ranked first', home.includes('const bestZone = rankedZones(bulletins, nowMs)[0]?.b ?? null;'));
+check('"Good right now" and "Swell outlook" show five rows each', home.includes('const RIGHT_NOW_MAX = 5;')
+  && read('components/home/SwellOutlook.tsx').includes('export const SWELL_OUTLOOK_MAX = 5;'));
+check('the top band holds one side only: the saved spots, or the first visit\'s search, at full width',
+  !/lg:grid-cols-2[^"]*"[^>]*>\s*<div className="min-w-0">\s*<div className="band-first"/.test(home)
+  && home.indexOf('<div className="band-first" data-first-visit>') < home.indexOf('<div className="band-mine">')
+  && home.indexOf('<SavePrompt') > home.indexOf('data-popular-regions') && (home.match(/<SavePrompt /g) ?? []).length === 1);
 const region = read('app/region/[state]/page.tsx');
 check('the region page shows its outlook above "Best right now"',
   region.indexOf('<RegionOutlook') > 0 && region.indexOf('<RegionOutlook') < region.indexOf('id="best-now"'));

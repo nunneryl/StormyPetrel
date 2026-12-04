@@ -170,9 +170,9 @@
  *      answers 200, noindex, follow, is out of the sitemap and in the menu, and its HTML holds no
  *      saved spot and no empty state, only every spot's row for the browser to pick from.
  *  29. The swell bulletins (lib/swellBulletin.ts), served from the stand-in's swell_bulletins rows:
- *      the homepage's best-swell card (the best zone, its sentence with the height on the ladder
- *      and its basis mark, its five days as chips with their words), "Swell outlook" (one row per
- *      zone with its best day's chip), /spot-days.json (each spot's days from the state rows),
+ *      no best-swell card in the homepage's top band, "Swell outlook" (one row per zone with its
+ *      best day's chip, the best zone first, its sentence with the height on the ladder and its
+ *      basis mark), /spot-days.json (each spot's days from the state rows),
  *      /region/california's outlook above "Best right now" with its day strip, no outlook where
  *      there is no row (Florida), and none on a spot page.
  *  30. Surf news and NWS surf hazards (lib/news.ts, lib/hazards.ts), from the stand-in's feed and
@@ -1262,19 +1262,12 @@ async function main(): Promise<void> {
     // The sentence is split across spans (a spot name, a height); its words are read with the
     // tags taken out.
     const words = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ');
-    const card = home.slice(home.indexOf('data-best-swell'), home.indexOf('</section>', home.indexOf('data-best-swell')));
-    check('the top band has the best swell in the country: Hawaii', home.includes('data-best-swell')
-      && words(card).includes('Best swell in the country this week') && card.includes('>Hawaii</h2>'));
-    check('...worded from the template, the rating left to the chips',
-      words(card).includes('Long-period NW swell builds. Best all day ') && words(card).includes(' at Banzai Pipeline, 6-8ft model.'));
-    const chips = [...card.matchAll(/data-day-chip="([a-z]+)"/g)].map((m) => m[1]);
-    check('...its five days as chips, each with its rating\'s word (the best day good, the rest fair)',
-      JSON.stringify(chips) === JSON.stringify(['fair', 'fair', 'good', 'fair', 'fair']) && (card.match(/>Good</g) ?? []).length >= 1
-      && (card.match(/>Fair</g) ?? []).length >= 4, JSON.stringify(chips));
-    check('...linked to its state\'s forecast', card.includes('href="/region/hawaii"') && words(card).includes('Hawaii forecast'));
+    // 4 Dec 2026: the top band has no best-swell card; Hawaii, the best zone, leads "Swell outlook".
+    check('the top band has no best-swell card', !home.includes('data-best-swell') && !words(home).includes('Best swell in the country this week'));
     const ahead = home.slice(home.indexOf('data-swell-outlook'), home.indexOf('</section>', home.indexOf('data-swell-outlook')));
     check('"Swell outlook" lists each zone with a rated day: Hawaii, its best day\'s chip and sentence',
-      ahead.includes('data-week-zone="hawaii"') && words(ahead).includes('Long-period NW swell builds. Best all day ')
+      ahead.includes('data-week-zone="hawaii"') && ahead.indexOf('data-week-zone=') === ahead.indexOf('data-week-zone="hawaii"')
+      && words(ahead).includes('Long-period NW swell builds. Best all day ')
       && /aria-label="Best [A-Za-z]+: good"/.test(ahead));
     const days = await (await fetch(`${site}/spot-days.json`)).json() as { tz: Record<string, string>; days: Record<string, unknown[]> };
     check('/spot-days.json serves each spot\'s six days from the state rows, with the state\'s time zone',
