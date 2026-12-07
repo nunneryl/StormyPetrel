@@ -28,7 +28,7 @@ def test_nwps_shelter_is_a_mode():
     assert re.findall(r"- ([a-z-]+)", options) == [
         "validate", "full", "star-preview", "tide-preview", "nwps-shelter", "rating-preview",
         "data-quality", "node-preview", "surf-preview", "period-preview", "nwps-cells",
-        "tide-station", "buoy-assign", "nwps-blank", "best-months"]
+        "tide-station", "buoy-assign", "nwps-blank", "best-months", "face-validation"]
 
 
 def test_only_the_measurement_job_runs_for_nwps_shelter():
@@ -36,7 +36,7 @@ def test_only_the_measurement_job_runs_for_nwps_shelter():
     assert set(jobs) == {"raycast", "star-preview", "tide-preview", "nwps-shelter",
                          "rating-preview", "data-quality", "node-preview", "surf-preview",
                          "period-preview", "nwps-cells", "tide-station", "buoy-assign",
-                         "nwps-blank", "best-months"}
+                         "nwps-blank", "best-months", "face-validation"}
     assert _if(jobs["nwps-shelter"]) == "${{ inputs.mode == 'nwps-shelter' }}"
     assert _if(jobs["raycast"]) == (
         "${{ inputs.mode != 'star-preview' && inputs.mode != 'tide-preview' "
@@ -45,7 +45,7 @@ def test_only_the_measurement_job_runs_for_nwps_shelter():
         "&& inputs.mode != 'surf-preview' && inputs.mode != 'period-preview' "
         "&& inputs.mode != 'nwps-cells' && inputs.mode != 'tide-station' "
         "&& inputs.mode != 'buoy-assign' && inputs.mode != 'nwps-blank' "
-        "&& inputs.mode != 'best-months' }}")
+        "&& inputs.mode != 'best-months' && inputs.mode != 'face-validation' }}")
     assert _if(jobs["star-preview"]) == "${{ inputs.mode == 'star-preview' }}"
     assert _if(jobs["tide-preview"]) == "${{ inputs.mode == 'tide-preview' }}"
     assert _if(jobs["rating-preview"]) == "${{ inputs.mode == 'rating-preview' }}"
@@ -307,3 +307,28 @@ def test_the_period_preview_only_reads():
     assert "name: period-preview-${{ github.run_number }}" in job
     for verb in ("git push", "git commit", "db_import", "--write"):
         assert verb not in job, verb
+
+
+def test_the_face_validation_job_only_reads():
+    """The face-factor measurement (scripts/mop_face_validation.py) on a GitHub runner: CDIP
+    THREDDS is open there, the Supabase key only SELECTs, 28 days back (fixed: ten inputs), and
+    the result is the artifact build_face_factors.py reads."""
+    job = _jobs()["face-validation"]
+    assert _if(job) == "${{ inputs.mode == 'face-validation' }}"
+    assert "    permissions:\n      contents: read\n" in job
+    assert "FACE_DAYS_BACK: '28'" in job
+    assert ('python3 scripts/mop_face_validation.py --days-back "$FACE_DAYS_BACK" \\\n'
+            '            --out mop_face_validation_out.json') in job
+    assert "SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}" in job
+    assert "name: face-validation-${{ github.run_number }}" in job
+    assert "path: mop_face_validation_out.json" in job
+    for verb in ("git push", "git commit", "db_import", "--write", "--apply"):
+        assert verb not in job, verb
+
+
+def test_the_mop_point_list_the_measurement_needs_is_committed():
+    root = WORKFLOW.parents[2]
+    assert (root / "scripts" / "mop_points.json").stat().st_size > 1_000_000
+    ignored = [l.strip() for l in (root / ".gitignore").read_text().splitlines()
+               if l.strip() and not l.lstrip().startswith("#")]
+    assert "mop_points.json" not in ignored and "mop_ca_verdicts.json" in ignored

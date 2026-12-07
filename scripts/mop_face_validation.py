@@ -62,8 +62,10 @@ right", and the output labels it so.
 
 RUNNING IT
 ==========
-THREDDS is egress-blocked in the dev sandbox (403). Run this on a box with open CDIP
-egress and scripts/mop_points.json present (the Mac).
+THREDDS is egress-blocked in the dev sandbox (403). It runs on a GitHub runner, which has
+open CDIP egress: sw1-raycast mode face-validation (28 days back, the Supabase secrets,
+mop_face_validation_out.json as the artifact). scripts/mop_points.json is committed (f841ad5),
+so a clone has the point list. By hand, on any box with CDIP egress:
 
     export SUPABASE_URL=... SUPABASE_SERVICE_KEY=...
     python3 scripts/mop_face_validation.py                    # 14 days back, all 153

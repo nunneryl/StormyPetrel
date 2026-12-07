@@ -142,6 +142,13 @@ name: sw1-raycast
 #       month, by calendar month: the days (06:00-18:59 local, 8+ hours) whose best hour was 3
 #       stars or more, and the two months with the highest share (0.2 or more). Writes
 #       spot_best_months.json as the artifact, for the spot descriptions once the hold lifts. SELECT only.
+#   mode = face-validation: READ-ONLY (scripts/mop_face_validation.py). The face-factor measurement:
+#       every California NWPS spot's published face against CDIP MOP's 10 m Hs over the last
+#       FACE_DAYS_BACK (28) days ending now, matched on scripts/mop_points.json (committed since
+#       f841ad5). Needs CDIP THREDDS (open on GitHub's runners) and the Supabase service key to
+#       SELECT forecasts; writes nothing to Supabase. Uploads mop_face_validation_out.json, the
+#       input scripts/build_face_factors.py turns into pipeline/data/spot_face_factors.json.
+#       The 28 days are fixed here because the workflow is at GitHub's ten dispatch inputs.
 
 on:
   workflow_dispatch:
@@ -167,6 +174,7 @@ on:
           - buoy-assign
           - nwps-blank
           - best-months
+          - face-validation
       workers:
         description: (full only) parallel worker processes
         required: false
@@ -223,7 +231,7 @@ concurrency:
 jobs:
   raycast:
     name: sw1 raycast (${{ inputs.mode }})
-    if: ${{ inputs.mode != 'star-preview' && inputs.mode != 'tide-preview' && inputs.mode != 'nwps-shelter' && inputs.mode != 'rating-preview' && inputs.mode != 'data-quality' && inputs.mode != 'node-preview' && inputs.mode != 'surf-preview' && inputs.mode != 'period-preview' && inputs.mode != 'nwps-cells' && inputs.mode != 'tide-station' && inputs.mode != 'buoy-assign' && inputs.mode != 'nwps-blank' && inputs.mode != 'best-months' }}
+    if: ${{ inputs.mode != 'star-preview' && inputs.mode != 'tide-preview' && inputs.mode != 'nwps-shelter' && inputs.mode != 'rating-preview' && inputs.mode != 'data-quality' && inputs.mode != 'node-preview' && inputs.mode != 'surf-preview' && inputs.mode != 'period-preview' && inputs.mode != 'nwps-cells' && inputs.mode != 'tide-station' && inputs.mode != 'buoy-assign' && inputs.mode != 'nwps-blank' && inputs.mode != 'best-months' && inputs.mode != 'face-validation' }}
     runs-on: ubuntu-24.04
     # Comfortably under the 6 h platform hard cap. validate is minutes; full is
     # ~30–60 min with the perf path (4° / 90 rays + prepared geoms + per-spot
@@ -1112,4 +1120,46 @@ jobs:
         with:
           name: best-months-${{ github.run_number }}
           path: spot_best_months.json
+          if-no-files-found: warn
+
+  face-validation:
+    name: sw1 face-factor measurement against CDIP MOP (read-only)
+    if: ${{ inputs.mode == 'face-validation' }}
+    runs-on: ubuntu-24.04
+    # One OPeNDAP pull per matched spot (about 150) over 28 days, plus the forecasts read.
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    env:
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      FACE_DAYS_BACK: '28'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Measure the published face against MOP (SELECT only)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python3 scripts/mop_face_validation.py --days-back "$FACE_DAYS_BACK" \
+            --out mop_face_validation_out.json
+
+      - name: Upload the measurement
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: face-validation-${{ github.run_number }}
+          path: mop_face_validation_out.json
           if-no-files-found: warn
