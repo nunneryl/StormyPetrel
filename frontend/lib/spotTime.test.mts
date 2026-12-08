@@ -160,7 +160,6 @@ const USES: [string, string[]][] = [
   ['lib/chartScrub.ts', ['fmtTooltipTime(new Date(p.t).toISOString(), timeZone)']],
   ['components/SurfReport.tsx', ['{hourOptionLabel(iso, i, timeZone)}']],
   ['lib/reportUi.ts', ['${fmtShortTime(iso, timeZone)} ${zoneAbbr(iso, timeZone)}']],
-  ['components/CamEmbed.tsx', ['camDarkness(lat, lng, timeZone)']],
   ['lib/buoyDisplay.ts', ['fmtStamp(lastWave.observed_at, timeZone)']],
 ];
 for (const [rel, uses] of USES) {
@@ -170,7 +169,7 @@ for (const [rel, uses] of USES) {
 }
 const page = read('app/spot/[slug]/page.tsx');
 check('the spot page hands its zone to every component that shows a time',
-  ['<CamSection', '<SurfReportProvider', '<SwellChart', '<WindChart', '<TideChart', '<ForecastGrid']
+  ['<SurfReportProvider', '<SwellChart', '<WindChart', '<TideChart', '<ForecastGrid']
     .every((tag) => new RegExp(`${tag}[^>]*timeZone=\\{timeZone\\}`).test(page))
   && page.includes('fmtStamp(buoyShown.reading.observed_at, timeZone)')
   && page.includes('const timeZone = spotTimeZone(spot);'));

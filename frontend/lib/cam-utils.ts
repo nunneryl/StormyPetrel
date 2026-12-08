@@ -57,33 +57,13 @@ export function camWatchUrl(cam: Cam): string | null {
   return cam.attribution_url ?? cam.iframe_url ?? null;
 }
 
-/** Direct URL to the cam's source YouTube channel, used as the
- *  fallback link when a YouTube stream is currently offline. */
-export function youtubeChannelUrl(cam: Cam): string | null {
-  if (cam.provider !== 'youtube' || !cam.channel_id) return null;
-  return `https://www.youtube.com/channel/${cam.channel_id}`;
-}
-
 /**
- * Is this cam currently broadcasting? YouTube cams are gated on
- * `resolved_video_id` (the resolver nulls it out when no live stream
- * is found), so a row stays in the registry as status='active' even
- * while the channel is dark. Non-YouTube cams use the original
- * status + embed_url check.
+ * Is this cam worth pointing visitors at? Every cam is a link-out
+ * (nothing is embedded since 2026-12-08), so being "active" is the
+ * signal.
  */
 export function isCamLive(cam: Cam): boolean {
-  if (cam.display_mode === 'link') {
-    // Link-mode rows don't iframe anything — being "active" is the
-    // signal that the external page is worth pointing visitors at.
-    // Checked before YouTube: since the 2026-12-08 cam review every
-    // YouTube cam is a link-out with no channel to resolve, so
-    // resolved_video_id stays null and would read as offline.
-    return cam.status === 'active';
-  }
-  if (cam.provider === 'youtube') {
-    return Boolean(cam.resolved_video_id);
-  }
-  return cam.status === 'active' && Boolean(cam.embed_url);
+  return cam.status === 'active';
 }
 
 /** Who runs the cam, for the credit line: the seed's attribution, else the provider label. */
@@ -94,38 +74,6 @@ export function camOwner(cam: Cam): string {
 /** The credit every cam carries, e.g. "Live cam from Playa Bowls". */
 export function camCredit(cam: Cam): string {
   return `Live cam from ${camOwner(cam)}`;
-}
-
-/** The video id in a YouTube watch, live or youtu.be URL; null for anything else. */
-export function youtubeVideoId(url: string | null): string | null {
-  if (!url) return null;
-  let u: URL;
-  try {
-    u = new URL(url);
-  } catch {
-    return null;
-  }
-  const host = u.hostname.replace(/^(www|m)\./, '');
-  let id: string | null = null;
-  if (host === 'youtu.be') id = u.pathname.split('/')[1] ?? null;
-  else if (host === 'youtube.com') {
-    id = u.searchParams.get('v');
-    const m = /^\/(live|embed|shorts)\/([^/]+)/.exec(u.pathname);
-    if (!id && m) id = m[2];
-  }
-  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
-}
-
-/** A still for a link-out card: the resolved live video's, else the one in the cam's YouTube URL. */
-export function camThumbnail(cam: Cam): string | null {
-  if (cam.provider !== 'youtube') return null;
-  const id = cam.resolved_video_id || youtubeVideoId(cam.attribution_url);
-  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
-}
-
-/** An embedded cam that is a still image (a coast camera's latest snapshot), shown with <img>. */
-export function isImageCam(cam: Cam): boolean {
-  return /\.(jpe?g|png|gif|webp)(\?|$)/i.test(cam.embed_url ?? '');
 }
 
 /** A spot's cams as the page shows them: the first (lowest id) is the main cam, the rest follow

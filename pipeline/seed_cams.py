@@ -4,10 +4,9 @@ Idempotent: re-running upserts on (spot_slug, cam_name) so re-seeding
 after editing the JSON updates the existing row instead of inserting a
 duplicate.
 
-For surfchex/explore rows we set `embed_url = iframe_url` and mark the
-row `active` at seed time, since those URLs don't need any external
-resolution. YouTube rows leave `embed_url` null until
-pipeline.resolve_cams fills it from the YouTube Data API.
+Every cam is a link-out to its owner's page (attribution_url): since Lukas's
+review (2026-12-08) no cam is embedded, so an entry with an iframe_url or a
+display_mode other than "link" is refused.
 
 CLI:
     python -m pipeline.seed_cams [--input pipeline/data/cam_seed.json] [-v]
@@ -45,51 +44,25 @@ def _validate(entry: dict) -> str | None:
     for f in REQUIRED_FIELDS:
         if not entry.get(f):
             return f"missing required field {f!r}"
-    provider = entry["provider"]
-    display_mode = entry.get("display_mode") or _default_display_mode(provider)
-    # Only an EMBEDDED YouTube cam needs a channel for the resolver to chase; a link-out (every
-    # YouTube cam since the 2026-12-08 review) points at its watch page.
-    if provider == "youtube" and display_mode == "embed" and not entry.get("channel_id"):
-        return "embedded youtube provider requires channel_id"
-    if display_mode == "embed":
-        # Embed-mode entries need something to render — either an
-        # iframe_url at seed time (surfchex / explore) or a
-        # channel_id the resolver can chase (youtube).
-        if not entry.get("iframe_url") and not entry.get("channel_id"):
-            return "embed display_mode requires iframe_url or channel_id"
-    elif display_mode == "link":
-        # Link-mode entries need somewhere to point the user.
-        if not entry.get("attribution_url"):
-            return "link display_mode requires attribution_url"
-    else:
-        return f"unknown display_mode {display_mode!r}"
+    display_mode = entry.get("display_mode") or "link"
+    # Links only (Lukas, 2026-12-08): no cam is embedded anywhere, so a seed entry that asks for a
+    # player, a still image or an iframe is refused rather than loaded.
+    if display_mode != "link":
+        return f"cams are links only, not display_mode {display_mode!r}"
+    if entry.get("iframe_url"):
+        return "cams are links only: no iframe_url"
+    if not entry.get("attribution_url"):
+        return "a cam needs attribution_url (the owner's page it links to)"
     return None
 
 
-def _default_display_mode(provider: str) -> str:
-    """Providers that render well in an iframe get embed mode; everyone
-    else defaults to a link-out banner. Overridable per-entry."""
-    return "embed" if provider in {"youtube", "explore"} else "link"
-
-
 def _build_row(entry: dict) -> dict:
-    """Translate one seed entry into the DB row shape."""
+    """Translate one seed entry into the DB row shape: a link-out, nothing to embed."""
     provider = entry["provider"]
-    iframe_url = entry.get("iframe_url")
-    display_mode = entry.get("display_mode") or _default_display_mode(provider)
-    # Static providers ship with embed_url ready from seed time.
-    # YouTube rows wait for the resolver to fill embed_url with the
-    # live video ID; the frontend renders an "offline" pane in the
-    # meantime so the cam stays visible in /cams + the badge query.
-    embed_url = iframe_url if iframe_url else None
-    # Every cam seeds as 'active' now. The resolver and the
-    # check_cams health script flip individual rows to 'offline'
-    # when a stream actually goes dark — there's no need for a
-    # separate 'pending' state because the spot page already
-    # degrades gracefully when status='active' but embed_url is
-    # missing (renders the offline pane until the resolver lands a
-    # live video). Keeping rows visible on /cams + the cam badge
-    # at all times matches what visitors expect.
+    iframe_url = embed_url = None
+    display_mode = "link"
+    # Every cam seeds as 'active'; the check_cams health script flips a
+    # row to 'offline' when its page actually goes away.
     status = "active"
     return {
         "spot_slug": entry["spot_slug"],

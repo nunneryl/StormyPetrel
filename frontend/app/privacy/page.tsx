@@ -10,7 +10,7 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 /** Change this, and say what changed, whenever the policy changes. */
-const EFFECTIVE = '2 December 2026';
+const EFFECTIVE = '8 December 2026';
 
 export const metadata: Metadata = {
   title: { absolute: 'Privacy | Stormy Petrel' },
@@ -86,8 +86,8 @@ export default function PrivacyPage() {
         <h3 className="font-bold">Services that load with our pages</h3>
         <p>
           Our host (Vercel) and database (Supabase) keep standard server logs, which can include
-          IP addresses. Pages with a live cam load the cam&rsquo;s player from its provider (for
-          example YouTube or Explore.org), which may set its own cookies. Maps load tiles from
+          IP addresses. Live cams are links: we don&rsquo;t load any cam on our pages, and opening
+          one takes you to its owner&rsquo;s site, under that site&rsquo;s policy. Maps load tiles from
           CARTO or OpenStreetMap. The surf news on the homepage shows each story&rsquo;s picture
           straight from its publisher&rsquo;s site, so your browser asks that site for the image
           (it sees your IP address, but we tell the browser not to send which page you were on);
@@ -123,6 +123,7 @@ export default function PrivacyPage() {
           If we change this policy, we&rsquo;ll update the date at the top and say what changed here.
         </p>
         <ul className="list-disc pl-5 space-y-1">
+          <li>8 December 2026: live cams are links; no cam&rsquo;s player loads on our pages any more.</li>
           <li>2 December 2026: surf news pictures load from their publishers; weather warnings come from the National Weather Service through our server.</li>
           <li>1 December 2026: added &ldquo;Saved spots&rdquo;, kept only on your device.</li>
         </ul>

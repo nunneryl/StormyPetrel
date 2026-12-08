@@ -5,8 +5,7 @@
 
 Offline and deterministic: it reads three committed files and nothing else.
   docs/cams/cam_decisions_2026-12-08.csv  one line per cam: spot_slug, decision, url, was_url, note
-  docs/cams/cams_audit_v2.csv             the audit (PR #412): owner, embedding_allowed and the
-                                          player URL each "yes" was tested with
+  docs/cams/cams_audit_v2.csv             the audit (PR #412): each cam's owner and name
   pipeline/data/cam_seed.json             the cams before the review (for the kept cams' names)
 
 THE DECISIONS
@@ -15,16 +14,14 @@ THE DECISIONS
   fix     the old URL (was_url) is replaced by the new one.
   add     a new cam on the spot.
   backup  a backup cam on the spot.
-Order on a spot: its first add is the main cam; then its other keep, fix and add lines in list
-order; then its backups in list order. A spot with no add keeps its first keep or fix line as main;
-a spot with only backups (El Porto) shows its first backup as main rather than no cam at all.
+Order on a spot (Lukas, 2026-12-08): a cam the spot already had, marked keep or fix, stays its
+main cam; a spot with none has its first add as main; a spot with only backups (El Porto) shows its
+first backup as main rather than no cam at all. Then the spot's other keep, fix and add lines in
+list order, then its backups in list order. MAIN_CAM names the one exception (Ponce Inlet).
 Two lines of one spot that carry the same stream keep one, the cam owner's page (SAME_STREAM).
 
-DISPLAY
-  embed   only where the audit says embedding_allowed = yes, the stream is not YouTube (YouTube is
-          always a link-out), and the audit names a player or image URL that played in a test
-          iframe (not a bare .m3u8 feed, which needs a video player). iframe_url is that player.
-  link    everything else: attribution_url is the page Lukas chose, credited to its owner.
+DISPLAY: links only. No cam is embedded anywhere (no player, no still image, no iframe): every cam
+links out to the page Lukas chose (attribution_url), credited to its owner, in a new tab.
 The credit (attribution) is the audit's owner trimmed to a name, or, where the audit has no row for
 the URL (50 of Lukas's own finds), the page's own site name or YouTube channel, read on 2026-12-08
 and written into CREDIT below so the build stays offline.
@@ -46,10 +43,9 @@ AUDIT = ROOT / "docs" / "cams" / "cams_audit_v2.csv"
 SEED = ROOT / "pipeline" / "data" / "cam_seed.json"
 
 DECISION_KINDS = ("remove", "keep", "fix", "add", "backup")
-# The still to embed where the audit's tested image is not the surf: LIShore's Point Lookout page
-# (Lukas's link) carries four views of one station; the audit tested view A, which looks across a
-# rooftop, and view B is its south view of the beach and water. Same host and same verdict.
-PLAYER_OVERRIDE = {"https://lishore.org/jones/latest.php": "https://lishore.org/data/L5BBlatest.jpg"}
+# A spot's main cam where Lukas named it himself, overriding the order rule: at Ponce Inlet the
+# Progressive Sports page is main and the YouTube stream (his fix) comes next.
+MAIN_CAM = {"ponce-inlet": "https://progressivesports.com/pages/ponce-inlet-surf-cam"}
 # One owner spelled two ways in the audit: credited one way.
 SAME_OWNER = {"explore.org": "Explore.org"}
 
@@ -124,7 +120,6 @@ SAME_STREAM = {
 
 PROVIDERS = (("youtube.com", "youtube"), ("youtu.be", "youtube"), ("surfchex.com", "surfchex"),
              ("explore.org", "explore"), ("hdontap.com", "hdontap"), ("nysea.com", "nysea"))
-IMAGE_EXT = (".jpg", ".jpeg", ".png", ".gif", ".webp")
 
 
 def norm(url: str) -> str:
@@ -152,19 +147,6 @@ def clean_owner(owner: str | None) -> str | None:
     return None if s.lower() in ("unknown", "") else s
 
 
-def player_url(why: str | None) -> str | None:
-    """The first non-YouTube URL in the audit's embedding_why: the player or image that played in a
-    test iframe. None for YouTube, a bare .m3u8 feed, or no URL."""
-    for u in re.findall(r"https?://[^\s,;)\"']+", why or ""):
-        u = u.rstrip(".")
-        if "youtube" in u or "youtu.be" in u:
-            return None
-        if urlparse(u).path.lower().endswith(".m3u8"):
-            return None
-        return u
-    return None
-
-
 def load_decisions(path=DECISIONS) -> list[dict]:
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     for r in rows:
@@ -176,7 +158,7 @@ def load_decisions(path=DECISIONS) -> list[dict]:
 def audit_index(path=AUDIT) -> dict:
     """{(spot slug or '*', normalised URL): (audit row, the column it is in)}: a row's own url
     first, then its suggested_fix and backup_url (alternate pages for the same cam, which name its
-    owner but whose embedding verdict is about the row's own player); a spot's own rows first."""
+    owner); a spot's own rows first."""
     out: dict = {}
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     for col in ("url", "suggested_fix", "backup_url"):
@@ -212,17 +194,19 @@ def build(decisions: list[dict], audit: dict, old_seed: list[dict]) -> list[dict
                 and (slug, d["url"]) not in SAME_STREAM]
         if not kept:
             continue
+        had = [d for d in kept if d["decision"] in ("keep", "fix")]
         adds = [d for d in kept if d["decision"] == "add"]
         regular = [d for d in kept if d["decision"] != "backup"]
         backups = [d for d in kept if d["decision"] == "backup"]
-        main = adds[0] if adds else (regular[0] if regular else None)
+        named = [d for d in kept if norm(d["url"]) == norm(MAIN_CAM.get(slug, ""))]
+        main = (named or had or adds or [None])[0]
         seq = ([main] if main else []) + [d for d in regular if d is not main] + backups
         seen_urls, names = set(), set()
         for pos, d in enumerate(seq):
             if norm(d["url"]) in seen_urls:
                 continue
             seen_urls.add(norm(d["url"]))
-            a, col = _audit_row(audit, slug, d["url"])
+            a, _col = _audit_row(audit, slug, d["url"])
             provider = provider_for(d["url"])
             credit = CREDIT.get(d["url"]) or clean_owner(a and a["owner"])
             credit = SAME_OWNER.get(credit, credit)
@@ -234,24 +218,11 @@ def build(decisions: list[dict], audit: dict, old_seed: list[dict]) -> list[dict
             while name in names:
                 name, k = f"{base} ({k})", k + 1
             names.add(name)
-            # The verdict is about the row's own URL and player: an alternate page Lukas chose
-            # instead (suggested_fix, backup_url) is linked to, not embedded.
-            player = None
-            if a and col == "url" and a["embedding_allowed"] == "yes":
-                # the player named in the verdict, else the URL itself when it is an image
-                player = player_url(a["embedding_why"]) or \
-                    (d["url"] if urlparse(d["url"]).path.lower().endswith(IMAGE_EXT) else None)
-                player = PLAYER_OVERRIDE.get(d["url"], player)
-            embed = provider != "youtube" and player is not None
             entry = {"spot_slug": slug, "cam_name": name, "provider": provider,
-                     "display_mode": "embed" if embed else "link",
+                     "display_mode": "link",
                      "attribution": credit, "attribution_url": d["url"],
                      "role": "main" if pos == 0 else ("backup" if d["decision"] == "backup" else "more"),
                      "decision": d["decision"]}
-            if embed:
-                entry["iframe_url"] = player
-                if urlparse(player).path.lower().endswith(IMAGE_EXT):
-                    entry["image"] = True
             if d.get("note"):
                 entry["note"] = d["note"]
             out.append(entry)

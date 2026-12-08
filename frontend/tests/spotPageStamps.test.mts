@@ -35,7 +35,7 @@
  *      Banzai Pipeline (Hawaii) carries a Hawaiian-scale note.
  *  24. The phone fixes, served. A spot named "Stamp Test Sea Cliff, California" in California is
  *      shown as "Stamp Test Sea Cliff" in its heading, title and region list, at its unchanged
- *      slug; its YouTube cam is in the cam block, which a phone places after the forecast block;
+ *      slug; its YouTube cam is in the cam block as a link (nothing embedded), which a phone places after the forecast block;
  *      the forecast table is the phone's scroll box; /map's container is dvh tall; and the
  *      not-found page says "Page not found" with a spot search.
  *  26. Pre-launch: this non-production build renders no analytics tag, and /map's Leaflet and
@@ -450,7 +450,7 @@ const SEA_CLIFF = { ...SPOT_FIELDS, id: 990027, slug: 'stamp-test-sea-cliff-cali
 const SEA_CLIFF_CAM = {
   id: 9901, spot_slug: SEA_CLIFF.slug, cam_name: 'Sea Cliff Test Cam', provider: 'youtube', channel_id: 'UCtest',
   iframe_url: null, resolved_video_id: 'stampvid01', embed_url: 'https://www.youtube-nocookie.com/embed/stampvid01',
-  attribution: 'Test Cams', attribution_url: 'https://example.com/cam', display_mode: 'embed', status: 'active',
+  attribution: 'Test Cams', attribution_url: 'https://example.com/cam', display_mode: 'link', status: 'active',
   last_resolved_at: null, last_checked_at: null,
 };
 // 25: a spot added to the roster after the build: the build's list never names it, so it has no
@@ -1096,8 +1096,12 @@ async function main(): Promise<void> {
     check('...and so is the title', html.includes('<title>Stamp Test Sea Cliff Surf Report') && !html.includes('Sea Cliff, California Surf'));
     const camAt = html.indexOf('data-cam-block');
     const fcAt = html.indexOf('data-forecast-block');
-    check('the cam is in the cam block', camAt >= 0 && html.indexOf('youtube-nocookie.com/embed/stampvid01') > camAt
-      && html.indexOf('youtube-nocookie.com/embed/stampvid01') < fcAt);
+    const camLink = html.indexOf('href="https://example.com/cam"');
+    check('the cam is in the cam block, as a link to its owner\'s page', camAt >= 0 && camLink > camAt && camLink < fcAt
+      && html.slice(camLink, camLink + 200).includes('target="_blank"'));
+    check('...credited to its owner', html.slice(camAt, fcAt).includes('Live cam from Test Cams'));
+    check('...and nothing embedded: no iframe and no image in the cam block, no player anywhere',
+      !/<iframe|<img/.test(html.slice(camAt, fcAt)) && !html.includes('youtube-nocookie.com/embed'));
     check('...which a phone places after the forecast block (order-2), and lg before it',
       /class="order-2 lg:order-1 empty:hidden" data-cam-block/.test(html) && /class="order-1 lg:order-2 space-y-6" data-forecast-block/.test(html));
     check('...and the surf-report card is in the forecast block', html.indexOf('Surfed here today?') > fcAt);

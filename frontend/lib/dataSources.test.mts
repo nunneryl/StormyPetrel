@@ -102,7 +102,7 @@ for (const [label, needle] of [
   ['no selling of data', 'sell'],
   ['Do Not Track (CalOPPA requires it)', 'Do Not Track'],
   ['CalOPPA', 'California Online Privacy Protection Act'],
-  ['embedded cam players may set cookies', 'may set its own cookies'],
+  ['that cams are links, none loaded on our pages', 'Live cams are links: we don’t load any cam on our pages'],
   ['an effective date', 'Effective {EFFECTIVE}'],
   ['saved spots stay on the device', 'local storage, on your device only. It is never sent to us'],
 ] as const) check(`the privacy policy covers ${label}`, privacy.includes(needle));
