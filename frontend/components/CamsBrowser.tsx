@@ -8,6 +8,7 @@ import Link from 'next/link';
 // helpers from '@/lib/cam-utils' instead.
 import type { Cam } from '@/lib/cam-utils';
 import {
+  camCredit,
   camWatchUrl,
   isCamLive,
   providerLabel,
@@ -154,7 +155,7 @@ function CamCard({ row }: { row: CamRow }) {
   // Embed-mode cams (YouTube / Explore) play inside the spot page, so
   // "Watch live" links there. Link-mode cams have nowhere to watch
   // *on* our site, so we point the watch link at the external
-  // provider page directly.
+  // provider page directly, credited to the owner ("Live cam from …").
   const isLinkMode = cam.display_mode === 'link';
   const externalUrl = isLinkMode ? camWatchUrl(cam) : null;
   const internalUrl = spot ? `/spot/${spot.slug}` : null;
@@ -204,7 +205,7 @@ function CamCard({ row }: { row: CamRow }) {
             rel="noopener noreferrer"
             className="inline-block text-xs font-bold text-cyan-600 hover:underline"
           >
-            Watch live →
+            {camCredit(cam)} →
           </a>
         ) : internalUrl ? (
           <Link

@@ -1,565 +1,3150 @@
 {
-  "_comment": "Confirmed surf cams seeded into the `cams` table by pipeline.seed_cams. YouTube rows are resolved to a live video by pipeline.resolve_cams every 4h; surfchex/explore rows are static (their `embed_url` is set directly to `iframe_url` at seed time).",
-  "cams": [
-    {
-      "spot_slug": "daytona-beach",
-      "cam_name": "Daytona Beach Live",
-      "provider": "youtube",
-      "channel_id": "UCjYc5xAEWCYIcqG1-KC9nZQ",
-      "attribution": "Volusia County Beach Safety",
-      "attribution_url": "https://www.volusia.org/services/public-protection/beach-safety/"
-    },
-    {
-      "spot_slug": "new-smyrna-beach-inlet",
-      "cam_name": "New Smyrna Beach Live",
-      "provider": "youtube",
-      "channel_id": "UCjYc5xAEWCYIcqG1-KC9nZQ",
-      "attribution": "Volusia County Beach Safety",
-      "attribution_url": "https://www.volusia.org/services/public-protection/beach-safety/"
-    },
-    {
-      "spot_slug": "ponce-inlet",
-      "cam_name": "Ponce Inlet Live",
-      "provider": "youtube",
-      "channel_id": "UCjYc5xAEWCYIcqG1-KC9nZQ",
-      "attribution": "Volusia County Beach Safety",
-      "attribution_url": "https://www.volusia.org/services/public-protection/beach-safety/"
-    },
-    {
-      "spot_slug": "cocoa-beach-pier",
-      "cam_name": "Cocoa Beach Pier Live",
-      "provider": "youtube",
-      "channel_id": "UCyWjXpiOpxjTxdpqrmY9CPQ",
-      "attribution": "Cocoa Beach Pier",
-      "attribution_url": "https://www.cocoabeachpier.com"
-    },
-    {
-      "spot_slug": "south-padre-island",
-      "cam_name": "South Padre Live Cam",
-      "provider": "youtube",
-      "channel_id": "UCmzUpAX4rT3xjQ_AxYfXkkg",
-      "attribution": "South Padre Live Cams",
-      "attribution_url": "https://www.youtube.com/@Southpadrelive"
-    },
-    {
-      "spot_slug": "isla-blanca-park",
-      "cam_name": "Isla Blanca Live Cam",
-      "provider": "youtube",
-      "channel_id": "UCmzUpAX4rT3xjQ_AxYfXkkg",
-      "attribution": "South Padre Live Cams",
-      "attribution_url": "https://www.youtube.com/@Southpadrelive"
-    },
-    {
-      "spot_slug": "banzai-pipeline",
-      "cam_name": "Pipeline Cam",
-      "provider": "explore",
-      "iframe_url": "https://www.youtube.com/embed/y04xG7qCEh0",
-      "attribution": "Explore.org",
-      "attribution_url": "https://explore.org/livecams/hawaii/hawaii-pipeline-cam"
-    },
-    {
-      "spot_slug": "waimea-bay",
-      "cam_name": "Waimea Bay Cam",
-      "provider": "explore",
-      "iframe_url": "https://www.youtube.com/embed/LQ5VLKTNXXY",
-      "attribution": "Explore.org",
-      "attribution_url": "https://explore.org/livecams/hawaii/hawaii-waimea-bay-cam"
-    },
-    {
-      "spot_slug": "wrightsville-beach",
-      "cam_name": "Wrightsville Beach",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/wrightsville-beach/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "jennettes-pier",
-      "cam_name": "Jennette's Pier",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/jennettes-pier/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "nags-head-pier",
-      "cam_name": "Nags Head",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/nags-head/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "kitty-hawk-pier",
-      "cam_name": "Kitty Hawk",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/kitty-hawk/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "rodanthe",
-      "cam_name": "Rodanthe",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/rodanthe/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "ocracoke-beach",
-      "cam_name": "Ocracoke",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/ocracoke/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "cape-hatteras-lighthouse",
-      "cam_name": "Hatteras",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/hatteras/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "avon-pier",
-      "cam_name": "Avon Pier",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/avon-pier/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "carolina-beach",
-      "cam_name": "Carolina Beach",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/carolina-beach/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "kure-beach",
-      "cam_name": "Kure Beach",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/kure-beach/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "surf-city-nc",
-      "cam_name": "Surf City Pier North",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/surf-city-pier-north/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "topsail-beach",
-      "cam_name": "Topsail Beach",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/topsail-beach/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "ocean-isle-beach",
-      "cam_name": "Oak Island",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/oak-island/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "sunset-beach-nc",
-      "cam_name": "Sunset Beach",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/sunset-beach/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "folly-beach-washout",
-      "cam_name": "Folly Beach",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/folly-beach/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "manasquan-inlet",
-      "cam_name": "Manasquan NJ",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/manasquan-nj/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "bandon-beach",
-      "cam_name": "Bandon",
-      "provider": "surfchex",
-      "iframe_url": "https://www.surfchex.com/cams/bandon/",
-      "attribution": "SurfChex",
-      "attribution_url": "https://www.surfchex.com"
-    },
-    {
-      "spot_slug": "hermosa-beach-california",
-      "cam_name": "Hermosa Beach South",
-      "provider": "hdontap",
-      "display_mode": "link",
-      "attribution": "HDOnTap",
-      "attribution_url": "https://hdontap.com/stream/417105/"
-    },
-    {
-      "spot_slug": "la-jolla-shores",
-      "cam_name": "La Jolla Shores",
-      "provider": "hdontap",
-      "display_mode": "link",
-      "attribution": "HDOnTap",
-      "attribution_url": "https://hdontap.com/stream/532541/"
-    },
-    {
-      "spot_slug": "pacific-beach",
-      "cam_name": "Pacific Beach",
-      "provider": "hdontap",
-      "display_mode": "link",
-      "attribution": "HDOnTap",
-      "attribution_url": "https://hdontap.com/stream/186699/"
-    },
-    {
-      "spot_slug": "del-mar-beach",
-      "cam_name": "Del Mar Beach",
-      "provider": "hdontap",
-      "display_mode": "link",
-      "attribution": "HDOnTap",
-      "attribution_url": "https://hdontap.com/stream/399483/"
-    },
-    {
-      "spot_slug": "carlsbad-state-beach",
-      "cam_name": "Carlsbad Beach",
-      "provider": "hdontap",
-      "display_mode": "link",
-      "attribution": "HDOnTap",
-      "attribution_url": "https://hdontap.com/stream/155380/"
-    },
-    {
-      "spot_slug": "coronado-shores",
-      "cam_name": "Coronado",
-      "provider": "hdontap",
-      "display_mode": "link",
-      "attribution": "HDOnTap",
-      "attribution_url": "https://hdontap.com/stream/coronado/"
-    },
-    {
-      "spot_slug": "long-beach-ny",
-      "cam_name": "Skudin Surf Cam",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Skudin Surf",
-      "attribution_url": "https://skudinsurf.com/surf-cam"
-    },
-    {
-      "spot_slug": "narragansett-beach",
-      "cam_name": "Narragansett Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Northeast Surfing",
-      "attribution_url": "https://www.northeastsurfing.com/narragansett-cam/"
-    },
-    {
-      "spot_slug": "monahans",
-      "cam_name": "Narragansett Beach (nearby)",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Northeast Surfing",
-      "attribution_url": "https://www.northeastsurfing.com/narragansett-cam/"
-    },
-    {
-      "spot_slug": "matunuck",
-      "cam_name": "Matunuck Point",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Ocean Mist",
-      "attribution_url": "https://www.oceanmist.net/"
-    },
-    {
-      "spot_slug": "east-matunuck-state-beach",
-      "cam_name": "Matunuck Point",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Ocean Mist",
-      "attribution_url": "https://www.oceanmist.net/"
-    },
-    {
-      "spot_slug": "marys",
-      "cam_name": "Newport Easton Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Northeast Surfing",
-      "attribution_url": "https://www.northeastsurfing.com/newportcam-one/"
-    },
-    {
-      "spot_slug": "misquamicut-state-beach",
-      "cam_name": "Misquamicut",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Andrea Seaside",
-      "attribution_url": "http://www.andreaseaside.com/AndreaCamera.php"
-    },
-    {
-      "spot_slug": "cowell-s-beach-children-s-surfing-area",
-      "cam_name": "Main Beach CoastCam",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "USGS CoastCam",
-      "attribution_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c1_snap.jpg"
-    },
-    {
-      "spot_slug": "steamer-lane",
-      "cam_name": "Cowell Beach CoastCam",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "USGS CoastCam",
-      "attribution_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c2_snap.jpg"
-    },
-    {
-      "spot_slug": "pillar-point",
-      "cam_name": "Sam's Chowder House",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Sam's Chowder House",
-      "attribution_url": "https://cams.samschowderhouse.com/south.jpg"
-    },
-    {
-      "spot_slug": "sharp-park",
-      "cam_name": "Pacifica Pier",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "MixDivr",
-      "attribution_url": "http://www.mixdivr.org/livecam/pacificaPier.php"
-    },
-    {
-      "spot_slug": "pacifica-linda-mar",
-      "cam_name": "Pacifica Mori Point",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "MixDivr",
-      "attribution_url": "http://www.mixdivr.org/livecam/pacificaMori.php"
-    },
-    {
-      "spot_slug": "sunset-cliffs",
-      "cam_name": "OB Beach Cam",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Ocean Beach San Diego",
-      "attribution_url": "https://oceanbeachsandiego.com/media/ob-beach-cam"
-    },
-    {
-      "spot_slug": "santa-monica-beach",
-      "cam_name": "Santa Monica Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Explore.org",
-      "attribution_url": "https://explore.org/livecams/currently-live/santa-monica-beach-cam"
-    },
-    {
-      "spot_slug": "venice-beach-breakwater",
-      "cam_name": "Venice Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Westland.net",
-      "attribution_url": "https://www.westland.net/beachcam/"
-    },
-    {
-      "spot_slug": "redondo-breakwater",
-      "cam_name": "Topaz Jetty",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Luvin Life",
-      "attribution_url": "https://www.luvinlife.me/Beach_Cam.html"
-    },
-    {
-      "spot_slug": "jacksonville-beach-pier",
-      "cam_name": "Jax Pier Cam",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Jax Pier Cam",
-      "attribution_url": "https://jaxpiercam.com/live-beach-cams/"
-    },
-    {
-      "spot_slug": "flagler-beach-pier",
-      "cam_name": "Flagler Beach Pier",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "IPCamLive",
-      "attribution_url": "https://www.ipcamlive.com/573b679f95383"
-    },
-    {
-      "spot_slug": "sebastian-inlet",
-      "cam_name": "Sebastian Inlet",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "SurfGuru",
-      "attribution_url": "https://www.surfguru.com/sebastian-inlet-surf-report"
-    },
-    {
-      "spot_slug": "navarre-beach",
-      "cam_name": "Navarre Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Navarre Beach Life",
-      "attribution_url": "https://www.navarrebeachlife.com/"
-    },
-    {
-      "spot_slug": "south-beach-miami",
-      "cam_name": "South Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Miami and Beaches",
-      "attribution_url": "https://www.miamiandbeaches.com/plan-your-trip/miami-webcams"
-    },
-    {
-      "spot_slug": "lori-wilson-park",
-      "cam_name": "Cocoa Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Two Palms",
-      "attribution_url": "https://www.twopalms.com/"
-    },
-    {
-      "spot_slug": "canoes-waikiki",
-      "cam_name": "Waikiki Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Marriott Hawaii",
-      "attribution_url": "https://www.marriotthawaii.com/webcams/"
-    },
-    {
-      "spot_slug": "queens-waikiki",
-      "cam_name": "Waikiki Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Marriott Hawaii",
-      "attribution_url": "https://www.marriotthawaii.com/webcams/"
-    },
-    {
-      "spot_slug": "diamond-head-cliffs",
-      "cam_name": "Waikiki Times",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Waikiki Times",
-      "attribution_url": "http://live.waikikitimes.com/"
-    },
-    {
-      "spot_slug": "ala-moana-bowls",
-      "cam_name": "Ala Moana Beach Park",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Ward Village",
-      "attribution_url": "https://www.wardvillage.com/en/marketing/61"
-    },
-    {
-      "spot_slug": "kiahuna-beach",
-      "cam_name": "Brennecke's Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Brennecke's Beach Cottage",
-      "attribution_url": "https://brenneckes-beach-cottage.click2stream.com/"
-    },
-    {
-      "spot_slug": "lahaina-breakwall",
-      "cam_name": "Royal Lahaina",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "World Webcams",
-      "attribution_url": "https://www.worldwebcams.info/2025/03/royal-lahaina-live-webcam-maui.html"
-    },
-    {
-      "spot_slug": "asbury-park",
-      "cam_name": "Asbury Park Surfcam",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Click2Stream",
-      "attribution_url": "https://surfcam.click2stream.com/"
-    },
-    {
-      "spot_slug": "ocean-city-md-28th-street",
-      "cam_name": "Ocean City Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Ocean 1 Hotel",
-      "attribution_url": "https://www.worldwebcams.info/2026/01/ocean-1-hotel-live-webcam-ocean-city.html"
-    },
-    {
-      "spot_slug": "ocean-city-md-inlet",
-      "cam_name": "Ocean City Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Ocean 1 Hotel",
-      "attribution_url": "https://www.worldwebcams.info/2026/01/ocean-1-hotel-live-webcam-ocean-city.html"
-    },
-    {
-      "spot_slug": "old-orchard-beach",
-      "cam_name": "Old Orchard Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Maine Webcams",
-      "attribution_url": "https://maine-webcams.com/old-orchard-beach-webcam/"
-    },
-    {
-      "spot_slug": "first-street-jetty-vb",
-      "cam_name": "Virginia Beach Boardwalk",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "VB Bound",
-      "attribution_url": "https://www.vbbound.com/live-webcam-of-virginia-beach-boardwalk"
-    },
-    {
-      "spot_slug": "bob-hall-pier",
-      "cam_name": "Corpus Christi Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Visit Corpus Christi",
-      "attribution_url": "https://www.visitcorpuschristi.com/beaches/beach-cameras/"
-    },
-    {
-      "spot_slug": "port-aransas-jetty",
-      "cam_name": "Dolphin Docks",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Dolphin Docks",
-      "attribution_url": "https://dolphindocks.com/webcam/"
-    },
-    {
-      "spot_slug": "mustang-island",
-      "cam_name": "Dolphin Docks",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Dolphin Docks",
-      "attribution_url": "https://dolphindocks.com/webcam/"
-    },
-    {
-      "spot_slug": "westport-jetty",
-      "cam_name": "Westport",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Experience Westport",
-      "attribution_url": "https://www.experiencewestport.com/live-westport-webcam"
-    },
-    {
-      "spot_slug": "westport-light-state-park",
-      "cam_name": "Westport",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Experience Westport",
-      "attribution_url": "https://www.experiencewestport.com/live-westport-webcam"
-    },
-    {
-      "spot_slug": "rehoboth-beach",
-      "cam_name": "Rehoboth Beach",
-      "provider": "webcam",
-      "display_mode": "link",
-      "attribution": "Rehoboth Beach Cam",
-      "attribution_url": "http://www.rehobothbeachcam.com/"
-    }
-  ]
+ "_comment": "Built by pipeline/apply_cam_decisions.py from docs/cams/cam_decisions_2026-12-08.csv (Lukas's review) and docs/cams/cams_audit_v2.csv. Do not hand-edit: rerun the script. Each spot's cams are in display order (role main, then more, then backup); pipeline/seed_cams.py --replace loads them in this order.",
+ "cams": [
+  {
+   "spot_slug": "marys",
+   "cam_name": "Matunuck Point",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ocean Mist",
+   "attribution_url": "https://www.oceanmist.net/surf-cam-1/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "carlsbad-state-beach",
+   "cam_name": "Carlsbad Beach",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://hdontap.com/stream/155380/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "cowell-s-beach-children-s-surfing-area",
+   "cam_name": "Main Beach CoastCam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "USGS",
+   "attribution_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c1_snap.jpg",
+   "role": "main",
+   "decision": "keep",
+   "iframe_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c1_snap.jpg",
+   "image": true
+  },
+  {
+   "spot_slug": "hermosa-beach-california",
+   "cam_name": "Hermosa Beach South",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://hdontap.com/stream/417105/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "la-jolla-shores",
+   "cam_name": "La Jolla Shores",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://hdontap.com/stream/532541/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "pacific-beach",
+   "cam_name": "Pacific Beach",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://hdontap.com/stream/186699/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "redondo-breakwater",
+   "cam_name": "Topaz Jetty",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Luvin Life",
+   "attribution_url": "https://www.luvinlife.me/Beach_Cam.html",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "santa-monica-beach",
+   "cam_name": "Santa Monica Beach",
+   "provider": "explore",
+   "display_mode": "link",
+   "attribution": "Explore.org",
+   "attribution_url": "https://explore.org/livecams/currently-live/santa-monica-beach-cam",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "flagler-beach-pier",
+   "cam_name": "Flagler Beach Pier",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "IPCamLive",
+   "attribution_url": "https://www.ipcamlive.com/573b679f95383",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "lori-wilson-park",
+   "cam_name": "Cocoa Beach",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "TwoPalms",
+   "attribution_url": "https://www.twopalms.com/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "navarre-beach",
+   "cam_name": "Navarre Beach",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Navarre Beach Life",
+   "attribution_url": "https://www.navarrebeachlife.com/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "ala-moana-bowls",
+   "cam_name": "Ala Moana Beach Park",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ward Village",
+   "attribution_url": "https://www.wardvillage.com/en/marketing/61",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "old-orchard-beach",
+   "cam_name": "Old Orchard Beach",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Abellona Inn",
+   "attribution_url": "https://maine-webcams.com/old-orchard-beach-webcam/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "long-beach-ny",
+   "cam_name": "Skudin Surf Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Skudin Surf",
+   "attribution_url": "https://skudinsurf.com/surf-cam",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "nags-head-pier",
+   "cam_name": "Nags Head",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://www.surfchex.com/cams/nags-head/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "surf-city-nc",
+   "cam_name": "Surf City Pier North",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://www.surfchex.com/cams/surf-city-pier-north/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "wrightsville-beach",
+   "cam_name": "Wrightsville Beach",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://www.surfchex.com/cams/wrightsville-beach/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "bob-hall-pier",
+   "cam_name": "Corpus Christi Beach",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Visit Corpus Christi",
+   "attribution_url": "https://www.visitcorpuschristi.com/beaches/beach-cameras/",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "first-street-jetty-vb",
+   "cam_name": "Virginia Beach Boardwalk",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hampton Inn North Virginia Beach Oceanfront",
+   "attribution_url": "https://www.vbbound.com/live-webcam-of-virginia-beach-boardwalk",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "westport-jetty",
+   "cam_name": "Westport",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Westport",
+   "attribution_url": "https://www.experiencewestport.com/live-westport-webcam",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "westport-light-state-park",
+   "cam_name": "Westport",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Westport",
+   "attribution_url": "https://www.experiencewestport.com/live-westport-webcam",
+   "role": "main",
+   "decision": "keep"
+  },
+  {
+   "spot_slug": "coronado-shores",
+   "cam_name": "Hotel del Coronado cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hotel del Coronado",
+   "attribution_url": "https://www.hoteldel.com/live-webcam/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "del-mar-beach",
+   "cam_name": "City of Del Mar cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Del Mar",
+   "attribution_url": "https://www.delmar.ca.us/767/Beach-Surf-Cameras",
+   "role": "main",
+   "decision": "fix",
+   "note": "use this so they get to choose which one"
+  },
+  {
+   "spot_slug": "half-moon-bay-jetty",
+   "cam_name": "Sam's Chowder House cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Sam's Chowder House",
+   "attribution_url": "https://samschowderhouse.com/samcams/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "pacifica-linda-mar",
+   "cam_name": "Linda Mar Beach Cam (Pacifica)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Linda Mar Beach Cam",
+   "attribution_url": "https://www.livebeaches.com/webcams/linda-mar-beach-live-surf-webcam-pacifica-california/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "sharp-park",
+   "cam_name": "Webcam Taxi cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Webcam Taxi",
+   "attribution_url": "https://www.webcamtaxi.com/en/usa/california/pacifica-sharp-park-beach.html",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "steamer-lane",
+   "cam_name": "Surf Outlook cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Surf Outlook",
+   "attribution_url": "https://www.surfoutlook.com/surfcam/santacruz/steamer-lane",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "venice-beach-breakwater",
+   "cam_name": "Venice Beach Roaming Surf Cam (SwellMagnet)",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://hdontap.com/stream/322247/venice-beach-roaming-live-surf-cam/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "rehoboth-beach",
+   "cam_name": "Visit Delaware Beaches cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Visit Delaware Beaches",
+   "attribution_url": "https://www.visitdebeaches.com/webcams/live-boardwalk-cam-atlantic-sands-hotel-in-rehoboth-beach/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "cocoa-beach-pier",
+   "cam_name": "SurfGuru cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SurfGuru",
+   "attribution_url": "https://surfguru.com/cocoa-beach-pier-south-surf-cam-and-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "cocoa-beach-pier",
+   "cam_name": "Las Olas Beach Clubs cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Las Olas Beach Clubs",
+   "attribution_url": "https://www.beachclubs.com/cocoa-beach-surf-cam",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "cocoa-beach-pier",
+   "cam_name": "Visit Space Coast cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Visit Space Coast",
+   "attribution_url": "https://www.visitspacecoast.com/cocoa-beach-best-western-surf-cam/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "daytona-beach",
+   "cam_name": "Volusia Beaches cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Volusia Beaches",
+   "attribution_url": "https://www.youtube.com/watch?v=3hwTkO_5KXo",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "new-smyrna-beach-inlet",
+   "cam_name": "Volusia Beaches - New Smyrna Beach Cam 180 (Flagler Ave)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Volusia County Beach Safety",
+   "attribution_url": "https://www.youtube.com/watch?v=550p9smwjPM",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "ponce-inlet",
+   "cam_name": "Sandy Point Progressive Sports cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Sandy Point Progressive Sports",
+   "attribution_url": "https://progressivesports.com/pages/ponce-inlet-surf-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ponce-inlet",
+   "cam_name": "Volusia Beaches - Ponce Inlet Beach Cam 180",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Volusia County Beach Safety",
+   "attribution_url": "https://www.youtube.com/watch?v=ZCozdEGwkDI",
+   "role": "more",
+   "decision": "fix",
+   "note": "I have a feeling all of the youtube ones shouldn't be embedded and that's fine"
+  },
+  {
+   "spot_slug": "sebastian-inlet",
+   "cam_name": "Sebastian Inlet",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SurfGuru",
+   "attribution_url": "https://surfguru.com/sebastian-inlet-surf-report-live-surf-cam-conditions-forecast/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "south-beach-miami",
+   "cam_name": "Greater Miami & Miami Beach cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Greater Miami & Miami Beach",
+   "attribution_url": "https://www.miamiandbeaches.com/plan-your-trip/miami-webcams?wc=10",
+   "role": "main",
+   "decision": "fix",
+   "note": "use the First Street beach or 21st St beach specific link"
+  },
+  {
+   "spot_slug": "south-beach-miami",
+   "cam_name": "Greater Miami & Miami Beach cam (2)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Greater Miami & Miami Beach",
+   "attribution_url": "https://www.miamiandbeaches.com/plan-your-trip/miami-webcams?wc=13",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "banzai-pipeline",
+   "cam_name": "explore.org Banzai Pipeline Cam",
+   "provider": "explore",
+   "display_mode": "link",
+   "attribution": "Explore.org",
+   "attribution_url": "https://explore.org/livecams/hawaii/hawaii-pipeline-cam",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "canoes-waikiki",
+   "cam_name": "Waikiki Beach Marriott Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Waikiki Beach Marriott",
+   "attribution_url": "https://www.ozolio.com/explore/NOKC000000AC",
+   "role": "main",
+   "decision": "fix",
+   "note": "Lukas not sure it's totally accurate"
+  },
+  {
+   "spot_slug": "queens-waikiki",
+   "cam_name": "Waikiki Beach Marriott Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Waikiki Beach Marriott",
+   "attribution_url": "https://www.ozolio.com/explore/NOKC000000AC",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "waimea-bay",
+   "cam_name": "Explore.org cam",
+   "provider": "explore",
+   "display_mode": "link",
+   "attribution": "Explore.org",
+   "attribution_url": "https://explore.org/livecams/hawaii/hawaii-waimea-bay-cam",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "ocean-city-md-28th-street",
+   "cam_name": "Ocean City Live cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ocean City Live",
+   "attribution_url": "https://oceancitylive.com/ocean-city-webcams/beach-boardwalk-fun-cam/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "ocean-city-md-inlet",
+   "cam_name": "The Wedge Bar cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "The Wedge Bar",
+   "attribution_url": "https://thewedgeoc.com/webcams/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "asbury-park",
+   "cam_name": "Asbury Park Boardwalk (click2stream)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Angelcam",
+   "attribution_url": "https://apboardwalk.click2stream.com/",
+   "role": "main",
+   "decision": "fix",
+   "iframe_url": "https://v.angelcam.com/iframe?v=1elv9pnxy7&autoplay=1"
+  },
+  {
+   "spot_slug": "manasquan-inlet",
+   "cam_name": "Manasquan NJ",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/manasquan-web-cam/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "avon-pier",
+   "cam_name": "Avon Pier",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/avon/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "cape-hatteras-lighthouse",
+   "cam_name": "Cape Hatteras Lighthouse Cam (Outer Banks Forever / Surfline)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Outer Banks Forever",
+   "attribution_url": "https://www.outerbanks.org/plan-your-trip/webcams/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "cape-hatteras-lighthouse",
+   "cam_name": "Hatteras",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/hatteras-web-cam/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "carolina-beach",
+   "cam_name": "SurfChex Carolina Beach Center Pier (Golden Sands)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/carolina-beach-center-pier-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "carolina-beach",
+   "cam_name": "Carolina Beach",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/carolina-beach-web-cam/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "carolina-beach",
+   "cam_name": "Tony Silvagni Surf School Hamlet Ave Surf Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Tony Silvagni Surf School",
+   "attribution_url": "https://www.youtube.com/watch?v=cVRG4zYdUP0",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "jennettes-pier",
+   "cam_name": "Jennette's Pier",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/nags-head-web-cam/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "kitty-hawk-pier",
+   "cam_name": "Twiddy & Company OBX Webcam (Kitty Hawk)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Twiddy & Company",
+   "attribution_url": "https://www.twiddy.com/outer-banks/webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "kitty-hawk-pier",
+   "cam_name": "Kitty Hawk",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/kitty-hawk-nc/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "kure-beach",
+   "cam_name": "SurfChex Kure Beach Street Cam",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/kure-beach-street-web-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "kure-beach",
+   "cam_name": "Kure Beach",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/kure-beach-web-cam/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "ocean-isle-beach",
+   "cam_name": "SurfChex Oak Island (Ocean Crest Pier)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/oak-island-north-carolina/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "rodanthe",
+   "cam_name": "SurfChex Rodanthe North (Rodanthe Fishing Pier)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/rodanthe-north/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "rodanthe",
+   "cam_name": "Rodanthe",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/rodanthe-web-cam/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "sunset-beach-nc",
+   "cam_name": "Sunset Beach Pier Webcam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Carolina Webcam Streaming",
+   "attribution_url": "https://www.youtube.com/watch?v=XrYV0wKDCMo",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "sunset-beach-nc",
+   "cam_name": "Sunset Beach",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/sunset-beach-north-carolina-webcam/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "topsail-beach",
+   "cam_name": "Topsail Beach",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/topsail-beach-nc/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "bandon-beach",
+   "cam_name": "David L. Davis Real Estate Bandon Webcam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "David L. Davis Real Estate",
+   "attribution_url": "https://www.bandonhomes.com/live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "bandon-beach",
+   "cam_name": "Bandon",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/bandon-or/",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "east-matunuck-state-beach",
+   "cam_name": "Matunuck Point",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ocean Mist",
+   "attribution_url": "https://www.oceanmist.net/surf-cam-1/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "matunuck",
+   "cam_name": "Matunuck Point",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ocean Mist",
+   "attribution_url": "https://www.oceanmist.net/surf-cam-1/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "misquamicut-state-beach",
+   "cam_name": "Westerly Town Beach, west view (WebCOOS)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Town of Westerly",
+   "attribution_url": "https://webcoos.org/cameras/westerly/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "misquamicut-state-beach",
+   "cam_name": "Pleasant View Inn cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Pleasant View Inn",
+   "attribution_url": "https://www.pvinn.com/beach-cam",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "narragansett-beach",
+   "cam_name": "Warm Winds cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Warm Winds",
+   "attribution_url": "https://www.warmwinds.com/surf-cam",
+   "role": "main",
+   "decision": "fix",
+   "note": "this one is better"
+  },
+  {
+   "spot_slug": "jacksonville-beach-pier",
+   "cam_name": "911 Surf Report - Best Western Jacksonville Beach Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "911 Surf Report",
+   "attribution_url": "https://www.youtube.com/watch?v=bZ4uxyLqV-E",
+   "role": "main",
+   "decision": "fix",
+   "note": "the jaxpiercam page has no player; this is its live YouTube stream (link out)"
+  },
+  {
+   "spot_slug": "folly-beach-washout",
+   "cam_name": "Folly Beach",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/folly-beach-web-cam/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "isla-blanca-park",
+   "cam_name": "South Padre Surf Company cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "South Padre Surf Company",
+   "attribution_url": "https://southpadresurfcompany.com/south-padre-surf-cam",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "port-aransas-jetty",
+   "cam_name": "Port Aransas Chamber cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Port Aransas Chamber",
+   "attribution_url": "https://www.portaransas.org/plan/webcam/",
+   "role": "main",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "south-padre-island",
+   "cam_name": "La Copa Inn Beach Hotel - South Padre Island",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "South Padre Island CVB",
+   "attribution_url": "https://www.youtube.com/watch?v=0Y9Du5nVWWA",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "south-padre-island",
+   "cam_name": "South Padre Surf Company cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "South Padre Surf Company",
+   "attribution_url": "https://southpadresurfcompany.com/south-padre-surf-cam",
+   "role": "more",
+   "decision": "fix"
+  },
+  {
+   "spot_slug": "15th-street-del-mar",
+   "cam_name": "Del Mar Ultra HD Overlook (L'Auberge Del Mar)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://www.visitdelmarvillage.com/live-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "avila-beach",
+   "cam_name": "Avila Beach Live Webcam (805 Webcams)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "805 Webcams",
+   "attribution_url": "https://www.805webcams.com/avila-beach-live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "bruce-s-beach",
+   "cam_name": "Sea View Inn / Santa Monica Bay Panoramic (SwellMagnet)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://swellmagnet.com/surf-cams/sm-bay-panoramic/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "c-street-ventura",
+   "cam_name": "Ventura Pier and Promenade Live Webcam",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://hdontap.com/stream/073571/ventura-pier-and-promenade-live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "carmel-beach",
+   "cam_name": "Carmel Highlands / Tickle Pink Inn Webcam",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "Tickle Pink Inn",
+   "attribution_url": "https://hdontap.com/stream/269629/carmel-by-the-sea-live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "caspar",
+   "cam_name": "Caspar Beach Cam (Caspar Beach RV Park)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Caspar Beach RV Park",
+   "attribution_url": "https://www.casparbeachrvpark.com/caspar-beach-cam",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://rtsp.me/embed/y3hKTZ2k/"
+  },
+  {
+   "spot_slug": "cayucos-pier",
+   "cam_name": "Cayucos Beach Webcam (805 Webcams)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "805 Webcams",
+   "attribution_url": "https://www.805webcams.com/cayucos-beach-pier-california-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "crescent-city-beach",
+   "cam_name": "WebCOOS cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "WebCOOS",
+   "attribution_url": "https://webcoos.org/cameras/crescent_city",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "dana-point-california",
+   "cam_name": "City of Dana Point cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Dana Point",
+   "attribution_url": "https://www.danapoint.org/City-Government/Strands-Surf-Cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "dillon-beach",
+   "cam_name": "Lawson's Landing Dillon Beach Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Lawson's Landing",
+   "attribution_url": "https://www.lawsonslanding.com/webcam.html",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://video.nest.com/embedded/live/K0jhh3aVGQ?autoplay=1"
+  },
+  {
+   "spot_slug": "doran-beach",
+   "cam_name": "Horseshoe Cove Webcam (UC Davis Bodega Marine Lab)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "UC Davis Bodega Marine Laboratory",
+   "attribution_url": "https://marinescience.ucdavis.edu/bml/webcam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "hermosa-beach-pier",
+   "cam_name": "Hermosa Beach Pier North (SwellMagnet)",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://hdontap.com/stream/567567/hermosa-beach-pier-north-live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "hermosa-beach-pier",
+   "cam_name": "Hermosa Beach Cam (ITH Hostel, Coastal Camera Network)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/hermosa-beach-cam-and-surf-report/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "huntington-beach-pier",
+   "cam_name": "Huntington Beach North of Pier (HBcams / pixelcaster)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "HBcams",
+   "attribution_url": "https://hbcams.com/webcams-huntington-beach-north-of-pier/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "huntington-beach-pier",
+   "cam_name": "Lifeguard HQ Cam (City of HB)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Huntington Beach",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/huntington-beach-cam-and-surf-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "huntington-beach-pier",
+   "cam_name": "View from Huntington Beach Pier (City of HB)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Huntington Beach",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/huntington-beach-pier-cam-north-surf-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "huntington-beach-pier",
+   "cam_name": "Huntington Beach Pier South (Surf City USA / pixelcaster)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Visit Huntington Beach",
+   "attribution_url": "https://www.surfcityusa.com/things-to-do/surfing/live-surf-cam/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "law-street",
+   "cam_name": "Pacific Terrace Hotel Pacific Beach Webcam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Pacific Terrace Hotel",
+   "attribution_url": "https://www.pacificterrace.com/pacific-beach-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "law-street",
+   "cam_name": "Pacific View Inn Pacific Beach Surf Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Pacific View Inn",
+   "attribution_url": "https://www.pacificviewinn.com/webcam.php",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "law-street",
+   "cam_name": "Mission Beach & Crystal Pier (HDOnTap / SwellMagnet)",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://hdontap.com/stream/475932/mission-beach-and-crystal-pier-live-webcam/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "malibu-point",
+   "cam_name": "Malibu Point Surf Cam (SwellMagnet)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://swellmagnet.com/surf-cams/malibu-first-point-surf-cam-and-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "malibu-point",
+   "cam_name": "Malibu Pier / Surfrider Cam (SwellMagnet)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://swellmagnet.com/surf-cams/malibu-surf-cam-and-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "malibu-point",
+   "cam_name": "LA Times Live Feeds: Malibu Beach 24/7",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "LA Times Studios",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/malibu-beach-cam-and-surf-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "manhattan-beach-pier",
+   "cam_name": "Manhattan Beach Pier Ultra HD (The Shellback / SwellMagnet)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://swellmagnet.com/surf-cams/the-shellback-manhattan-pier-overview-free-live-streaming-surf-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "manhattan-beach-pier",
+   "cam_name": "Manhattan Beach Pier North (SwellMagnet)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://swellmagnet.com/surf-cams/the-shellback-manhattan-pier-surf-cam-and-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "manhattan-beach-pier",
+   "cam_name": "Manhattan Beach Cam (The Surfers View, YouTube)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "The Surfers View",
+   "attribution_url": "https://www.livebeaches.com/webcams/manhattan-beach-ca-live-surf-sunset-cam/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "monterey-beach",
+   "cam_name": "Monterey Bay Kayaks cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Monterey Bay Kayaks",
+   "attribution_url": "https://www.montereybaykayaks.com/monterey-beach-cam.html",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "moonlight-beach",
+   "cam_name": "Moonlight Beach Webcam (Encinitas)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Moonlight Beach Rental",
+   "attribution_url": "https://www.skylinewebcams.com/en/webcam/united-states/california/encinitas/encinitas-california.html",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "morro-rock",
+   "cam_name": "Morro Bay Rock & Harbor Webcam (805 Webcams)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "805 Webcams",
+   "attribution_url": "https://www.805webcams.com/morro-bay-webcam-estuary-program/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ocean-beach-pier-sd",
+   "cam_name": "OB Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ocean Beach MainStreet Association",
+   "attribution_url": "https://oceanbeachsandiego.com/media/ob-beach-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "oceanside-pier",
+   "cam_name": "The Rooftop Bar Oceanside (fixed wide west)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "San Diego Web Cam",
+   "attribution_url": "https://swellmagnet.com/surf-cams/oceanside-free-live-streaming-surf-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "oceanside-pier",
+   "cam_name": "The Rooftop Bar Oceanside (roving)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "San Diego Web Cam",
+   "attribution_url": "https://swellmagnet.com/surf-cams/oceanside-roving-live-streaming-surf-cam-and-surf-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "pismo-beach-pier",
+   "cam_name": "Pismo Beach Webcam - Vespera Hotel (805 Webcams)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "805 Webcams",
+   "attribution_url": "https://www.805webcams.com/pismo-beach-live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "point-arena",
+   "cam_name": "Point Arena Wharf Cam (Wharf Master's Inn)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/point-arena-webcam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "redondo-beach-california",
+   "cam_name": "City of Redondo Beach Pier Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Redondo Beach",
+   "attribution_url": "https://www.skylinewebcams.com/en/webcam/united-states/california/redondo-beach/redondo-beach.html",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "rockaway-beach-pacifica",
+   "cam_name": "Mori Point, Pacifica 4K Live (Chamberlin Nature)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Chamberlin Nature",
+   "attribution_url": "https://pacificaview.net/livecam/index.php",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "salt-creek",
+   "cam_name": "Monarch Bay Beach Club Live Webcam",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://hdontap.com/stream/621213/monarch-bay-beach-club-live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "salt-creek",
+   "cam_name": "Salt Creek Beach Cam (Coastal Camera Network)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/salt-creek-beach-cam-and-surf-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "sandspit",
+   "cam_name": "The Milo Santa Barbara cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "The Milo Santa Barbara",
+   "attribution_url": "https://www.themilo.com/beach-camera.htm",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "santa-monica-pier",
+   "cam_name": "Santa Monica Beach & Pier Cam (explore.org) - YouTube direct",
+   "provider": "explore",
+   "display_mode": "link",
+   "attribution": "Explore.org",
+   "attribution_url": "https://explore.org/livecams/currently-live/santa-monica-beach-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "scripps-pier",
+   "cam_name": "Scripps Institution of Oceanography cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Scripps Institution of Oceanography",
+   "attribution_url": "https://scripps.ucsd.edu/piercam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "shell-beach",
+   "cam_name": "Pismo Beach Webcam - Shore Cliff / Pacific Point (805 Webcams)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "805 Webcams",
+   "attribution_url": "https://www.805webcams.com/pismo-beach-live-webcam-shore-cliff/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "shelter-cove",
+   "cam_name": "Inn of the Lost Coast Shelter Cove Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Inn of the Lost Coast",
+   "attribution_url": "https://innofthelostcoast.com/shelter-cove-live-webcams/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "tamarack",
+   "cam_name": "Terramar Point Surf Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "HDOnTap",
+   "attribution_url": "https://visitcarlsbad.com/carlsbad-live-beach-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "thalia-street",
+   "cam_name": "Laguna Beach Live Cam (The Cliff Restaurant)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SkylineWebcams",
+   "attribution_url": "https://www.skylinewebcams.com/en/webcam/united-states/california/laguna-beach/laguna-beach.html",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "thalia-street",
+   "cam_name": "Surf & Sand Resort Laguna Beach Webcam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Surf & Sand Resort",
+   "attribution_url": "https://www.surfandsandresort.com/live-webcam",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_WQYS000009DA"
+  },
+  {
+   "spot_slug": "the-pier-beach",
+   "cam_name": "San Clemente Beach Camera (City of San Clemente)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of San Clemente",
+   "attribution_url": "https://swellmagnet.com/surf-cams/san-clemente-surf-cam-and-report-2/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "venice-beach-pier",
+   "cam_name": "Venice Beach Roaming Surf Cam (SwellMagnet)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://swellmagnet.com/surf-cams/venice-breakwater-zoom-free-live-streaming-surf-cam-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "venice-beach-pier",
+   "cam_name": "Venice Beach Cam (Coastal Camera Network)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/venice-beach-cam-and-surf-report/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "venice-beach-pier",
+   "cam_name": "Venice Beach LIVE Surf Cam (Venice Vive)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Venice Vive",
+   "attribution_url": "https://www.livebeaches.com/webcams/venice-beach-live-surf-cam/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "windansea-beach",
+   "cam_name": "Windansea Beach Cam (Coastal Camera Network)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/windansea-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "bethany-beach",
+   "cam_name": "Town of Bethany Beach Boardwalk Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Town of Bethany Beach",
+   "attribution_url": "https://www.townofbethanybeach.com/365/Beach-Cams",
+   "role": "main",
+   "decision": "add",
+   "note": "east view cam is best"
+  },
+  {
+   "spot_slug": "dewey-beach",
+   "cam_name": "Dewey Beach Webcam (Surf Club Oceanfront Hotel)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Surf Club Oceanfront Hotel",
+   "attribution_url": "https://surfclubhotel.com/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "dewey-beach",
+   "cam_name": "Atlantic View Hotel Dewey Beach Webcam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Atlantic View Hotel",
+   "attribution_url": "https://www.atlanticview.com/dewey-beach-webcam/",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://v.angelcam.com/iframe?v=27r3vv4pyx&autoplay=1"
+  },
+  {
+   "spot_slug": "dewey-beach",
+   "cam_name": "Town of Dewey Beach Beach Camera",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Town of Dewey Beach",
+   "attribution_url": "https://www.townofdeweybeach.gov/BeachCamera",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://content.streamhoster.com/player/lv_dbwebmaster2/broadcast1?autoPlay=1"
+  },
+  {
+   "spot_slug": "dewey-beach",
+   "cam_name": "Rehoboth Boardwalk Plaza Hotel Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Boardwalk Plaza Hotel",
+   "attribution_url": "https://thesurfersview.com/live-cams/delaware/rehoboth-beach-cam-and-surf-report/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "amelia-island",
+   "cam_name": "Ritz-Carlton Amelia Island Webcam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://coastalcameranetwork.com/webcams/ritzcarlton/amelia-island.php",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "atlantic-blvd",
+   "cam_name": "911 Surf Report - Best Western Jacksonville Beach Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "911 Surf Report",
+   "attribution_url": "https://www.youtube.com/watch?v=bZ4uxyLqV-E",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "bathtub-beach",
+   "cam_name": "Bathtub Beach Webcam (Erdman)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Martin County",
+   "attribution_url": "https://video-monitoring.com/beachcams/bathtub/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "bathtub-beach",
+   "cam_name": "St. Lucie Inlet Live Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "stlucieinlet.com",
+   "attribution_url": "http://www.stlucieinlet.com/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "boca-raton-inlet",
+   "cam_name": "Boca Raton Inlet Webcam (PBC ERM / Erdman)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Palm Beach County ERM",
+   "attribution_url": "https://video-monitoring.com/beachcams/bocainlet/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "boynton-beach-inlet",
+   "cam_name": "Boynton Inlet Webcam (PBC ERM / Erdman)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Palm Beach County ERM",
+   "attribution_url": "https://video-monitoring.com/beachcams/boyntoninlet/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "commercial-pier",
+   "cam_name": "Lauderdale-By-The-Sea (Anglins Pier) Angelcam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Angelcam",
+   "attribution_url": "https://v.angelcam.com/iframe?v=27l3ed9jyx&autoplay=1",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://v.angelcam.com/iframe?v=27l3ed9jyx&autoplay=1"
+  },
+  {
+   "spot_slug": "dania-beach-pier",
+   "cam_name": "Live Beaches cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Live Beaches",
+   "attribution_url": "https://www.livebeaches.com/webcams/dania-beach-pier-live-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "deerfield-beach-pier",
+   "cam_name": "Deerfield Beach Live - Surf Camera",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "City of Deerfield Beach",
+   "attribution_url": "https://www.youtube.com/watch?v=6djsNqXc-7Q",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "delray-beach",
+   "cam_name": "DelrayBeachCam.com cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "DelrayBeachCam.com",
+   "attribution_url": "https://delraybeachcam.com/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "destin-jetty",
+   "cam_name": "Destin Chamber cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Destin Chamber",
+   "attribution_url": "https://www.destinchamber.com/destin-beach-web-cams/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "englewood",
+   "cam_name": "Englewood Beach Cam (EarthCam)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "EarthCam",
+   "attribution_url": "https://www.earthcam.com/usa/florida/englewood/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "flagler-ave",
+   "cam_name": "Volusia Beaches - New Smyrna Beach Cam 180 (Flagler Ave)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Volusia County Beach Safety",
+   "attribution_url": "https://www.youtube.com/watch?v=550p9smwjPM",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "fort-clinch",
+   "cam_name": "Amelia Island Live Cam (Seaside Amelia Inn)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/florida/amelia-island-webcam-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "fort-lauderdale-beach",
+   "cam_name": "PTZtv cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "PTZtv",
+   "attribution_url": "https://www.ptztv.live/fort-lauderdale-beach-cam-1/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "fort-pierce-inlet",
+   "cam_name": "Visit St. Lucie cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Visit St. Lucie",
+   "attribution_url": "https://visitstlucie.com/fort-pierce-inlet-webcam-surf/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "hillsboro-inlet",
+   "cam_name": "Hillsboro Lighthouse Preservation Society cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hillsboro Lighthouse Preservation Society",
+   "attribution_url": "https://hillsborolighthouse.org/south-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "indian-rocks-beach",
+   "cam_name": "Indian Rocks Beach Angelcam (Plumlee Gulf Beach Realty)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Plumlee Gulf Beach Realty",
+   "attribution_url": "https://v.angelcam.com/iframe?v=1ervoomvl7&autoplay=1",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://v.angelcam.com/iframe?v=1ervoomvl7&autoplay=1"
+  },
+  {
+   "spot_slug": "jensen-beach",
+   "cam_name": "Jensen Beach Webcam (Erdman)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Martin County",
+   "attribution_url": "https://video-monitoring.com/beachcams/jensen/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "jupiter-inlet",
+   "cam_name": "Jupiter Inlet Webcam (Jupiter Inlet District / Erdman)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Jupiter Inlet District",
+   "attribution_url": "https://video-monitoring.com/beachcams/jupiter/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "lake-worth-pier",
+   "cam_name": "Lake Worth (Palm Beach) Inlet Webcam (PBC ERM / Erdman)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Palm Beach County ERM",
+   "attribution_url": "https://video-monitoring.com/beachcams/lakeworthinlet/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "madeira-beach",
+   "cam_name": "USGS CoastCam Madeira Beach (Shoreline Island Resort)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "USGS St. Petersburg Coastal & Marine Science Center",
+   "attribution_url": "https://www.usgs.gov/media/webcams/madeira-beach",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://cmgp-coastcam.s3.us-west-2.amazonaws.com/cameras/madeira_beach/latest/c1_snap.jpg",
+   "image": true
+  },
+  {
+   "spot_slug": "marineland",
+   "cam_name": "Ventusky cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ventusky",
+   "attribution_url": "https://www.ventusky.com/webcam-760226188",
+   "role": "main",
+   "decision": "add",
+   "note": "this is best (not great)"
+  },
+  {
+   "spot_slug": "naples-pier",
+   "cam_name": "Naples Pier Sunset Cam (EarthCam)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "EarthCam",
+   "attribution_url": "https://www.earthcam.com/usa/florida/naples/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "north-jetty",
+   "cam_name": "Sebastian Inlet Webcam (Sebastian Inlet District / Erdman)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Sebastian Inlet District",
+   "attribution_url": "http://www.sebastianinletcam.com/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "panama-city-beach-pier",
+   "cam_name": "Panama City Beach Cam - Embassy Suites (EarthCam)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "EarthCam",
+   "attribution_url": "https://www.earthcam.com/usa/florida/panamacity/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "panama-city-beach-pier",
+   "cam_name": "Sharky's Beachfront Restaurant - Panama City Beach (Florida Live)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Florida Live",
+   "attribution_url": "https://www.youtube.com/watch?v=EYs8y8gOwf0",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "pensacola-beach",
+   "cam_name": "Santa Rosa Island Authority - South Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Santa Rosa Island Authority",
+   "attribution_url": "https://www.youtube.com/watch?v=Gmsn2Js2V4Q",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "pensacola-beach",
+   "cam_name": "Pensacola Surf Cam (CCN, at Pensacola Beach Gulf Pier)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/florida/pensacola-surf-cam/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "pompano-beach-pier",
+   "cam_name": "City of Pompano Beach - Beach (Pier) Webcam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "City of Pompano Beach",
+   "attribution_url": "https://www.pompanobeachfl.gov/webcams",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ponte-vedra-beach",
+   "cam_name": "Ponte Vedra Beach Cam (CCN 'sawgrass')",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/florida/ponte-vedra-beach-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "siesta-key",
+   "cam_name": "Sea Club V cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Sea Club V",
+   "attribution_url": "https://www.seaclubv.com/beach-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "spring-ave",
+   "cam_name": "Holmes Beach - Anna Maria Island (Beach Live Cams)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Beach Live Cams",
+   "attribution_url": "https://www.youtube.com/watch?v=_W0Gf1Le2qc",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "st-andrews-park",
+   "cam_name": "Moonspinner Condo Live Camera",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Moonspinner Condominium",
+   "attribution_url": "https://www.youtube.com/watch?v=T1NjP6C7RFg",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "st-augustine-beach-pier",
+   "cam_name": "Surf Station North Pier Cam (St. Augustine Beach)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Surf Station",
+   "attribution_url": "https://www.youtube.com/watch?v=Q6eZVkUKFxo",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "st-augustine-beach-pier",
+   "cam_name": "Surf Station cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Surf Station",
+   "attribution_url": "https://camstreamer.com/live/stream/32490-surf-station-pier-cam",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "sunny-isles",
+   "cam_name": "World Live Cams - Sunny Isles Beach",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "World Live Cams",
+   "attribution_url": "https://www.youtube.com/watch?v=S6-nUA639zE",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "twin-piers",
+   "cam_name": "Beach House Waterfront Restaurant cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Beach House Waterfront Restaurant",
+   "attribution_url": "https://www.beachhousedining.com/live-beach-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "vilano-beach",
+   "cam_name": "Surf Station - North Vilano / South Ponte Vedra Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Surf Station",
+   "attribution_url": "https://www.youtube.com/watch?v=o4BJ-eDgYrM",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "st-simons-island",
+   "cam_name": "Lighthouse Vacations St Simons Webcam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Lighthouse Vacations",
+   "attribution_url": "https://lighthousevacations.com/st-simons-island-webcam/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://rtsp.me/embed/6GSEGiN2/"
+  },
+  {
+   "spot_slug": "st-simons-island",
+   "cam_name": "St Simons Pier Village Cam (Golden Isles)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Golden Isles CVB",
+   "attribution_url": "https://www.goldenisles.com/webcams/",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://watch.hdrelay.io/player.html?cam=cam_golden_isle___st_simons_island_1793292205906&profile=p_mvv8vca63yup&sig=e7f541b3da6a19f8d6651a07&exp=1951064713913&dom="
+  },
+  {
+   "spot_slug": "tybee-island",
+   "cam_name": "Hotel Tybee Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hotel Tybee",
+   "attribution_url": "https://hoteltybee.com/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "publics-waikiki",
+   "cam_name": "Waikiki Beach Marriott Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Waikiki Beach Marriott",
+   "attribution_url": "https://www.ozolio.com/explore/NOKC000000AC",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "publics-waikiki",
+   "cam_name": "Waikiki Aquarium South Shore Surf Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Waikiki Aquarium",
+   "attribution_url": "https://www.youtube.com/watch?v=WIUg8wzhq1g",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "turtle-bay",
+   "cam_name": "Turtle Bay Resort Cam West (Explore Oceans)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Explore Oceans",
+   "attribution_url": "https://thesurfersview.com/live-cams/hawaii/turtle-bay-beach-cam-west-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "gooch-s-beach",
+   "cam_name": "Seaside Inn, Kennebunk Beach - LIVE",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Boston and Maine Live",
+   "attribution_url": "https://www.youtube.com/watch?v=MnBqd6bB4Jw",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "harbor-beach",
+   "cam_name": "York Harbor Beach, Maine",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Boston and Maine Live",
+   "attribution_url": "https://www.youtube.com/watch?v=catvjIWNrZg",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "higgins-beach",
+   "cam_name": "Higgins Beach Live Webcam (Higgins Beach Properties)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Steve Seabury",
+   "attribution_url": "https://www.youtube.com/watch?v=CNjJze-S_R4",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ogunquit",
+   "cam_name": "Norseman Resort Webcam (Ogunquit Beach)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Norseman Resort",
+   "attribution_url": "https://norseman-resort-webcam.click2stream.com/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ogunquit",
+   "cam_name": "Marginal Way Ogunquit Maine Live View",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Marginal Way Preservation Fund",
+   "attribution_url": "https://www.youtube.com/watch?v=RLIRtD89O7g",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ogunquit",
+   "cam_name": "Sea Chambers, Ogunquit Maine Live Stream",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Sea Chambers",
+   "attribution_url": "https://www.youtube.com/watch?v=xLiVcouRwMY",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "scarborough-beach",
+   "cam_name": "Scarborough Beach cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Scarborough Beach",
+   "attribution_url": "https://www.scarboroughbeachstatepark.com/live-surf-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "short-sands-beach-york",
+   "cam_name": "York Beach - Anchorage Inn Live Cam 1 (Ocean, Surf)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Boston and Maine Live",
+   "attribution_url": "https://www.youtube.com/watch?v=JhzmoVE_Xag",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "short-sands-beach-york",
+   "cam_name": "York Beach - Anchorage Inn Live Cam 2 (Ocean, Surf)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Boston and Maine Live",
+   "attribution_url": "https://www.youtube.com/watch?v=V5ZGle1_tAI",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "wells-beach",
+   "cam_name": "Wells Beach Maine Web Cam (Lafayette's Oceanfront Resort)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Lafayette's Oceanfront Resort",
+   "attribution_url": "https://www.wellsbeachmaine.com/wells-beach-maine-web-cam/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://v.angelcam.com/iframe?v=91yxbzmvro&autoplay=1"
+  },
+  {
+   "spot_slug": "marconi-beach",
+   "cam_name": "USGS Marconi Beach video camera (caco-05)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "U.S. Geological Survey",
+   "attribution_url": "https://www.usgs.gov/media/webcams/marconi-beach-video-camera-1-snapshot",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://cmgp-coastcam.s3.us-west-2.amazonaws.com/cameras/caco-05/latest/c1.snap.jpg",
+   "image": true
+  },
+  {
+   "spot_slug": "nahant-beach",
+   "cam_name": "Ocean House Surf cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ocean House Surf",
+   "attribution_url": "https://www.oceanhousesurf.com/surf-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "nauset-beach",
+   "cam_name": "Town of Orleans - Nauset Beach cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Town of Orleans",
+   "attribution_url": "https://streampros.net/orleansbeaches?sk=hsc6uise",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://streampros.net/player/live/hsc6uise"
+  },
+  {
+   "spot_slug": "nobadeer",
+   "cam_name": "Nobadeer Surf Webcam (Surfline ec-nantucket)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "J Pepper Frazier Co.",
+   "attribution_url": "https://www.jpfco.com/nobadeer-surf-webcam.html",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "plum-island",
+   "cam_name": "Plum Island Beach South Live Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Newburyport.com",
+   "attribution_url": "https://www.youtube.com/watch?v=ZPbgf9jLD4E",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "plum-island",
+   "cam_name": "Plum Island Point Live Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Newburyport.com",
+   "attribution_url": "https://www.youtube.com/watch?v=pB_QZmfKZd0",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "salisbury",
+   "cam_name": "Salisbury Beach Camera North",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Salisbury Beach Pavilion Cameras",
+   "attribution_url": "https://www.youtube.com/watch?v=870YJO-cr_w",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "salisbury",
+   "cam_name": "Salisbury Beach Camera South",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Salisbury Beach Pavilion Cameras",
+   "attribution_url": "https://www.youtube.com/watch?v=by7PwZvV_CU",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "hampton-beach",
+   "cam_name": "Hampton Beach Webcam (official)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hampton Beach",
+   "attribution_url": "https://hamptonbeach.org/beach-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "hampton-beach",
+   "cam_name": "Ashworth by the Sea Live Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ashworth by the Sea hotel",
+   "attribution_url": "https://www.ashworthhotel.com/live-beach-cam",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "jenness-beach",
+   "cam_name": "Summer Sessions Surf Cam (Jenness Beach, Rye)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Summer Sessions surf shop",
+   "attribution_url": "https://www.newhampshiresurf.com/surfcam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "the-wall-hampton",
+   "cam_name": "Cinnamon Rainbows Surf Cam (North Beach, Hampton)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Cinnamon Rainbows Surf Co.",
+   "attribution_url": "https://www.cinnamonrainbows.com/surf-cam-report",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://v.angelcam.com/iframe?v=n8r93debr0&autoplay=1"
+  },
+  {
+   "spot_slug": "atlantic-city",
+   "cam_name": "Atlantic City Steel Pier Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/atlantic-city-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "bay-head",
+   "cam_name": "Bay Head Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/bay-head-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "belmar",
+   "cam_name": "Belmar Beach Cam (Eastern Lines)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/belmar-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "belmar",
+   "cam_name": "Playa Bowls Belmar Surf Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Playa Bowls",
+   "attribution_url": "https://www.playabowls.com/surf-cam",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "deal",
+   "cam_name": "NJ Beach Cams cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "NJ Beach Cams",
+   "attribution_url": "https://njbeachcams.com/northern-new-jersey/deal-live-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "deal",
+   "cam_name": "Deal Beach Cam (Deal Casino)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/deal-beach-cam-and-surf-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "diamond-beach",
+   "cam_name": "AtTheShore cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "AtTheShore",
+   "attribution_url": "https://attheshore.com/camera/hotel-icona-beach-looking-north",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "grant-street",
+   "cam_name": "Coastline Realty cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastline Realty",
+   "attribution_url": "https://www.coastlinerealty.com/area-info/web-cams",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "harvey-cedars",
+   "cam_name": "Harvey Cedars LBI Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://njbeachcams.com/central-new-jersey/harvey-cedars-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "island-beach-state-park",
+   "cam_name": "Island Beach State Park OBA1 Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Friends of Island Beach State Park",
+   "attribution_url": "https://friendsofibsp.org/live-cams/oba1-beach-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "margate",
+   "cam_name": "AtTheShore cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "AtTheShore",
+   "attribution_url": "https://attheshore.com/city/Margate/NJ",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "monmouth",
+   "cam_name": "NJSurfer Monmouth Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "NJSurfer.com",
+   "attribution_url": "https://njsurfer.com/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ocean-city-nj",
+   "cam_name": "30th Street Beach Cam Ocean City NJ",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Jim Ginn",
+   "attribution_url": "https://www.youtube.com/watch?v=4eLCgmZ0qB4",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ocean-city-nj",
+   "cam_name": "Ocean City Fishing Club Pier Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Jim Ginn",
+   "attribution_url": "https://www.youtube.com/watch?v=EZkrTj5WfSE",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ocean-city-nj",
+   "cam_name": "Ocean City NJ Beach Cam 11th St (CCN)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/ocean-city-cam-surf-report/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "ocean-grove",
+   "cam_name": "Ocean Grove Pier Webcam (OGCMA)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ocean Grove Camp Meeting Association",
+   "attribution_url": "https://www.oceangrove.org/webcam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "pier-village",
+   "cam_name": "Long Branch Beach Cam (CCN)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://njbeachcams.com/northern-new-jersey/long-branch-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "queen-street",
+   "cam_name": "Montreal Beach Resort Cape May Beach Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Montreal Beach Resort",
+   "attribution_url": "https://www.montrealbeachresort.com/the-resort/beach-cam/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://g1.ipcamlive.com/player/player.php?alias=montrealbeachcam"
+  },
+  {
+   "spot_slug": "sea-bright",
+   "cam_name": "Donovan's Reef Sea Bright Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/donovans-reef-sea-bright-beach-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "sea-bright",
+   "cam_name": "Donovan's Reef Sea Bright Beach Cam (2)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://njbeachcams.com/central-new-jersey/donovans-reef-webcam-sea-bright/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "sea-girt",
+   "cam_name": "Coastal Camera Network cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://coastalcameranetwork.com/webcams/sea-girt-beach-patrol/webcam-north.php",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "sea-girt",
+   "cam_name": "Coastal Camera Network cam (2)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://coastalcameranetwork.com/webcams/sea-girt-beach-patrol/webcam-south.php",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "sea-isle-city",
+   "cam_name": "Sea Isle City Beach Patrol Webcam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Sea Isle City Beach Patrol",
+   "attribution_url": "https://www.youtube.com/watch?v=FYOGiFH60uM",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "seaside-heights",
+   "cam_name": "Seaside Heights Tourism cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Seaside Heights Tourism",
+   "attribution_url": "https://exit82.com/beach-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "seaside-heights",
+   "cam_name": "Seaside Heights Cam (CCN)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://njbeachcams.com/central-new-jersey/seaside-heights-nj-cam/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "seaside-park",
+   "cam_name": "Seaside Park Beach Cam (Borough of Seaside Park)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Borough of Seaside Park",
+   "attribution_url": "https://www.seasideparknj.org/community/live_webcam.php",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://coastalcameranetwork.com/webcams/seaside-park/webcam-demo.php"
+  },
+  {
+   "spot_slug": "ship-bottom",
+   "cam_name": "Drifting Sands Ship Bottom Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Drifting Sands Oceanfront Hotel",
+   "attribution_url": "https://www.dslbi.com/beach-camera.htm",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "spring-lake",
+   "cam_name": "Spring Lake Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/spring-lake-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "stone-harbor",
+   "cam_name": "Stone Harbor Beach Cams (SHPOA, 95th St)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Stone Harbor Property Owners Association",
+   "attribution_url": "https://www.stoneharborpoa.org/gallery/stone-harbor-beach-cam-weather-station-tide-chart/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://g1.ipcamlive.com/player/player.php?alias=62f7d54b850ef&autoplay=1"
+  },
+  {
+   "spot_slug": "the-cove",
+   "cam_name": "The Cove Cape May Beach Cam (CCN)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-jersey/the-cove-cape-may-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "the-cove",
+   "cam_name": "Cape May Cove Live Cam (Jim Ginn)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Jim Ginn",
+   "attribution_url": "https://www.livebeaches.com/webcams/cape-may-new-jersey-live-beach-cam/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "davis-park",
+   "cam_name": "Davis Park Beach Cam (FireIsland.com / Surfline)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "FireIsland.com",
+   "attribution_url": "https://fireisland.com/webcam/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://embed.cdn-surfline.com/cams/594211c4d897669f0ca03fb7/c4f8ea034613e73ded92783682a45de3229c51ee"
+  },
+  {
+   "spot_slug": "flying-point-beach",
+   "cam_name": "Hamptons.com Coopers Beach Southampton",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/coopers-beach/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "flying-point-beach",
+   "cam_name": "Hamptons.com Flying Point Beach Water Mill",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/flying-point-beach/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "gilgo-beach",
+   "cam_name": "Bunger Surf Gilgo Beach Surf Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Bunger Surf Shop",
+   "attribution_url": "https://bungersurf.com/surf-cam/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://www.lisurfingmuseum.com/gilgosurf/nicecam.jpg",
+   "image": true
+  },
+  {
+   "spot_slug": "gilgo-beach",
+   "cam_name": "TOBAY Beach Live Stream",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Town of Oyster Bay",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-york/jones-beach-ny-beach-cam-report/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "lido-beach",
+   "cam_name": "Lido Beach Cam (CCN)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/new-york/lido-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "main-beach-east-hampton",
+   "cam_name": "Hamptons.com Atlantic Avenue Beach Amagansett",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/atlantic-avenue-beach/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "main-beach-east-hampton",
+   "cam_name": "Hamptons.com Main Beach East Hampton (Surf Report)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/main-beach/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "mecox-beach",
+   "cam_name": "Hamptons.com Sagg Main Beach Sagaponack",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/sagg-main-beach/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "mecox-beach",
+   "cam_name": "Hamptons.com W. Scott Cameron Beach Bridgehampton",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/w-scott-cameron-beach/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "point-lookout",
+   "cam_name": "Point Lookout Beach Cams (LIShore / Stony Brook SoMAS)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "LIShore",
+   "attribution_url": "https://lishore.org/jones/latest.php",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://lishore.org/data/L5BBlatest.jpg",
+   "image": true
+  },
+  {
+   "spot_slug": "ponquogue-beach",
+   "cam_name": "Hamptons.com Ponquogue Beach Surf Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/ponquogue-beach/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "ponquogue-beach",
+   "cam_name": "Hamptons.com Tiana Beach Hampton Bays",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/tiana-beach/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "rockaway-67th-street",
+   "cam_name": "NYSEA cam",
+   "provider": "nysea",
+   "display_mode": "link",
+   "attribution": "NYSEA",
+   "attribution_url": "https://nysea.com/live-cam/rockaway-ny/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "shinnecock-inlet",
+   "cam_name": "Hamptons.com Shinnecock Fishing Dock",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hamptons.com",
+   "attribution_url": "https://hamptons.com/shinnecock-fishing-dock/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "abalone-street",
+   "cam_name": "SurfChex Nags Head Abalone St (Homes by SAGA)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/nags-head-web-cam-abalone-st/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "abalone-street",
+   "cam_name": "Sunnyside Up Weather LIVE 4K Nags Head Beach Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Sunnyside Up Weather",
+   "attribution_url": "https://www.youtube.com/watch?v=nqzBqUyaWiM",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "atlantic-beach-nc",
+   "cam_name": "Atlantic Beach NC Webcam at Crab's Claw",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Crab's Claw Restaurant",
+   "attribution_url": "https://coastalcameranetwork.com/webcams/crabs-claw/live-feed.php",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "atlantic-beach-nc",
+   "cam_name": "Atlantic Beach NC Cam (The Surfers View)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/north-carolina/atlantic-beach-nc-cam/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "black-pelican",
+   "cam_name": "SurfChex Kitty Hawk (khnc)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/kitty-hawk-nc/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "carolina-beach-pier",
+   "cam_name": "SurfChex Carolina Beach North End (HappiOurs)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/carolina-beach-web-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "corolla-beach",
+   "cam_name": "Corolla Light Resort Surf Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Corolla Light Resort",
+   "attribution_url": "https://www.corollalightresort.com/surf-cam",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://www.corollalightresort.com/surf-cam"
+  },
+  {
+   "spot_slug": "emerald-isle",
+   "cam_name": "Bogue Inlet Pier Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Bogue Inlet Fishing Pier",
+   "attribution_url": "https://www.bogueinletpier.com/pier-cam/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://www.ebmcdn.net/webcast/flash/bogue-inlet/live-iframe-jsobf.html"
+  },
+  {
+   "spot_slug": "emerald-isle",
+   "cam_name": "Emerald Isle Beach Cam (Eastern Regional Access)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Town of Emerald Isle",
+   "attribution_url": "https://thesurfersview.com/live-cams/north-carolina/emerald-isle-beach-cam-surf-report/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "fort-fisher",
+   "cam_name": "SurfChex Kure Beach Pier Cam",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/kure-beach-web-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "hatteras-ferry-docks",
+   "cam_name": "SurfChex Hatteras (Durant Station)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/hatteras-web-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "holden-beach",
+   "cam_name": "The Surfers View cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "The Surfers View",
+   "attribution_url": "https://thesurfersview.com/live-cams/north-carolina/holden-beach-cam-and-surf-report/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "holden-beach",
+   "cam_name": "TheCoastalCompanies Live Stream (Holden Beach)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Coastal Development & Realty",
+   "attribution_url": "https://www.youtube.com/watch?v=HN1e0WfgV7c",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "jolly-roger-pier",
+   "cam_name": "SurfChex Topsail Beach (Sea Vista Motel)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/topsail-beach-nc/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "kill-devil-hills",
+   "cam_name": "Sea Ranch Resort Webcam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Sea Ranch Resort",
+   "attribution_url": "https://www.searanchresort.com/webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "oak-island-pier",
+   "cam_name": "SurfChex Oak Island (Ocean Crest Pier)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/oak-island-north-carolina/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "oak-island-pier",
+   "cam_name": "Town of Oak Island Pier Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Town of Oak Island",
+   "attribution_url": "https://www.oakislandnc.gov/residents-visitors/parks-facilities/oak-island-pier",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "salvo",
+   "cam_name": "SurfChex Waves Oceanside (SEE WAVES)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/waves-nc-oceanside/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "seaview-pier",
+   "cam_name": "SurfChex Seaview Pier (North Topsail)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/seaview-pier-north-topsail-beach/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "wrightsville-beach-south",
+   "cam_name": "SurfChex Wrightsville Beach (wb3, Crystal Pier)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/wrightsville-beach/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "wrightsville-beach-south",
+   "cam_name": "Johnnie Mercer's Pier Cam (South)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Johnnie Mercer's Pier",
+   "attribution_url": "https://www.youtube.com/watch?v=itXoEFJZtD0",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "wrightsville-beach-south",
+   "cam_name": "SurfChex Johnnie Mercer's Pier (Silver Gull)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/johnnie-mercers-pier/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "agate-beach-newport",
+   "cam_name": "Ossie's Surf Shop cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Ossie's Surf Shop",
+   "attribution_url": "http://ossiessurfshop.com/pages/agate-beach-surf-cam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "bastendorff-beach",
+   "cam_name": "WebCOOS Bastendorff Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "NANOOS",
+   "attribution_url": "https://webcoos.org/cameras/bastendorff",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "brookings-beach",
+   "cam_name": "Port of Brookings Harbor Chetco Bar Camera",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Port of Brookings Harbor",
+   "attribution_url": "https://www.portofbrookingsharbor.com/chetco-river-bar-camera.html",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "florence-south-jetty",
+   "cam_name": "WebCOOS Siuslaw River Mouth Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "NANOOS",
+   "attribution_url": "https://webcoos.org/cameras/siuslaw",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "nye-beach",
+   "cam_name": "WebCOOS Newport Shilo Inn Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "NANOOS",
+   "attribution_url": "https://webcoos.org/cameras/newport_shilo",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "nye-beach",
+   "cam_name": "Chowder Bowl Nye Beach Turnaround Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Chowder Bowl at Nye Beach",
+   "attribution_url": "https://www.ipcamlive.com/player/player.php?alias=67af953ac1f85",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://g1.ipcamlive.com/player/player.php?alias=67af953ac1f85"
+  },
+  {
+   "spot_slug": "otter-rock",
+   "cam_name": "Ossie's Surf Shop Otter Rock Surf Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Ossie's Surf Shop",
+   "attribution_url": "https://ossiessurfshop.com/pages/otter-rock-surf-cam",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://embed.cdn-surfline.com/cams/5a0d9dfdc3367a001a914342/ca020a2a381494ffd1af795bd5e5c8ba828ffbef"
+  },
+  {
+   "spot_slug": "otter-rock",
+   "cam_name": "Spyglass / Inn at Otter Crest Cam (Devil's Punchbowl)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Inn at Otter Crest",
+   "attribution_url": "https://www.ipcamlive.com/player/player.php?alias=iaoccamera1",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://g1.ipcamlive.com/player/player.php?alias=iaoccamera1"
+  },
+  {
+   "spot_slug": "seaside-cove",
+   "cam_name": "KOIN Seaside Aquarium Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "KOIN 6",
+   "attribution_url": "https://www.youtube.com/watch?v=0gkDCyID4qg",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "pine-grove-beach",
+   "cam_name": "Royal Sonesta San Juan Isla Verde Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Royal Sonesta San Juan",
+   "attribution_url": "https://www.ozolio.com/explore/EQXF000015F1",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "charlestown-town-beach",
+   "cam_name": "Charlestown Beach cam - Town of Charlestown",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Town of Charlestown RI",
+   "attribution_url": "https://charlestownri.gov/livebeachcam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "first-beach",
+   "cam_name": "Easton's Beach (First Beach) cam - City of Newport",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "City of Newport",
+   "attribution_url": "https://www.newportri.gov/visiting-newport/eastons-beach",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://embed.cdn-surfline.com/cams/624b68fe6f2e454a47f8f242/c982ddc73984cb5c2df9372f76ff93d142cef13f"
+  },
+  {
+   "spot_slug": "point-judith",
+   "cam_name": "The Break Hotel cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "The Break Hotel",
+   "attribution_url": "https://www.thebreakhotel.com/#1090855367",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "second-beach-newport",
+   "cam_name": "Second Beach Surfer's End Cam - Town of Middletown",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Town of Middletown RI",
+   "attribution_url": "https://www.middletownri.gov/856/Second-Beach-Surfers-End-Cam",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://embed.cdn-surfline.com/cams/63ee5e7c416b026e0879b1df/809a4f5086ff2eba01f3089e886c89b35b5c6515"
+  },
+  {
+   "spot_slug": "second-beach-newport",
+   "cam_name": "2nd Beach Pavilion Cam - Town of Middletown",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Town of Middletown RI",
+   "attribution_url": "https://www.middletownri.gov/857/2nd-Beach-Pavilion-Cam",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://embed.cdn-surfline.com/cams/63ee5eacb39041e5daf040a0/37ccccacd1c16a627b30c35a1fb87d6cecd273ae"
+  },
+  {
+   "spot_slug": "berts-bar",
+   "cam_name": "Sullivan's Island Surf Cam (Kite Sullivans)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/south-carolina/sullivans-island-surf-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "cherry-grove-pier",
+   "cam_name": "Prince Resort Cherry Grove Pier Webcam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Prince Resort",
+   "attribution_url": "https://www.princeresortonline.com/cherry-grove-pier-webcam",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "edisto-beach",
+   "cam_name": "Edisto Beach State Park Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "South Carolina State Parks",
+   "attribution_url": "https://southcarolinaparks.com/webcams/edisto-beach",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "folly-beach-pier",
+   "cam_name": "SurfChex Folly Beach (Tides Folly Beach)",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/folly-beach-web-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "folly-beach-pier",
+   "cam_name": "Folly Beach Washout Surf Cam (Surf Washout)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/south-carolina/folly-beach-surf-cam/",
+   "role": "backup",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "garden-city-pier",
+   "cam_name": "Water's Edge Resort Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Water's Edge Resort",
+   "attribution_url": "https://www.youtube.com/watch?v=qePP4dkyIRA",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "kiawah-island-beach",
+   "cam_name": "Kiawah Island Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "EarthCam",
+   "attribution_url": "https://www.earthcam.com/usa/southcarolina/kiawahisland/?cam=kiawahisland",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "myrtle-beach-state-park",
+   "cam_name": "Captain's Quarters Resort Beach Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Captain's Quarters Resort",
+   "attribution_url": "https://www.youtube.com/watch?v=GKOyGoRE0Tg",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "myrtle-beach-state-park",
+   "cam_name": "WBTW Parker's Kitchen Cam 18th Ave S",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "WBTW News13",
+   "attribution_url": "https://www.youtube.com/watch?v=HcnDdNvFw2Y",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "myrtle-beach-state-park",
+   "cam_name": "Crown Reef Resort Beach Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Crown Reef Resort",
+   "attribution_url": "https://www.youtube.com/watch?v=yTfNMKMnK2Y",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "pawleys-island",
+   "cam_name": "Pawleys Island Beach Cam",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Pawleys Island",
+   "attribution_url": "https://live3.brownrice.com/embed/pawleys1",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "surfside-beach-sc",
+   "cam_name": "Surfside Beach Oceanfront Hotel Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Surfside Beach Oceanfront Hotel",
+   "attribution_url": "https://www.youtube.com/watch?v=EaYwBsJERv0",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "surfside-beach-sc",
+   "cam_name": "Garden City Realty River City Cafe Cam",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Garden City Realty",
+   "attribution_url": "https://www.youtube.com/watch?v=PdudbIiVIKQ",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "surfside-beach-sc",
+   "cam_name": "Town of Surfside Beach Pier Camera",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Town of Surfside Beach",
+   "attribution_url": "https://www.youtube.com/watch?v=hXqjUfQJf9U",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "windjammer",
+   "cam_name": "The Palms Hotel Isle of Palms Cam",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "The Palms Hotel",
+   "attribution_url": "https://www.livebeaches.com/webcams/the-palms-oceanfront-hotel-beach-webcam/",
+   "role": "main",
+   "decision": "add",
+   "iframe_url": "https://rtsp.me/embed/S662hHr6/"
+  },
+  {
+   "spot_slug": "61st-street-galveston",
+   "cam_name": "ABC13 Galveston 24/7 Live Beach Camera",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "ABC13 Houston",
+   "attribution_url": "https://www.youtube.com/watch?v=HkHhXsWci7Q",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "61st-street-galveston",
+   "cam_name": "Galveston TV - Babe's Beach Cam (Breakers Condos)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Galveston.com",
+   "attribution_url": "https://www.youtube.com/watch?v=yWMBJHyKp2E",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "galveston-seawall",
+   "cam_name": "Galveston TV - Surf Cam (Seawall at 43rd St)",
+   "provider": "youtube",
+   "display_mode": "link",
+   "attribution": "Galveston.com",
+   "attribution_url": "https://www.youtube.com/watch?v=r9PwbZwEFas",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "horace-caldwell-pier",
+   "cam_name": "The Dunes - Port Aransas Live Beach Cam (HDOnTap)",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "The Dunes Condominiums",
+   "attribution_url": "https://hdontap.com/stream/259405/the-dunes-port-aransas-live-beach-cam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "jp-luby-surf-park",
+   "cam_name": "Corpus Christi Beach",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Visit Corpus Christi",
+   "attribution_url": "https://www.visitcorpuschristi.com/beaches/beach-cameras/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "port-a-beach",
+   "cam_name": "Aransas Princess - Port Aransas Beach Live Webcam (HDOnTap)",
+   "provider": "hdontap",
+   "display_mode": "link",
+   "attribution": "Aransas Princess Condos",
+   "attribution_url": "https://hdontap.com/stream/167516/aransas-princess-port-aransas-beach-live-webcam/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "sandbridge-beach",
+   "cam_name": "SurfChex Sandbridge",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/sandbridge-va/",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "virginia-beach-oceanfront",
+   "cam_name": "Hampton Inn Oceanfront North Boardwalk Cam (31st St)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Hampton Inn Virginia Beach Oceanfront North",
+   "attribution_url": "https://player.brownrice.com/embed/brirss26",
+   "role": "main",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "virginia-beach-oceanfront",
+   "cam_name": "SurfChex Virginia Beach Pier",
+   "provider": "surfchex",
+   "display_mode": "link",
+   "attribution": "SurfChex",
+   "attribution_url": "https://surfchex.com/cams/virginia-beach-web-cam/",
+   "role": "more",
+   "decision": "add"
+  },
+  {
+   "spot_slug": "virginia-beach-oceanfront",
+   "cam_name": "VB Surf & Rescue Museum Surfline Cam (24th St)",
+   "provider": "webcam",
+   "display_mode": "embed",
+   "attribution": "Virginia Beach Surf & Rescue Museum",
+   "attribution_url": "https://www.vbsurfrescuemuseum.org/surfline-cam",
+   "role": "more",
+   "decision": "add",
+   "iframe_url": "https://embed.cdn-surfline.com/cams/6419bb274a4d8adcb70e1f02/3674925899e85512b5d4e4fe9aaa04c8633c2669"
+  },
+  {
+   "spot_slug": "el-porto",
+   "cam_name": "El Porto Beach Roving Cam (SwellMagnet)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "SwellMagnet",
+   "attribution_url": "https://swellmagnet.com/surf-cams/el-porto-beach-free-hd-live-streaming-surf-cam-report/",
+   "role": "main",
+   "decision": "backup"
+  },
+  {
+   "spot_slug": "el-porto",
+   "cam_name": "El Porto Beach Cam (Coastal Camera Network)",
+   "provider": "webcam",
+   "display_mode": "link",
+   "attribution": "Coastal Camera Network",
+   "attribution_url": "https://thesurfersview.com/live-cams/california/el-porto-beach-cam-and-surf-report/",
+   "role": "backup",
+   "decision": "backup"
+  }
+ ]
 }

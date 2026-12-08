@@ -402,10 +402,10 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           above them, as before. Only the order changes: one cam, one iframe, either way. */}
       <div className="flex flex-col gap-6">
         <div className="order-2 lg:order-1 empty:hidden" data-cam-block>
-          {/* Live cams — every active cam for this spot. Embed-mode rows
-              render an iframe each; link-mode rows render a banner card
-              with a Watch-live button. CamSection no-ops when cams is
-              empty so the section disappears cleanly. */}
+          {/* Live cams — the main cam (an embedded player where the owner
+              allows it, else a card that links out), then "More cams
+              here" as a short list of links. CamSection no-ops when cams
+              is empty so the section disappears cleanly. */}
           <CamSection cams={cams} lat={spot.lat} lng={spot.lng} timeZone={timeZone} />
         </div>
         <div className="order-1 lg:order-2 space-y-6" data-forecast-block>

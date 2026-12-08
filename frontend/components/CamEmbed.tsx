@@ -1,15 +1,24 @@
 import type { Cam } from '@/lib/cam-utils';
 import {
+  camCredit,
   camDarkness,
+  camThumbnail,
   camWatchUrl,
   isCamLive,
+  isImageCam,
   providerLabel,
+  splitCams,
   youtubeChannelUrl,
 } from '@/lib/cam-utils';
+import { SectionHeader } from '@/components/SectionHeader';
 
-// Renders ALL active cams attached to a spot. Embed-mode cams (one
-// or more) go up top as a 16:9 iframe each; link-mode cams render
-// below as compact banner cards with a "Watch live on …" button.
+// Renders a spot's active cams. The first (the main cam) gets the big
+// card: a 16:9 player when the owner allows embedding (an <img> for a
+// still-image cam), otherwise a banner card that links out. The rest
+// follow as a short "More cams here" list of links, backups last —
+// lib/cam-utils.ts splitCams. Every cam is credited to its owner
+// ("Live cam from Playa Bowls") and links to the owner's page in a
+// new tab.
 //
 // Server component. Computes the dark-hours hint at request time so
 // the visitor sees fresh "sunrise at …" copy without a hydration shim.
@@ -26,18 +35,42 @@ export function CamSection({
   /** The spot's IANA time zone (lib/spotTime.ts), for the sunrise time. */
   timeZone: string;
 }) {
-  if (cams.length === 0) return null;
-  const embeds = cams.filter((c) => c.display_mode === 'embed');
-  const links = cams.filter((c) => c.display_mode === 'link');
+  const { main, more } = splitCams(cams);
+  if (!main) return null;
   return (
     <section className="space-y-3">
-      {embeds.map((c) => (
-        <CamEmbedCard key={c.id} cam={c} lat={lat} lng={lng} timeZone={timeZone} />
-      ))}
-      {links.map((c) => (
-        <CamLinkCard key={c.id} cam={c} />
-      ))}
+      {main.display_mode === 'embed' ? (
+        <CamEmbedCard cam={main} lat={lat} lng={lng} timeZone={timeZone} />
+      ) : (
+        <CamLinkCard cam={main} />
+      )}
+      {more.length > 0 && <MoreCams cams={more} />}
     </section>
+  );
+}
+
+function MoreCams({ cams }: { cams: Cam[] }) {
+  return (
+    <div data-more-cams>
+      <SectionHeader title="More cams here" />
+      <ul className="rounded-[4px] border border-rule bg-white divide-y divide-rule">
+        {cams.map((c) => (
+          <li key={c.id}>
+            <a
+              href={camWatchUrl(c) ?? '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col justify-center min-h-[44px] px-3.5 py-2 group"
+            >
+              <span className="text-sm font-bold text-link group-hover:underline">
+                {camCredit(c)}
+              </span>
+              <span className="text-xs text-text-secondary truncate">{c.cam_name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -60,7 +93,16 @@ function CamEmbedCard({
   const { isDark, sunriseLabel } = camDarkness(lat, lng, timeZone);
   return (
     <div className="rounded-[4px] overflow-hidden border border-rule bg-black">
-      {live ? (
+      {live && isImageCam(cam) ? (
+        // A coast camera's latest still: an image, not a player.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={cam.embed_url ?? undefined}
+          alt={cam.cam_name}
+          className="block w-full aspect-video object-cover"
+          loading="lazy"
+        />
+      ) : live ? (
         <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
           <iframe
             src={cam.embed_url ?? undefined}
@@ -82,26 +124,22 @@ function CamEmbedCard({
       )}
       <footer className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm bg-white">
         <div className="flex items-center gap-3 min-w-0 flex-wrap">
-          {/* One line: cam name + source + Watch-live link. The
-              attribution is the operator's preferred byline (e.g.
-              "USGS CoastCam", "SurfChex"), so we use it directly
-              rather than the generic provider label — falls back to
-              the provider label when attribution is missing. */}
+          {/* The cam's name, then the owner's credit, which links to
+              the owner's page. */}
           <span className="font-bold text-text-primary truncate min-w-0">
             📹 {cam.cam_name}
-            <span className="font-normal text-text-secondary">
-              {' '}— via {cam.attribution ?? providerLabel(cam.provider)}
-            </span>
           </span>
-          {cam.attribution_url && (
+          {cam.attribution_url ? (
             <a
               href={cam.attribution_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-link hover:underline whitespace-nowrap"
+              className="tap-44 text-xs font-bold text-link hover:underline whitespace-nowrap"
             >
-              Watch live
+              {camCredit(cam)}
             </a>
+          ) : (
+            <span className="text-xs text-text-secondary whitespace-nowrap">{camCredit(cam)}</span>
           )}
         </div>
         {isDark && sunriseLabel && (
@@ -116,20 +154,13 @@ function CamEmbedCard({
 
 function CamLinkCard({ cam }: { cam: Cam }) {
   const watchUrl = camWatchUrl(cam);
-  // Source byline — operator's preferred attribution where available
-  // (e.g. "USGS CoastCam", "SurfChex"), provider label otherwise so
-  // the line still reads "via Live Cam" instead of "via undefined".
-  const source = cam.attribution ?? providerLabel(cam.provider);
-  const thumb =
-    cam.provider === 'youtube' && cam.resolved_video_id
-      ? `https://img.youtube.com/vi/${cam.resolved_video_id}/hqdefault.jpg`
-      : null;
+  const thumb = camThumbnail(cam);
   return (
     <a
       href={watchUrl ?? '#'}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-stretch rounded-[4px] border border-rule bg-white hover:border-cyan-500 transition overflow-hidden group"
+      className="flex items-stretch min-h-[72px] rounded-[4px] border border-rule bg-white hover:border-cyan-500 transition overflow-hidden group"
     >
       <div className="relative w-32 sm:w-44 shrink-0 bg-ink-800 flex items-center justify-center">
         {thumb ? (
@@ -145,14 +176,9 @@ function CamLinkCard({ cam }: { cam: Cam }) {
         )}
       </div>
       <div className="flex-1 min-w-0 px-3.5 py-3 flex flex-col justify-center gap-1">
-        <div className="font-bold text-text-primary truncate">
-          📹 {cam.cam_name}
-          <span className="font-normal text-text-secondary">
-            {' '}— via {source}
-          </span>
-        </div>
+        <div className="font-bold text-text-primary truncate">📹 {cam.cam_name}</div>
         <span className="text-xs font-bold text-link group-hover:underline">
-          Watch live
+          {camCredit(cam)}
         </span>
       </div>
     </a>
