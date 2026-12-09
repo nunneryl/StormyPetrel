@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   type Cam, camCounts, camCredit, camWatchUrl, groupByRegion, isCamDown, isCamLiveNow, lastSeenLabel,
-  nearestWorkingCamSpots, splitCams,
+  nearestWorkingCamSpots, splitCams, readCams, CAM_SELECT, CAM_SELECT_BEFORE_037,
 } from './cam-utils.ts';
 
 let failed = 0;
@@ -131,5 +131,27 @@ check('/cams: title and H1 "Live surf cams across the US", then "X cams, Y live 
   camsPage.includes("absolute: 'Live Surf Cams Across the US | Stormy Petrel'")
   && /<h1[^>]*>\s*Live surf cams across the US\s*<\/h1>/.test(camsPage)
   && camsPage.includes('{total} cams, {liveNow} live now') && camsPage.includes('const { total, liveNow } = camCounts(cams);'));
+
+// Before migration 037 is run the new columns do not exist: the read falls back to the old ones
+// rather than leave every page without its cams.
+{
+  const asked: string[] = [];
+  const missing = await readCams((cols) => {
+    asked.push(cols);
+    return Promise.resolve(cols.includes('is_down')
+      ? { data: null, error: { code: '42703', message: 'column cams.check_state does not exist' } }
+      : { data: [{ id: 1 }], error: null });
+  });
+  check('no 037 yet: asked with the new columns, then the old, and the cams come back',
+    asked.length === 2 && asked[0] === CAM_SELECT && asked[1] === CAM_SELECT_BEFORE_037
+    && !CAM_SELECT_BEFORE_037.includes('check_state') && CAM_SELECT_BEFORE_037.includes('attribution_url')
+    && missing.error === null && missing.data?.length === 1);
+  const asked2: string[] = [];
+  const other = await readCams((cols) => {
+    asked2.push(cols);
+    return Promise.resolve({ data: null, error: { code: '57014', message: 'statement timeout' } });
+  });
+  check('any other error is not retried', asked2.length === 1 && other.error?.code === '57014');
+}
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

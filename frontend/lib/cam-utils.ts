@@ -48,6 +48,24 @@ export type Cam = {
 export const CAM_SELECT =
   'id, spot_slug, cam_name, provider, channel_id, iframe_url, resolved_video_id, embed_url, attribution, attribution_url, display_mode, status, last_resolved_at, last_checked_at, check_state, check_detail, fail_streak, failing_since, last_ok_at, is_down';
 
+/** The columns as they were before migration 037 added the daily check's. */
+export const CAM_SELECT_BEFORE_037 = CAM_SELECT.replace(
+  ', check_state, check_detail, fail_streak, failing_since, last_ok_at, is_down', '');
+
+type Read<T> = { data: T[] | null; error: { code?: string; message?: string } | null };
+
+/** Run a cams read with CAM_SELECT, and if the database has no such column yet (migration 037 not
+ *  run: PostgreSQL 42703), again with the columns from before it. The cams then show as they did,
+ *  none offline, instead of vanishing from every page. */
+export async function readCams<T>(run: (columns: string) => PromiseLike<Read<T>>): Promise<Read<T>> {
+  const first = await run(CAM_SELECT);
+  const e = first.error;
+  if (e && (e.code === '42703' || /column .* does not exist/i.test(e.message ?? ''))) {
+    return run(CAM_SELECT_BEFORE_037);
+  }
+  return first;
+}
+
 const PROVIDER_LABEL: Record<CamProvider, string> = {
   youtube:  'YouTube',
   surfchex: 'SurfChex',

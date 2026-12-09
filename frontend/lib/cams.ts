@@ -9,7 +9,7 @@
 // supabase module-init when bundled.
 
 import { supabaseUncached } from './supabase';
-import { CAM_SELECT, type Cam, type WorkingCamSpot } from './cam-utils';
+import { readCams, type Cam, type WorkingCamSpot } from './cam-utils';
 import { withDisplayName } from './spotName';
 
 export type {
@@ -25,12 +25,12 @@ export { providerLabel, camWatchUrl, solarTimesUTC, camDarkness } from './cam-ut
 /** Active cams for one spot, oldest first. For /spot/[slug] only, so read past the Data Cache
  *  like the page's other reads (lib/supabase.ts supabaseUncached). */
 export async function fetchCamsForSpot(spotSlug: string): Promise<Cam[]> {
-  const { data, error } = await supabaseUncached
+  const { data, error } = await readCams<Cam>((cols) => supabaseUncached
     .from('cams')
-    .select(CAM_SELECT)
+    .select(cols)
     .eq('spot_slug', spotSlug)
     .eq('status', 'active')
-    .order('id');
+    .order('id') as unknown as PromiseLike<{ data: Cam[] | null; error: { code?: string; message?: string } | null }>);
   if (error) {
     // eslint-disable-next-line no-console
     console.error('fetchCamsForSpot', error);
@@ -43,11 +43,11 @@ export async function fetchCamsForSpot(spotSlug: string): Promise<Cam[]> {
  *  join on listings. Read past the Data Cache: migration 025 re-pointed cams.spot_slug when it
  *  renamed two spots, and a cached copy would keep the old slugs. */
 export async function fetchAllActiveCams(): Promise<Cam[]> {
-  const { data, error } = await supabaseUncached
+  const { data, error } = await readCams<Cam>((cols) => supabaseUncached
     .from('cams')
-    .select(CAM_SELECT)
+    .select(cols)
     .eq('status', 'active')
-    .order('spot_slug');
+    .order('spot_slug') as unknown as PromiseLike<{ data: Cam[] | null; error: { code?: string; message?: string } | null }>);
   if (error) {
     // eslint-disable-next-line no-console
     console.error('fetchAllActiveCams', error);
