@@ -57,30 +57,30 @@ export function camWatchUrl(cam: Cam): string | null {
   return cam.attribution_url ?? cam.iframe_url ?? null;
 }
 
-/** Direct URL to the cam's source YouTube channel, used as the
- *  fallback link when a YouTube stream is currently offline. */
-export function youtubeChannelUrl(cam: Cam): string | null {
-  if (cam.provider !== 'youtube' || !cam.channel_id) return null;
-  return `https://www.youtube.com/channel/${cam.channel_id}`;
-}
-
 /**
- * Is this cam currently broadcasting? YouTube cams are gated on
- * `resolved_video_id` (the resolver nulls it out when no live stream
- * is found), so a row stays in the registry as status='active' even
- * while the channel is dark. Non-YouTube cams use the original
- * status + embed_url check.
+ * Is this cam worth pointing visitors at? Every cam is a link-out
+ * (nothing is embedded since 2026-12-08), so being "active" is the
+ * signal.
  */
 export function isCamLive(cam: Cam): boolean {
-  if (cam.provider === 'youtube') {
-    return Boolean(cam.resolved_video_id);
-  }
-  if (cam.display_mode === 'link') {
-    // Link-mode rows don't iframe anything — being "active" is the
-    // signal that the external page is worth pointing visitors at.
-    return cam.status === 'active';
-  }
-  return cam.status === 'active' && Boolean(cam.embed_url);
+  return cam.status === 'active';
+}
+
+/** Who runs the cam, for the credit line: the seed's attribution, else the provider label. */
+export function camOwner(cam: Cam): string {
+  return cam.attribution?.trim() || providerLabel(cam.provider);
+}
+
+/** The credit every cam carries, e.g. "Live cam from Playa Bowls". */
+export function camCredit(cam: Cam): string {
+  return `Live cam from ${camOwner(cam)}`;
+}
+
+/** A spot's cams as the page shows them: the first (lowest id) is the main cam, the rest follow
+ *  as "More cams here" in their order, backups last (pipeline/apply_cam_decisions.py seeds them
+ *  in that order, and lib/cams.ts reads them by id). */
+export function splitCams(cams: Cam[]): { main: Cam | null; more: Cam[] } {
+  return { main: cams[0] ?? null, more: cams.slice(1) };
 }
 
 /**

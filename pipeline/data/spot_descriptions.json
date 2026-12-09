@@ -1,7 +1,7 @@
 {
   "15th-street-del-mar": {
-    "description": "15th Street Del Mar is a left-hand reef break in California over a rock bottom. Its nearest wave buoy is the Del Mar Nearshore buoy (NDBC 46266), 1 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 10 km away. Nearby spots: Del Mar Beach (2 km), Torrey Pines State Beach (3 km) and Solana Beach (3 km).",
-    "signature": "v2:e322cb2a95f2a194",
+    "description": "15th Street Del Mar is a left-hand reef break in California over a rock bottom. Its nearest wave buoy is the Del Mar Nearshore buoy (NDBC 46266), 1 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 10 km away. This page has a live cam from HDOnTap. Nearby spots: Del Mar Beach (2 km), Torrey Pines State Beach (3 km) and Solana Beach (3 km).",
+    "signature": "v2:a604935c647c6bab",
     "pushed": false
   },
   "16th-street-south": {
@@ -40,8 +40,8 @@
     "pushed": false
   },
   "61st-street-galveston": {
-    "description": "61st Street Galveston is a beach break in Texas over a sand bottom. Its nearest wave buoy is the Galveston buoy (NDBC 42035), 41 km away, and its tides come from NOAA's Galveston Pleasure Pier station, 5 km away. Nearby spots: Galveston Seawall (5 km).",
-    "signature": "v2:3f42f9d9ca49d7bb",
+    "description": "61st Street Galveston is a beach break in Texas over a sand bottom. Its nearest wave buoy is the Galveston buoy (NDBC 42035), 41 km away, and its tides come from NOAA's Galveston Pleasure Pier station, 5 km away. This page has a live cam from ABC13 Houston. Nearby spots: Galveston Seawall (5 km).",
+    "signature": "v2:76f761abd98337ae",
     "pushed": false
   },
   "a-street": {
@@ -50,8 +50,8 @@
     "pushed": false
   },
   "abalone-street": {
-    "description": "Abalone Street is a surf spot in North Carolina. Its nearest wave buoy is the Nags Head buoy (NDBC 44086), 20 km away, and its tides come from NOAA's Jennettes Pier, Nags Head (ocean) station, 10 km away. Nearby spots: Nags Head Pier (2 km), Bath House (3 km) and Kill Devil Hills (5 km).",
-    "signature": "v2:4aa997a19b629b08",
+    "description": "Abalone Street is a surf spot in North Carolina. Its nearest wave buoy is the Nags Head buoy (NDBC 44086), 20 km away, and its tides come from NOAA's Jennettes Pier, Nags Head (ocean) station, 10 km away. This page has a live cam from SurfChex. Nearby spots: Nags Head Pier (2 km), Bath House (3 km) and Kill Devil Hills (5 km).",
+    "signature": "v2:8aefd4308e8ce7c5",
     "pushed": false
   },
   "agate-beach": {
@@ -60,8 +60,8 @@
     "pushed": false
   },
   "agate-beach-newport": {
-    "description": "Agate Beach Newport is a beach break in Oregon with both lefts and rights over a mixed bottom. Its nearest wave buoy is the OOI Newport Shelf buoy (NDBC 46097), 19 km away, and its tides come from NOAA's Yaquina Uscg Sta, Newport station, 6 km away. Nearby spots: Nye Beach (2 km), South Beach Newport (8 km) and Otter Rock (14 km).",
-    "signature": "v2:8c676866641fa94b",
+    "description": "Agate Beach Newport is a beach break in Oregon with both lefts and rights over a mixed bottom. Its nearest wave buoy is the OOI Newport Shelf buoy (NDBC 46097), 19 km away, and its tides come from NOAA's Yaquina Uscg Sta, Newport station, 6 km away. This page has a live cam from Ossie's Surf Shop. Nearby spots: Nye Beach (2 km), South Beach Newport (8 km) and Otter Rock (14 km).",
+    "signature": "v2:1a03073f98b8ae9d",
     "pushed": false
   },
   "ala-moana-bowls": {
@@ -70,8 +70,8 @@
     "pushed": false
   },
   "amelia-island": {
-    "description": "Amelia Island is a surf spot in Florida over a sand bottom. Its nearest wave buoy is the Offshore Fernandina Beach buoy (NDBC 41112), 17 km away, and its tides come from NOAA's Amelia City, South Amelia River station, 2 km away. Nearby spots: Fort Clinch (9 km).",
-    "signature": "v2:04c87a05bafed445",
+    "description": "Amelia Island is a surf spot in Florida over a sand bottom. Its nearest wave buoy is the Offshore Fernandina Beach buoy (NDBC 41112), 17 km away, and its tides come from NOAA's Amelia City, South Amelia River station, 2 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Fort Clinch (9 km).",
+    "signature": "v2:844968c744a75001",
     "pushed": false
   },
   "anahola-bay": {
@@ -90,8 +90,8 @@
     "pushed": false
   },
   "asbury-park": {
-    "description": "Asbury Park is an exposed beach break in New Jersey. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 30 km away, and its tides come from NOAA's Shark River Hills station, 3 km away. This page has a live cam from Click2Stream. Nearby spots: Ocean Grove (1 km), Deal (2 km) and Bradley Beach (2 km).",
-    "signature": "v2:89547221d8343805",
+    "description": "Asbury Park is an exposed beach break in New Jersey. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 30 km away, and its tides come from NOAA's Shark River Hills station, 3 km away. This page has a live cam from Angelcam. Nearby spots: Ocean Grove (1 km), Deal (2 km) and Bradley Beach (2 km).",
+    "signature": "v2:9d4832ac0d441145",
     "pushed": false
   },
   "asilomar-state-beach": {
@@ -110,18 +110,18 @@
     "pushed": false
   },
   "atlantic-beach-nc": {
-    "description": "Atlantic Beach NC is a beach break in North Carolina with both lefts and rights over a sand bottom. Its nearest wave buoy is the Onslow Bay Outer buoy (NDBC 41159), 57 km away, and its tides come from NOAA's Atlantic Beach station, 1 km away.",
-    "signature": "v2:472fc4dfb4d600ce",
+    "description": "Atlantic Beach NC is a beach break in North Carolina with both lefts and rights over a sand bottom. Its nearest wave buoy is the Onslow Bay Outer buoy (NDBC 41159), 57 km away, and its tides come from NOAA's Atlantic Beach station, 1 km away. This page has a live cam from Crab's Claw Restaurant.",
+    "signature": "v2:6b321eee7502d5d4",
     "pushed": false
   },
   "atlantic-blvd": {
-    "description": "Atlantic Blvd is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 46 km away, and its tides come from NOAA's Jacksonville Beach station, 2 km away. Nearby spots: Jacksonville Beach Pier (2 km), Atlantic Beach (3 km) and Ponte Vedra Beach (8 km).",
-    "signature": "v2:de8dde6d4b87b3b4",
+    "description": "Atlantic Blvd is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 46 km away, and its tides come from NOAA's Jacksonville Beach station, 2 km away. This page has a live cam from 911 Surf Report. Nearby spots: Jacksonville Beach Pier (2 km), Atlantic Beach (3 km) and Ponte Vedra Beach (8 km).",
+    "signature": "v2:f69fac5cb71664ea",
     "pushed": false
   },
   "atlantic-city": {
-    "description": "Atlantic City is a beach break in New Jersey over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 73 km away, and its tides come from NOAA's Atlantic City (Ocean) station, 2 km away. Nearby spots: Caesars Pier (1 km), Brigantine Jetty (2 km) and Seaside Road (3 km).",
-    "signature": "v2:b17d25e8ba36d941",
+    "description": "Atlantic City is a beach break in New Jersey over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 73 km away, and its tides come from NOAA's Atlantic City (Ocean) station, 2 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Caesars Pier (1 km), Brigantine Jetty (2 km) and Seaside Road (3 km).",
+    "signature": "v2:6893cb2ecde43916",
     "pushed": false
   },
   "avalanches": {
@@ -145,8 +145,8 @@
     "pushed": false
   },
   "avila-beach": {
-    "description": "Avila Beach is an exposed beach break in California. Its nearest wave buoy is the Avila Beach Nearshore buoy (NDBC 46286), 1 km away, and its tides come from NOAA's Port San Luis station, 2 km away. Nearby spots: Shell Beach (North) (4 km), Shell Beach (7 km) and Pismo Beach Pier (9 km).",
-    "signature": "v2:ebbcabcfe558e54b",
+    "description": "Avila Beach is an exposed beach break in California. Its nearest wave buoy is the Avila Beach Nearshore buoy (NDBC 46286), 1 km away, and its tides come from NOAA's Port San Luis station, 2 km away. This page has a live cam from 805 Webcams. Nearby spots: Shell Beach (North) (4 km), Shell Beach (7 km) and Pismo Beach Pier (9 km).",
+    "signature": "v2:596052d32c828b8d",
     "pushed": false
   },
   "aviones": {
@@ -200,8 +200,8 @@
     "pushed": false
   },
   "bastendorff-beach": {
-    "description": "Bastendorff Beach is an exposed beach break in Oregon over a sand bottom. Its nearest wave buoy is the Umpqua Offshore buoy (NDBC 46229), 50 km away, and its tides come from NOAA's Charleston station, 2 km away. Nearby spots: Whiskey Run Beach (16 km).",
-    "signature": "v2:5ae2706157bf15ae",
+    "description": "Bastendorff Beach is an exposed beach break in Oregon over a sand bottom. Its nearest wave buoy is the Umpqua Offshore buoy (NDBC 46229), 50 km away, and its tides come from NOAA's Charleston station, 2 km away. This page has a live cam from NANOOS. Nearby spots: Whiskey Run Beach (16 km).",
+    "signature": "v2:cf55c021efe10ab4",
     "pushed": false
   },
   "bath-house": {
@@ -210,13 +210,13 @@
     "pushed": false
   },
   "bathtub-beach": {
-    "description": "Bathtub Beach is a surf spot in Florida over a coral bottom. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 42 km away, and its tides come from NOAA's Seminole Shores station, 1 km away. Nearby spots: Jensen Beach (11 km) and Hobe Beach (19 km).",
-    "signature": "v2:505cf6303ce8b27b",
+    "description": "Bathtub Beach is a surf spot in Florida over a coral bottom. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 42 km away, and its tides come from NOAA's Seminole Shores station, 1 km away. This page has a live cam from Martin County. Nearby spots: Jensen Beach (11 km) and Hobe Beach (19 km).",
+    "signature": "v2:6c883d84804313de",
     "pushed": false
   },
   "bay-head": {
-    "description": "Bay Head is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 41 km away, and its tides come from NOAA's Manasquan Inlet, USCG Station station, 3 km away. Nearby spots: Point Pleasant Beach (1 km), Manasquan Inlet (3 km) and Mantoloking (4 km).",
-    "signature": "v2:1c34ebdbfcac2873",
+    "description": "Bay Head is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 41 km away, and its tides come from NOAA's Manasquan Inlet, USCG Station station, 3 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Point Pleasant Beach (1 km), Manasquan Inlet (3 km) and Mantoloking (4 km).",
+    "signature": "v2:72c362e5026d4810",
     "pushed": false
   },
   "beach-haven": {
@@ -230,18 +230,18 @@
     "pushed": false
   },
   "belmar": {
-    "description": "Belmar is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 34 km away, and its tides come from NOAA's Shark River Island, fixed RR. bridge station, 1 km away. Nearby spots: Avon-by-the-Sea (1 km), Bradley Beach (2 km) and Spring Lake (3 km).",
-    "signature": "v2:b9f8d440462af21a",
+    "description": "Belmar is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 34 km away, and its tides come from NOAA's Shark River Island, fixed RR. bridge station, 1 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Avon-by-the-Sea (1 km), Bradley Beach (2 km) and Spring Lake (3 km).",
+    "signature": "v2:9317f16218a7a0c1",
     "pushed": false
   },
   "berts-bar": {
-    "description": "Berts Bar is a beach break in South Carolina with both lefts and rights. It works at all stages of the tide. Its nearest wave buoy is the Capers Nearshore buoy (NDBC 41065), 21 km away, and its tides come from NOAA's Sullivans Island (outer coast) station, 1 km away. Nearby spots: Windjammer (6 km), Isle of Palms (6 km) and Wild Dunes (9 km).",
-    "signature": "v2:db655d95879aa887",
+    "description": "Berts Bar is a beach break in South Carolina with both lefts and rights. It works at all stages of the tide. Its nearest wave buoy is the Capers Nearshore buoy (NDBC 41065), 21 km away, and its tides come from NOAA's Sullivans Island (outer coast) station, 1 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Windjammer (6 km), Isle of Palms (6 km) and Wild Dunes (9 km).",
+    "signature": "v2:e98e13070e01ffbf",
     "pushed": false
   },
   "bethany-beach": {
-    "description": "Bethany Beach is a surf spot in Delaware. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 1 km away, and its tides come from NOAA's Indian River Inlet (Coast Guard Station) station, 8 km away. Nearby spots: Indian River Inlet (8 km), Fenwick Island (9 km) and Dewey Beach (18 km).",
-    "signature": "v2:06a68900977be7c6",
+    "description": "Bethany Beach is a surf spot in Delaware. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 1 km away, and its tides come from NOAA's Indian River Inlet (Coast Guard Station) station, 8 km away. This page has a live cam from Town of Bethany Beach. Nearby spots: Indian River Inlet (8 km), Fenwick Island (9 km) and Dewey Beach (18 km).",
+    "signature": "v2:5efb9a5754ba46e7",
     "pushed": false
   },
   "big-beach-makena": {
@@ -255,8 +255,8 @@
     "pushed": false
   },
   "black-pelican": {
-    "description": "Black Pelican is a surf spot in North Carolina. Its nearest wave buoy is the Duck FRF buoy (NDBC 44056), 15 km away, and its tides come from NOAA's Kitty Hawk (ocean) station, 5 km away. Nearby spots: Avalon Pier (2 km), Kill Devil Hills (4 km) and Kitty Hawk Pier (5 km).",
-    "signature": "v2:fa6c3b653deca355",
+    "description": "Black Pelican is a surf spot in North Carolina. Its nearest wave buoy is the Duck FRF buoy (NDBC 44056), 15 km away, and its tides come from NOAA's Kitty Hawk (ocean) station, 5 km away. This page has a live cam from SurfChex. Nearby spots: Avalon Pier (2 km), Kill Devil Hills (4 km) and Kitty Hawk Pier (5 km).",
+    "signature": "v2:38d6de706f7b585f",
     "pushed": false
   },
   "black-rock-point": {
@@ -280,8 +280,8 @@
     "pushed": false
   },
   "boca-raton-inlet": {
-    "description": "Boca Raton Inlet is a jetty break in Florida. It works at all stages of the tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 37 km away, and its tides come from NOAA's Deerfield Beach, Hillsboro River station, 2 km away. Nearby spots: Palmetto Pavilion (2 km), Deerfield Beach Pier (2 km) and Hillsboro Beach (3 km).",
-    "signature": "v2:f91efa09953ef20d",
+    "description": "Boca Raton Inlet is a jetty break in Florida. It works at all stages of the tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 37 km away, and its tides come from NOAA's Deerfield Beach, Hillsboro River station, 2 km away. This page has a live cam from Palm Beach County ERM. Nearby spots: Palmetto Pavilion (2 km), Deerfield Beach Pier (2 km) and Hillsboro Beach (3 km).",
+    "signature": "v2:06b96007b5c97846",
     "pushed": false
   },
   "bolinas": {
@@ -305,8 +305,8 @@
     "pushed": false
   },
   "boynton-beach-inlet": {
-    "description": "Boynton Beach Inlet is a jetty break in Florida over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 59 km away, and its tides come from NOAA's Ocean Ridge, ICWW station, 1 km away. Nearby spots: Delray Beach (8 km), Lake Worth Pier (9 km) and Palm Beach (20 km).",
-    "signature": "v2:e88da911b997ff0c",
+    "description": "Boynton Beach Inlet is a jetty break in Florida over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 59 km away, and its tides come from NOAA's Ocean Ridge, ICWW station, 1 km away. This page has a live cam from Palm Beach County ERM. Nearby spots: Delray Beach (8 km), Lake Worth Pier (9 km) and Palm Beach (20 km).",
+    "signature": "v2:8dd853c28107424f",
     "pushed": false
   },
   "bradley-beach": {
@@ -340,8 +340,8 @@
     "pushed": false
   },
   "brookings-beach": {
-    "description": "Brookings Beach is a beach break in Oregon with both lefts and rights. Its nearest wave buoy is the St. Georges buoy (NDBC 46027), 24 km away, and its tides come from NOAA's Brookings, Chetco Cove station, 1 km away.",
-    "signature": "v2:fce82d49aefce2c7",
+    "description": "Brookings Beach is a beach break in Oregon with both lefts and rights. Its nearest wave buoy is the St. Georges buoy (NDBC 46027), 24 km away, and its tides come from NOAA's Brookings, Chetco Cove station, 1 km away. This page has a live cam from Port of Brookings Harbor.",
+    "signature": "v2:4ab3555ffe9759cc",
     "pushed": false
   },
   "brooks-street": {
@@ -350,13 +350,13 @@
     "pushed": false
   },
   "bruce-s-beach": {
-    "description": "Bruce's Beach is a surf spot in California. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 20 km away, and its tides come from NOAA's El Segundo, Santa Monica Bay station, 2 km away. Nearby spots: El Porto (1 km), Manhattan Beach Pier (1 km) and Hermosa Beach (3 km).",
-    "signature": "v2:5bf0f2e667724d42",
+    "description": "Bruce's Beach is a surf spot in California. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 20 km away, and its tides come from NOAA's El Segundo, Santa Monica Bay station, 2 km away. This page has a live cam from SwellMagnet. Nearby spots: El Porto (1 km), Manhattan Beach Pier (1 km) and Hermosa Beach (3 km).",
+    "signature": "v2:e4602632f42742b5",
     "pushed": false
   },
   "c-street-ventura": {
-    "description": "C Street Ventura is a point break in California over a mixed bottom. Its nearest wave buoy is the East Santa Barbara buoy (NDBC 46053), 51 km away, and its tides come from NOAA's Ventura station, 1 km away. Nearby spots: Ventura Point (1 km), Emma Wood State Beach (3 km) and Ventura Harbor (4 km).",
-    "signature": "v2:2fe69603c7fc1924",
+    "description": "C Street Ventura is a point break in California over a mixed bottom. Its nearest wave buoy is the East Santa Barbara buoy (NDBC 46053), 51 km away, and its tides come from NOAA's Ventura station, 1 km away. This page has a live cam from HDOnTap. Nearby spots: Ventura Point (1 km), Emma Wood State Beach (3 km) and Ventura Harbor (4 km).",
+    "signature": "v2:bc4894c3d69c951e",
     "pushed": false
   },
   "cable-landing": {
@@ -385,8 +385,8 @@
     "pushed": false
   },
   "canoes-waikiki": {
-    "description": "Canoes Waikiki is a reef break in Hawaii over a mixed bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 14 km away, and its tides come from NOAA's Honolulu station, 5 km away. This page has a live cam from Marriott Hawaii. Nearby spots: Queens Waikiki (1 km), Publics Waikiki (1 km) and Kaisers (1 km).",
-    "signature": "v2:7401840765ae76c1",
+    "description": "Canoes Waikiki is a reef break in Hawaii over a mixed bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 14 km away, and its tides come from NOAA's Honolulu station, 5 km away. This page has a live cam from Waikiki Beach Marriott. Nearby spots: Queens Waikiki (1 km), Publics Waikiki (1 km) and Kaisers (1 km).",
+    "signature": "v2:a9e2f14474929081",
     "pushed": false
   },
   "canova-beach-park": {
@@ -430,8 +430,8 @@
     "pushed": false
   },
   "carmel-beach": {
-    "description": "Carmel Beach is a beach break in California over a sand bottom. It works best from mid to high tide. Its tides come from NOAA's Carmel Cove, Carmel Bay station, 4 km away. Nearby spots: Mole Point (7 km), Monterey Beach (7 km) and Asilomar State Beach (8 km).",
-    "signature": "v2:250fa0392f2ad215",
+    "description": "Carmel Beach is a beach break in California over a sand bottom. It works best from mid to high tide. Its tides come from NOAA's Carmel Cove, Carmel Bay station, 4 km away. This page has a live cam from Tickle Pink Inn. Nearby spots: Mole Point (7 km), Monterey Beach (7 km) and Asilomar State Beach (8 km).",
+    "signature": "v2:2020ef90f7157271",
     "pushed": false
   },
   "carolina-beach": {
@@ -440,8 +440,8 @@
     "pushed": false
   },
   "carolina-beach-pier": {
-    "description": "Carolina Beach Pier is a surf spot in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 18 km away, and its tides come from NOAA's Wilmington Beach station, 3 km away. Nearby spots: Carolina Beach (3 km), Kure Beach (8 km) and Fort Fisher (10 km).",
-    "signature": "v2:c4378c70d330b9e3",
+    "description": "Carolina Beach Pier is a surf spot in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 18 km away, and its tides come from NOAA's Wilmington Beach station, 3 km away. This page has a live cam from SurfChex. Nearby spots: Carolina Beach (3 km), Kure Beach (8 km) and Fort Fisher (10 km).",
+    "signature": "v2:43c714e58d278ff5",
     "pushed": false
   },
   "carpinteria-state-beach": {
@@ -450,18 +450,18 @@
     "pushed": false
   },
   "caspar": {
-    "description": "Caspar is a beach break in California over a sand bottom. Its tide times (not heights) come from NOAA's Arena Cove station, 51 km away. Nearby spots: Jug Handle (2 km), Mendocino (7 km) and Mackerricher (15 km).",
-    "signature": "v2:a6eb76eeba399fa1",
+    "description": "Caspar is a beach break in California over a sand bottom. Its tide times (not heights) come from NOAA's Arena Cove station, 51 km away. This page has a live cam from Caspar Beach RV Park. Nearby spots: Jug Handle (2 km), Mendocino (7 km) and Mackerricher (15 km).",
+    "signature": "v2:23cf68d364b7c684",
     "pushed": false
   },
   "cayucos-pier": {
-    "description": "Cayucos Pier is a beach break in California over a mixed bottom. Its nearest wave buoy is the Santa Maria buoy (NDBC 46011), 57 km away, and its tides come from NOAA's San Simeon station, 33 km away. Nearby spots: Morro Rock (9 km) and Cable Landing (16 km).",
-    "signature": "v2:d6b59a73afcc2ba2",
+    "description": "Cayucos Pier is a beach break in California over a mixed bottom. Its nearest wave buoy is the Santa Maria buoy (NDBC 46011), 57 km away, and its tides come from NOAA's San Simeon station, 33 km away. This page has a live cam from 805 Webcams. Nearby spots: Morro Rock (9 km) and Cable Landing (16 km).",
+    "signature": "v2:dd0c57b7307b4c7d",
     "pushed": false
   },
   "charlestown-town-beach": {
-    "description": "Charlestown Town Beach is a surf spot in Rhode Island. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 61 km away, and its tides come from NOAA's Weekapaug Point, Block Island Sound station, 12 km away. Nearby spots: Breachway (1 km), East Beach (1 km) and Moonstone Beach RI (6 km).",
-    "signature": "v2:e05b2eff635d6772",
+    "description": "Charlestown Town Beach is a surf spot in Rhode Island. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 61 km away, and its tides come from NOAA's Weekapaug Point, Block Island Sound station, 12 km away. This page has a live cam from Town of Charlestown RI. Nearby spots: Breachway (1 km), East Beach (1 km) and Moonstone Beach RI (6 km).",
+    "signature": "v2:c36302d1617d7dc0",
     "pushed": false
   },
   "chart-house": {
@@ -470,8 +470,8 @@
     "pushed": false
   },
   "cherry-grove-pier": {
-    "description": "Cherry Grove Pier is a surf spot in South Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 58 km away, and its tides come from NOAA's Cherry Grove (inside) station, 1 km away. Nearby spots: Sunset Beach NC (12 km) and Ocean Isle Beach (19 km).",
-    "signature": "v2:09c7788a05bdfe74",
+    "description": "Cherry Grove Pier is a surf spot in South Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 58 km away, and its tides come from NOAA's Cherry Grove (inside) station, 1 km away. This page has a live cam from Prince Resort. Nearby spots: Sunset Beach NC (12 km) and Ocean Isle Beach (19 km).",
+    "signature": "v2:a15de6d66f5a9475",
     "pushed": false
   },
   "chuns-reef": {
@@ -495,13 +495,13 @@
     "pushed": false
   },
   "cocoa-beach-pier": {
-    "description": "Cocoa Beach Pier is a surf spot in Florida. Its nearest wave buoy is the Cape Canaveral Nearshore buoy (NDBC 41113), 8 km away, and its tides come from NOAA's Cocoa Beach station, 1 km away. This page has a live cam from Cocoa Beach Pier. Nearby spots: Lori Wilson Park (4 km), Jetty Park Cocoa Beach (5 km) and 16th Street South (8 km).",
-    "signature": "v2:cd46cf1501b0493a",
+    "description": "Cocoa Beach Pier is a surf spot in Florida. Its nearest wave buoy is the Cape Canaveral Nearshore buoy (NDBC 41113), 8 km away, and its tides come from NOAA's Cocoa Beach station, 1 km away. This page has a live cam from Las Olas Beach Clubs. Nearby spots: Lori Wilson Park (4 km), Jetty Park Cocoa Beach (5 km) and 16th Street South (8 km).",
+    "signature": "v2:20fae88223c68b1f",
     "pushed": false
   },
   "commercial-pier": {
-    "description": "Commercial Pier is a beach break in Florida over a sand bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 21 km away, and its tides come from NOAA's Bahia Mar Yacht Club station, 5 km away. Nearby spots: Fort Lauderdale Beach (5 km), Pompano Beach Pier (5 km) and Hillsboro Inlet (8 km).",
-    "signature": "v2:48a231f008a61a6a",
+    "description": "Commercial Pier is a beach break in Florida over a sand bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 21 km away, and its tides come from NOAA's Bahia Mar Yacht Club station, 5 km away. This page has a live cam from Angelcam. Nearby spots: Fort Lauderdale Beach (5 km), Pompano Beach Pier (5 km) and Hillsboro Inlet (8 km).",
+    "signature": "v2:9037101efdff8879",
     "pushed": false
   },
   "conant-ave": {
@@ -515,8 +515,8 @@
     "pushed": false
   },
   "corolla-beach": {
-    "description": "Corolla Beach is a surf spot in North Carolina. Its nearest wave buoy is the Duck FRF buoy (NDBC 44056), 23 km away, and its tides come from NOAA's Duck Pier station, 24 km away. Nearby spots: Duck Pier (24 km).",
-    "signature": "v2:d4b386478e6624ee",
+    "description": "Corolla Beach is a surf spot in North Carolina. Its nearest wave buoy is the Duck FRF buoy (NDBC 44056), 23 km away, and its tides come from NOAA's Duck Pier station, 24 km away. This page has a live cam from Corolla Light Resort. Nearby spots: Duck Pier (24 km).",
+    "signature": "v2:a044019d017040cd",
     "pushed": false
   },
   "corona-del-mar": {
@@ -525,8 +525,8 @@
     "pushed": false
   },
   "coronado-shores": {
-    "description": "Coronado Shores is a beach break in California over a sand bottom. Its nearest wave buoy is the Point Loma South buoy (NDBC 46232), 29 km away, and its tides come from NOAA's SAN DIEGO (Broadway) station, 4 km away. This page has a live cam from HDOnTap. Nearby spots: Garbage Beach (6 km), Sunset Cliffs (8 km) and Ocean Beach Pier SD (10 km).",
-    "signature": "v2:33d8b0e6636fcea8",
+    "description": "Coronado Shores is a beach break in California over a sand bottom. Its nearest wave buoy is the Point Loma South buoy (NDBC 46232), 29 km away, and its tides come from NOAA's SAN DIEGO (Broadway) station, 4 km away. This page has a live cam from Hotel del Coronado. Nearby spots: Garbage Beach (6 km), Sunset Cliffs (8 km) and Ocean Beach Pier SD (10 km).",
+    "signature": "v2:36edb4be82e7c456",
     "pushed": false
   },
   "costellos": {
@@ -545,8 +545,8 @@
     "pushed": false
   },
   "cowell-s-beach-children-s-surfing-area": {
-    "description": "Cowell's Beach Children's Surfing Area is a reef break in California over a rock bottom. Its nearest wave buoy is the Monterey Canyon Outer buoy (NDBC 46236), 23 km away, and its tides come from NOAA's Santa Cruz, Monterey Bay station, 1 km away. This page has a live cam from USGS CoastCam. Nearby spots: Steamer Lane (1 km), Mitchell's Cove (2 km) and Natural Bridges (4 km).",
-    "signature": "v2:f51c2f28da2cdb0a",
+    "description": "Cowell's Beach Children's Surfing Area is a reef break in California over a rock bottom. Its nearest wave buoy is the Monterey Canyon Outer buoy (NDBC 46236), 23 km away, and its tides come from NOAA's Santa Cruz, Monterey Bay station, 1 km away. This page has a live cam from USGS. Nearby spots: Steamer Lane (1 km), Mitchell's Cove (2 km) and Natural Bridges (4 km).",
+    "signature": "v2:29ed537a22d323cc",
     "pushed": false
   },
   "crash-boat-beach": {
@@ -560,8 +560,8 @@
     "pushed": false
   },
   "crescent-city-beach": {
-    "description": "Crescent City Beach is a beach break in California over a sand bottom. Its nearest wave buoy is the Humboldt Bay North Spit buoy (NDBC 46244), 95 km away, and its tides come from NOAA's Crescent City station, 1 km away.",
-    "signature": "v2:4946992067a330a8",
+    "description": "Crescent City Beach is a beach break in California over a sand bottom. Its nearest wave buoy is the Humboldt Bay North Spit buoy (NDBC 46244), 95 km away, and its tides come from NOAA's Crescent City station, 1 km away. This page has a live cam from WebCOOS.",
+    "signature": "v2:f86524e0ff0ee385",
     "pushed": false
   },
   "croatan-beach": {
@@ -590,13 +590,13 @@
     "pushed": false
   },
   "dana-point-california": {
-    "description": "Dana Point is an exposed beach break in California. It works best around mid tide. Its nearest wave buoy is the Capistrano Beach Nearshore buoy (NDBC 46285), 4 km away, and its tides come from NOAA's San Clemente station, 9 km away. Nearby spots: Strands Beach (1 km), Salt Creek (2 km) and Doheny State Beach (3 km).",
-    "signature": "v2:fa932d41d0406aaf",
+    "description": "Dana Point is an exposed beach break in California. It works best around mid tide. Its nearest wave buoy is the Capistrano Beach Nearshore buoy (NDBC 46285), 4 km away, and its tides come from NOAA's San Clemente station, 9 km away. This page has a live cam from City of Dana Point. Nearby spots: Strands Beach (1 km), Salt Creek (2 km) and Doheny State Beach (3 km).",
+    "signature": "v2:70cc946f1e4b2333",
     "pushed": false
   },
   "dania-beach-pier": {
-    "description": "Dania Beach Pier is a beach break in Florida over a mixed bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 7 km away, and its tides come from NOAA's Whiskey Creek, south entrance, ICWW station, 1 km away. Nearby spots: Spoils (4 km), Fort Lauderdale Beach (10 km) and Sunny Isles (14 km).",
-    "signature": "v2:49b87aedc9c68307",
+    "description": "Dania Beach Pier is a beach break in Florida over a mixed bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 7 km away, and its tides come from NOAA's Whiskey Creek, south entrance, ICWW station, 1 km away. This page has a live cam from Live Beaches. Nearby spots: Spoils (4 km), Fort Lauderdale Beach (10 km) and Sunny Isles (14 km).",
+    "signature": "v2:7acff29a453bd1d0",
     "pushed": false
   },
   "davenport-landing": {
@@ -605,18 +605,18 @@
     "pushed": false
   },
   "davis-park": {
-    "description": "Davis Park is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 49 km away, and its tides come from NOAA's Smith Point Bridge, Narrow Bay station, 13 km away. Nearby spots: Ocean Bay Park (12 km), Smith Point Beach (13 km) and Saltaire (17 km).",
-    "signature": "v2:42da0f8b7acf20d2",
+    "description": "Davis Park is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 49 km away, and its tides come from NOAA's Smith Point Bridge, Narrow Bay station, 13 km away. This page has a live cam from FireIsland.com. Nearby spots: Ocean Bay Park (12 km), Smith Point Beach (13 km) and Saltaire (17 km).",
+    "signature": "v2:acc57a2e72a0cc58",
     "pushed": false
   },
   "daytona-beach": {
-    "description": "Daytona Beach is a surf spot in Florida. Its nearest wave buoy is the Ponce de Leon Inlet buoy (NDBC 41070), 21 km away, and its tides come from NOAA's Daytona Beach Shores, Sunglow Pier station, 6 km away. This page has a live cam from Volusia County Beach Safety. Nearby spots: Wilbur by the Sea (5 km), Ponce Inlet (7 km) and New Smyrna Beach Inlet (13 km).",
-    "signature": "v2:cc44f59f2ea245d2",
+    "description": "Daytona Beach is a surf spot in Florida. Its nearest wave buoy is the Ponce de Leon Inlet buoy (NDBC 41070), 21 km away, and its tides come from NOAA's Daytona Beach Shores, Sunglow Pier station, 6 km away. This page has a live cam from Volusia Beaches. Nearby spots: Wilbur by the Sea (5 km), Ponce Inlet (7 km) and New Smyrna Beach Inlet (13 km).",
+    "signature": "v2:35945761fcedc090",
     "pushed": false
   },
   "deal": {
-    "description": "Deal is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 29 km away, and its tides come from NOAA's Shark River Hills station, 5 km away. Nearby spots: Asbury Park (2 km), Ocean Grove (2 km) and Bradley Beach (4 km).",
-    "signature": "v2:59cc73656952e3bf",
+    "description": "Deal is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 29 km away, and its tides come from NOAA's Shark River Hills station, 5 km away. This page has a live cam from NJ Beach Cams. Nearby spots: Asbury Park (2 km), Ocean Grove (2 km) and Bradley Beach (4 km).",
+    "signature": "v2:bd0495e103dc68fb",
     "pushed": false
   },
   "deep-hole": {
@@ -625,23 +625,23 @@
     "pushed": false
   },
   "deerfield-beach-pier": {
-    "description": "Deerfield Beach Pier is an exposed beach break in Florida with both lefts and rights over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 35 km away, and its tides come from NOAA's Deerfield Beach, Hillsboro River station, 1 km away. Nearby spots: Hillsboro Beach (1 km), Boca Raton Inlet (2 km) and Palmetto Pavilion (4 km).",
-    "signature": "v2:3bb4ca9a12c0fa62",
+    "description": "Deerfield Beach Pier is an exposed beach break in Florida with both lefts and rights over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 35 km away, and its tides come from NOAA's Deerfield Beach, Hillsboro River station, 1 km away. This page has a live cam from City of Deerfield Beach. Nearby spots: Hillsboro Beach (1 km), Boca Raton Inlet (2 km) and Palmetto Pavilion (4 km).",
+    "signature": "v2:e10840fc16f07f61",
     "pushed": false
   },
   "del-mar-beach": {
-    "description": "Del Mar Beach is an exposed beach break in California. Its nearest wave buoy is the Del Mar Nearshore buoy (NDBC 46266), 2 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 12 km away. This page has a live cam from HDOnTap. Nearby spots: 15th Street Del Mar (2 km), Solana Beach (2 km) and Seaside Reef (3 km).",
-    "signature": "v2:e20945f33ba5c385",
+    "description": "Del Mar Beach is an exposed beach break in California. Its nearest wave buoy is the Del Mar Nearshore buoy (NDBC 46266), 2 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 12 km away. This page has a live cam from City of Del Mar. Nearby spots: 15th Street Del Mar (2 km), Solana Beach (2 km) and Seaside Reef (3 km).",
+    "signature": "v2:1f7f91cc7300c043",
     "pushed": false
   },
   "delray-beach": {
-    "description": "Delray Beach is a beach break in Florida over a sand bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 51 km away, and its tides come from NOAA's South Delray Beach, ICWW station, 3 km away. Nearby spots: Boynton Beach Inlet (8 km), Palmetto Pavilion (12 km) and Boca Raton Inlet (14 km).",
-    "signature": "v2:b898acbd12554b63",
+    "description": "Delray Beach is a beach break in Florida over a sand bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 51 km away, and its tides come from NOAA's South Delray Beach, ICWW station, 3 km away. This page has a live cam from DelrayBeachCam.com. Nearby spots: Boynton Beach Inlet (8 km), Palmetto Pavilion (12 km) and Boca Raton Inlet (14 km).",
+    "signature": "v2:3a31c678a0dbd866",
     "pushed": false
   },
   "destin-jetty": {
-    "description": "Destin Jetty is a jetty break in Florida. Its nearest wave buoy is the Orange Beach buoy (NDBC 42012), 106 km away, and its tides come from NOAA's East Pass (Destin) station, 2 km away. Nearby spots: Okaloosa Island Pier (8 km).",
-    "signature": "v2:b31893843b1ad51c",
+    "description": "Destin Jetty is a jetty break in Florida. Its nearest wave buoy is the Orange Beach buoy (NDBC 42012), 106 km away, and its tides come from NOAA's East Pass (Destin) station, 2 km away. This page has a live cam from Destin Chamber. Nearby spots: Okaloosa Island Pier (8 km).",
+    "signature": "v2:953963393a174bda",
     "pushed": false
   },
   "devereaux": {
@@ -660,23 +660,23 @@
     "pushed": false
   },
   "dewey-beach": {
-    "description": "Dewey Beach is a surf spot in Delaware. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 18 km away, and its tides come from NOAA's Rehoboth Beach station, 4 km away. Nearby spots: Rehoboth Beach (2 km), Gordon Pond (6 km) and Indian River Inlet (10 km).",
-    "signature": "v2:4e71fb437a0e617e",
+    "description": "Dewey Beach is a surf spot in Delaware. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 18 km away, and its tides come from NOAA's Rehoboth Beach station, 4 km away. This page has a live cam from Surf Club Oceanfront Hotel. Nearby spots: Rehoboth Beach (2 km), Gordon Pond (6 km) and Indian River Inlet (10 km).",
+    "signature": "v2:3ef976a9c9f0b5dc",
     "pushed": false
   },
   "diamond-beach": {
-    "description": "Diamond Beach is an exposed beach break in New Jersey. It works at all stages of the tide. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 49 km away, and its tides come from NOAA's Wildwood Crest, ocean pier station, 4 km away. Nearby spots: The Rocks (2 km), Poverty Beach (3 km) and Wildwood (4 km).",
-    "signature": "v2:00591dd37305311a",
+    "description": "Diamond Beach is an exposed beach break in New Jersey. It works at all stages of the tide. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 49 km away, and its tides come from NOAA's Wildwood Crest, ocean pier station, 4 km away. This page has a live cam from AtTheShore. Nearby spots: The Rocks (2 km), Poverty Beach (3 km) and Wildwood (4 km).",
+    "signature": "v2:63c3268bc1cb3f2d",
     "pushed": false
   },
   "diamond-head-cliffs": {
-    "description": "Diamond Head Cliffs is a reef break in Hawaii over a mixed bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 16 km away, and its tides come from NOAA's Honolulu station, 8 km away. This page has a live cam from Waikiki Times. Nearby spots: Publics Waikiki (2 km), Queens Waikiki (3 km) and Canoes Waikiki (3 km).",
-    "signature": "v2:5c754eda92b767f1",
+    "description": "Diamond Head Cliffs is a reef break in Hawaii over a mixed bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 16 km away, and its tides come from NOAA's Honolulu station, 8 km away. Nearby spots: Publics Waikiki (2 km), Queens Waikiki (3 km) and Canoes Waikiki (3 km).",
+    "signature": "v2:93a9663a70b975d3",
     "pushed": false
   },
   "dillon-beach": {
-    "description": "Dillon Beach is a beach break in California over a sand bottom. Its nearest wave buoy is the Bodega Bay buoy (NDBC 46013), 30 km away, and its tides come from NOAA's Tomales Bay entrance station, 2 km away. Nearby spots: Doran Beach (10 km), Salmon Creek Beach (13 km) and Point Reyes North (19 km).",
-    "signature": "v2:976054b2ad203816",
+    "description": "Dillon Beach is a beach break in California over a sand bottom. Its nearest wave buoy is the Bodega Bay buoy (NDBC 46013), 30 km away, and its tides come from NOAA's Tomales Bay entrance station, 2 km away. This page has a live cam from Lawson's Landing. Nearby spots: Doran Beach (10 km), Salmon Creek Beach (13 km) and Point Reyes North (19 km).",
+    "signature": "v2:630dc6e9ce1de3a5",
     "pushed": false
   },
   "ditch-plains": {
@@ -700,8 +700,8 @@
     "pushed": false
   },
   "doran-beach": {
-    "description": "Doran Beach is a sheltered beach break in California over a sand bottom. Its nearest wave buoy is the Point Reyes buoy (NDBC 46214), 55 km away, and its tides come from NOAA's Bodega Harbor entrance station, 3 km away. Nearby spots: Salmon Creek Beach (4 km), Dillon Beach (10 km) and Jenner Beach (17 km).",
-    "signature": "v2:f83e58ddf844f289",
+    "description": "Doran Beach is a sheltered beach break in California over a sand bottom. Its nearest wave buoy is the Point Reyes buoy (NDBC 46214), 55 km away, and its tides come from NOAA's Bodega Harbor entrance station, 3 km away. This page has a live cam from UC Davis Bodega Marine Laboratory. Nearby spots: Salmon Creek Beach (4 km), Dillon Beach (10 km) and Jenner Beach (17 km).",
+    "signature": "v2:f3ddb382535cc4b0",
     "pushed": false
   },
   "drakes-island": {
@@ -730,8 +730,8 @@
     "pushed": false
   },
   "edisto-beach": {
-    "description": "Edisto Beach is an exposed beach break in South Carolina over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is NDBC buoy 41067, 27 km away, and its tides come from NOAA's Edisto Beach, Edisto Island station, 1 km away. Nearby spots: Kiawah Island Beach (20 km) and Hunting Island (20 km).",
-    "signature": "v2:ab2f72441835d68c",
+    "description": "Edisto Beach is an exposed beach break in South Carolina over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is NDBC buoy 41067, 27 km away, and its tides come from NOAA's Edisto Beach, Edisto Island station, 1 km away. This page has a live cam from South Carolina State Parks. Nearby spots: Kiawah Island Beach (20 km) and Hunting Island (20 km).",
+    "signature": "v2:4c1dd4ed91e963dc",
     "pushed": false
   },
   "ehukai-beach-park": {
@@ -745,8 +745,8 @@
     "pushed": false
   },
   "el-porto": {
-    "description": "El Porto is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 19 km away, and its tides come from NOAA's El Segundo, Santa Monica Bay station, 1 km away. Nearby spots: Bruce's Beach (1 km), Shitpipe (2 km) and Manhattan Beach Pier (2 km).",
-    "signature": "v2:e42c7380a1425baa",
+    "description": "El Porto is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 19 km away, and its tides come from NOAA's El Segundo, Santa Monica Bay station, 1 km away. This page has a live cam from SwellMagnet. Nearby spots: Bruce's Beach (1 km), Shitpipe (2 km) and Manhattan Beach Pier (2 km).",
+    "signature": "v2:4c8136feae42a39a",
     "pushed": false
   },
   "electric-beach": {
@@ -755,8 +755,8 @@
     "pushed": false
   },
   "emerald-isle": {
-    "description": "Emerald Isle is a surf spot in North Carolina. Its nearest wave buoy is the Onslow Bay Outer buoy (NDBC 41159), 51 km away, and its tides come from NOAA's Bogue Inlet station, 4 km away.",
-    "signature": "v2:1a2087a599159a14",
+    "description": "Emerald Isle is a surf spot in North Carolina. Its nearest wave buoy is the Onslow Bay Outer buoy (NDBC 41159), 51 km away, and its tides come from NOAA's Bogue Inlet station, 4 km away. This page has a live cam from Bogue Inlet Fishing Pier.",
+    "signature": "v2:bd391004e7616b27",
     "pushed": false
   },
   "emma-wood-state-beach": {
@@ -765,8 +765,8 @@
     "pushed": false
   },
   "englewood": {
-    "description": "Englewood is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 90 km away, and its tides come from NOAA's Venice Inlet (inside) station, 19 km away. Nearby spots: Gasparilla (19 km) and Venice Beach FL (19 km).",
-    "signature": "v2:dce6b67b6f6ed2a5",
+    "description": "Englewood is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 90 km away, and its tides come from NOAA's Venice Inlet (inside) station, 19 km away. This page has a live cam from EarthCam. Nearby spots: Gasparilla (19 km) and Venice Beach FL (19 km).",
+    "signature": "v2:fb4665fe3c504c4e",
     "pushed": false
   },
   "faria-beach": {
@@ -790,8 +790,8 @@
     "pushed": false
   },
   "first-beach": {
-    "description": "First Beach is an exposed beach break in Rhode Island over a sand bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 24 km away, and its tides come from NOAA's Newport station, 3 km away. Nearby spots: Ruggles (2 km), Second Beach Newport (3 km) and Third Beach Newport (4 km).",
-    "signature": "v2:e6c57ed01b4b47de",
+    "description": "First Beach is an exposed beach break in Rhode Island over a sand bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 24 km away, and its tides come from NOAA's Newport station, 3 km away. This page has a live cam from City of Newport. Nearby spots: Ruggles (2 km), Second Beach Newport (3 km) and Third Beach Newport (4 km).",
+    "signature": "v2:f1337c398ba49895",
     "pushed": false
   },
   "first-peak": {
@@ -800,13 +800,13 @@
     "pushed": false
   },
   "first-street-jetty-vb": {
-    "description": "First Street Jetty VB is an exposed beach break in Virginia over a sand bottom. Its nearest wave buoy is the Cape Henry buoy (NDBC 44099), 24 km away, and its tides come from NOAA's Virginia Beach station, 1 km away. This page has a live cam from VB Bound. Nearby spots: Croatan Beach (1 km), Virginia Beach Oceanfront (1 km) and North End Virginia Beach (9 km).",
-    "signature": "v2:64859690fe584594",
+    "description": "First Street Jetty VB is an exposed beach break in Virginia over a sand bottom. Its nearest wave buoy is the Cape Henry buoy (NDBC 44099), 24 km away, and its tides come from NOAA's Virginia Beach station, 1 km away. This page has a live cam from Hampton Inn North Virginia Beach Oceanfront. Nearby spots: Croatan Beach (1 km), Virginia Beach Oceanfront (1 km) and North End Virginia Beach (9 km).",
+    "signature": "v2:7b05c2490169b6b2",
     "pushed": false
   },
   "flagler-ave": {
-    "description": "Flagler Ave is an exposed beach break in Florida. It works best around mid tide. Its nearest wave buoy is the Ponce de Leon Inlet buoy (NDBC 41070), 29 km away, and its tides come from NOAA's New Smyrna Beach station, 3 km away. Nearby spots: New Smyrna Beach Inlet (4 km), Ponce Inlet (10 km) and Wilbur by the Sea (12 km).",
-    "signature": "v2:cb91cc637a65396a",
+    "description": "Flagler Ave is an exposed beach break in Florida. It works best around mid tide. Its nearest wave buoy is the Ponce de Leon Inlet buoy (NDBC 41070), 29 km away, and its tides come from NOAA's New Smyrna Beach station, 3 km away. This page has a live cam from Volusia County Beach Safety. Nearby spots: New Smyrna Beach Inlet (4 km), Ponce Inlet (10 km) and Wilbur by the Sea (12 km).",
+    "signature": "v2:b9a832d59b1ef1c3",
     "pushed": false
   },
   "flagler-beach-pier": {
@@ -820,18 +820,18 @@
     "pushed": false
   },
   "florence-south-jetty": {
-    "description": "Florence South Jetty is a jetty break in Oregon over a sand bottom. Its nearest wave buoy is the Umpqua Offshore buoy (NDBC 46229), 42 km away, and its tides come from NOAA's Florence, Siuslaw River station, 7 km away.",
-    "signature": "v2:e6769ff2c8b3daff",
+    "description": "Florence South Jetty is a jetty break in Oregon over a sand bottom. Its nearest wave buoy is the Umpqua Offshore buoy (NDBC 46229), 42 km away, and its tides come from NOAA's Florence, Siuslaw River station, 7 km away. This page has a live cam from NANOOS.",
+    "signature": "v2:302dbe8360d61004",
     "pushed": false
   },
   "flying-point-beach": {
-    "description": "Flying Point Beach is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 95 km away, and its tides come from NOAA's Shinnecock Inlet (ocean) station, 9 km away. Nearby spots: Mecox Beach (6 km), Shinnecock Inlet (9 km) and Ponquogue Beach (10 km).",
-    "signature": "v2:e04d0523a6ce4836",
+    "description": "Flying Point Beach is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 95 km away, and its tides come from NOAA's Shinnecock Inlet (ocean) station, 9 km away. This page has a live cam from Hamptons.com. Nearby spots: Mecox Beach (6 km), Shinnecock Inlet (9 km) and Ponquogue Beach (10 km).",
+    "signature": "v2:b4be389e2beaeb6f",
     "pushed": false
   },
   "folly-beach-pier": {
-    "description": "Folly Beach Pier is a surf spot in South Carolina. Its nearest wave buoy is NDBC buoy 41076, 29 km away, and its tides come from NOAA's Folly Island (outer coast) station, 1 km away. Nearby spots: Folly Beach Washout (3 km), Berts Bar (15 km) and Kiawah Island Beach (18 km).",
-    "signature": "v2:3a5b17985ecbaee4",
+    "description": "Folly Beach Pier is a surf spot in South Carolina. Its nearest wave buoy is NDBC buoy 41076, 29 km away, and its tides come from NOAA's Folly Island (outer coast) station, 1 km away. This page has a live cam from SurfChex. Nearby spots: Folly Beach Washout (3 km), Berts Bar (15 km) and Kiawah Island Beach (18 km).",
+    "signature": "v2:593c150cabd62c74",
     "pushed": false
   },
   "folly-beach-washout": {
@@ -840,23 +840,23 @@
     "pushed": false
   },
   "fort-clinch": {
-    "description": "Fort Clinch is a beach break in Florida. Its nearest wave buoy is the Offshore Fernandina Beach buoy (NDBC 41112), 13 km away, and its tides come from NOAA's Amelia City, South Amelia River station, 11 km away. Nearby spots: Amelia Island (9 km).",
-    "signature": "v2:a7802b5f7317ef99",
+    "description": "Fort Clinch is a beach break in Florida. Its nearest wave buoy is the Offshore Fernandina Beach buoy (NDBC 41112), 13 km away, and its tides come from NOAA's Amelia City, South Amelia River station, 11 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Amelia Island (9 km).",
+    "signature": "v2:e551e9b1b08808fc",
     "pushed": false
   },
   "fort-fisher": {
-    "description": "Fort Fisher is an exposed beach break in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 27 km away, and its tides come from NOAA's Federal Point station, 2 km away. Nearby spots: Kure Beach (2 km), Carolina Beach (8 km) and Carolina Beach Pier (10 km).",
-    "signature": "v2:d188541a48359f32",
+    "description": "Fort Fisher is an exposed beach break in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 27 km away, and its tides come from NOAA's Federal Point station, 2 km away. This page has a live cam from SurfChex. Nearby spots: Kure Beach (2 km), Carolina Beach (8 km) and Carolina Beach Pier (10 km).",
+    "signature": "v2:5ad198115bd03f31",
     "pushed": false
   },
   "fort-lauderdale-beach": {
-    "description": "Fort Lauderdale Beach is a surf spot in Florida. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 16 km away, and its tides come from NOAA's Bahia Mar Yacht Club station, 4 km away. Nearby spots: Commercial Pier (5 km), Spoils (6 km) and Pompano Beach Pier (10 km).",
-    "signature": "v2:ad6544a8b19e4db3",
+    "description": "Fort Lauderdale Beach is a surf spot in Florida. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 16 km away, and its tides come from NOAA's Bahia Mar Yacht Club station, 4 km away. This page has a live cam from PTZtv. Nearby spots: Commercial Pier (5 km), Spoils (6 km) and Pompano Beach Pier (10 km).",
+    "signature": "v2:de958b7e1146ed27",
     "pushed": false
   },
   "fort-pierce-inlet": {
-    "description": "Fort Pierce Inlet is a jetty break in Florida. It works at all stages of the tide. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 12 km away, and its tides come from NOAA's Fort Pierce Inlet, Binney Dock station, 1 km away. Nearby spots: Vero Pier (23 km) and Jensen Beach (23 km).",
-    "signature": "v2:71af49aea86a78b4",
+    "description": "Fort Pierce Inlet is a jetty break in Florida. It works at all stages of the tide. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 12 km away, and its tides come from NOAA's Fort Pierce Inlet, Binney Dock station, 1 km away. This page has a live cam from Visit St. Lucie. Nearby spots: Vero Pier (23 km) and Jensen Beach (23 km).",
+    "signature": "v2:e2b8c7d16bf1ac54",
     "pushed": false
   },
   "fort-point": {
@@ -885,8 +885,8 @@
     "pushed": false
   },
   "galveston-seawall": {
-    "description": "Galveston Seawall is an exposed beach break in Texas. Its nearest wave buoy is the Galveston buoy (NDBC 42035), 38 km away, and its tides come from NOAA's Galveston Pleasure Pier station, 4 km away. Nearby spots: 61st Street Galveston (5 km).",
-    "signature": "v2:6b43007445d6b0c4",
+    "description": "Galveston Seawall is an exposed beach break in Texas. Its nearest wave buoy is the Galveston buoy (NDBC 42035), 38 km away, and its tides come from NOAA's Galveston Pleasure Pier station, 4 km away. This page has a live cam from Galveston.com. Nearby spots: 61st Street Galveston (5 km).",
+    "signature": "v2:a16c79cb25940da6",
     "pushed": false
   },
   "garbage-beach": {
@@ -895,8 +895,8 @@
     "pushed": false
   },
   "garden-city-pier": {
-    "description": "Garden City Pier is a surf spot in South Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 92 km away, and its tides come from NOAA's Garden City Pier (ocean) station, 1 km away. Nearby spots: Surfside Beach SC (4 km), Myrtle Beach State Park (10 km) and Pawleys Island (21 km).",
-    "signature": "v2:79551ea52c7cbc9e",
+    "description": "Garden City Pier is a surf spot in South Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 92 km away, and its tides come from NOAA's Garden City Pier (ocean) station, 1 km away. This page has a live cam from Water's Edge Resort. Nearby spots: Surfside Beach SC (4 km), Myrtle Beach State Park (10 km) and Pawleys Island (21 km).",
+    "signature": "v2:221a5ad61bb7d9ee",
     "pushed": false
   },
   "gas-chambers-aguadilla": {
@@ -915,8 +915,8 @@
     "pushed": false
   },
   "gilgo-beach": {
-    "description": "Gilgo Beach is a surf spot in New York. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 38 km away, and its tides come from NOAA's Gilgo Heading station, 1 km away. Nearby spots: Robert Moses State Park (10 km), Jones Beach (12 km) and Fire Island (13 km).",
-    "signature": "v2:e4dffd839c7387a6",
+    "description": "Gilgo Beach is a surf spot in New York. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 38 km away, and its tides come from NOAA's Gilgo Heading station, 1 km away. This page has a live cam from Bunger Surf Shop. Nearby spots: Robert Moses State Park (10 km), Jones Beach (12 km) and Fire Island (13 km).",
+    "signature": "v2:86426afdf7da421b",
     "pushed": false
   },
   "gold-beach": {
@@ -925,8 +925,8 @@
     "pushed": false
   },
   "gooch-s-beach": {
-    "description": "Gooch's Beach is a beach break in Maine over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 19 km away, and its tides come from NOAA's Kennebunkport station, 1 km away. Nearby spots: Drakes Island (6 km), Wells Beach (7 km) and Crescent Beach (9 km).",
-    "signature": "v2:c4a08886377f200e",
+    "description": "Gooch's Beach is a beach break in Maine over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 19 km away, and its tides come from NOAA's Kennebunkport station, 1 km away. This page has a live cam from Boston and Maine Live. Nearby spots: Drakes Island (6 km), Wells Beach (7 km) and Crescent Beach (9 km).",
+    "signature": "v2:9d05972bb0114451",
     "pushed": false
   },
   "good-harbor-beach": {
@@ -940,8 +940,8 @@
     "pushed": false
   },
   "grant-street": {
-    "description": "Grant Street is a jetty break in New Jersey. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 45 km away, and its tides come from NOAA's Cape May, Atlantic Ocean station, 1 km away. Nearby spots: Queen Street (1 km), Broadway Beach (1 km) and The Cove (1 km).",
-    "signature": "v2:663fbd2045470f27",
+    "description": "Grant Street is a jetty break in New Jersey. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 45 km away, and its tides come from NOAA's Cape May, Atlantic Ocean station, 1 km away. This page has a live cam from Coastline Realty. Nearby spots: Queen Street (1 km), Broadway Beach (1 km) and The Cove (1 km).",
+    "signature": "v2:7188150c74c667bd",
     "pushed": false
   },
   "green-harbor": {
@@ -970,8 +970,8 @@
     "pushed": false
   },
   "half-moon-bay-jetty": {
-    "description": "Half Moon Bay Jetty is a jetty break in California. Its nearest wave station is the Half Moon Bay station (NDBC 46012), 39 km away, and its tides come from NOAA's Pillar Point Harbor, Half Moon Bay station, 1 km away. Nearby spots: Half Moon Bay (3 km), Mavericks (3 km) and Montara State Beach (7 km).",
-    "signature": "v2:ff1d1ab9ccde20f6",
+    "description": "Half Moon Bay Jetty is a jetty break in California. Its nearest wave station is the Half Moon Bay station (NDBC 46012), 39 km away, and its tides come from NOAA's Pillar Point Harbor, Half Moon Bay station, 1 km away. This page has a live cam from Sam's Chowder House. Nearby spots: Half Moon Bay (3 km), Mavericks (3 km) and Montara State Beach (7 km).",
+    "signature": "v2:cd7bf20cbd0cdfee",
     "pushed": false
   },
   "hammonds": {
@@ -980,8 +980,8 @@
     "pushed": false
   },
   "hampton-beach": {
-    "description": "Hampton Beach is an exposed beach break in New Hampshire over a sand bottom. It works best from mid to high tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 43 km away, and its tides come from NOAA's Hampton Harbor station, 2 km away. Nearby spots: The Wall Hampton (1 km), Costellos (6 km) and Fox Hill (7 km).",
-    "signature": "v2:12219f47da98db06",
+    "description": "Hampton Beach is an exposed beach break in New Hampshire over a sand bottom. It works best from mid to high tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 43 km away, and its tides come from NOAA's Hampton Harbor station, 2 km away. This page has a live cam from Hampton Beach. Nearby spots: The Wall Hampton (1 km), Costellos (6 km) and Fox Hill (7 km).",
+    "signature": "v2:29a785cfe2ac54a0",
     "pushed": false
   },
   "hanalei-bay": {
@@ -995,18 +995,18 @@
     "pushed": false
   },
   "harbor-beach": {
-    "description": "Harbor Beach is a surf spot in Maine. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 53 km away, and its tides come from NOAA's Cape Neddick station, 5 km away. Nearby spots: Long Sands Beach (4 km), Short Sands Beach York (5 km) and Ogunquit (14 km).",
-    "signature": "v2:49c2b959360c608a",
+    "description": "Harbor Beach is a surf spot in Maine. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 53 km away, and its tides come from NOAA's Cape Neddick station, 5 km away. This page has a live cam from Boston and Maine Live. Nearby spots: Long Sands Beach (4 km), Short Sands Beach York (5 km) and Ogunquit (14 km).",
+    "signature": "v2:3658fd792053fdb5",
     "pushed": false
   },
   "harvey-cedars": {
-    "description": "Harvey Cedars is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 32 km away, and its tides come from NOAA's Loveladies Harbor station, 2 km away. Nearby spots: Surf City NJ (6 km), Barnegat Light (7 km) and Ship Bottom (7 km).",
-    "signature": "v2:869a02c052fa7c29",
+    "description": "Harvey Cedars is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 32 km away, and its tides come from NOAA's Loveladies Harbor station, 2 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Surf City NJ (6 km), Barnegat Light (7 km) and Ship Bottom (7 km).",
+    "signature": "v2:3cd494ebaaa53ccf",
     "pushed": false
   },
   "hatteras-ferry-docks": {
-    "description": "Hatteras Ferry Docks is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 35 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 10 km away. Nearby spots: Frisco Pier (7 km), The Point Buxton (16 km) and Cape Hatteras Lighthouse (17 km).",
-    "signature": "v2:d82bfebbeec4db6a",
+    "description": "Hatteras Ferry Docks is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 35 km away, and its tides come from NOAA's Cape Hatteras Fishing Pier station, 10 km away. This page has a live cam from SurfChex. Nearby spots: Frisco Pier (7 km), The Point Buxton (16 km) and Cape Hatteras Lighthouse (17 km).",
+    "signature": "v2:93648bf9623580c6",
     "pushed": false
   },
   "haulover-inlet": {
@@ -1020,13 +1020,13 @@
     "pushed": false
   },
   "hermosa-beach-pier": {
-    "description": "Hermosa Beach Pier is an exposed beach break in California over a sand bottom. It works best around mid tide. Its nearest wave buoy is the Santa Monica Bay buoy (NDBC 46221), 22 km away, and its tides come from NOAA's King Harbor, Santa Monica Bay station, 2 km away. Nearby spots: Hermosa Beach (1 km), Redondo Breakwater (2 km) and Manhattan Beach Pier (3 km).",
-    "signature": "v2:3c2dfa6b525e9129",
+    "description": "Hermosa Beach Pier is an exposed beach break in California over a sand bottom. It works best around mid tide. Its nearest wave buoy is the Santa Monica Bay buoy (NDBC 46221), 22 km away, and its tides come from NOAA's King Harbor, Santa Monica Bay station, 2 km away. This page has a live cam from SwellMagnet. Nearby spots: Hermosa Beach (1 km), Redondo Breakwater (2 km) and Manhattan Beach Pier (3 km).",
+    "signature": "v2:8e6892015e31dfbd",
     "pushed": false
   },
   "higgins-beach": {
-    "description": "Higgins Beach is an exposed beach break in Maine. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 44 km away, and its tides come from NOAA's Pine Point, Scarborough River station, 5 km away. Nearby spots: Scarborough Beach (3 km), Pine Point Beach (5 km) and Old Orchard Beach (9 km).",
-    "signature": "v2:62a6770d6f4ae3e6",
+    "description": "Higgins Beach is an exposed beach break in Maine. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 44 km away, and its tides come from NOAA's Pine Point, Scarborough River station, 5 km away. This page has a live cam from Steve Seabury. Nearby spots: Scarborough Beach (3 km), Pine Point Beach (5 km) and Old Orchard Beach (9 km).",
+    "signature": "v2:93833900a7b58c30",
     "pushed": false
   },
   "hillsboro-beach": {
@@ -1035,8 +1035,8 @@
     "pushed": false
   },
   "hillsboro-inlet": {
-    "description": "Hillsboro Inlet is a jetty break in Florida over a sand bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 29 km away, and its tides come from NOAA's Hillsboro Inlet (ocean) station, 3 km away. Nearby spots: Pompano Beach Pier (3 km), Hillsboro Beach (5 km) and Deerfield Beach Pier (7 km).",
-    "signature": "v2:795bf81bcaeae453",
+    "description": "Hillsboro Inlet is a jetty break in Florida over a sand bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 29 km away, and its tides come from NOAA's Hillsboro Inlet (ocean) station, 3 km away. This page has a live cam from Hillsboro Lighthouse Preservation Society. Nearby spots: Pompano Beach Pier (3 km), Hillsboro Beach (5 km) and Deerfield Beach Pier (7 km).",
+    "signature": "v2:044134d4c4becbed",
     "pushed": false
   },
   "hilton-head-island": {
@@ -1065,8 +1065,8 @@
     "pushed": false
   },
   "holden-beach": {
-    "description": "Holden Beach is a surf spot in North Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 35 km away, and its tides come from NOAA's Bowen Point, Shallotte Inlet station, 7 km away. Nearby spots: Ocean Isle Beach (11 km), Sunset Beach NC (18 km) and Oak Island Pier (22 km).",
-    "signature": "v2:59563cf18f3261e0",
+    "description": "Holden Beach is a surf spot in North Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 35 km away, and its tides come from NOAA's Bowen Point, Shallotte Inlet station, 7 km away. This page has a live cam from The Surfers View. Nearby spots: Ocean Isle Beach (11 km), Sunset Beach NC (18 km) and Oak Island Pier (22 km).",
+    "signature": "v2:712472022711c17a",
     "pushed": false
   },
   "holyoke": {
@@ -1085,8 +1085,8 @@
     "pushed": false
   },
   "horace-caldwell-pier": {
-    "description": "Horace Caldwell Pier is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42033, 5 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 1 km away. Nearby spots: Port Aransas Jetty (1 km), Port A Beach (4 km) and Mustang Island (9 km).",
-    "signature": "v2:af0a34172189070f",
+    "description": "Horace Caldwell Pier is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42033, 5 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 1 km away. This page has a live cam from The Dunes Condominiums. Nearby spots: Port Aransas Jetty (1 km), Port A Beach (4 km) and Mustang Island (9 km).",
+    "signature": "v2:9f43069ce29fa1a7",
     "pushed": false
   },
   "horseneck-beach": {
@@ -1115,8 +1115,8 @@
     "pushed": false
   },
   "huntington-beach-pier": {
-    "description": "Huntington Beach Pier is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave buoy is the San Pedro South buoy (NDBC 46253), 19 km away, and its tides come from NOAA's Santa Ana River entrance (inside) station, 5 km away. Nearby spots: Huntington Cliffs (2 km), Huntington Beach (2 km) and River Jetties (5 km).",
-    "signature": "v2:0061947e13a6e76f",
+    "description": "Huntington Beach Pier is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave buoy is the San Pedro South buoy (NDBC 46253), 19 km away, and its tides come from NOAA's Santa Ana River entrance (inside) station, 5 km away. This page has a live cam from HBcams. Nearby spots: Huntington Cliffs (2 km), Huntington Beach (2 km) and River Jetties (5 km).",
+    "signature": "v2:3373d917101bcf5e",
     "pushed": false
   },
   "huntington-cliffs": {
@@ -1150,8 +1150,8 @@
     "pushed": false
   },
   "indian-rocks-beach": {
-    "description": "Indian Rocks Beach is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 36 km away, and its tides come from NOAA's Indian Rocks Beach (inside) station, 1 km away. Nearby spots: Redington Pier (10 km), Madeira Beach (12 km) and Treasure Island FL (17 km).",
-    "signature": "v2:4ea4d0884d010b36",
+    "description": "Indian Rocks Beach is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 36 km away, and its tides come from NOAA's Indian Rocks Beach (inside) station, 1 km away. This page has a live cam from Plumlee Gulf Beach Realty. Nearby spots: Redington Pier (10 km), Madeira Beach (12 km) and Treasure Island FL (17 km).",
+    "signature": "v2:158f85c5f37acf85",
     "pushed": false
   },
   "indicators": {
@@ -1160,13 +1160,13 @@
     "pushed": false
   },
   "isla-blanca-park": {
-    "description": "Isla Blanca Park is a beach break in Texas over a sand bottom. Its tides come from NOAA's PADRE ISLAND (south end) station, 1 km away. This page has a live cam from South Padre Live Cams. Nearby spots: South Padre Island (3 km).",
-    "signature": "v2:00df4ae7d597eddc",
+    "description": "Isla Blanca Park is a beach break in Texas over a sand bottom. Its tides come from NOAA's PADRE ISLAND (south end) station, 1 km away. This page has a live cam from South Padre Surf Company. Nearby spots: South Padre Island (3 km).",
+    "signature": "v2:1773bd74d36c19c4",
     "pushed": false
   },
   "island-beach-state-park": {
-    "description": "Island Beach State Park is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 30 km away, and its tides come from NOAA's Seaside Heights, ocean station, 6 km away. Nearby spots: Seaside Park (4 km), Seaside Heights (5 km) and Mantoloking (15 km).",
-    "signature": "v2:2b1d2d865be1fa80",
+    "description": "Island Beach State Park is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 30 km away, and its tides come from NOAA's Seaside Heights, ocean station, 6 km away. This page has a live cam from Friends of Island Beach State Park. Nearby spots: Seaside Park (4 km), Seaside Heights (5 km) and Mantoloking (15 km).",
+    "signature": "v2:0183baf192828bd7",
     "pushed": false
   },
   "isle-of-palms": {
@@ -1175,8 +1175,8 @@
     "pushed": false
   },
   "jacksonville-beach-pier": {
-    "description": "Jacksonville Beach Pier is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 44 km away, and its tides come from NOAA's Jacksonville Beach station, 1 km away. This page has a live cam from Jax Pier Cam. Nearby spots: Atlantic Blvd (2 km), Atlantic Beach (5 km) and Ponte Vedra Beach (7 km).",
-    "signature": "v2:74148faba0962a0e",
+    "description": "Jacksonville Beach Pier is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 44 km away, and its tides come from NOAA's Jacksonville Beach station, 1 km away. This page has a live cam from 911 Surf Report. Nearby spots: Atlantic Blvd (2 km), Atlantic Beach (5 km) and Ponte Vedra Beach (7 km).",
+    "signature": "v2:69cc43411e4651a0",
     "pushed": false
   },
   "jalama-beach": {
@@ -1195,8 +1195,8 @@
     "pushed": false
   },
   "jenness-beach": {
-    "description": "Jenness Beach is an exposed beach break in New Hampshire. It works best around mid tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 35 km away, and its tides come from NOAA's Jaffrey Point station, 9 km away. Nearby spots: North Beach Rye (1 km), Straws Point (1 km) and Fox Hill (2 km).",
-    "signature": "v2:6ae46e9d5fa54d25",
+    "description": "Jenness Beach is an exposed beach break in New Hampshire. It works best around mid tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 35 km away, and its tides come from NOAA's Jaffrey Point station, 9 km away. This page has a live cam from Summer Sessions surf shop. Nearby spots: North Beach Rye (1 km), Straws Point (1 km) and Fox Hill (2 km).",
+    "signature": "v2:5d31eba7defbcc65",
     "pushed": false
   },
   "jennettes-pier": {
@@ -1205,8 +1205,8 @@
     "pushed": false
   },
   "jensen-beach": {
-    "description": "Jensen Beach is a beach break in Florida with both lefts and rights. It works best around low tide. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 32 km away, and its tides come from NOAA's Seminole Shores station, 11 km away. Nearby spots: Bathtub Beach (11 km) and Fort Pierce Inlet (23 km).",
-    "signature": "v2:6f46e568007b3ce4",
+    "description": "Jensen Beach is a beach break in Florida with both lefts and rights. It works best around low tide. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 32 km away, and its tides come from NOAA's Seminole Shores station, 11 km away. This page has a live cam from Martin County. Nearby spots: Bathtub Beach (11 km) and Fort Pierce Inlet (23 km).",
+    "signature": "v2:833eacecf660514c",
     "pushed": false
   },
   "jetty-park-cocoa-beach": {
@@ -1220,8 +1220,8 @@
     "pushed": false
   },
   "jolly-roger-pier": {
-    "description": "Jolly Roger Pier is a surf spot in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 26 km away, and its tides come from NOAA's Hampstead station, 8 km away. Nearby spots: Topsail Beach (1 km), Surf City NC (10 km) and Wrightsville Beach (23 km).",
-    "signature": "v2:75cf492b72671aae",
+    "description": "Jolly Roger Pier is a surf spot in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 26 km away, and its tides come from NOAA's Hampstead station, 8 km away. This page has a live cam from SurfChex. Nearby spots: Topsail Beach (1 km), Surf City NC (10 km) and Wrightsville Beach (23 km).",
+    "signature": "v2:bd3ba67bb7aaf8d5",
     "pushed": false
   },
   "jones-beach": {
@@ -1230,8 +1230,8 @@
     "pushed": false
   },
   "jp-luby-surf-park": {
-    "description": "JP Luby Surf Park is a beach break in Texas over a sand bottom. Its nearest wave buoy is the Aransas Pass Channel Entrance buoy (NDBC 42092), 17 km away, and its tides come from NOAA's Corpus Christi, Bob Hall Pier station, 8 km away. Nearby spots: Bob Hall Pier (8 km), Mustang Island (15 km) and Port A Beach (21 km).",
-    "signature": "v2:14bf448f90543e62",
+    "description": "JP Luby Surf Park is a beach break in Texas over a sand bottom. Its nearest wave buoy is the Aransas Pass Channel Entrance buoy (NDBC 42092), 17 km away, and its tides come from NOAA's Corpus Christi, Bob Hall Pier station, 8 km away. This page has a live cam from Visit Corpus Christi. Nearby spots: Bob Hall Pier (8 km), Mustang Island (15 km) and Port A Beach (21 km).",
+    "signature": "v2:8048d4e6d4fbe4d6",
     "pushed": false
   },
   "jug-handle": {
@@ -1245,8 +1245,8 @@
     "pushed": false
   },
   "jupiter-inlet": {
-    "description": "Jupiter Inlet is a jetty break in Florida over a mixed bottom. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 70 km away, and its tides come from NOAA's Jupiter Inlet, U.S. Highway 1 Bridge station, 1 km away. Nearby spots: Juno Beach Pier (6 km), Hobe Beach (9 km) and Ocean Reef Park (18 km).",
-    "signature": "v2:42f7d80d9e9c25dc",
+    "description": "Jupiter Inlet is a jetty break in Florida over a mixed bottom. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 70 km away, and its tides come from NOAA's Jupiter Inlet, U.S. Highway 1 Bridge station, 1 km away. This page has a live cam from Jupiter Inlet District. Nearby spots: Juno Beach Pier (6 km), Hobe Beach (9 km) and Ocean Reef Park (18 km).",
+    "signature": "v2:f08772953fda3c97",
     "pushed": false
   },
   "kaisers": {
@@ -1280,18 +1280,18 @@
     "pushed": false
   },
   "kiahuna-beach": {
-    "description": "Kiahuna Beach is a surf spot in Hawaii over a sand bottom. Its tides come from NOAA's Nawiliwili station, 14 km away. This page has a live cam from Brennecke's Beach Cottage. Nearby spots: Poipu Beach (1 km) and Pakala (21 km).",
-    "signature": "v2:ce289f659c92fa32",
+    "description": "Kiahuna Beach is a surf spot in Hawaii over a sand bottom. Its tides come from NOAA's Nawiliwili station, 14 km away. Nearby spots: Poipu Beach (1 km) and Pakala (21 km).",
+    "signature": "v2:fc1532096ae0b637",
     "pushed": false
   },
   "kiawah-island-beach": {
-    "description": "Kiawah Island Beach is a surf spot in South Carolina. Its nearest wave buoy is NDBC buoy 41076, 44 km away, and its tides come from NOAA's Kiawah River Bridge station, 1 km away. Nearby spots: Folly Beach Pier (18 km), Edisto Beach (20 km) and Folly Beach Washout (22 km).",
-    "signature": "v2:6bbb3b08708b74f2",
+    "description": "Kiawah Island Beach is a surf spot in South Carolina. Its nearest wave buoy is NDBC buoy 41076, 44 km away, and its tides come from NOAA's Kiawah River Bridge station, 1 km away. This page has a live cam from EarthCam. Nearby spots: Folly Beach Pier (18 km), Edisto Beach (20 km) and Folly Beach Washout (22 km).",
+    "signature": "v2:7513af639ca6e28a",
     "pushed": false
   },
   "kill-devil-hills": {
-    "description": "Kill Devil Hills is a surf spot in North Carolina. Its nearest wave buoy is the Duck FRF buoy (NDBC 44056), 19 km away, and its tides come from NOAA's Kitty Hawk (ocean) station, 10 km away. Nearby spots: Avalon Pier (2 km), Bath House (2 km) and Black Pelican (4 km).",
-    "signature": "v2:c9703cd82f9d0157",
+    "description": "Kill Devil Hills is a surf spot in North Carolina. Its nearest wave buoy is the Duck FRF buoy (NDBC 44056), 19 km away, and its tides come from NOAA's Kitty Hawk (ocean) station, 10 km away. This page has a live cam from Sea Ranch Resort. Nearby spots: Avalon Pier (2 km), Bath House (2 km) and Black Pelican (4 km).",
+    "signature": "v2:a1d1f57ea4aa2b22",
     "pushed": false
   },
   "kitty-hawk-pier": {
@@ -1335,13 +1335,13 @@
     "pushed": false
   },
   "lahaina-breakwall": {
-    "description": "Lahaina Breakwall is an exposed reef break in Hawaii over a coral bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 141 km away, and its tides come from NOAA's Lahaina station, 1 km away. This page has a live cam from World Webcams. Nearby spots: Launiupoko (4 km), Thousand Peaks Maui (12 km) and Flemings Beach (15 km).",
-    "signature": "v2:6047f9946e4bf21b",
+    "description": "Lahaina Breakwall is an exposed reef break in Hawaii over a coral bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 141 km away, and its tides come from NOAA's Lahaina station, 1 km away. Nearby spots: Launiupoko (4 km), Thousand Peaks Maui (12 km) and Flemings Beach (15 km).",
+    "signature": "v2:e09bc48e8f1e5987",
     "pushed": false
   },
   "lake-worth-pier": {
-    "description": "Lake Worth Pier is a beach break in Florida with both lefts and rights. It works at all stages of the tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 68 km away, and its tides come from NOAA's Lake Worth Pier (ocean) station, 1 km away. Nearby spots: Boynton Beach Inlet (9 km), Palm Beach (10 km) and Delray Beach (17 km).",
-    "signature": "v2:5402608b6c6082be",
+    "description": "Lake Worth Pier is a beach break in Florida with both lefts and rights. It works at all stages of the tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 68 km away, and its tides come from NOAA's Lake Worth Pier (ocean) station, 1 km away. This page has a live cam from Palm Beach County ERM. Nearby spots: Boynton Beach Inlet (9 km), Palm Beach (10 km) and Delray Beach (17 km).",
+    "signature": "v2:a5e8a3ed672e55d6",
     "pushed": false
   },
   "laniakea": {
@@ -1355,8 +1355,8 @@
     "pushed": false
   },
   "law-street": {
-    "description": "Law Street is an exposed beach break in California over a sand bottom. Its nearest wave buoy is the Torrey Pines Outer buoy (NDBC 46225), 19 km away, and its tides come from NOAA's Mission Bay, Campland station, 2 km away. Nearby spots: Tourmaline (1 km), Pacific Beach (1 km) and PB Point (1 km).",
-    "signature": "v2:423e2f9185278789",
+    "description": "Law Street is an exposed beach break in California over a sand bottom. Its nearest wave buoy is the Torrey Pines Outer buoy (NDBC 46225), 19 km away, and its tides come from NOAA's Mission Bay, Campland station, 2 km away. This page has a live cam from Pacific Terrace Hotel. Nearby spots: Tourmaline (1 km), Pacific Beach (1 km) and PB Point (1 km).",
+    "signature": "v2:ae5f9bee1bccc13c",
     "pushed": false
   },
   "leadbetter-beach": {
@@ -1379,8 +1379,8 @@
     "signature": "3cd29fc365583928"
   },
   "lido-beach": {
-    "description": "Lido Beach is a surf spot in New York. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 25 km away, and its tides come from NOAA's Point Lookout (marina), Jones Inlet station, 2 km away. Nearby spots: Point Lookout (2 km), Long Beach NY (5 km) and Jones Beach (7 km).",
-    "signature": "v2:601e8a3b33d700aa",
+    "description": "Lido Beach is a surf spot in New York. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 25 km away, and its tides come from NOAA's Point Lookout (marina), Jones Inlet station, 2 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Point Lookout (2 km), Long Beach NY (5 km) and Jones Beach (7 km).",
+    "signature": "v2:18d5c8ff344b4179",
     "pushed": false
   },
   "lincoln-city-beach": {
@@ -1429,8 +1429,8 @@
     "pushed": false
   },
   "lori-wilson-park": {
-    "description": "Lori Wilson Park is a surf spot in Florida. Its nearest wave buoy is the Cape Canaveral Nearshore buoy (NDBC 41113), 10 km away, and its tides come from NOAA's Cocoa Beach station, 4 km away. This page has a live cam from Two Palms. Nearby spots: Cocoa Beach Pier (4 km), 16th Street South (4 km) and Jetty Park Cocoa Beach (8 km).",
-    "signature": "v2:f0e0fa73f3964408",
+    "description": "Lori Wilson Park is a surf spot in Florida. Its nearest wave buoy is the Cape Canaveral Nearshore buoy (NDBC 41113), 10 km away, and its tides come from NOAA's Cocoa Beach station, 4 km away. This page has a live cam from TwoPalms. Nearby spots: Cocoa Beach Pier (4 km), 16th Street South (4 km) and Jetty Park Cocoa Beach (8 km).",
+    "signature": "v2:7fd5432a703e9132",
     "pushed": false
   },
   "lovers-point": {
@@ -1474,13 +1474,13 @@
     "pushed": false
   },
   "madeira-beach": {
-    "description": "Madeira Beach is an exposed beach break in Florida with both lefts and rights over a sand bottom. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 26 km away, and its tides come from NOAA's Long Key, 0.5mi N. of Corey Causeway station, 6 km away. Nearby spots: Redington Pier (2 km), Treasure Island FL (6 km) and St. Pete Beach (8 km).",
-    "signature": "v2:0b30ae205e09706d",
+    "description": "Madeira Beach is an exposed beach break in Florida with both lefts and rights over a sand bottom. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 26 km away, and its tides come from NOAA's Long Key, 0.5mi N. of Corey Causeway station, 6 km away. This page has a live cam from USGS St. Petersburg Coastal & Marine Science Center. Nearby spots: Redington Pier (2 km), Treasure Island FL (6 km) and St. Pete Beach (8 km).",
+    "signature": "v2:d3dae95c69689036",
     "pushed": false
   },
   "main-beach-east-hampton": {
-    "description": "Main Beach East Hampton is a beach break in New York over a sand bottom. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 88 km away, and its tides come from NOAA's Threemile Harbor entrance, Gardiners Bay station, 8 km away. Nearby spots: Georgica Beach (4 km), Hither Hills (14 km) and Mecox Beach (14 km).",
-    "signature": "v2:0084ca98e21fbc83",
+    "description": "Main Beach East Hampton is a beach break in New York over a sand bottom. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 88 km away, and its tides come from NOAA's Threemile Harbor entrance, Gardiners Bay station, 8 km away. This page has a live cam from Hamptons.com. Nearby spots: Georgica Beach (4 km), Hither Hills (14 km) and Mecox Beach (14 km).",
+    "signature": "v2:b6625d7b87043ed1",
     "pushed": false
   },
   "makaha": {
@@ -1494,8 +1494,8 @@
     "pushed": false
   },
   "malibu-point": {
-    "description": "Malibu Point is an exposed point break in California over a mixed bottom. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 9 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 17 km away. Nearby spots: Malibu Surfrider Beach (1 km), Topanga Beach (9 km) and Chart House (10 km).",
-    "signature": "v2:29576fe6b84520bc",
+    "description": "Malibu Point is an exposed point break in California over a mixed bottom. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 9 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 17 km away. This page has a live cam from SwellMagnet. Nearby spots: Malibu Surfrider Beach (1 km), Topanga Beach (9 km) and Chart House (10 km).",
+    "signature": "v2:a8bd4254677c507b",
     "pushed": false
   },
   "malibu-surfrider-beach": {
@@ -1509,8 +1509,8 @@
     "pushed": false
   },
   "manhattan-beach-pier": {
-    "description": "Manhattan Beach Pier is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave buoy is the Santa Monica Bay buoy (NDBC 46221), 21 km away, and its tides come from NOAA's El Segundo, Santa Monica Bay station, 3 km away. Nearby spots: Bruce's Beach (1 km), Hermosa Beach (2 km) and El Porto (2 km).",
-    "signature": "v2:d6f05f60d2496e84",
+    "description": "Manhattan Beach Pier is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave buoy is the Santa Monica Bay buoy (NDBC 46221), 21 km away, and its tides come from NOAA's El Segundo, Santa Monica Bay station, 3 km away. This page has a live cam from SwellMagnet. Nearby spots: Bruce's Beach (1 km), Hermosa Beach (2 km) and El Porto (2 km).",
+    "signature": "v2:1595152f44c102ca",
     "pushed": false
   },
   "manresa-state-beach": {
@@ -1524,13 +1524,13 @@
     "pushed": false
   },
   "marconi-beach": {
-    "description": "Marconi Beach is a beach break in Massachusetts over a sand bottom. It works best around high tide. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 101 km away, and its tides come from NOAA's Wellfleet station, 8 km away. Nearby spots: Coast Guard Beach (7 km) and Nauset Beach (12 km).",
-    "signature": "v2:75a16d0365a4a8d8",
+    "description": "Marconi Beach is a beach break in Massachusetts over a sand bottom. It works best around high tide. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 101 km away, and its tides come from NOAA's Wellfleet station, 8 km away. This page has a live cam from U.S. Geological Survey. Nearby spots: Coast Guard Beach (7 km) and Nauset Beach (12 km).",
+    "signature": "v2:43b0190bda1af440",
     "pushed": false
   },
   "margate": {
-    "description": "Margate is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 99 km away, and its tides come from NOAA's Longport (inside), Great Egg Harbor Inlet station, 3 km away. Nearby spots: Quincy Ave (1 km), Margate Pier (1 km) and 32nd Street (2 km).",
-    "signature": "v2:ce0cf0e3db1e4687",
+    "description": "Margate is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 99 km away, and its tides come from NOAA's Longport (inside), Great Egg Harbor Inlet station, 3 km away. This page has a live cam from AtTheShore. Nearby spots: Quincy Ave (1 km), Margate Pier (1 km) and 32nd Street (2 km).",
+    "signature": "v2:b97749eab75b5e3b",
     "pushed": false
   },
   "margate-pier": {
@@ -1549,13 +1549,13 @@
     "pushed": false
   },
   "marineland": {
-    "description": "Marineland is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 39 km away, and its tides come from NOAA's Matanzas Inlet, State Road A1A Bridge station, 4 km away. Nearby spots: Matanzas Inlet (4 km), A Street (20 km) and St. Augustine Beach Pier (21 km).",
-    "signature": "v2:35cd8679c7414d4c",
+    "description": "Marineland is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 39 km away, and its tides come from NOAA's Matanzas Inlet, State Road A1A Bridge station, 4 km away. This page has a live cam from Ventusky. Nearby spots: Matanzas Inlet (4 km), A Street (20 km) and St. Augustine Beach Pier (21 km).",
+    "signature": "v2:ff9fc00cc257eb6f",
     "pushed": false
   },
   "marys": {
-    "description": "Marys is a surf spot in Rhode Island. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 57 km away, and its tides come from NOAA's Point Judith, Harbor of Refuge station, 5 km away. This page has a live cam from Northeast Surfing. Nearby spots: Matunuck (1 km), Deep Hole (1 km) and East Matunuck State Beach (2 km).",
-    "signature": "v2:899b2bee7b11dc26",
+    "description": "Marys is a surf spot in Rhode Island. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 57 km away, and its tides come from NOAA's Point Judith, Harbor of Refuge station, 5 km away. This page has a live cam from Ocean Mist. Nearby spots: Matunuck (1 km), Deep Hole (1 km) and East Matunuck State Beach (2 km).",
+    "signature": "v2:c05c828f6245cecd",
     "pushed": false
   },
   "matagorda-beach": {
@@ -1584,8 +1584,8 @@
     "pushed": false
   },
   "mecox-beach": {
-    "description": "Mecox Beach is a surf spot in New York. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 101 km away, and its tides come from NOAA's Noyack Bay station, 7 km away. Nearby spots: Flying Point Beach (6 km), Georgica Beach (9 km) and Main Beach East Hampton (14 km).",
-    "signature": "v2:f3882fa81878e9ec",
+    "description": "Mecox Beach is a surf spot in New York. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 101 km away, and its tides come from NOAA's Noyack Bay station, 7 km away. This page has a live cam from Hamptons.com. Nearby spots: Flying Point Beach (6 km), Georgica Beach (9 km) and Main Beach East Hampton (14 km).",
+    "signature": "v2:c52be337d5179fca",
     "pushed": false
   },
   "mendocino": {
@@ -1624,8 +1624,8 @@
     "pushed": false
   },
   "misquamicut-state-beach": {
-    "description": "Misquamicut State Beach is an exposed beach break in Rhode Island. It works at all stages of the tide. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 64 km away, and its tides come from NOAA's Weekapaug Point, Block Island Sound station, 3 km away. This page has a live cam from Andrea Seaside. Nearby spots: Dunes Park (3 km), Weekapaug (3 km) and East Beach (13 km).",
-    "signature": "v2:c596efcfe9eeed3e",
+    "description": "Misquamicut State Beach is an exposed beach break in Rhode Island. It works at all stages of the tide. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 64 km away, and its tides come from NOAA's Weekapaug Point, Block Island Sound station, 3 km away. This page has a live cam from Pleasant View Inn. Nearby spots: Dunes Park (3 km), Weekapaug (3 km) and East Beach (13 km).",
+    "signature": "v2:d6408595f41524c4",
     "pushed": false
   },
   "mission-beach": {
@@ -1644,8 +1644,8 @@
     "pushed": false
   },
   "monahans": {
-    "description": "Monahans is a jetty break in Rhode Island over a rock bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 36 km away, and its tides come from NOAA's Narragansett Pier station, 1 km away. This page has a live cam from Northeast Surfing. Nearby spots: Narragansett Beach (1 km), Narrow River (1 km) and Scarborough (5 km).",
-    "signature": "v2:d7f87f69774a4534",
+    "description": "Monahans is a jetty break in Rhode Island over a rock bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 36 km away, and its tides come from NOAA's Narragansett Pier station, 1 km away. Nearby spots: Narragansett Beach (1 km), Narrow River (1 km) and Scarborough (5 km).",
+    "signature": "v2:c0482b57807658c5",
     "pushed": false
   },
   "mondos": {
@@ -1654,8 +1654,8 @@
     "pushed": false
   },
   "monmouth": {
-    "description": "Monmouth is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 23 km away, and its tides come from NOAA's Long Branch (fishing pier) station, 4 km away. Nearby spots: Sea Bright (3 km), Pier Village (3 km) and Long Branch (4 km).",
-    "signature": "v2:27668f22cec2526a",
+    "description": "Monmouth is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 23 km away, and its tides come from NOAA's Long Branch (fishing pier) station, 4 km away. This page has a live cam from NJSurfer.com. Nearby spots: Sea Bright (3 km), Pier Village (3 km) and Long Branch (4 km).",
+    "signature": "v2:771d04958ba2a694",
     "pushed": false
   },
   "monster-hole": {
@@ -1674,8 +1674,8 @@
     "pushed": false
   },
   "monterey-beach": {
-    "description": "Monterey Beach is a surf spot in California. Its nearest wave buoy is the Monterey Canyon Outer buoy (NDBC 46236), 18 km away, and its tides come from NOAA's Monterey, Monterey Bay station, 1 km away. Nearby spots: Lovers Point (4 km), Asilomar State Beach (6 km) and Boneyard (6 km).",
-    "signature": "v2:7413fe0ad76902ac",
+    "description": "Monterey Beach is a surf spot in California. Its nearest wave buoy is the Monterey Canyon Outer buoy (NDBC 46236), 18 km away, and its tides come from NOAA's Monterey, Monterey Bay station, 1 km away. This page has a live cam from Monterey Bay Kayaks. Nearby spots: Lovers Point (4 km), Asilomar State Beach (6 km) and Boneyard (6 km).",
+    "signature": "v2:b8e1dc8931f03558",
     "pushed": false
   },
   "moody-point": {
@@ -1684,8 +1684,8 @@
     "pushed": false
   },
   "moonlight-beach": {
-    "description": "Moonlight Beach is a beach break in California over a sand bottom. It works best around mid tide. Its nearest wave buoy is the Leucadia Nearshore buoy (NDBC 46274), 2 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 20 km away. Nearby spots: D Street Encinitas (1 km), Swamis (2 km) and Pipes (3 km).",
-    "signature": "v2:e9de34cf08909991",
+    "description": "Moonlight Beach is a beach break in California over a sand bottom. It works best around mid tide. Its nearest wave buoy is the Leucadia Nearshore buoy (NDBC 46274), 2 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 20 km away. This page has a live cam from Moonlight Beach Rental. Nearby spots: D Street Encinitas (1 km), Swamis (2 km) and Pipes (3 km).",
+    "signature": "v2:d73bdf07cedd96b6",
     "pushed": false
   },
   "moonstone-beach-humboldt": {
@@ -1699,8 +1699,8 @@
     "pushed": false
   },
   "morro-rock": {
-    "description": "Morro Rock is an exposed beach break in California. It works at all stages of the tide. Its nearest wave buoy is the Santa Lucia Escarpment buoy (NDBC 46259), 88 km away, and its tides come from NOAA's Port San Luis station, 25 km away. Nearby spots: Cable Landing (7 km), Cayucos Pier (9 km) and Avila Beach (25 km).",
-    "signature": "v2:f78399c6b6f52207",
+    "description": "Morro Rock is an exposed beach break in California. It works at all stages of the tide. Its nearest wave buoy is the Santa Lucia Escarpment buoy (NDBC 46259), 88 km away, and its tides come from NOAA's Port San Luis station, 25 km away. This page has a live cam from 805 Webcams. Nearby spots: Cable Landing (7 km), Cayucos Pier (9 km) and Avila Beach (25 km).",
+    "signature": "v2:00243e8d7ee81855",
     "pushed": false
   },
   "moss-landing": {
@@ -1714,13 +1714,13 @@
     "pushed": false
   },
   "mustang-island": {
-    "description": "Mustang Island is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42033, 14 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 9 km away. This page has a live cam from Dolphin Docks. Nearby spots: Port A Beach (6 km), Horace Caldwell Pier (9 km) and Port Aransas Jetty (10 km).",
-    "signature": "v2:8b6966e4c8a34f58",
+    "description": "Mustang Island is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42033, 14 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 9 km away. Nearby spots: Port A Beach (6 km), Horace Caldwell Pier (9 km) and Port Aransas Jetty (10 km).",
+    "signature": "v2:53c8f8d359f429fa",
     "pushed": false
   },
   "myrtle-beach-state-park": {
-    "description": "Myrtle Beach State Park is a surf spot in South Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 85 km away, and its tides come from NOAA's Springmaid Pier, Myrtle beach station, 1 km away. Nearby spots: Surfside Beach SC (6 km) and Garden City Pier (10 km).",
-    "signature": "v2:52e0c1e8dabe0823",
+    "description": "Myrtle Beach State Park is a surf spot in South Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 85 km away, and its tides come from NOAA's Springmaid Pier, Myrtle beach station, 1 km away. This page has a live cam from Captain's Quarters Resort. Nearby spots: Surfside Beach SC (6 km) and Garden City Pier (10 km).",
+    "signature": "v2:8a52d4984721cd43",
     "pushed": false
   },
   "nags-head-pier": {
@@ -1729,8 +1729,8 @@
     "pushed": false
   },
   "nahant-beach": {
-    "description": "Nahant Beach is a beach break in Massachusetts over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Boston buoy (NDBC 44013), 26 km away, and its tides come from NOAA's Lynn, Lynn Harbor station, 1 km away. Nearby spots: Lynn Beach (3 km), Revere Beach (5 km) and Devereaux (9 km).",
-    "signature": "v2:6722de346cb65d31",
+    "description": "Nahant Beach is a beach break in Massachusetts over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Boston buoy (NDBC 44013), 26 km away, and its tides come from NOAA's Lynn, Lynn Harbor station, 1 km away. This page has a live cam from Ocean House Surf. Nearby spots: Lynn Beach (3 km), Revere Beach (5 km) and Devereaux (9 km).",
+    "signature": "v2:c6621794cd3dde54",
     "pushed": false
   },
   "nantasket-beach": {
@@ -1744,13 +1744,13 @@
     "pushed": false
   },
   "naples-pier": {
-    "description": "Naples Pier is a surf spot in Florida. Its tides come from NOAA's Naples (outer coast) station, 1 km away.",
-    "signature": "v2:01636778e29536e8",
+    "description": "Naples Pier is a surf spot in Florida. Its tides come from NOAA's Naples (outer coast) station, 1 km away. This page has a live cam from EarthCam.",
+    "signature": "v2:0a8024c00722d850",
     "pushed": false
   },
   "narragansett-beach": {
-    "description": "Narragansett Beach is a beach break in Rhode Island with both lefts and rights over a sand bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 35 km away, and its tides come from NOAA's Narragansett Pier station, 2 km away. This page has a live cam from Northeast Surfing. Nearby spots: Monahans (1 km), Narrow River (1 km) and Scarborough (6 km).",
-    "signature": "v2:f5aaddef11fd04f4",
+    "description": "Narragansett Beach is a beach break in Rhode Island with both lefts and rights over a sand bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 35 km away, and its tides come from NOAA's Narragansett Pier station, 2 km away. This page has a live cam from Warm Winds. Nearby spots: Monahans (1 km), Narrow River (1 km) and Scarborough (6 km).",
+    "signature": "v2:fc117b58bd9db2de",
     "pushed": false
   },
   "narrow-river": {
@@ -1764,8 +1764,8 @@
     "pushed": false
   },
   "nauset-beach": {
-    "description": "Nauset Beach is an exposed beach break in Massachusetts over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 113 km away, and its tides come from NOAA's Pleasant Bay station, 7 km away. Nearby spots: Coast Guard Beach (5 km) and Marconi Beach (12 km).",
-    "signature": "v2:dfb4d3d0da1ac540",
+    "description": "Nauset Beach is an exposed beach break in Massachusetts over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 113 km away, and its tides come from NOAA's Pleasant Bay station, 7 km away. This page has a live cam from Town of Orleans. Nearby spots: Coast Guard Beach (5 km) and Marconi Beach (12 km).",
+    "signature": "v2:145d574b2840f1f0",
     "pushed": false
   },
   "navarre-beach": {
@@ -1804,8 +1804,8 @@
     "pushed": false
   },
   "nobadeer": {
-    "description": "Nobadeer is a surf spot in Massachusetts. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 94 km away, and its tides come from NOAA's Nantucket station, 4 km away. Nearby spots: Miacomet (4 km), Cisco Beach (7 km) and Nantucket Surf (11 km).",
-    "signature": "v2:9bb0ace8de365b0e",
+    "description": "Nobadeer is a surf spot in Massachusetts. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 94 km away, and its tides come from NOAA's Nantucket station, 4 km away. This page has a live cam from J Pepper Frazier Co.. Nearby spots: Miacomet (4 km), Cisco Beach (7 km) and Nantucket Surf (11 km).",
+    "signature": "v2:8305c309d99c0f77",
     "pushed": false
   },
   "north-beach-rye": {
@@ -1824,8 +1824,8 @@
     "pushed": false
   },
   "north-jetty": {
-    "description": "North Jetty is a jetty break in Florida over a sand bottom. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 40 km away, and its tides come from NOAA's Sebastian Inlet bridge station, 1 km away. Nearby spots: Sebastian Inlet (1 km), Monster Hole (1 km) and Spessard (23 km).",
-    "signature": "v2:fb1a1c5955aba712",
+    "description": "North Jetty is a jetty break in Florida over a sand bottom. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 40 km away, and its tides come from NOAA's Sebastian Inlet bridge station, 1 km away. This page has a live cam from Sebastian Inlet District. Nearby spots: Sebastian Inlet (1 km), Monster Hole (1 km) and Spessard (23 km).",
+    "signature": "v2:305aaea0388654b8",
     "pushed": false
   },
   "north-ocean-beach": {
@@ -1844,13 +1844,13 @@
     "pushed": false
   },
   "nye-beach": {
-    "description": "Nye Beach is a surf spot in Oregon. Its nearest wave buoy is the OOI Newport Shelf buoy (NDBC 46097), 19 km away, and its tides come from NOAA's Yaquina Uscg Sta, Newport station, 2 km away. Nearby spots: Agate Beach Newport (2 km), South Beach Newport (5 km) and Otter Rock (17 km).",
-    "signature": "v2:ae3640eced7f794f",
+    "description": "Nye Beach is a surf spot in Oregon. Its nearest wave buoy is the OOI Newport Shelf buoy (NDBC 46097), 19 km away, and its tides come from NOAA's Yaquina Uscg Sta, Newport station, 2 km away. This page has a live cam from NANOOS. Nearby spots: Agate Beach Newport (2 km), South Beach Newport (5 km) and Otter Rock (17 km).",
+    "signature": "v2:114ee7d21fcfd241",
     "pushed": false
   },
   "oak-island-pier": {
-    "description": "Oak Island Pier is a surf spot in North Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 21 km away, and its tides come from NOAA's Federal Point station, 18 km away. Nearby spots: Fort Fisher (17 km), Kure Beach (18 km) and Holden Beach (22 km).",
-    "signature": "v2:7cc4c3b228f35083",
+    "description": "Oak Island Pier is a surf spot in North Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 21 km away, and its tides come from NOAA's Federal Point station, 18 km away. This page has a live cam from SurfChex. Nearby spots: Fort Fisher (17 km), Kure Beach (18 km) and Holden Beach (22 km).",
+    "signature": "v2:530ed2611026a7a0",
     "pushed": false
   },
   "ocean-ave": {
@@ -1864,8 +1864,8 @@
     "pushed": false
   },
   "ocean-beach-pier-sd": {
-    "description": "Ocean Beach Pier SD is an exposed beach break in California. Its nearest wave buoy is the Mission Bay West buoy (NDBC 46258), 23 km away, and its tides come from NOAA's San Diego, Quarantine Station station, 2 km away. Nearby spots: Avalanches (1 km), Mission Beach (3 km) and Sunset Cliffs (3 km).",
-    "signature": "v2:93a07eaa16d2ffbd",
+    "description": "Ocean Beach Pier SD is an exposed beach break in California. Its nearest wave buoy is the Mission Bay West buoy (NDBC 46258), 23 km away, and its tides come from NOAA's San Diego, Quarantine Station station, 2 km away. This page has a live cam from Ocean Beach MainStreet Association. Nearby spots: Avalanches (1 km), Mission Beach (3 km) and Sunset Cliffs (3 km).",
+    "signature": "v2:0873d76afab725a8",
     "pushed": false
   },
   "ocean-beach-sf": {
@@ -1874,23 +1874,23 @@
     "pushed": false
   },
   "ocean-city-md-28th-street": {
-    "description": "Ocean City MD 28th Street is a surf spot in Maryland. Its tides come from NOAA's Ocean City (Isle of Wight Bay) station, 1 km away. This page has a live cam from Ocean 1 Hotel. Nearby spots: Ocean City MD Inlet (1 km), Fenwick Island (14 km) and Assateague Island MD (15 km).",
-    "signature": "v2:89ce9248a40c9bef",
+    "description": "Ocean City MD 28th Street is a surf spot in Maryland. Its tides come from NOAA's Ocean City (Isle of Wight Bay) station, 1 km away. This page has a live cam from Ocean City Live. Nearby spots: Ocean City MD Inlet (1 km), Fenwick Island (14 km) and Assateague Island MD (15 km).",
+    "signature": "v2:abb76671e1937ee4",
     "pushed": false
   },
   "ocean-city-md-inlet": {
-    "description": "Ocean City MD Inlet is an exposed beach break in Maryland over a rock bottom. Its tides come from NOAA's Ocean City (Isle of Wight Bay) station, 1 km away. This page has a live cam from Ocean 1 Hotel. Nearby spots: Ocean City MD 28th Street (1 km), Assateague Island MD (14 km) and Fenwick Island (15 km).",
-    "signature": "v2:b924ec06d6f57fb1",
+    "description": "Ocean City MD Inlet is an exposed beach break in Maryland over a rock bottom. Its tides come from NOAA's Ocean City (Isle of Wight Bay) station, 1 km away. This page has a live cam from The Wedge Bar. Nearby spots: Ocean City MD 28th Street (1 km), Assateague Island MD (14 km) and Fenwick Island (15 km).",
+    "signature": "v2:1a1749cd4e16a665",
     "pushed": false
   },
   "ocean-city-nj": {
-    "description": "Ocean City NJ is a jetty break in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 92 km away, and its tides come from NOAA's Beesleys Point station, 3 km away. Nearby spots: 32nd Street (5 km), Quincy Ave (6 km) and Margate (7 km).",
-    "signature": "v2:a284bc9a75da122d",
+    "description": "Ocean City NJ is a jetty break in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 92 km away, and its tides come from NOAA's Beesleys Point station, 3 km away. This page has a live cam from Jim Ginn. Nearby spots: 32nd Street (5 km), Quincy Ave (6 km) and Margate (7 km).",
+    "signature": "v2:02ae226b104cfd60",
     "pushed": false
   },
   "ocean-grove": {
-    "description": "Ocean Grove is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 31 km away, and its tides come from NOAA's Shark River Island, fixed RR. bridge station, 3 km away. Nearby spots: Asbury Park (1 km), Bradley Beach (1 km) and Deal (2 km).",
-    "signature": "v2:9d2c18ae6c24fedc",
+    "description": "Ocean Grove is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 31 km away, and its tides come from NOAA's Shark River Island, fixed RR. bridge station, 3 km away. This page has a live cam from Ocean Grove Camp Meeting Association. Nearby spots: Asbury Park (1 km), Bradley Beach (1 km) and Deal (2 km).",
+    "signature": "v2:1424ca99489535fc",
     "pushed": false
   },
   "ocean-isle-beach": {
@@ -1914,13 +1914,13 @@
     "pushed": false
   },
   "oceanside-pier": {
-    "description": "Oceanside Pier is a beach break in California over a sand bottom. Its nearest wave buoy is the Oceanside Offshore buoy (NDBC 46224), 8 km away, and its tides come from NOAA's San Clemente station, 33 km away. Nearby spots: Oceanside Harbor (2 km), Carlsbad State Beach (6 km) and Tamarack (6 km).",
-    "signature": "v2:00b708a3255338ef",
+    "description": "Oceanside Pier is a beach break in California over a sand bottom. Its nearest wave buoy is the Oceanside Offshore buoy (NDBC 46224), 8 km away, and its tides come from NOAA's San Clemente station, 33 km away. This page has a live cam from San Diego Web Cam. Nearby spots: Oceanside Harbor (2 km), Carlsbad State Beach (6 km) and Tamarack (6 km).",
+    "signature": "v2:2f7cd467ad20f023",
     "pushed": false
   },
   "ocracoke-beach": {
-    "description": "Ocracoke Beach is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 54 km away, and its tides come from NOAA's Ocracoke, Pamlico Sound station, 1 km away. This page has a live cam from SurfChex.",
-    "signature": "v2:a3358632d17b027b",
+    "description": "Ocracoke Beach is a surf spot in North Carolina. Its nearest wave buoy is the Diamond Shoals buoy (NDBC 41025), 54 km away, and its tides come from NOAA's Ocracoke, Pamlico Sound station, 1 km away.",
+    "signature": "v2:ff565dd6e8767ad2",
     "pushed": false
   },
   "off-the-wall": {
@@ -1929,8 +1929,8 @@
     "pushed": false
   },
   "ogunquit": {
-    "description": "Ogunquit is an exposed rivermouth break in Maine over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 16 km away, and its tides come from NOAA's Cape Neddick station, 10 km away. Nearby spots: Moody Point (4 km), Crescent Beach (5 km) and Wells Beach (7 km).",
-    "signature": "v2:4a8132acc976f148",
+    "description": "Ogunquit is an exposed rivermouth break in Maine over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 16 km away, and its tides come from NOAA's Cape Neddick station, 10 km away. This page has a live cam from Norseman Resort. Nearby spots: Moody Point (4 km), Crescent Beach (5 km) and Wells Beach (7 km).",
+    "signature": "v2:92653bbd205400bc",
     "pushed": false
   },
   "okaloosa-island-pier": {
@@ -1939,8 +1939,8 @@
     "pushed": false
   },
   "old-orchard-beach": {
-    "description": "Old Orchard Beach is a beach break in Maine over a sand bottom. Its nearest wave buoy is the Portland buoy (NDBC 44007), 19 km away, and its tides come from NOAA's Old Orchard Beach station, 1 km away. This page has a live cam from Maine Webcams. Nearby spots: Pine Point Beach (4 km), Scarborough Beach (6 km) and Higgins Beach (9 km).",
-    "signature": "v2:acd21320e810a87f",
+    "description": "Old Orchard Beach is a beach break in Maine over a sand bottom. Its nearest wave buoy is the Portland buoy (NDBC 44007), 19 km away, and its tides come from NOAA's Old Orchard Beach station, 1 km away. This page has a live cam from Abellona Inn. Nearby spots: Pine Point Beach (4 km), Scarborough Beach (6 km) and Higgins Beach (9 km).",
+    "signature": "v2:50115b48087ff7cb",
     "pushed": false
   },
   "oregon-inlet": {
@@ -1949,8 +1949,8 @@
     "pushed": false
   },
   "otter-rock": {
-    "description": "Otter Rock is a beach break in Oregon over a sand bottom. It works best around mid tide. Its nearest wave buoy is the OOI Newport Shelf buoy (NDBC 46097), 25 km away, and its tides come from NOAA's Depoe Bay station, 6 km away. Nearby spots: Agate Beach Newport (14 km), Nye Beach (17 km) and Nelscott Reef (18 km).",
-    "signature": "v2:f116a075e25deded",
+    "description": "Otter Rock is a beach break in Oregon over a sand bottom. It works best around mid tide. Its nearest wave buoy is the OOI Newport Shelf buoy (NDBC 46097), 25 km away, and its tides come from NOAA's Depoe Bay station, 6 km away. This page has a live cam from Ossie's Surf Shop. Nearby spots: Agate Beach Newport (14 km), Nye Beach (17 km) and Nelscott Reef (18 km).",
+    "signature": "v2:9952104aae978602",
     "pushed": false
   },
   "outer-banks-fishing-pier": {
@@ -1984,8 +1984,8 @@
     "pushed": false
   },
   "pacifica-linda-mar": {
-    "description": "Pacifica Linda Mar is a beach break in California over a sand bottom. Its nearest wave buoy is the San Francisco Bar buoy (NDBC 46237), 24 km away, and its tides come from NOAA's Seaplane Harbor station, 11 km away. This page has a live cam from MixDivr. Nearby spots: Rockaway Beach Pacifica (1 km), Pedro Point (1 km) and Sharp Park (4 km).",
-    "signature": "v2:e8df3228886b871a",
+    "description": "Pacifica Linda Mar is a beach break in California over a sand bottom. Its nearest wave buoy is the San Francisco Bar buoy (NDBC 46237), 24 km away, and its tides come from NOAA's Seaplane Harbor station, 11 km away. This page has a live cam from Linda Mar Beach Cam. Nearby spots: Rockaway Beach Pacifica (1 km), Pedro Point (1 km) and Sharp Park (4 km).",
+    "signature": "v2:ad641f6fa5b06528",
     "pushed": false
   },
   "pakala": {
@@ -2009,8 +2009,8 @@
     "pushed": false
   },
   "panama-city-beach-pier": {
-    "description": "Panama City Beach Pier is a surf spot in Florida. Its tides come from NOAA's Panama City Beach station, 1 km away. Nearby spots: St Andrews Park (17 km).",
-    "signature": "v2:38157a67bf5d2f46",
+    "description": "Panama City Beach Pier is a surf spot in Florida. Its tides come from NOAA's Panama City Beach station, 1 km away. This page has a live cam from EarthCam. Nearby spots: St Andrews Park (17 km).",
+    "signature": "v2:692a4ebd8ce21b09",
     "pushed": false
   },
   "patrick-air-force-base-beach": {
@@ -2019,8 +2019,8 @@
     "pushed": false
   },
   "pawleys-island": {
-    "description": "Pawleys Island is a surf spot in South Carolina. Its nearest wave buoy is the Edisto buoy (NDBC 41004), 102 km away, and its tides come from NOAA's Pawleys Island Pier (ocean) station, 1 km away. Nearby spots: Garden City Pier (21 km) and Surfside Beach SC (25 km).",
-    "signature": "v2:9882242e681b0ea3",
+    "description": "Pawleys Island is a surf spot in South Carolina. Its nearest wave buoy is the Edisto buoy (NDBC 41004), 102 km away, and its tides come from NOAA's Pawleys Island Pier (ocean) station, 1 km away. This page has a live cam from Pawleys Island. Nearby spots: Garden City Pier (21 km) and Surfside Beach SC (25 km).",
+    "signature": "v2:0c4637045bc9a714",
     "pushed": false
   },
   "pb-point": {
@@ -2044,8 +2044,8 @@
     "pushed": false
   },
   "pensacola-beach": {
-    "description": "Pensacola Beach is a surf spot in Florida. Its nearest wave buoy is the Orange Beach buoy (NDBC 42012), 49 km away, and its tides come from NOAA's Fishing Bend, Santa Rosa Sound station, 1 km away.",
-    "signature": "v2:ebb6531bf9832992",
+    "description": "Pensacola Beach is a surf spot in Florida. Its nearest wave buoy is the Orange Beach buoy (NDBC 42012), 49 km away, and its tides come from NOAA's Fishing Bend, Santa Rosa Sound station, 1 km away. This page has a live cam from Santa Rosa Island Authority.",
+    "signature": "v2:aa46addf8e2e4f79",
     "pushed": false
   },
   "pescadero": {
@@ -2059,8 +2059,8 @@
     "pushed": false
   },
   "pier-village": {
-    "description": "Pier Village is a surf spot in New Jersey. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 24 km away, and its tides come from NOAA's Long Branch (fishing pier) station, 1 km away. Nearby spots: Long Branch (1 km), Monmouth (3 km) and Sea Bright (6 km).",
-    "signature": "v2:8b62a90b9c111b91",
+    "description": "Pier Village is a surf spot in New Jersey. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 24 km away, and its tides come from NOAA's Long Branch (fishing pier) station, 1 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Long Branch (1 km), Monmouth (3 km) and Sea Bright (6 km).",
+    "signature": "v2:5a65d68a1dff128a",
     "pushed": false
   },
   "pigeon-point": {
@@ -2074,8 +2074,8 @@
     "pushed": false
   },
   "pine-grove-beach": {
-    "description": "Pine Grove Beach is a sheltered beach break in Puerto Rico over a sand bottom. Its nearest wave buoy is the San Juan buoy (NDBC 41053), 10 km away, and its tides come from NOAA's Boca de Cangrejos station, 3 km away. Nearby spots: Aviones (5 km) and Fiji (8 km).",
-    "signature": "v2:0d63b464d194d989",
+    "description": "Pine Grove Beach is a sheltered beach break in Puerto Rico over a sand bottom. Its nearest wave buoy is the San Juan buoy (NDBC 41053), 10 km away, and its tides come from NOAA's Boca de Cangrejos station, 3 km away. This page has a live cam from Royal Sonesta San Juan. Nearby spots: Aviones (5 km) and Fiji (8 km).",
+    "signature": "v2:5646d30ba1308de7",
     "pushed": false
   },
   "pine-point-beach": {
@@ -2099,8 +2099,8 @@
     "pushed": false
   },
   "pismo-beach-pier": {
-    "description": "Pismo Beach Pier is an exposed beach break in California over a sand bottom. It works best around high tide. Its nearest wave buoy is the Avila Beach Nearshore buoy (NDBC 46286), 9 km away, and its tides come from NOAA's Port San Luis station, 11 km away. Nearby spots: Grover Beach (2 km), Shell Beach (3 km) and Shell Beach (North) (5 km).",
-    "signature": "v2:66b3a0414e1482ab",
+    "description": "Pismo Beach Pier is an exposed beach break in California over a sand bottom. It works best around high tide. Its nearest wave buoy is the Avila Beach Nearshore buoy (NDBC 46286), 9 km away, and its tides come from NOAA's Port San Luis station, 11 km away. This page has a live cam from 805 Webcams. Nearby spots: Grover Beach (2 km), Shell Beach (3 km) and Shell Beach (North) (5 km).",
+    "signature": "v2:422e5f665dc007d0",
     "pushed": false
   },
   "pitas-point": {
@@ -2134,13 +2134,13 @@
     "pushed": false
   },
   "plum-island": {
-    "description": "Plum Island is an exposed beach break in Massachusetts over a sand bottom. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 52 km away, and its tides come from NOAA's Plum Island Sound (south end) station, 6 km away. Nearby spots: Salisbury (5 km), Hampton Beach (12 km) and The Wall Hampton (13 km).",
-    "signature": "v2:89e3b1f791a3860b",
+    "description": "Plum Island is an exposed beach break in Massachusetts over a sand bottom. Its nearest wave buoy is the Jeffrey's Ledge buoy (NDBC 44098), 52 km away, and its tides come from NOAA's Plum Island Sound (south end) station, 6 km away. This page has a live cam from Newburyport.com. Nearby spots: Salisbury (5 km), Hampton Beach (12 km) and The Wall Hampton (13 km).",
+    "signature": "v2:b8b150e15c49e71a",
     "pushed": false
   },
   "point-arena": {
-    "description": "Point Arena is a point break in California over a rock bottom. It works best around mid tide. Its nearest wave buoy is the Bodega Bay buoy (NDBC 46013), 81 km away, and its tides come from NOAA's Arena Cove station, 2 km away.",
-    "signature": "v2:274596ec62964750",
+    "description": "Point Arena is a point break in California over a rock bottom. It works best around mid tide. Its nearest wave buoy is the Bodega Bay buoy (NDBC 46013), 81 km away, and its tides come from NOAA's Arena Cove station, 2 km away. This page has a live cam from Coastal Camera Network.",
+    "signature": "v2:add470d8b181ed59",
     "pushed": false
   },
   "point-dume": {
@@ -2149,8 +2149,8 @@
     "pushed": false
   },
   "point-judith": {
-    "description": "Point Judith is a point break in Rhode Island with both lefts and rights over a rock bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 37 km away, and its tides come from NOAA's Point Judith, Harbor of Refuge station, 1 km away. Nearby spots: Point Judith South (1 km), Pilgrim Ave (1 km) and Conant Ave (1 km).",
-    "signature": "v2:66d7f53c40e65ec4",
+    "description": "Point Judith is a point break in Rhode Island with both lefts and rights over a rock bottom. Its nearest wave buoy is the Buzzards Bay buoy (NDBC 44085), 37 km away, and its tides come from NOAA's Point Judith, Harbor of Refuge station, 1 km away. This page has a live cam from The Break Hotel. Nearby spots: Point Judith South (1 km), Pilgrim Ave (1 km) and Conant Ave (1 km).",
+    "signature": "v2:36ea518cf1ab5775",
     "pushed": false
   },
   "point-judith-south": {
@@ -2159,8 +2159,8 @@
     "pushed": false
   },
   "point-lookout": {
-    "description": "Point Lookout is a surf spot in New York. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 26 km away, and its tides come from NOAA's Jones Inlet (Point Lookout) station, 1 km away. Nearby spots: Lido Beach (2 km), Jones Beach (5 km) and Long Beach NY (7 km).",
-    "signature": "v2:5c41665fc456c5af",
+    "description": "Point Lookout is a surf spot in New York. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 26 km away, and its tides come from NOAA's Jones Inlet (Point Lookout) station, 1 km away. This page has a live cam from LIShore. Nearby spots: Lido Beach (2 km), Jones Beach (5 km) and Long Beach NY (7 km).",
+    "signature": "v2:e0608d4c0fd68d77",
     "pushed": false
   },
   "point-pleasant-beach": {
@@ -2189,23 +2189,23 @@
     "pushed": false
   },
   "pompano-beach-pier": {
-    "description": "Pompano Beach Pier is a surf spot in Florida. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 26 km away, and its tides come from NOAA's Hillsboro Inlet (ocean) station, 3 km away. Nearby spots: Hillsboro Inlet (3 km), Commercial Pier (5 km) and Hillsboro Beach (8 km).",
-    "signature": "v2:8f79a5271c6e07dc",
+    "description": "Pompano Beach Pier is a surf spot in Florida. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 26 km away, and its tides come from NOAA's Hillsboro Inlet (ocean) station, 3 km away. This page has a live cam from City of Pompano Beach. Nearby spots: Hillsboro Inlet (3 km), Commercial Pier (5 km) and Hillsboro Beach (8 km).",
+    "signature": "v2:1f75ea589adc1633",
     "pushed": false
   },
   "ponce-inlet": {
-    "description": "Ponce Inlet is an exposed beach break in Florida over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Ponce de Leon Inlet buoy (NDBC 41070), 23 km away, and its tides come from NOAA's Ponce Inlet, Halifax River station, 1 km away. This page has a live cam from Volusia County Beach Safety. Nearby spots: Wilbur by the Sea (2 km), Daytona Beach (7 km) and New Smyrna Beach Inlet (7 km).",
-    "signature": "v2:40cd9b8b6f634f45",
+    "description": "Ponce Inlet is an exposed beach break in Florida over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Ponce de Leon Inlet buoy (NDBC 41070), 23 km away, and its tides come from NOAA's Ponce Inlet, Halifax River station, 1 km away. This page has a live cam from Sandy Point Progressive Sports. Nearby spots: Wilbur by the Sea (2 km), Daytona Beach (7 km) and New Smyrna Beach Inlet (7 km).",
+    "signature": "v2:6325a7c9645ffe45",
     "pushed": false
   },
   "ponquogue-beach": {
-    "description": "Ponquogue Beach is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 86 km away, and its tides come from NOAA's Shinnecock Inlet (ocean) station, 1 km away. Nearby spots: Shinnecock Inlet (2 km), Flying Point Beach (10 km) and Mecox Beach (16 km).",
-    "signature": "v2:d71fc989ada52c46",
+    "description": "Ponquogue Beach is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 86 km away, and its tides come from NOAA's Shinnecock Inlet (ocean) station, 1 km away. This page has a live cam from Hamptons.com. Nearby spots: Shinnecock Inlet (2 km), Flying Point Beach (10 km) and Mecox Beach (16 km).",
+    "signature": "v2:e11605df9db96288",
     "pushed": false
   },
   "ponte-vedra-beach": {
-    "description": "Ponte Vedra Beach is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 39 km away, and its tides come from NOAA's Oak Landing, ICWW station, 5 km away. Nearby spots: Jacksonville Beach Pier (7 km), Atlantic Blvd (8 km) and Atlantic Beach (11 km).",
-    "signature": "v2:1e72e2784addf4cb",
+    "description": "Ponte Vedra Beach is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 39 km away, and its tides come from NOAA's Oak Landing, ICWW station, 5 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Jacksonville Beach Pier (7 km), Atlantic Blvd (8 km) and Atlantic Beach (11 km).",
+    "signature": "v2:a07460f0d0c9e895",
     "pushed": false
   },
   "ponto-beach": {
@@ -2224,13 +2224,13 @@
     "pushed": false
   },
   "port-a-beach": {
-    "description": "Port A Beach is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42033, 8 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 4 km away. Nearby spots: Horace Caldwell Pier (4 km), Port Aransas Jetty (5 km) and Mustang Island (6 km).",
-    "signature": "v2:b34cd2c498a3a658",
+    "description": "Port A Beach is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42033, 8 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 4 km away. This page has a live cam from Aransas Princess Condos. Nearby spots: Horace Caldwell Pier (4 km), Port Aransas Jetty (5 km) and Mustang Island (6 km).",
+    "signature": "v2:675ce7ce5981dfdb",
     "pushed": false
   },
   "port-aransas-jetty": {
-    "description": "Port Aransas Jetty is a jetty break in Texas. Its nearest wave buoy is NDBC buoy 42033, 4 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 1 km away. This page has a live cam from Dolphin Docks. Nearby spots: Horace Caldwell Pier (1 km), Port A Beach (5 km) and Mustang Island (10 km).",
-    "signature": "v2:b96568b0b921dd3a",
+    "description": "Port Aransas Jetty is a jetty break in Texas. Its nearest wave buoy is NDBC buoy 42033, 4 km away, and its tides come from NOAA's Port Aransas (H. Caldwell Pier) station, 1 km away. This page has a live cam from Port Aransas Chamber. Nearby spots: Horace Caldwell Pier (1 km), Port A Beach (5 km) and Mustang Island (10 km).",
+    "signature": "v2:4dd6facfd75bce5f",
     "pushed": false
   },
   "port-hueneme": {
@@ -2249,18 +2249,18 @@
     "pushed": false
   },
   "publics-waikiki": {
-    "description": "Publics Waikiki is a reef break in Hawaii over a coral bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 14 km away, and its tides come from NOAA's Honolulu station, 6 km away. Nearby spots: Queens Waikiki (1 km), Canoes Waikiki (1 km) and Diamond Head Cliffs (2 km).",
-    "signature": "v2:14b303e38a1f0336",
+    "description": "Publics Waikiki is a reef break in Hawaii over a coral bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 14 km away, and its tides come from NOAA's Honolulu station, 6 km away. This page has a live cam from Waikiki Beach Marriott. Nearby spots: Queens Waikiki (1 km), Canoes Waikiki (1 km) and Diamond Head Cliffs (2 km).",
+    "signature": "v2:0595ab3e4daa734f",
     "pushed": false
   },
   "queen-street": {
-    "description": "Queen Street is an exposed beach break in New Jersey. It works at all stages of the tide. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 45 km away, and its tides come from NOAA's Cape May, Atlantic Ocean station, 1 km away. Nearby spots: Grant Street (1 km), Broadway Beach (1 km) and The Cove (2 km).",
-    "signature": "v2:d91f046a4f1f26b6",
+    "description": "Queen Street is an exposed beach break in New Jersey. It works at all stages of the tide. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 45 km away, and its tides come from NOAA's Cape May, Atlantic Ocean station, 1 km away. This page has a live cam from Montreal Beach Resort. Nearby spots: Grant Street (1 km), Broadway Beach (1 km) and The Cove (2 km).",
+    "signature": "v2:15064b5a2dbdc97a",
     "pushed": false
   },
   "queens-waikiki": {
-    "description": "Queens Waikiki is a surf spot in Hawaii over a mixed bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 14 km away, and its tides come from NOAA's Honolulu station, 5 km away. This page has a live cam from Marriott Hawaii. Nearby spots: Canoes Waikiki (1 km), Publics Waikiki (1 km) and Kaisers (2 km).",
-    "signature": "v2:2a91634dc3f8e268",
+    "description": "Queens Waikiki is a surf spot in Hawaii over a mixed bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 14 km away, and its tides come from NOAA's Honolulu station, 5 km away. This page has a live cam from Waikiki Beach Marriott. Nearby spots: Canoes Waikiki (1 km), Publics Waikiki (1 km) and Kaisers (2 km).",
+    "signature": "v2:c295e93fff6f671f",
     "pushed": false
   },
   "quincy-ave": {
@@ -2284,8 +2284,8 @@
     "pushed": false
   },
   "redondo-beach-california": {
-    "description": "Redondo Beach is an exposed beach break in California over a sand bottom. Its nearest wave buoy is the Santa Monica Bay buoy (NDBC 46221), 23 km away, and its tides come from NOAA's King Harbor, Santa Monica Bay station, 2 km away. Nearby spots: Redondo Breakwater (1 km), Hermosa Beach Pier (3 km) and Torrance Beach (3 km).",
-    "signature": "v2:32e9281df46d00f8",
+    "description": "Redondo Beach is an exposed beach break in California over a sand bottom. Its nearest wave buoy is the Santa Monica Bay buoy (NDBC 46221), 23 km away, and its tides come from NOAA's King Harbor, Santa Monica Bay station, 2 km away. This page has a live cam from City of Redondo Beach. Nearby spots: Redondo Breakwater (1 km), Hermosa Beach Pier (3 km) and Torrance Beach (3 km).",
+    "signature": "v2:2038ba058e1d8e19",
     "pushed": false
   },
   "redondo-breakwater": {
@@ -2299,8 +2299,8 @@
     "pushed": false
   },
   "rehoboth-beach": {
-    "description": "Rehoboth Beach is a surf spot in Delaware. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 20 km away, and its tides come from NOAA's Rehoboth Beach station, 1 km away. This page has a live cam from Rehoboth Beach Cam. Nearby spots: Dewey Beach (2 km), Gordon Pond (4 km) and Indian River Inlet (12 km).",
-    "signature": "v2:b4a003ee55ba4141",
+    "description": "Rehoboth Beach is a surf spot in Delaware. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 20 km away, and its tides come from NOAA's Rehoboth Beach station, 1 km away. This page has a live cam from Visit Delaware Beaches. Nearby spots: Dewey Beach (2 km), Gordon Pond (4 km) and Indian River Inlet (12 km).",
+    "signature": "v2:27c65de62d9f76a1",
     "pushed": false
   },
   "reid-state-park": {
@@ -2349,8 +2349,8 @@
     "pushed": false
   },
   "rockaway-67th-street": {
-    "description": "Rockaway 67th Street is a beach break in New York over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 25 km away, and its tides come from NOAA's Beach Channel (bridge) station, 2 km away. Nearby spots: Rockaway Beach (1 km), Rockaway 90th Street (2 km) and West End Long Beach (5 km).",
-    "signature": "v2:4302c162a92bc32b",
+    "description": "Rockaway 67th Street is a beach break in New York over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 25 km away, and its tides come from NOAA's Beach Channel (bridge) station, 2 km away. This page has a live cam from NYSEA. Nearby spots: Rockaway Beach (1 km), Rockaway 90th Street (2 km) and West End Long Beach (5 km).",
+    "signature": "v2:5df9e9da8dd8f188",
     "pushed": false
   },
   "rockaway-90th-street": {
@@ -2364,8 +2364,8 @@
     "pushed": false
   },
   "rockaway-beach-pacifica": {
-    "description": "Rockaway Beach Pacifica is a beach break in California over a mixed bottom. Its nearest wave buoy is the San Francisco Bar buoy (NDBC 46237), 23 km away, and its tides come from NOAA's Seaplane Harbor station, 10 km away. Nearby spots: Pacifica Linda Mar (1 km), Pedro Point (2 km) and Sharp Park (3 km).",
-    "signature": "v2:5165bcab8d08c083",
+    "description": "Rockaway Beach Pacifica is a beach break in California over a mixed bottom. Its nearest wave buoy is the San Francisco Bar buoy (NDBC 46237), 23 km away, and its tides come from NOAA's Seaplane Harbor station, 10 km away. This page has a live cam from Chamberlin Nature. Nearby spots: Pacifica Linda Mar (1 km), Pedro Point (2 km) and Sharp Park (3 km).",
+    "signature": "v2:38d20e8f8bfbddef",
     "pushed": false
   },
   "rockpile": {
@@ -2399,8 +2399,8 @@
     "pushed": false
   },
   "salisbury": {
-    "description": "Salisbury is a beach break in Massachusetts over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 49 km away, and its tides come from NOAA's Hampton Harbor station, 6 km away. Nearby spots: Plum Island (5 km), Hampton Beach (7 km) and The Wall Hampton (8 km).",
-    "signature": "v2:85894bfca715e533",
+    "description": "Salisbury is a beach break in Massachusetts over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 49 km away, and its tides come from NOAA's Hampton Harbor station, 6 km away. This page has a live cam from Salisbury Beach Pavilion Cameras. Nearby spots: Plum Island (5 km), Hampton Beach (7 km) and The Wall Hampton (8 km).",
+    "signature": "v2:66248f86494008e6",
     "pushed": false
   },
   "salmon-creek-beach": {
@@ -2409,8 +2409,8 @@
     "pushed": false
   },
   "salt-creek": {
-    "description": "Salt Creek is a reef break in California over a mixed bottom. Its nearest wave buoy is the Green Beach Offshore buoy (NDBC 46277), 17 km away, and its tides come from NOAA's San Clemente station, 13 km away. Nearby spots: Strands Beach (1 km), Dana Point (2 km) and Doheny State Beach (4 km).",
-    "signature": "v2:2456b437cc1c485b",
+    "description": "Salt Creek is a reef break in California over a mixed bottom. Its nearest wave buoy is the Green Beach Offshore buoy (NDBC 46277), 17 km away, and its tides come from NOAA's San Clemente station, 13 km away. This page has a live cam from HDOnTap. Nearby spots: Strands Beach (1 km), Dana Point (2 km) and Doheny State Beach (4 km).",
+    "signature": "v2:a5407a9236069e11",
     "pushed": false
   },
   "saltaire": {
@@ -2424,8 +2424,8 @@
     "pushed": false
   },
   "salvo": {
-    "description": "Salvo is a surf spot in North Carolina. Its nearest wave buoy is the Oregon Inlet buoy (NDBC 44095), 27 km away, and its tides come from NOAA's Oregon Inlet (USCG Station) station, 26 km away. Nearby spots: Rodanthe (6 km), S-Turns (8 km) and Avon Pier (21 km).",
-    "signature": "v2:fc7acc498d7de41e",
+    "description": "Salvo is a surf spot in North Carolina. Its nearest wave buoy is the Oregon Inlet buoy (NDBC 44095), 27 km away, and its tides come from NOAA's Oregon Inlet (USCG Station) station, 26 km away. This page has a live cam from SurfChex. Nearby spots: Rodanthe (6 km), S-Turns (8 km) and Avon Pier (21 km).",
+    "signature": "v2:a0b5de345b30308b",
     "pushed": false
   },
   "san-clemente-beach": {
@@ -2459,13 +2459,13 @@
     "pushed": false
   },
   "sandbridge-beach": {
-    "description": "Sandbridge Beach is a surf spot in Virginia. Its nearest wave buoy is the Cape Henry buoy (NDBC 44099), 27 km away, and its tides come from NOAA's Sandbridge station, 6 km away. Nearby spots: Croatan Beach (9 km), First Street Jetty VB (10 km) and Virginia Beach Oceanfront (11 km).",
-    "signature": "v2:99514136d0cb8940",
+    "description": "Sandbridge Beach is a surf spot in Virginia. Its nearest wave buoy is the Cape Henry buoy (NDBC 44099), 27 km away, and its tides come from NOAA's Sandbridge station, 6 km away. This page has a live cam from SurfChex. Nearby spots: Croatan Beach (9 km), First Street Jetty VB (10 km) and Virginia Beach Oceanfront (11 km).",
+    "signature": "v2:a4b52af354c9e5e6",
     "pushed": false
   },
   "sandspit": {
-    "description": "Sandspit is a jetty break in California over a sand bottom. Its nearest wave buoy is the East Santa Barbara buoy (NDBC 46053), 23 km away, and its tides come from NOAA's Santa Barbara station, 1 km away. Nearby spots: Leadbetter Beach (1 km), Mesa Lane (4 km) and Hammonds (5 km).",
-    "signature": "v2:12954298403a1787",
+    "description": "Sandspit is a jetty break in California over a sand bottom. Its nearest wave buoy is the East Santa Barbara buoy (NDBC 46053), 23 km away, and its tides come from NOAA's Santa Barbara station, 1 km away. This page has a live cam from The Milo Santa Barbara. Nearby spots: Leadbetter Beach (1 km), Mesa Lane (4 km) and Hammonds (5 km).",
+    "signature": "v2:610fb6f1b735ab94",
     "pushed": false
   },
   "sandy-beach": {
@@ -2489,8 +2489,8 @@
     "pushed": false
   },
   "santa-monica-pier": {
-    "description": "Santa Monica Pier is an exposed beach break in California over a sand bottom. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 7 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 1 km away. Nearby spots: Santa Monica Beach (1 km), Venice Beach Breakwater (3 km) and Venice Beach Pier (4 km).",
-    "signature": "v2:703d7f5d6c9fbf97",
+    "description": "Santa Monica Pier is an exposed beach break in California over a sand bottom. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 7 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 1 km away. This page has a live cam from Explore.org. Nearby spots: Santa Monica Beach (1 km), Venice Beach Breakwater (3 km) and Venice Beach Pier (4 km).",
+    "signature": "v2:1436a5a7c27cf6a0",
     "pushed": false
   },
   "satellite-beach": {
@@ -2504,8 +2504,8 @@
     "pushed": false
   },
   "scarborough-beach": {
-    "description": "Scarborough Beach is a beach break in Maine with both lefts and rights over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Portland buoy (NDBC 44007), 14 km away, and its tides come from NOAA's Pine Point, Scarborough River station, 2 km away. Nearby spots: Pine Point Beach (2 km), Higgins Beach (3 km) and Old Orchard Beach (6 km).",
-    "signature": "v2:3bb4ad28f48b4fac",
+    "description": "Scarborough Beach is a beach break in Maine with both lefts and rights over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Portland buoy (NDBC 44007), 14 km away, and its tides come from NOAA's Pine Point, Scarborough River station, 2 km away. This page has a live cam from Scarborough Beach. Nearby spots: Pine Point Beach (2 km), Higgins Beach (3 km) and Old Orchard Beach (6 km).",
+    "signature": "v2:458bbdcf9163992e",
     "pushed": false
   },
   "scituate": {
@@ -2519,18 +2519,18 @@
     "pushed": false
   },
   "scripps-pier": {
-    "description": "Scripps Pier is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave station is the La Jolla station (NDBC LJPC1), 1 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 1 km away. Nearby spots: La Jolla Shores (1 km), San Diego Blacks Beach (1 km) and Windansea Beach (5 km).",
-    "signature": "v2:0afad48b0431150f",
+    "description": "Scripps Pier is a beach break in California with both lefts and rights over a sand bottom. Its nearest wave station is the La Jolla station (NDBC LJPC1), 1 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 1 km away. This page has a live cam from Scripps Institution of Oceanography. Nearby spots: La Jolla Shores (1 km), San Diego Blacks Beach (1 km) and Windansea Beach (5 km).",
+    "signature": "v2:ad40f412cb48686a",
     "pushed": false
   },
   "sea-bright": {
-    "description": "Sea Bright is a surf spot in New Jersey. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 23 km away, and its tides come from NOAA's Sea Bright station, 2 km away. Nearby spots: Monmouth (3 km), Pier Village (6 km) and Long Branch (7 km).",
-    "signature": "v2:5f3a32dcf781d76f",
+    "description": "Sea Bright is a surf spot in New Jersey. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 23 km away, and its tides come from NOAA's Sea Bright station, 2 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Monmouth (3 km), Pier Village (6 km) and Long Branch (7 km).",
+    "signature": "v2:5378abbf4a8e5596",
     "pushed": false
   },
   "sea-girt": {
-    "description": "Sea Girt is an exposed beach break in New Jersey over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 38 km away, and its tides come from NOAA's New Bedford station, 2 km away. Nearby spots: Spring Lake (2 km), Manasquan Inlet (3 km) and Point Pleasant Beach (5 km).",
-    "signature": "v2:95ed5a30c55272b9",
+    "description": "Sea Girt is an exposed beach break in New Jersey over a sand bottom. It works best from low to mid tide. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 38 km away, and its tides come from NOAA's New Bedford station, 2 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Spring Lake (2 km), Manasquan Inlet (3 km) and Point Pleasant Beach (5 km).",
+    "signature": "v2:f1c8413f52e005f8",
     "pushed": false
   },
   "sea-island": {
@@ -2539,8 +2539,8 @@
     "pushed": false
   },
   "sea-isle-city": {
-    "description": "Sea Isle City is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 105 km away, and its tides come from NOAA's Ludlam Bay, west side station, 3 km away. Nearby spots: 56th Street (1 km), Avalon Jetty (5 km) and Strathmere (6 km).",
-    "signature": "v2:acc6fae4eae6c31f",
+    "description": "Sea Isle City is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 105 km away, and its tides come from NOAA's Ludlam Bay, west side station, 3 km away. This page has a live cam from Sea Isle City Beach Patrol. Nearby spots: 56th Street (1 km), Avalon Jetty (5 km) and Strathmere (6 km).",
+    "signature": "v2:e01743faf015da5f",
     "pushed": false
   },
   "seal-beach-california": {
@@ -2558,18 +2558,18 @@
     "pushed": false
   },
   "seaside-cove": {
-    "description": "Seaside Cove is an exposed beach break in Oregon over a mixed bottom. Its nearest wave buoy is the Clatsop Spit buoy (NDBC 46243), 30 km away, and its tides come from NOAA's Cathcart Landing, Youngs River station, 20 km away. Nearby spots: Indian Beach Ecola (10 km), Cannon Beach (12 km) and Short Sands Beach Oswald West (24 km).",
-    "signature": "v2:f1392dd95e88c7ea",
+    "description": "Seaside Cove is an exposed beach break in Oregon over a mixed bottom. Its nearest wave buoy is the Clatsop Spit buoy (NDBC 46243), 30 km away, and its tides come from NOAA's Cathcart Landing, Youngs River station, 20 km away. This page has a live cam from KOIN 6. Nearby spots: Indian Beach Ecola (10 km), Cannon Beach (12 km) and Short Sands Beach Oswald West (24 km).",
+    "signature": "v2:5105a4e641afe4da",
     "pushed": false
   },
   "seaside-heights": {
-    "description": "Seaside Heights is an exposed beach break in New Jersey. It works at all stages of the tide. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 32 km away, and its tides come from NOAA's Seaside Heights, ocean station, 3 km away. Nearby spots: Seaside Park (1 km), Island Beach State Park (5 km) and Mantoloking (11 km).",
-    "signature": "v2:3607cb2cb7b86c72",
+    "description": "Seaside Heights is an exposed beach break in New Jersey. It works at all stages of the tide. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 32 km away, and its tides come from NOAA's Seaside Heights, ocean station, 3 km away. This page has a live cam from Seaside Heights Tourism. Nearby spots: Seaside Park (1 km), Island Beach State Park (5 km) and Mantoloking (11 km).",
+    "signature": "v2:2f35f482ed2f473d",
     "pushed": false
   },
   "seaside-park": {
-    "description": "Seaside Park is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 31 km away, and its tides come from NOAA's Seaside Heights, ocean station, 3 km away. Nearby spots: Seaside Heights (1 km), Island Beach State Park (4 km) and Mantoloking (12 km).",
-    "signature": "v2:a310d6400aeda905",
+    "description": "Seaside Park is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 31 km away, and its tides come from NOAA's Seaside Heights, ocean station, 3 km away. This page has a live cam from Borough of Seaside Park. Nearby spots: Seaside Heights (1 km), Island Beach State Park (4 km) and Mantoloking (12 km).",
+    "signature": "v2:5a2322f039b96052",
     "pushed": false
   },
   "seaside-reef": {
@@ -2583,8 +2583,8 @@
     "pushed": false
   },
   "seaview-pier": {
-    "description": "Seaview Pier is a surf spot in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 49 km away, and its tides come from NOAA's Ocean City Beach (fishing pier) station, 11 km away. Nearby spots: Surf City NC (16 km).",
-    "signature": "v2:d3b90cf9ab5f529b",
+    "description": "Seaview Pier is a surf spot in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 49 km away, and its tides come from NOAA's Ocean City Beach (fishing pier) station, 11 km away. This page has a live cam from SurfChex. Nearby spots: Surf City NC (16 km).",
+    "signature": "v2:8a8a2767fe75ff0d",
     "pushed": false
   },
   "sebastian-inlet": {
@@ -2593,8 +2593,8 @@
     "pushed": false
   },
   "second-beach-newport": {
-    "description": "Second Beach Newport is a beach break in Rhode Island over a sand bottom. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 59 km away, and its tides come from NOAA's Sachuest, Flint Point station, 1 km away. Nearby spots: Third Beach Newport (1 km), First Beach (3 km) and Ruggles (4 km).",
-    "signature": "v2:4e0ebfd9528f9f57",
+    "description": "Second Beach Newport is a beach break in Rhode Island over a sand bottom. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 59 km away, and its tides come from NOAA's Sachuest, Flint Point station, 1 km away. This page has a live cam from Town of Middletown RI. Nearby spots: Third Beach Newport (1 km), First Beach (3 km) and Ruggles (4 km).",
+    "signature": "v2:8a6171f8eda92c90",
     "pushed": false
   },
   "second-peak": {
@@ -2613,13 +2613,13 @@
     "pushed": false
   },
   "sharp-park": {
-    "description": "Sharp Park is a surf spot in California. Its nearest wave buoy is the San Francisco Bar buoy (NDBC 46237), 21 km away, and its tides come from NOAA's Seaplane Harbor station, 9 km away. This page has a live cam from MixDivr. Nearby spots: Rockaway Beach Pacifica (3 km), Pacifica Linda Mar (4 km) and Pedro Point (4 km).",
-    "signature": "v2:f525dee78cbb346a",
+    "description": "Sharp Park is a surf spot in California. Its nearest wave buoy is the San Francisco Bar buoy (NDBC 46237), 21 km away, and its tides come from NOAA's Seaplane Harbor station, 9 km away. This page has a live cam from Webcam Taxi. Nearby spots: Rockaway Beach Pacifica (3 km), Pacifica Linda Mar (4 km) and Pedro Point (4 km).",
+    "signature": "v2:196650c7b4fe5a1b",
     "pushed": false
   },
   "shell-beach": {
-    "description": "Shell Beach is a beach break in California with both lefts and rights. Its nearest wave buoy is the Avila Beach Nearshore buoy (NDBC 46286), 7 km away, and its tides come from NOAA's Port San Luis station, 6 km away. Nearby spots: Pismo Beach Pier (3 km), Shell Beach (North) (3 km) and Grover Beach (4 km).",
-    "signature": "v2:3ad8c140f8c3aa87",
+    "description": "Shell Beach is a beach break in California with both lefts and rights. Its nearest wave buoy is the Avila Beach Nearshore buoy (NDBC 46286), 7 km away, and its tides come from NOAA's Port San Luis station, 6 km away. This page has a live cam from 805 Webcams. Nearby spots: Pismo Beach Pier (3 km), Shell Beach (North) (3 km) and Grover Beach (4 km).",
+    "signature": "v2:0a035546c35da51e",
     "pushed": false
   },
   "shell-beach-north": {
@@ -2628,8 +2628,8 @@
     "pushed": false
   },
   "shelter-cove": {
-    "description": "Shelter Cove is a reef break in California with both lefts and rights over a rock bottom. Its nearest wave buoy is the Point Arena buoy (NDBC 46014), 89 km away, and its tides come from NOAA's Shelter Cove station, 1 km away.",
-    "signature": "v2:73084298fefd0d65",
+    "description": "Shelter Cove is a reef break in California with both lefts and rights over a rock bottom. Its nearest wave buoy is the Point Arena buoy (NDBC 46014), 89 km away, and its tides come from NOAA's Shelter Cove station, 1 km away. This page has a live cam from Inn of the Lost Coast.",
+    "signature": "v2:222d0266935a1e4b",
     "pushed": false
   },
   "shi-shi-beach": {
@@ -2638,13 +2638,13 @@
     "pushed": false
   },
   "shinnecock-inlet": {
-    "description": "Shinnecock Inlet is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 87 km away, and its tides come from NOAA's Shinnecock Inlet (ocean) station, 1 km away. Nearby spots: Ponquogue Beach (2 km), Flying Point Beach (9 km) and Mecox Beach (14 km).",
-    "signature": "v2:dec8a933f381f4e2",
+    "description": "Shinnecock Inlet is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 87 km away, and its tides come from NOAA's Shinnecock Inlet (ocean) station, 1 km away. This page has a live cam from Hamptons.com. Nearby spots: Ponquogue Beach (2 km), Flying Point Beach (9 km) and Mecox Beach (14 km).",
+    "signature": "v2:bc6d408cdb66422f",
     "pushed": false
   },
   "ship-bottom": {
-    "description": "Ship Bottom is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 37 km away, and its tides come from NOAA's Manahawkin Drawbridge station, 1 km away. Nearby spots: Surf City NJ (1 km), Long Beach Island (2 km) and Long Beach Township (4 km).",
-    "signature": "v2:258cf424a10af5bd",
+    "description": "Ship Bottom is a surf spot in New Jersey. Its nearest wave buoy is the Barnegat buoy (NDBC 44091), 37 km away, and its tides come from NOAA's Manahawkin Drawbridge station, 1 km away. This page has a live cam from Drifting Sands Oceanfront Hotel. Nearby spots: Surf City NJ (1 km), Long Beach Island (2 km) and Long Beach Township (4 km).",
+    "signature": "v2:ab5bbf4f872a3c41",
     "pushed": false
   },
   "shitpipe": {
@@ -2658,13 +2658,13 @@
     "pushed": false
   },
   "short-sands-beach-york": {
-    "description": "Short Sands Beach York is an exposed beach break in Maine. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 15 km away, and its tides come from NOAA's Cape Neddick station, 1 km away. Nearby spots: Long Sands Beach (2 km), Harbor Beach (5 km) and Ogunquit (9 km).",
-    "signature": "v2:74f018a536ad688f",
+    "description": "Short Sands Beach York is an exposed beach break in Maine. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 15 km away, and its tides come from NOAA's Cape Neddick station, 1 km away. This page has a live cam from Boston and Maine Live. Nearby spots: Long Sands Beach (2 km), Harbor Beach (5 km) and Ogunquit (9 km).",
+    "signature": "v2:087cba81497e8a6c",
     "pushed": false
   },
   "siesta-key": {
-    "description": "Siesta Key is a surf spot in Florida. Its tides come from NOAA's Venice Inlet (inside) station, 20 km away. Nearby spots: Coolidge (6 km), Venice Beach FL (20 km) and Whitney Beach (23 km).",
-    "signature": "v2:4f1db4dfb42cf087",
+    "description": "Siesta Key is a surf spot in Florida. Its tides come from NOAA's Venice Inlet (inside) station, 20 km away. This page has a live cam from Sea Club V. Nearby spots: Coolidge (6 km), Venice Beach FL (20 km) and Whitney Beach (23 km).",
+    "signature": "v2:c0a9b7c08fa309bd",
     "pushed": false
   },
   "silver-strand": {
@@ -2683,8 +2683,8 @@
     "pushed": false
   },
   "south-beach-miami": {
-    "description": "South Beach Miami is a sheltered beach break in Florida over a sand bottom. It works best around low tide. Its tides come from NOAA's Miami Harbor Entrance station, 1 km away. This page has a live cam from Miami and Beaches. Nearby spots: Haulover Inlet (14 km) and Sunny Isles (18 km).",
-    "signature": "v2:6e6603d614e75af8",
+    "description": "South Beach Miami is a sheltered beach break in Florida over a sand bottom. It works best around low tide. Its tides come from NOAA's Miami Harbor Entrance station, 1 km away. This page has a live cam from Greater Miami & Miami Beach. Nearby spots: Haulover Inlet (14 km) and Sunny Isles (18 km).",
+    "signature": "v2:f4c1bf5228ee8a30",
     "pushed": false
   },
   "south-beach-newport": {
@@ -2713,8 +2713,8 @@
     "pushed": false
   },
   "south-padre-island": {
-    "description": "South Padre Island is an exposed beach break in Texas over a sand bottom. It works at all stages of the tide. Its tides come from NOAA's Queen Isabella Causeway (west end) station, 2 km away. This page has a live cam from South Padre Live Cams. Nearby spots: Isla Blanca Park (3 km).",
-    "signature": "v2:cd231ea7095df8ac",
+    "description": "South Padre Island is an exposed beach break in Texas over a sand bottom. It works at all stages of the tide. Its tides come from NOAA's Queen Isabella Causeway (west end) station, 2 km away. This page has a live cam from South Padre Surf Company. Nearby spots: Isla Blanca Park (3 km).",
+    "signature": "v2:54953e516598b802",
     "pushed": false
   },
   "spessard": {
@@ -2728,13 +2728,13 @@
     "pushed": false
   },
   "spring-ave": {
-    "description": "Spring Ave is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 20 km away, and its tides come from NOAA's Pass-a-Grille Beach station, 21 km away. Nearby spots: Twin Piers (8 km), Whitney Beach (12 km) and St. Pete Beach (24 km).",
-    "signature": "v2:94752c35bd8cf507",
+    "description": "Spring Ave is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 20 km away, and its tides come from NOAA's Pass-a-Grille Beach station, 21 km away. This page has a live cam from Beach Live Cams. Nearby spots: Twin Piers (8 km), Whitney Beach (12 km) and St. Pete Beach (24 km).",
+    "signature": "v2:6f0f899dfad37037",
     "pushed": false
   },
   "spring-lake": {
-    "description": "Spring Lake is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 36 km away, and its tides come from NOAA's New Bedford station, 3 km away. Nearby spots: Sea Girt (2 km), Belmar (3 km) and Avon-by-the-Sea (5 km).",
-    "signature": "v2:98e65fd8e55b12c7",
+    "description": "Spring Lake is an exposed beach break in New Jersey over a sand bottom. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 36 km away, and its tides come from NOAA's New Bedford station, 3 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Sea Girt (2 km), Belmar (3 km) and Avon-by-the-Sea (5 km).",
+    "signature": "v2:c968c03bba62fa87",
     "pushed": false
   },
   "squibnocket": {
@@ -2743,13 +2743,13 @@
     "pushed": false
   },
   "st-andrews-park": {
-    "description": "St Andrews Park is an exposed beach break in Florida. Its tides come from NOAA's Panama City Beach station, 17 km away. Nearby spots: Panama City Beach Pier (17 km).",
-    "signature": "v2:2936208ff2ecd89e",
+    "description": "St Andrews Park is an exposed beach break in Florida. Its tides come from NOAA's Panama City Beach station, 17 km away. This page has a live cam from Moonspinner Condominium. Nearby spots: Panama City Beach Pier (17 km).",
+    "signature": "v2:d0518987ed2fe0af",
     "pushed": false
   },
   "st-augustine-beach-pier": {
-    "description": "St. Augustine Beach Pier is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 24 km away, and its tides come from NOAA's St. Augustine Beach station, 1 km away. Nearby spots: A Street (1 km), Vilano Beach (7 km) and Matanzas Inlet (17 km).",
-    "signature": "v2:08130f5223209a7b",
+    "description": "St. Augustine Beach Pier is a surf spot in Florida. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 24 km away, and its tides come from NOAA's St. Augustine Beach station, 1 km away. This page has a live cam from Surf Station. Nearby spots: A Street (1 km), Vilano Beach (7 km) and Matanzas Inlet (17 km).",
+    "signature": "v2:7b6947637becaacc",
     "pushed": false
   },
   "st-catherines-island": {
@@ -2763,13 +2763,13 @@
     "pushed": false
   },
   "st-simons-island": {
-    "description": "St Simons Island is an exposed beach break in Georgia. Its nearest wave buoy is the Offshore Fernandina Beach buoy (NDBC 41112), 48 km away, and its tides come from NOAA's St. Simons Light station, 1 km away. Nearby spots: Jekyll Island (9 km) and Sea Island (10 km).",
-    "signature": "v2:c282962bee90f5c8",
+    "description": "St Simons Island is an exposed beach break in Georgia. Its nearest wave buoy is the Offshore Fernandina Beach buoy (NDBC 41112), 48 km away, and its tides come from NOAA's St. Simons Light station, 1 km away. This page has a live cam from Lighthouse Vacations. Nearby spots: Jekyll Island (9 km) and Sea Island (10 km).",
+    "signature": "v2:260b9c67cbf0b07d",
     "pushed": false
   },
   "steamer-lane": {
-    "description": "Steamer Lane is a point break in California over a rock bottom. Its nearest wave buoy is the Monterey Canyon Outer buoy (NDBC 46236), 22 km away, and its tides come from NOAA's Santa Cruz, Monterey Bay station, 1 km away. This page has a live cam from USGS CoastCam. Nearby spots: Cowell's Beach Children's Surfing Area (1 km), Mitchell's Cove (1 km) and Natural Bridges (3 km).",
-    "signature": "v2:5b2905a58af9970a",
+    "description": "Steamer Lane is a point break in California over a rock bottom. Its nearest wave buoy is the Monterey Canyon Outer buoy (NDBC 46236), 22 km away, and its tides come from NOAA's Santa Cruz, Monterey Bay station, 1 km away. This page has a live cam from Surf Outlook. Nearby spots: Cowell's Beach Children's Surfing Area (1 km), Mitchell's Cove (1 km) and Natural Bridges (3 km).",
+    "signature": "v2:885c68615fbf6f2b",
     "pushed": false
   },
   "steps-beach-rincon": {
@@ -2783,8 +2783,8 @@
     "pushed": false
   },
   "stone-harbor": {
-    "description": "Stone Harbor is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 61 km away, and its tides come from NOAA's Stone Harbor, Great Channel station, 1 km away. Nearby spots: North Wildwood (5 km), 30th Street Pier (7 km) and Avalon NJ (7 km).",
-    "signature": "v2:d7eb6177a98f489b",
+    "description": "Stone Harbor is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 61 km away, and its tides come from NOAA's Stone Harbor, Great Channel station, 1 km away. This page has a live cam from Stone Harbor Property Owners Association. Nearby spots: North Wildwood (5 km), 30th Street Pier (7 km) and Avalon NJ (7 km).",
+    "signature": "v2:c090471e645b48f4",
     "pushed": false
   },
   "stone-steps": {
@@ -2813,8 +2813,8 @@
     "pushed": false
   },
   "sunny-isles": {
-    "description": "Sunny Isles is a beach break in Florida. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 8 km away, and its tides come from NOAA's Bakers Haulover Inlet (inside) station, 4 km away. Nearby spots: Haulover Inlet (4 km), Dania Beach Pier (14 km) and Spoils (18 km).",
-    "signature": "v2:bcd96abc10221eaa",
+    "description": "Sunny Isles is a beach break in Florida. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 8 km away, and its tides come from NOAA's Bakers Haulover Inlet (inside) station, 4 km away. This page has a live cam from World Live Cams. Nearby spots: Haulover Inlet (4 km), Dania Beach Pier (14 km) and Spoils (18 km).",
+    "signature": "v2:a3fb92cdeabdffb6",
     "pushed": false
   },
   "sunset-beach-hawaii": {
@@ -2828,8 +2828,8 @@
     "pushed": false
   },
   "sunset-cliffs": {
-    "description": "Sunset Cliffs is an exposed reef break in California over a rock bottom. It works best from low to mid tide. Its nearest wave buoy is the Mission Bay West buoy (NDBC 46258), 23 km away, and its tides come from NOAA's San Diego, Quarantine Station station, 3 km away. This page has a live cam from Ocean Beach San Diego. Nearby spots: Ocean Beach Pier SD (3 km), Avalanches (4 km) and Garbage Beach (4 km).",
-    "signature": "v2:8bec29e68b348948",
+    "description": "Sunset Cliffs is an exposed reef break in California over a rock bottom. It works best from low to mid tide. Its nearest wave buoy is the Mission Bay West buoy (NDBC 46258), 23 km away, and its tides come from NOAA's San Diego, Quarantine Station station, 3 km away. Nearby spots: Ocean Beach Pier SD (3 km), Avalanches (4 km) and Garbage Beach (4 km).",
+    "signature": "v2:e4ab7f490c23a1ae",
     "pushed": false
   },
   "sunset-point": {
@@ -2858,8 +2858,8 @@
     "pushed": false
   },
   "surfside-beach-sc": {
-    "description": "Surfside Beach SC is a beach break in South Carolina over a sand bottom. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 89 km away, and its tides come from NOAA's Garden City Pier (ocean) station, 4 km away. Nearby spots: Garden City Pier (4 km), Myrtle Beach State Park (6 km) and Pawleys Island (25 km).",
-    "signature": "v2:005d6087ff0e585d",
+    "description": "Surfside Beach SC is a beach break in South Carolina over a sand bottom. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 89 km away, and its tides come from NOAA's Garden City Pier (ocean) station, 4 km away. This page has a live cam from Surfside Beach Oceanfront Hotel. Nearby spots: Garden City Pier (4 km), Myrtle Beach State Park (6 km) and Pawleys Island (25 km).",
+    "signature": "v2:53354d72b3dc2870",
     "pushed": false
   },
   "surfside-beach-tx": {
@@ -2893,8 +2893,8 @@
     "pushed": false
   },
   "tamarack": {
-    "description": "Tamarack is a rivermouth break in California over a sand bottom. Its nearest wave buoy is the Leucadia Nearshore buoy (NDBC 46274), 10 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 33 km away. Nearby spots: Carlsbad State Beach (1 km), Stone Steps (6 km) and Oceanside Pier (6 km).",
-    "signature": "v2:0797c0d146d31a10",
+    "description": "Tamarack is a rivermouth break in California over a sand bottom. Its nearest wave buoy is the Leucadia Nearshore buoy (NDBC 46274), 10 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 33 km away. This page has a live cam from HDOnTap. Nearby spots: Carlsbad State Beach (1 km), Stone Steps (6 km) and Oceanside Pier (6 km).",
+    "signature": "v2:829961dadb17a82e",
     "pushed": false
   },
   "tarpits": {
@@ -2913,13 +2913,13 @@
     "pushed": false
   },
   "thalia-street": {
-    "description": "Thalia Street is a beach break in California over a sand bottom. Its nearest wave buoy is the Green Beach Offshore buoy (NDBC 46277), 25 km away, and its tides come from NOAA's Newport Bay Entrance, Corona del Mar station, 12 km away. Nearby spots: Brooks Street (1 km), Rockpile (Laguna) (1 km) and Crystal Cove (5 km).",
-    "signature": "v2:8a496080203f12a0",
+    "description": "Thalia Street is a beach break in California over a sand bottom. Its nearest wave buoy is the Green Beach Offshore buoy (NDBC 46277), 25 km away, and its tides come from NOAA's Newport Bay Entrance, Corona del Mar station, 12 km away. This page has a live cam from SkylineWebcams. Nearby spots: Brooks Street (1 km), Rockpile (Laguna) (1 km) and Crystal Cove (5 km).",
+    "signature": "v2:d6765d26fcad4b08",
     "pushed": false
   },
   "the-cove": {
-    "description": "The Cove is a surf spot in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 45 km away, and its tides come from NOAA's Cape May, Atlantic Ocean station, 1 km away. Nearby spots: Broadway Beach (1 km), Grant Street (1 km) and Queen Street (2 km).",
-    "signature": "v2:4e53d62778b76712",
+    "description": "The Cove is a surf spot in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 45 km away, and its tides come from NOAA's Cape May, Atlantic Ocean station, 1 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Broadway Beach (1 km), Grant Street (1 km) and Queen Street (2 km).",
+    "signature": "v2:d796a444b9137317",
     "pushed": false
   },
   "the-hook": {
@@ -2933,8 +2933,8 @@
     "pushed": false
   },
   "the-pier-beach": {
-    "description": "The Pier Beach is a surf spot in California. Its nearest wave buoy is the Capistrano Beach Nearshore buoy (NDBC 46285), 6 km away, and its tides come from NOAA's San Clemente station, 1 km away. Nearby spots: T Street Beach (1 km), San Clemente Beach (2 km) and Cottons (4 km).",
-    "signature": "v2:53c89413c055e92c",
+    "description": "The Pier Beach is a surf spot in California. Its nearest wave buoy is the Capistrano Beach Nearshore buoy (NDBC 46285), 6 km away, and its tides come from NOAA's San Clemente station, 1 km away. This page has a live cam from City of San Clemente. Nearby spots: T Street Beach (1 km), San Clemente Beach (2 km) and Cottons (4 km).",
+    "signature": "v2:b45be61589b68426",
     "pushed": false
   },
   "the-point-buxton": {
@@ -2948,8 +2948,8 @@
     "pushed": false
   },
   "the-wall-hampton": {
-    "description": "The Wall Hampton is a beach break in New Hampshire over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 42 km away, and its tides come from NOAA's Hampton Harbor station, 3 km away. Nearby spots: Hampton Beach (1 km), Costellos (5 km) and Fox Hill (6 km).",
-    "signature": "v2:b0dc212f8cd58cfd",
+    "description": "The Wall Hampton is a beach break in New Hampshire over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 42 km away, and its tides come from NOAA's Hampton Harbor station, 3 km away. This page has a live cam from Cinnamon Rainbows Surf Co.. Nearby spots: Hampton Beach (1 km), Costellos (5 km) and Fox Hill (6 km).",
+    "signature": "v2:7f97a057c0af5752",
     "pushed": false
   },
   "the-wedge": {
@@ -3038,8 +3038,8 @@
     "pushed": false
   },
   "turtle-bay": {
-    "description": "Turtle Bay is an exposed beach break in Hawaii over a mixed bottom. Its tides come from NOAA's Laie Bay station, 9 km away. Nearby spots: Velzyland (4 km), Sunset Beach (5 km) and Rocky Point (6 km).",
-    "signature": "v2:2206146a44987e2d",
+    "description": "Turtle Bay is an exposed beach break in Hawaii over a mixed bottom. Its tides come from NOAA's Laie Bay station, 9 km away. This page has a live cam from Explore Oceans. Nearby spots: Velzyland (4 km), Sunset Beach (5 km) and Rocky Point (6 km).",
+    "signature": "v2:57fd62498f128f09",
     "pushed": false
   },
   "turtle-cove-montauk": {
@@ -3048,13 +3048,13 @@
     "pushed": false
   },
   "twin-piers": {
-    "description": "Twin Piers is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 27 km away, and its tides come from NOAA's Pass-a-Grille Beach station, 28 km away. Nearby spots: Whitney Beach (3 km), Spring Ave (8 km) and Coolidge (21 km).",
-    "signature": "v2:127ec7fa7fef9071",
+    "description": "Twin Piers is a surf spot in Florida. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 27 km away, and its tides come from NOAA's Pass-a-Grille Beach station, 28 km away. This page has a live cam from Beach House Waterfront Restaurant. Nearby spots: Whitney Beach (3 km), Spring Ave (8 km) and Coolidge (21 km).",
+    "signature": "v2:ea07c3df16edefe6",
     "pushed": false
   },
   "tybee-island": {
-    "description": "Tybee Island is a beach break in Georgia. Its nearest wave buoy is NDBC buoy 41067, 50 km away, and its tides come from NOAA's Broad Creek, Hilton Head Island station, 23 km away. Nearby spots: Hilton Head Island (19 km).",
-    "signature": "v2:db71eb0d2da73cc0",
+    "description": "Tybee Island is a beach break in Georgia. Its nearest wave buoy is NDBC buoy 41067, 50 km away, and its tides come from NOAA's Broad Creek, Hilton Head Island station, 23 km away. This page has a live cam from Hotel Tybee. Nearby spots: Hilton Head Island (19 km).",
+    "signature": "v2:0878ff367d54d3ee",
     "pushed": false
   },
   "upper-trestles": {
@@ -3068,8 +3068,8 @@
     "pushed": false
   },
   "venice-beach-breakwater": {
-    "description": "Venice Beach Breakwater is an exposed beach break in California over a mixed bottom. It works best around low tide. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 10 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 3 km away. This page has a live cam from Westland.net. Nearby spots: Venice Beach Pier (1 km), Santa Monica Pier (3 km) and Santa Monica Beach (5 km).",
-    "signature": "v2:8f363bb2ee82e46a",
+    "description": "Venice Beach Breakwater is an exposed beach break in California over a mixed bottom. It works best around low tide. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 10 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 3 km away. This page has a live cam from SwellMagnet. Nearby spots: Venice Beach Pier (1 km), Santa Monica Pier (3 km) and Santa Monica Beach (5 km).",
+    "signature": "v2:d90778dbc6628418",
     "pushed": false
   },
   "venice-beach-fl": {
@@ -3078,8 +3078,8 @@
     "pushed": false
   },
   "venice-beach-pier": {
-    "description": "Venice Beach Pier is an exposed beach break in California over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 11 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 4 km away. Nearby spots: Venice Beach Breakwater (1 km), Santa Monica Pier (4 km) and Dockweiler Beach (5 km).",
-    "signature": "v2:6bd73e422c776679",
+    "description": "Venice Beach Pier is an exposed beach break in California over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Topanga Nearshore buoy (NDBC 46268), 11 km away, and its tides come from NOAA's Santa Monica, Municipal Pier station, 4 km away. This page has a live cam from SwellMagnet. Nearby spots: Venice Beach Breakwater (1 km), Santa Monica Pier (4 km) and Dockweiler Beach (5 km).",
+    "signature": "v2:e567157035be86e9",
     "pushed": false
   },
   "ventnor-pier": {
@@ -3103,13 +3103,13 @@
     "pushed": false
   },
   "vilano-beach": {
-    "description": "Vilano Beach is an exposed jetty break in Florida over a sand bottom. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 22 km away, and its tides come from NOAA's Vilano Beach, Tolomato River station, 3 km away. Nearby spots: St. Augustine Beach Pier (7 km), A Street (9 km) and Matanzas Inlet (24 km).",
-    "signature": "v2:607e26d8e12edeb9",
+    "description": "Vilano Beach is an exposed jetty break in Florida over a sand bottom. Its nearest wave buoy is the St. Augustine buoy (NDBC 41117), 22 km away, and its tides come from NOAA's Vilano Beach, Tolomato River station, 3 km away. This page has a live cam from Surf Station. Nearby spots: St. Augustine Beach Pier (7 km), A Street (9 km) and Matanzas Inlet (24 km).",
+    "signature": "v2:7aae32cf6e43be53",
     "pushed": false
   },
   "virginia-beach-oceanfront": {
-    "description": "Virginia Beach Oceanfront is a surf spot. Its nearest wave buoy is the Cape Henry buoy (NDBC 44099), 23 km away, and its tides come from NOAA's Virginia Beach station, 1 km away. Nearby spots: First Street Jetty VB (1 km), Croatan Beach (2 km) and North End Virginia Beach (7 km).",
-    "signature": "v2:445e3fe8ccbdc189",
+    "description": "Virginia Beach Oceanfront is a surf spot. Its nearest wave buoy is the Cape Henry buoy (NDBC 44099), 23 km away, and its tides come from NOAA's Virginia Beach station, 1 km away. This page has a live cam from Hampton Inn Virginia Beach Oceanfront North. Nearby spots: First Street Jetty VB (1 km), Croatan Beach (2 km) and North End Virginia Beach (7 km).",
+    "signature": "v2:994d6dd05fc8ca10",
     "pushed": false
   },
   "waddell-creek": {
@@ -3128,8 +3128,8 @@
     "pushed": false
   },
   "wells-beach": {
-    "description": "Wells Beach is a beach break in Maine over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 18 km away, and its tides come from NOAA's Kennebunkport station, 8 km away. Nearby spots: Drakes Island (1 km), Crescent Beach (2 km) and Moody Point (3 km).",
-    "signature": "v2:b58f87c880f02d25",
+    "description": "Wells Beach is a beach break in Maine over a sand bottom. Its nearest wave buoy is the Western Maine Shelf buoy (NDBC 44030), 18 km away, and its tides come from NOAA's Kennebunkport station, 8 km away. This page has a live cam from Lafayette's Oceanfront Resort. Nearby spots: Drakes Island (1 km), Crescent Beach (2 km) and Moody Point (3 km).",
+    "signature": "v2:258d009e0e1bf3c0",
     "pushed": false
   },
   "west-end-long-beach": {
@@ -3143,13 +3143,13 @@
     "pushed": false
   },
   "westport-jetty": {
-    "description": "Westport Jetty is a jetty break in Washington with both lefts and rights over a sand bottom. Its nearest wave buoy is the Grays Harbor buoy (NDBC 46211), 9 km away, and its tides come from NOAA's Westport, Point Chehalis station, 2 km away. This page has a live cam from Experience Westport. Nearby spots: Westport Light State Park (1 km), Ocean Shores (10 km) and Tokeland (23 km).",
-    "signature": "v2:1532a4fbc76982e1",
+    "description": "Westport Jetty is a jetty break in Washington with both lefts and rights over a sand bottom. Its nearest wave buoy is the Grays Harbor buoy (NDBC 46211), 9 km away, and its tides come from NOAA's Westport, Point Chehalis station, 2 km away. This page has a live cam from City of Westport. Nearby spots: Westport Light State Park (1 km), Ocean Shores (10 km) and Tokeland (23 km).",
+    "signature": "v2:08448ccb87eba83d",
     "pushed": false
   },
   "westport-light-state-park": {
-    "description": "Westport Light State Park is a beach break in Washington over a sand bottom. Its nearest wave buoy is the Grays Harbor buoy (NDBC 46211), 9 km away, and its tides come from NOAA's Westport, Point Chehalis station, 2 km away. This page has a live cam from Experience Westport. Nearby spots: Westport Jetty (1 km), Ocean Shores (12 km) and Tokeland (22 km).",
-    "signature": "v2:e59cb0d027e96aac",
+    "description": "Westport Light State Park is a beach break in Washington over a sand bottom. Its nearest wave buoy is the Grays Harbor buoy (NDBC 46211), 9 km away, and its tides come from NOAA's Westport, Point Chehalis station, 2 km away. This page has a live cam from City of Westport. Nearby spots: Westport Jetty (1 km), Ocean Shores (12 km) and Tokeland (22 km).",
+    "signature": "v2:9d46fed50b692175",
     "pushed": false
   },
   "whiskey-run-beach": {
@@ -3203,13 +3203,13 @@
     "pushed": false
   },
   "windansea-beach": {
-    "description": "Windansea Beach is a reef break in California with both lefts and rights over a mixed bottom. Its nearest wave buoy is the Torrey Pines Outer buoy (NDBC 46225), 15 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 5 km away. Nearby spots: Bird Rock (2 km), PB Point (3 km) and Tourmaline (3 km).",
-    "signature": "v2:5bea6c6727c7304b",
+    "description": "Windansea Beach is a reef break in California with both lefts and rights over a mixed bottom. Its nearest wave buoy is the Torrey Pines Outer buoy (NDBC 46225), 15 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 5 km away. This page has a live cam from Coastal Camera Network. Nearby spots: Bird Rock (2 km), PB Point (3 km) and Tourmaline (3 km).",
+    "signature": "v2:7b4a655d4c4d8fa0",
     "pushed": false
   },
   "windjammer": {
-    "description": "Windjammer is a beach break in South Carolina over a sand bottom. Its nearest wave buoy is the Capers Nearshore buoy (NDBC 41065), 16 km away, and its tides come from NOAA's Isle of Palms Pier station, 1 km away. Nearby spots: Isle of Palms (1 km), Wild Dunes (4 km) and Berts Bar (6 km).",
-    "signature": "v2:c8cfba9c35b9a8be",
+    "description": "Windjammer is a beach break in South Carolina over a sand bottom. Its nearest wave buoy is the Capers Nearshore buoy (NDBC 41065), 16 km away, and its tides come from NOAA's Isle of Palms Pier station, 1 km away. This page has a live cam from The Palms Hotel. Nearby spots: Isle of Palms (1 km), Wild Dunes (4 km) and Berts Bar (6 km).",
+    "signature": "v2:2e6ac75e3c4da37a",
     "pushed": false
   },
   "winthrop-jetty": {
@@ -3228,8 +3228,8 @@
     "pushed": false
   },
   "wrightsville-beach-south": {
-    "description": "Wrightsville Beach South is an exposed beach break in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 10 km away, and its tides come from NOAA's Shinn Point, ICWW station, 3 km away. Nearby spots: Wrightsville Beach (2 km), Carolina Beach Pier (16 km) and Carolina Beach (19 km).",
-    "signature": "v2:f1daf2958c39a988",
+    "description": "Wrightsville Beach South is an exposed beach break in North Carolina. Its nearest wave buoy is the Masonboro Inlet buoy (NDBC 41110), 10 km away, and its tides come from NOAA's Shinn Point, ICWW station, 3 km away. This page has a live cam from SurfChex. Nearby spots: Wrightsville Beach (2 km), Carolina Beach Pier (16 km) and Carolina Beach (19 km).",
+    "signature": "v2:40ccb0e684bfb027",
     "pushed": false
   },
   "yokohama-bay": {

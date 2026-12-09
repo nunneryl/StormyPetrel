@@ -398,15 +398,16 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
 
       {/* ON A PHONE THE CAM COMES AFTER THE FORECAST. The tiles and the surf-report card come first,
           the card right under the numbers it asks about; a 16:9 cam and its caption, about 280 px
-          at 390 px wide, used to push both a third of a screen down. From lg up the cam stays
-          above them, as before. Only the order changes: one cam, one iframe, either way. */}
+          at 390 px wide, used to push both a third of a screen down (cams are links only since
+          2026-12-08). From lg up the cam block stays above them, as before. Only the order
+          changes: one cam block either way. */}
       <div className="flex flex-col gap-6">
         <div className="order-2 lg:order-1 empty:hidden" data-cam-block>
-          {/* Live cams — every active cam for this spot. Embed-mode rows
-              render an iframe each; link-mode rows render a banner card
-              with a Watch-live button. CamSection no-ops when cams is
-              empty so the section disappears cleanly. */}
-          <CamSection cams={cams} lat={spot.lat} lng={spot.lng} timeZone={timeZone} />
+          {/* Live cams, as links only (nothing embedded) — the main cam's
+              card, then "More cams here" as a short list of links.
+              CamSection no-ops when cams is empty so the section
+              disappears cleanly. */}
+          <CamSection cams={cams} />
         </div>
         <div className="order-1 lg:order-2 space-y-6" data-forecast-block>
 

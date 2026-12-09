@@ -8,6 +8,7 @@ import Link from 'next/link';
 // helpers from '@/lib/cam-utils' instead.
 import type { Cam } from '@/lib/cam-utils';
 import {
+  camCredit,
   camWatchUrl,
   isCamLive,
   providerLabel,
@@ -135,8 +136,7 @@ export function CamsBrowser({ rows, totalCount }: { rows: CamRow[]; totalCount: 
         </div>
       ) : (
         // Uniform compact cards — same layout for every provider so the
-        // grid stays a tidy matrix instead of mixed-height tiles. The
-        // full iframe player still lives on the per-spot page.
+        // grid stays a tidy matrix instead of mixed-height tiles.
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filtered.map((r) => (
             <CamCard key={r.cam.id} row={r} />
@@ -151,12 +151,9 @@ function CamCard({ row }: { row: CamRow }) {
   const { cam, spot } = row;
   const providerCls = PROVIDER_BG[cam.provider] ?? 'bg-ink-800 text-text-secondary';
   const live = isCamLive(cam);
-  // Embed-mode cams (YouTube / Explore) play inside the spot page, so
-  // "Watch live" links there. Link-mode cams have nowhere to watch
-  // *on* our site, so we point the watch link at the external
-  // provider page directly.
-  const isLinkMode = cam.display_mode === 'link';
-  const externalUrl = isLinkMode ? camWatchUrl(cam) : null;
+  // Every cam is a link-out (nothing is embedded since 2026-12-08): the
+  // watch link goes to the owner's page, credited ("Live cam from …").
+  const externalUrl = camWatchUrl(cam);
   const internalUrl = spot ? `/spot/${spot.slug}` : null;
 
   return (
@@ -204,7 +201,7 @@ function CamCard({ row }: { row: CamRow }) {
             rel="noopener noreferrer"
             className="inline-block text-xs font-bold text-cyan-600 hover:underline"
           >
-            Watch live →
+            {camCredit(cam)} →
           </a>
         ) : internalUrl ? (
           <Link

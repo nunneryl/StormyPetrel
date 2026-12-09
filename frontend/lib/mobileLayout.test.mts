@@ -46,7 +46,7 @@ const page = read('app/spot/[slug]/page.tsx');
 check('on a phone the cam comes after the tiles and the card (order-2), above them from lg (lg:order-1)',
   page.includes('<div className="order-2 lg:order-1 empty:hidden" data-cam-block>')
   && page.includes('<div className="order-1 lg:order-2 space-y-6" data-forecast-block>'));
-check('...one cam section, so one iframe', (page.match(/<CamSection /g) ?? []).length === 1);
+check('...one cam section', (page.match(/<CamSection /g) ?? []).length === 1);
 const camAt = page.indexOf('<CamSection ');
 const cardAt = page.indexOf('<SurfReportPanel />');
 check('the cam and the card are in their own blocks', page.indexOf('data-cam-block') < camAt

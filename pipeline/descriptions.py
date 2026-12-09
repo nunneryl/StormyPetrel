@@ -144,7 +144,10 @@ class Context:
                 continue
             self.spots.append((_slug(s.get("name")), display_name(s.get("name"), s.get("region_hint")),
                                float(s["lat"]), float(s["lng"])))
-        self.cams = {c["spot_slug"]: c for c in (cams or [])}
+        # A spot's main cam: the seed lists each spot's cams main first (apply_cam_decisions.py).
+        self.cams = {}
+        for c in cams or []:
+            self.cams.setdefault(c["spot_slug"], c)
         self.station_names = station_names or {}
         self.buoy_names = buoy_names or {}
 
