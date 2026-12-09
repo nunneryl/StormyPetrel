@@ -309,3 +309,169 @@ def test_the_workflow_runs_daily_at_18_utc_in_daylight_only():
     assert "SCHEDULED: ${{ github.event_name == 'schedule' }}" in text
     assert 'if [ "$CAMS_DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi' in text
     assert "permissions:\n  contents: read" in text and "python -m pipeline.check_cam_links" in text
+
+
+# --------------------------------------------------------------------------- #
+# YouTube through the Data API (Lukas, 2026-12-09)                              #
+# --------------------------------------------------------------------------- #
+def _vid(n):
+    return f"v{n:010d}"                               # 11 characters
+
+
+@pytest.mark.parametrize("url, want", [
+    ("https://www.youtube.com/watch?v=AbCdEfGhIjK", "AbCdEfGhIjK"),
+    ("https://www.youtube.com/watch?feature=share&v=AbCdEfGhIjK&t=3", "AbCdEfGhIjK"),
+    ("https://youtu.be/AbCdEfGhIjK?si=x", "AbCdEfGhIjK"),
+    ("https://www.youtube.com/live/AbCdEfGhIjK", "AbCdEfGhIjK"),
+    ("https://m.youtube.com/shorts/AbCdEfGhIjK", "AbCdEfGhIjK"),
+    ("https://www.youtube.com/@BeachLive/streams", None),
+    ("https://www.youtube.com/watch?v=short", None),
+    ("https://example.com/watch?v=AbCdEfGhIjK", None),
+])
+def test_youtube_video_id(url, want):
+    assert C.youtube_video_id(url) == want
+
+
+def _items(**live):
+    return {"items": [{"id": v, "snippet": {"liveBroadcastContent": c}} for v, c in live.items()]}
+
+
+def test_the_api_reads_live_none_upcoming_and_removed():
+    urls = {k: f"https://www.youtube.com/watch?v={_vid(i)}" for i, k in enumerate(
+        ["live", "none", "upcoming", "gone", "odd"])}
+    calls = []
+
+    def fetch(ids):
+        calls.append(list(ids))
+        return 200, _items(**{_vid(0): "live", _vid(1): "none", _vid(2): "upcoming", _vid(4): "weird"})
+    got = C.youtube_api_results(list(urls.values()) + ["https://www.youtube.com/@chan"], fetch)
+    assert {k: got[u] for k, u in urls.items()} == {
+        "live": ("ok", "youtube live"), "none": ("failed", "youtube not live"),
+        "upcoming": ("failed", "youtube not live"), "gone": ("failed", "youtube removed"),
+        "odd": ("unknown", "youtube api unreadable")}
+    assert got["https://www.youtube.com/@chan"] == ("unknown", "youtube no video id")
+    assert calls == [[_vid(i) for i in range(5)]]                  # one call for five
+
+
+def test_the_api_takes_50_ids_a_call_and_asks_for_a_repeated_video_once():
+    urls = [f"https://www.youtube.com/watch?v={_vid(i)}" for i in range(120)]
+    urls.append("https://youtu.be/" + _vid(7))                      # the same video as urls[7]
+    calls = []
+
+    def fetch(ids):
+        calls.append(len(ids))
+        return 200, _items(**{v: "live" for v in ids})
+    got = C.youtube_api_results(urls, fetch)
+    assert calls == [50, 50, 20]
+    assert len(got) == 121 and set(got.values()) == {("ok", "youtube live")}
+
+
+@pytest.mark.parametrize("answer, want", [
+    ((403, {"error": {"code": 403, "errors": [{"reason": "quotaExceeded"}]}}), ("unknown", "youtube api 403")),
+    ((400, {"error": {"code": 400, "errors": [{"reason": "keyInvalid"}]}}), ("unknown", "youtube api 400")),
+    ((500, None), ("unknown", "youtube api 500")),
+    ((200, None), ("unknown", "youtube api 200")),                  # not JSON
+    ((200, {"kind": "youtube#videoListResponse"}), ("unknown", "youtube api 200")),   # no items
+])
+def test_an_api_error_or_the_quota_is_unknown_never_hard(answer, want):
+    got = C.youtube_api_results(["https://www.youtube.com/watch?v=" + _vid(1)], lambda ids: answer)
+    assert list(got.values()) == [want]
+
+
+def test_an_api_call_that_raises_is_unknown_for_its_batch_only():
+    import requests
+    urls = [f"https://www.youtube.com/watch?v={_vid(i)}" for i in range(60)]
+    n = []
+
+    def fetch(ids):
+        n.append(1)
+        if len(n) == 1:
+            raise requests.ReadTimeout("HTTPSConnectionPool(host='www.googleapis.com'): Read timed out.")
+        return 200, _items(**{v: "live" for v in ids})
+    got = C.youtube_api_results(urls, fetch)
+    assert [got[u] for u in urls[:50]] == [("unknown", "youtube api timeout")] * 50
+    assert [got[u] for u in urls[50:]] == [("ok", "youtube live")] * 10
+
+
+def test_the_key_goes_in_a_header_never_the_url():
+    seen = {}
+
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"items": []}
+
+    class S:
+        def get(self, url, params=None, headers=None, timeout=None):
+            seen.update(url=url, params=params, headers=headers)
+            return R()
+    status, payload = C.youtube_api_fetcher(S(), "SECRET-KEY-123")(["AbCdEfGhIjK", "BbCdEfGhIjK"])
+    assert (status, payload) == (200, {"items": []})
+    assert seen["url"] == "https://www.googleapis.com/youtube/v3/videos"
+    assert seen["params"] == {"part": "snippet", "id": "AbCdEfGhIjK,BbCdEfGhIjK", "maxResults": 50}
+    assert seen["headers"] == {"X-Goog-Api-Key": "SECRET-KEY-123"}
+    assert "SECRET" not in seen["url"] and "SECRET" not in str(seen["params"])
+
+
+def test_run_uses_the_api_for_youtube_and_the_page_for_the_rest():
+    rows = [{"id": 1, "spot_slug": "y", "attribution_url": "https://www.youtube.com/watch?v=" + _vid(1),
+             "check_state": None, "fail_streak": 1, "failing_since": "2026-12-08T18:00:00+00:00"},
+            {"id": 2, "spot_slug": "p", "attribution_url": "https://p.example/", "check_state": None,
+             "fail_streak": 0, "failing_since": None}]
+    fetched, slept, asked = [], [], []
+
+    def get(url, limit):
+        fetched.append(url)
+        return _p(200, "<title>P</title>", url)
+
+    def youtube(urls):
+        asked.append(list(urls))
+        return {u: ("failed", "youtube not live") for u in urls}
+    res = C.run(rows, get, T0, sleep=slept.append, youtube=youtube)
+    assert asked == [[rows[0]["attribution_url"]]]
+    assert fetched == ["https://p.example/"]                         # no oEmbed, no watch page
+    assert slept == [C.DELAY_S]                                      # no delay for the API's answers
+    assert [(r["state"], r["detail"], r["fail_streak"]) for r in res] == [
+        ("failed", "youtube not live", 2), ("ok", "200", 0)]
+
+
+def test_without_a_key_run_falls_back_to_the_watch_page():
+    url = WATCH
+    rows = [{"id": 1, "spot_slug": "y", "attribution_url": url, "check_state": None,
+             "fail_streak": 0, "failing_since": None}]
+    res = C.run(rows, _fake({OE: _p(200, "{}"), WATCH: _p(200, LIVE)}), T0, sleep=lambda s: None, youtube=None)
+    assert [(r["state"], r["detail"]) for r in res] == [("ok", "youtube live")]
+
+
+def test_main_picks_the_api_only_with_a_key_and_never_logs_it(monkeypatch, caplog, capsys):
+    import logging
+    seen = {}
+
+    def fake_run(rows, get, now, write=None, force=False, youtube=None):
+        seen["youtube"] = youtube
+        if youtube is not None:
+            youtube(["https://www.youtube.com/watch?v=" + _vid(1)])
+        return []
+    monkeypatch.setattr(C, "run", fake_run)
+    monkeypatch.setattr(C, "_rows_from_seed", lambda: [])
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+
+    def boom(session, key):
+        def fetch_batch(ids):
+            raise RuntimeError(f"failed with key={key}")            # an error that quotes the key
+        return fetch_batch
+    monkeypatch.setattr(C, "youtube_api_fetcher", boom)
+    caplog.set_level(logging.DEBUG)
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    assert C.main(["--from-seed"]) == 0 and seen["youtube"] is None
+    assert "YOUTUBE_API_KEY is not set" in caplog.text
+    monkeypatch.setenv("YOUTUBE_API_KEY", "SECRET-KEY-123")
+    assert C.main(["--from-seed"]) == 0 and seen["youtube"] is not None
+    out = capsys.readouterr()
+    assert "SECRET-KEY-123" not in caplog.text + out.out + out.err
+
+
+def test_the_workflow_passes_the_youtube_key_from_its_secret():
+    text = (ROOT / ".github" / "workflows" / "cams-check.yml").read_text()
+    assert "YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}" in text
