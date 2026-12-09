@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   TIMING_ONLY_STATIONS, tideTimingOnly, tideTurns, timingOnlyCaption, timingSeries, timingTrend,
 } from './tideTiming.ts';
+import { dayKey, fmtClock, zoneAbbr } from './spotTime.ts';
 
 const FRONTEND = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = join(FRONTEND, '..');
@@ -92,6 +93,47 @@ check('...labels each high and low with its time', timing.includes("turn.kind ==
 const tile = read('components/CurrentConditions.tsx');
 check('the tile reads rising or falling off tide_norm where only timing is known',
   tile.includes('timingTrend(current?.tide_norm, forecasts[1]?.tide_norm)') && tile.includes("'height not shown'"));
+
+// ACROSS THE 14 MARCH 2027 CHANGE TO DAYLIGHT TIME (US Eastern: 2am EST becomes 3am EDT, which is
+// 07:00 UTC; Hawaii keeps HST, UTC-10, all year). Tide times are stored in UTC (#376) and shown on
+// the spot's clock: the turn's label is fmtClock(turn, zone), as lib/forecastChart.ts writes it.
+// A 12-hour tide with highs at 05:00 and 17:00 UTC and lows at 11:00 and 23:00 UTC, every day from
+// 13 to 15 March: on an hourly series the three-point fit puts each turn exactly on its hour.
+// Worked by hand: New York, 13 March (EST, UTC-5): 12:00am, 6:00am, 12:00pm, 6:00pm; 14 March:
+// 05:00 UTC is still EST (12:00am), 11:00 UTC is after the change (EDT, UTC-4: 7:00am), then
+// 1:00pm and 7:00pm; 15 March (EDT): 1:00am, 7:00am, 1:00pm, 7:00pm. Honolulu (HST, UTC-10) the
+// same every day: 7:00pm, 1:00am, 7:00am, 1:00pm.
+{
+  const start = Date.parse('2027-03-13T00:00:00Z');
+  const pts = Array.from({ length: 73 }, (_, h) => {
+    const t = start + h * 3_600_000;
+    return { t, iso: new Date(t).toISOString(), norm: 0.5 + 0.5 * Math.cos((2 * Math.PI * (h - 5)) / 12) };
+  });
+  const turns = tideTurns(pts);
+  const label = (zone: string) => turns.map((tr) =>
+    `${dayKey(new Date(tr.t).toISOString(), zone)} ${tr.kind === 'high' ? 'H' : 'L'} ${fmtClock(new Date(tr.t).toISOString(), zone)}`);
+  check('twelve turns, each on its hour in UTC',
+    turns.length === 12 && turns.every((tr, i) => new Date(tr.t).toISOString().slice(11, 16) === ['05:00', '11:00', '17:00', '23:00'][i % 4]),
+    turns.map((tr) => new Date(tr.t).toISOString()).join(', '));
+  const ny = label('America/New_York');
+  check('New York across the change: the 11:00 UTC low reads 6:00am the day before, 7:00am on the day',
+    ny.join(' | ') === [
+      '2027-03-13 H 12:00am', '2027-03-13 L 6:00am', '2027-03-13 H 12:00pm', '2027-03-13 L 6:00pm',
+      '2027-03-14 H 12:00am', '2027-03-14 L 7:00am', '2027-03-14 H 1:00pm', '2027-03-14 L 7:00pm',
+      '2027-03-15 H 1:00am', '2027-03-15 L 7:00am', '2027-03-15 H 1:00pm', '2027-03-15 L 7:00pm',
+    ].join(' | '), ny.join(' | '));
+  const hnl = label('Pacific/Honolulu');
+  check('Honolulu, no daylight saving: the same clock times every day',
+    hnl.join(' | ') === [
+      '2027-03-12 H 7:00pm', '2027-03-13 L 1:00am', '2027-03-13 H 7:00am', '2027-03-13 L 1:00pm',
+      '2027-03-13 H 7:00pm', '2027-03-14 L 1:00am', '2027-03-14 H 7:00am', '2027-03-14 L 1:00pm',
+      '2027-03-14 H 7:00pm', '2027-03-15 L 1:00am', '2027-03-15 H 7:00am', '2027-03-15 L 1:00pm',
+    ].join(' | '), hnl.join(' | '));
+  check('...its zone abbreviation is HST on both sides of the date', zoneAbbr('2027-03-13T12:00:00Z', 'Pacific/Honolulu') === 'HST'
+    && zoneAbbr('2027-03-15T12:00:00Z', 'Pacific/Honolulu') === 'HST');
+  check('...while New York\'s turns from EST to EDT at 07:00 UTC on 14 March',
+    zoneAbbr('2027-03-14T06:59:00Z', 'America/New_York') === 'EST' && zoneAbbr('2027-03-14T07:00:00Z', 'America/New_York') === 'EDT');
+}
 
 if (failures > 0) throw new Error(`tideTiming: ${failures} FAILURE(S)`);
 console.log('\ntideTiming: ALL PASS');
