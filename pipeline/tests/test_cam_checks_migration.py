@@ -148,3 +148,14 @@ def test_it_leaves_status_and_the_other_columns_alone(db):
     assert db.fetchone() == ("offline", "2026-12-01 00:00:00+00", "link", None, 0)
     db.execute("SELECT count(*) FROM cams WHERE status = 'active'")
     assert db.fetchone() == (309,)
+
+
+@needs_db
+def test_the_column_comments_state_that_unknown_leaves_the_run_alone(db):
+    # Lukas, 2026-12-09: an unknown check neither adds to fail_streak nor resets it; only ok resets.
+    _run(db)
+    db.execute("SELECT col_description('cams'::regclass, attnum) FROM pg_attribute "
+               "WHERE attrelid = 'cams'::regclass AND attname = %s", ("fail_streak",))
+    text = db.fetchone()[0]
+    assert "an ok check resets it to 0" in text and "an unknown check" in text and "leaves it unchanged" in text
+    assert "resets it to 0." not in text.replace("an ok check resets it to 0,", "")
