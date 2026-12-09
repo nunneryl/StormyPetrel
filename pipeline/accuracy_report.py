@@ -23,7 +23,9 @@ marked with the date; every spot whose sample point moved in the last MOVED_RECE
 its day-1 gap before and after the move (see move_split); and NWPS's lead skill at the
 partition-archive buoys, which the archive has kept since August, so it fills from the first run.
 Above the tables, one line: the site's error fingerprints first seen this week, by source
-(site_errors, migration 033).
+(site_errors, migration 033); then "Cams down 14+ days": every cam down (two or more hard
+failures since its last ok check, migration 037) whose failures began 14 days or more before the
+week's end, for a person to look at. Nothing removes them.
 Figures: bias (forecast minus observed), MAE, RMSE, scatter index (RMSE over the mean observed),
 correlation, and n. A cell with fewer than MIN_N pairs shows only its n; a buoy needs MIN_N_BUOY.
 
@@ -386,19 +388,58 @@ def site_error_line(new_errors: list[dict] | None) -> str:
             f"({server} server, {browser} browser). Details on /admin/errors.")
 
 
+CAM_DOWN_DAYS = 14
+CAM_DOWN_COLUMNS = "spot_slug,cam_name,attribution,attribution_url,check_detail,failing_since,last_ok_at,is_down"
+
+
+def _ts(v) -> datetime | None:
+    return datetime.fromisoformat(str(v).replace("Z", "+00:00")) if v else None
+
+
+def cams_down_section(cams: list[dict] | None, as_of: datetime) -> str:
+    """The cams down 14 days or more at *as_of*: down (cams.is_down, 2 or more hard failures since
+    the last ok check, migration 037) with the first of those failures 14 days back or more.
+    Listed for a person to look at; nothing removes them. None means the table could not be
+    read, which before migration 037 is run is expected."""
+    head = f"### Cams down {CAM_DOWN_DAYS}+ days\n"
+    if cams is None:
+        return head + "\nCould not be read (has migration 037 been run?).\n"
+    old = []
+    for c in cams:
+        since = _ts(c.get("failing_since"))
+        if c.get("is_down") and since and as_of - since >= timedelta(days=CAM_DOWN_DAYS):
+            old.append(((as_of - since).days, since, c))
+    if not old:
+        return head + f"\nNone: no cam has been down for {CAM_DOWN_DAYS} days or more.\n"
+    old.sort(key=lambda t: (t[1], t[2].get("spot_slug") or "", t[2].get("cam_name") or ""))
+    body = [[c.get("spot_slug") or "", c.get("cam_name") or "", c.get("attribution") or "",
+             f"{since.date().isoformat()} ({days} days)",
+             _ts(c["last_ok_at"]).date().isoformat() if c.get("last_ok_at") else "not since checks began",
+             c.get("check_detail") or "", c.get("attribution_url") or ""]
+            for days, since, c in old]
+    return (head + f"\n{len(old)} cam{'' if len(old) == 1 else 's'}, still shown on their spot pages "
+            "as offline; none is removed automatically.\n\n"
+            + md_table(["Spot", "Cam", "Owner", "Down since", "Last seen working", "Last check", "Page"], body))
+
+
 def build(rows: list[dict], pa: Totals, start: date, end: date,
           roster: dict | None = None, moves: dict | None = None,
-          new_errors: list[dict] | None | bool = False) -> tuple[str, str]:
+          new_errors: list[dict] | None | bool = False,
+          cams: list[dict] | None | bool = False) -> tuple[str, str]:
     """(summary markdown, full report markdown). *roster*: spot_roster(), for the gap table's
     buoys and sample points; *moves*: load_moves(), the spots whose sample point moved;
     *new_errors*: the site_errors rows first seen this week for site_error_line (None: could
-    not be read; False, the default: leave the line out)."""
+    not be read; False, the default: leave the line out); *cams*: the down cams for
+    cams_down_section, as of the end of the week (None: could not be read; False: leave it out)."""
     head = (f"## Accuracy scoreboard: {start.isoformat()} to {(end - timedelta(days=1)).isoformat()}"
             f" (UTC)\n\nCells: bias / MAE (n), forecast minus observed. Cells with fewer than "
             f"{MIN_N} pairs show only n.\n")
     parts = [head]
     if new_errors is not False:
         parts.append(site_error_line(new_errors) + "\n")  # type: ignore[arg-type]
+    if cams is not False:
+        as_of = datetime(end.year, end.month, end.day, tzinfo=timezone.utc)
+        parts.append(cams_down_section(cams, as_of))  # type: ignore[arg-type]
     parts += ["### Coverage (largest daily count / pairs, wave height)\n", coverage_table(rows)]
     for kind, src, label in SOURCES:
         parts += [f"\n### Wave height (m): {label}\n", region_lead_table(rows, kind, src)]
@@ -507,7 +548,13 @@ def main(argv=None) -> int:
     except Exception as err:  # noqa: BLE001 - the report must not fail on the site's error table
         log.warning("site_errors could not be read: %s", err)
         new_errors = None
-    summary, full = build(rows, pa, start, end, roster, load_moves(), new_errors)
+    try:
+        cams = (client.table("cams").select(CAM_DOWN_COLUMNS).eq("is_down", True)
+                .order("failing_since").execute().data or [])
+    except Exception as err:  # noqa: BLE001 - the report must not fail on the cams table
+        log.warning("cams could not be read: %s", err)
+        cams = None
+    summary, full = build(rows, pa, start, end, roster, load_moves(), new_errors, cams)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text(full, encoding="utf-8")
