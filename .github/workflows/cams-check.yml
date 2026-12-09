@@ -2,10 +2,10 @@ name: cams-check
 
 # The daily cam check (pipeline/check_cam_links.py): load every active cam's page once and record
 # ok / unknown / failed in the cams table's check columns (migration 037). A cam is down after 2
-# hard failures (404/410, DNS, refused or reset, a YouTube stream that has ended) with no ok
-# between; a bot block or rate limit is "unknown" and never makes a cam down. The spot page's
-# "Offline right now", /cams's "Y live now" and the Monday report's "cams down 14+ days" read
-# what this writes.
+# hard failures (404/410, DNS, a refused connection, a YouTube stream that has ended) with no ok
+# between; a bot block, rate limit or reset connection is "unknown" and never makes a cam down.
+# The spot page's "Offline right now", /cams's "Y live now" and the Monday report's "cams down
+# 14+ days" read what this writes.
 #
 # WHEN. Every day at 18:00 UTC: daylight on every US coast, Hawaii included. GitHub may start a
 # scheduled run late; one that starts after 21:00 UTC checks nothing (--daylight-only), so no

@@ -15,7 +15,8 @@ import { SectionHeader } from '@/components/SectionHeader';
 // check, migration 037) is never hidden: it says "Offline right now"
 // and when it was last seen working, still links to its owner's page,
 // and, for the main cam, points to the two nearest spots with a
-// working cam. A bot block or rate limit never makes a cam down.
+// working cam. A bot block, rate limit or reset connection never makes a
+// cam down.
 
 export function CamSection({
   cams,

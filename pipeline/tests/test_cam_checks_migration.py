@@ -159,3 +159,14 @@ def test_the_column_comments_state_that_unknown_leaves_the_run_alone(db):
     text = db.fetchone()[0]
     assert "an ok check resets it to 0" in text and "an unknown check" in text and "leaves it unchanged" in text
     assert "resets it to 0." not in text.replace("an ok check resets it to 0,", "")
+
+
+@needs_db
+def test_the_comments_call_a_reset_connection_unknown_not_hard(db):
+    # Lukas, 2026-12-09: sites often reset bots, so a reset connection is unknown.
+    _run(db)
+    db.execute("SELECT col_description('cams'::regclass, attnum) FROM pg_attribute "
+               "WHERE attrelid = 'cams'::regclass AND attname = 'check_state'")
+    text = db.fetchone()[0]
+    unknown, failed = text.split("unknown (", 1)[1].split(")", 1)[0], text.split("failed (", 1)[1].split(")", 1)[0]
+    assert "reset connection" in unknown and "reset" not in failed and "refused connection" in failed

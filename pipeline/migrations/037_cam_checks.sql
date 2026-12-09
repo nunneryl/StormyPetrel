@@ -9,20 +9,22 @@
 -- day at 18:00 UTC (daylight on every US coast, Hawaii included) and writes these columns.
 -- Nothing else writes them.
 --
--- THE RULES (Lukas, 2026-12-09), which the check applies and these columns record:
+-- THE RULES (Lukas, 2026-12-09, with a reset connection moved from failed to unknown the same
+-- day), which the check applies and these columns record:
 --   ok       a clean answer: the page loaded (2xx after redirects); for a YouTube cam, oEmbed
 --            says the video exists and its watch page says it is live now.
---   failed   a HARD failure only: 404 or 410, a DNS failure, a refused or reset connection; or a
+--   failed   a HARD failure only: 404 or 410, a DNS failure, a refused connection; or a
 --            YouTube stream that has ended (oEmbed says the video exists, the watch page reads
 --            cleanly as not live, no rate limit), check_detail 'youtube not live'.
 --   unknown  anything that says nothing about the cam: a bot block or rate limit (403 from
---            Cloudflare, 429, 511, a "Verifying…" or "Attention Required" page), a timeout, a
---            5xx, or a YouTube watch page the runner was rate-limited on.
+--            Cloudflare, 429, 511, a "Verifying…" or "Attention Required" page), a reset
+--            connection (sites often reset bots), a timeout, a 5xx, or a YouTube watch page the
+--            runner was rate-limited on.
 --   A cam is DOWN (cams.is_down) after 2 hard failures with no ok between: fail_streak >= 2.
 --   Only a hard failure adds to fail_streak, and only an "ok" check resets it to 0 (and
 --   failing_since to NULL). An "unknown" check leaves fail_streak and failing_since as they
---   were: it neither adds to the run nor breaks it, so fail, unknown, fail is down. Bot blocks
---   and rate limits alone can never make a cam show "Offline right now".
+--   were: it neither adds to the run nor breaks it, so fail, unknown, fail is down. Bot blocks,
+--   rate limits and reset connections alone can never make a cam show "Offline right now".
 --
 -- COLUMNS (all on cams; every existing row starts unchecked: check_state NULL, fail_streak 0):
 --   check_state    'ok' | 'unknown' | 'failed', the last check's result; NULL until checked.
@@ -69,14 +71,14 @@ ALTER TABLE cams ADD CONSTRAINT cams_fail_streak_valid
   CHECK (fail_streak >= 0 AND (fail_streak = 0) = (failing_since IS NULL));
 
 COMMENT ON COLUMN cams.check_state IS
-  'The daily cam check''s last result: ok (clean), unknown (bot block, rate limit, timeout, 5xx), failed (hard: 404/410, DNS, refused or reset, or a YouTube stream that has ended). NULL until checked. Written by pipeline/check_cam_links.py.';
+  'The daily cam check''s last result: ok (clean), unknown (bot block, rate limit, reset connection, timeout, 5xx), failed (hard: 404/410, DNS, refused connection, or a YouTube stream that has ended). NULL until checked. Written by pipeline/check_cam_links.py.';
 COMMENT ON COLUMN cams.check_detail IS
   'What the last check saw, for people: 200, 404, dns, 403 cloudflare, youtube 429, youtube not live, ...';
 COMMENT ON COLUMN cams.fail_streak IS
-  'Hard failures since the last ok check: a hard failure adds 1, an ok check resets it to 0, an unknown check (bot block, rate limit, timeout, 5xx) leaves it unchanged.';
+  'Hard failures since the last ok check: a hard failure adds 1, an ok check resets it to 0, an unknown check (bot block, rate limit, reset connection, timeout, 5xx) leaves it unchanged.';
 COMMENT ON COLUMN cams.failing_since IS
   'When the first hard failure since the last ok check was (an unknown check leaves it unchanged); NULL when fail_streak = 0.';
 COMMENT ON COLUMN cams.last_ok_at IS
   'The last check that came back ok; NULL if none has.';
 COMMENT ON COLUMN cams.is_down IS
-  '2 or more hard failures with no ok check between (fail_streak >= 2): the spot page shows Offline right now. Never true from bot blocks or rate limits alone.';
+  '2 or more hard failures with no ok check between (fail_streak >= 2): the spot page shows Offline right now. Never true from bot blocks, rate limits or reset connections alone.';

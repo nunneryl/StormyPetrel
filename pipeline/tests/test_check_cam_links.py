@@ -95,7 +95,8 @@ def _server(handle):
     return srv.getsockname()[1]
 
 
-def test_a_reset_connection_is_hard():
+def test_a_reset_connection_is_unknown_not_hard():
+    # Lukas, 2026-12-09: sites often reset bots (South Padre Surf Company loads in a browser).
     def reset(conn):
         conn.recv(1024)
         conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
@@ -103,7 +104,7 @@ def test_a_reset_connection_is_hard():
     port = _server(reset)
     with pytest.raises(Exception) as e:
         _get(f"http://127.0.0.1:{port}/cam")
-    assert C.classify_error(e.value) == ("failed", "reset")
+    assert C.classify_error(e.value) == ("unknown", "reset")
 
 
 def test_a_timeout_is_unknown(monkeypatch):

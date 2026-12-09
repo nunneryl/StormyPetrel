@@ -88,9 +88,9 @@ export function camWatchUrl(cam: Cam): string | null {
 }
 
 /**
- * Is this cam down? Two or more hard failures (404/410, DNS, refused or reset, an ended YouTube
- * stream) since its last ok check: cams.is_down, which the database computes. A bot block or a
- * rate limit is "unknown" and never makes a cam down. A down cam is never hidden: the spot page
+ * Is this cam down? Two or more hard failures (404/410, DNS, a refused connection, an ended YouTube
+ * stream) since its last ok check: cams.is_down, which the database computes. A bot block, a
+ * rate limit or a reset connection is "unknown" and never makes a cam down. A down cam is never hidden: the spot page
  * shows it as "Offline right now".
  */
 export function isCamDown(cam: Cam): boolean {
