@@ -9,13 +9,16 @@
 // supabase module-init when bundled.
 
 import { supabaseUncached } from './supabase';
-import { CAM_SELECT, type Cam } from './cam-utils';
+import { CAM_SELECT, type Cam, type WorkingCamSpot } from './cam-utils';
+import { withDisplayName } from './spotName';
 
 export type {
   Cam,
   CamProvider,
   CamStatus,
   CamDisplayMode,
+  CamCheckState,
+  WorkingCamSpot,
 } from './cam-utils';
 export { providerLabel, camWatchUrl, solarTimesUTC, camDarkness } from './cam-utils';
 
@@ -73,4 +76,36 @@ export async function fetchCamSlugSet(): Promise<Set<string>> {
     if (row.spot_slug) out.add(row.spot_slug);
   }
   return out;
+}
+
+/** Every spot with a working cam (an active cam whose last daily check was a clean ok,
+ *  migration 037), with its coordinates: for "the nearest spots with a working cam" under a
+ *  cam that is offline. Read only when a spot page has one. */
+export async function fetchWorkingCamSpots(): Promise<WorkingCamSpot[]> {
+  const { data: cams, error } = await supabaseUncached
+    .from('cams')
+    .select('spot_slug')
+    .eq('status', 'active')
+    .eq('check_state', 'ok')
+    .not('spot_slug', 'is', null);
+  if (error) {
+    // eslint-disable-next-line no-console
+    console.error('fetchWorkingCamSpots cams', error);
+    return [];
+  }
+  const slugs = [...new Set(((cams ?? []) as { spot_slug: string }[]).map((c) => c.spot_slug))];
+  if (slugs.length === 0) return [];
+  const { data: spots, error: spotsError } = await supabaseUncached
+    .from('spots')
+    .select('slug, name, state, lat, lng')
+    .in('slug', slugs);
+  if (spotsError) {
+    // eslint-disable-next-line no-console
+    console.error('fetchWorkingCamSpots spots', spotsError);
+    return [];
+  }
+  return ((spots ?? []) as { slug: string; name: string; state: string | null; lat: number | null; lng: number | null }[])
+    .filter((s) => s.lat !== null && s.lng !== null)
+    .map(withDisplayName)
+    .map((s) => ({ slug: s.slug, name: s.name, lat: s.lat as number, lng: s.lng as number }));
 }
