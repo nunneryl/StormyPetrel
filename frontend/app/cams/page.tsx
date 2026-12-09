@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { fetchAllActiveCams } from '@/lib/cams';
+import { camCounts } from '@/lib/cam-utils';
 import { fetchSpotsWithLatest } from '@/lib/queries';
 import { heightBasis } from '@/lib/heightBasis';
 import { CamsBrowser, type CamRow } from '@/components/CamsBrowser';
@@ -12,15 +13,15 @@ export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Live US Surf Cams — Every Cam We Track | Stormy Petrel',
+    absolute: 'Live Surf Cams Across the US | Stormy Petrel',
   },
   description:
-    'Every live surf cam we track, in one place. YouTube and SurfChex feeds for the Atlantic, Gulf, Pacific, Hawaii, and Puerto Rico. Filter by state, search by spot name.',
+    'Live surf cams across the US, by state: the Atlantic, Gulf, Pacific, Hawaii and Puerto Rico. Each cam links to its owner, beside the spot\'s free surf forecast.',
   alternates: { canonical: '/cams' },
   openGraph: {
-    title: 'Live US Surf Cams | Stormy Petrel',
+    title: 'Live Surf Cams Across the US | Stormy Petrel',
     description:
-      'Every live surf cam we track, in one place. Click through for the full forecast.',
+      'Live surf cams across the US, by state, each beside its spot\'s free surf forecast.',
     type: 'website',
   },
 };
@@ -31,14 +32,21 @@ export default async function CamsPage() {
     fetchSpotsWithLatest(),
   ]);
   const spotBySlug = new Map(spots.map((s) => [s.slug, s]));
+  // "X cams, Y live now": live now is a clean ok on the last daily check (lib/cam-utils).
+  const { total, liveNow } = camCounts(cams);
 
-  // Snapshot only the spot fields the client component reads. Keeps
-  // the server-to-client payload tight (each cam carries one tiny
-  // spot object instead of the entire latest-forecast row).
-  const rows: CamRow[] = cams.map((cam) => {
-    const s = cam.spot_slug ? spotBySlug.get(cam.spot_slug) : undefined;
+  // One row per spot, its cams in id order (main first; lib/cams.ts reads them by spot_slug, so
+  // order each spot's by id here). Snapshot only the spot fields the client component reads.
+  const bySpot = new Map<string, typeof cams>();
+  for (const cam of cams) {
+    if (!cam.spot_slug) continue;
+    bySpot.set(cam.spot_slug, [...(bySpot.get(cam.spot_slug) ?? []), cam]);
+  }
+  const rows: CamRow[] = [...bySpot.entries()].map(([slug, list]) => {
+    const s = spotBySlug.get(slug);
     return {
-      cam,
+      slug,
+      cams: [...list].sort((a, b) => a.id - b.id),
       spot: s
         ? {
             slug: s.slug,
@@ -59,15 +67,18 @@ export default async function CamsPage() {
           Live cams
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tightish text-text-primary">
-          US surf cams
+          Live surf cams across the US
         </h1>
+        <p className="mt-1 text-text-primary text-sm font-bold tabular-nums" data-cam-counts>
+          {total} cams, {liveNow} live now
+        </p>
         <p className="mt-1 text-text-secondary text-sm">
-          Filter by state, search by spot name, or tap a card to watch + see
-          the full forecast.
+          By state, spots A–Z. Each cam opens on its owner&rsquo;s site; tap a spot for its
+          forecast.
         </p>
       </header>
 
-      <CamsBrowser rows={rows} totalCount={rows.length} />
+      <CamsBrowser rows={rows} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { fmtClock } from './spotTime.ts';
+import { kmBetween } from './buoyDisplay.ts';
 
 // Pure types + helpers shared between server queries and client UI.
 // Deliberately does NOT import the Supabase client — keeping this
@@ -15,6 +16,8 @@ export type CamProvider =
   | 'webcam';
 export type CamStatus = 'active' | 'offline' | 'pending';
 export type CamDisplayMode = 'embed' | 'link';
+/** The daily cam check's last result (migration 037, pipeline/check_cam_links.py). */
+export type CamCheckState = 'ok' | 'unknown' | 'failed';
 
 export type Cam = {
   id: number;
@@ -31,10 +34,37 @@ export type Cam = {
   status: CamStatus;
   last_resolved_at: string | null;
   last_checked_at: string | null;
+  /** The daily check's last result; null until the cam is first checked. */
+  check_state: CamCheckState | null;
+  check_detail: string | null;
+  /** Hard failures since the last ok check ("unknown" checks neither add nor reset). */
+  fail_streak: number;
+  failing_since: string | null;
+  last_ok_at: string | null;
+  /** fail_streak >= 2, computed by the database: the cam is offline right now. */
+  is_down: boolean | null;
 };
 
 export const CAM_SELECT =
-  'id, spot_slug, cam_name, provider, channel_id, iframe_url, resolved_video_id, embed_url, attribution, attribution_url, display_mode, status, last_resolved_at, last_checked_at';
+  'id, spot_slug, cam_name, provider, channel_id, iframe_url, resolved_video_id, embed_url, attribution, attribution_url, display_mode, status, last_resolved_at, last_checked_at, check_state, check_detail, fail_streak, failing_since, last_ok_at, is_down';
+
+/** The columns as they were before migration 037 added the daily check's. */
+export const CAM_SELECT_BEFORE_037 = CAM_SELECT.replace(
+  ', check_state, check_detail, fail_streak, failing_since, last_ok_at, is_down', '');
+
+type Read<T> = { data: T[] | null; error: { code?: string; message?: string } | null };
+
+/** Run a cams read with CAM_SELECT, and if the database has no such column yet (migration 037 not
+ *  run: PostgreSQL 42703), again with the columns from before it. The cams then show as they did,
+ *  none offline, instead of vanishing from every page. */
+export async function readCams<T>(run: (columns: string) => PromiseLike<Read<T>>): Promise<Read<T>> {
+  const first = await run(CAM_SELECT);
+  const e = first.error;
+  if (e && (e.code === '42703' || /column .* does not exist/i.test(e.message ?? ''))) {
+    return run(CAM_SELECT_BEFORE_037);
+  }
+  return first;
+}
 
 const PROVIDER_LABEL: Record<CamProvider, string> = {
   youtube:  'YouTube',
@@ -58,12 +88,54 @@ export function camWatchUrl(cam: Cam): string | null {
 }
 
 /**
- * Is this cam worth pointing visitors at? Every cam is a link-out
- * (nothing is embedded since 2026-12-08), so being "active" is the
- * signal.
+ * Is this cam down? Two or more hard failures (404/410, DNS, a refused connection, an ended YouTube
+ * stream) since its last ok check: cams.is_down, which the database computes. A bot block, a
+ * rate limit or a reset connection is "unknown" and never makes a cam down. A down cam is never hidden: the spot page
+ * shows it as "Offline right now".
  */
-export function isCamLive(cam: Cam): boolean {
-  return cam.status === 'active';
+export function isCamDown(cam: Cam): boolean {
+  return cam.is_down === true;
+}
+
+/** Live now: the cam's last check was a clean ok. /cams counts these ("Y live now"). */
+export function isCamLiveNow(cam: Cam): boolean {
+  return cam.check_state === 'ok' && !isCamDown(cam);
+}
+
+/** "X cams, Y live now" for /cams. */
+export function camCounts(cams: Cam[]): { total: number; liveNow: number } {
+  return { total: cams.length, liveNow: cams.filter(isCamLiveNow).length };
+}
+
+/** "Dec 7": the day at *iso* in *tz*. */
+function monthDay(iso: string, tz: string): string {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: tz }).format(new Date(iso));
+}
+
+/** The line under "Offline right now": "Last seen working Dec 7", or, for a cam no check has
+ *  found working, "Not seen working since Dec 9" (its first failure). Dates on the spot's clock. */
+export function lastSeenLabel(cam: Cam, tz: string): string {
+  if (cam.last_ok_at) return `Last seen working ${monthDay(cam.last_ok_at, tz)}`;
+  if (cam.failing_since) return `Not seen working since ${monthDay(cam.failing_since, tz)}`;
+  return 'Not seen working yet';
+}
+
+export type WorkingCamSpot = { slug: string; name: string; lat: number; lng: number };
+
+/** The *n* spots nearest *here* that have a working cam (their last check was a clean ok), with
+ *  their distance in km. *here* itself is never one of them. */
+export function nearestWorkingCamSpots(
+  here: { slug: string; lat: number | null; lng: number | null },
+  spots: WorkingCamSpot[],
+  n = 2,
+): (WorkingCamSpot & { km: number })[] {
+  if (here.lat === null || here.lng === null) return [];
+  const { lat, lng } = here;
+  return spots
+    .filter((s) => s.slug !== here.slug)
+    .map((s) => ({ ...s, km: kmBetween(lat, lng, s.lat, s.lng) }))
+    .sort((a, b) => a.km - b.km || a.name.localeCompare(b.name))
+    .slice(0, n);
 }
 
 /** Who runs the cam, for the credit line: the seed's attribution, else the provider label. */
@@ -74,6 +146,25 @@ export function camOwner(cam: Cam): string {
 /** The credit every cam carries, e.g. "Live cam from Playa Bowls". */
 export function camCredit(cam: Cam): string {
   return `Live cam from ${camOwner(cam)}`;
+}
+
+export const REGION_OTHER = 'Other';
+
+/** /cams's sections: rows grouped by region (the state, as /region/<slug>), regions A–Z with
+ *  the spots A–Z inside each; rows with no state last, under "Other". */
+export function groupByRegion<T>(
+  rows: T[],
+  stateOf: (r: T) => string | null,
+  nameOf: (r: T) => string,
+): { state: string; rows: T[] }[] {
+  const groups = new Map<string, T[]>();
+  for (const r of rows) {
+    const st = stateOf(r) ?? REGION_OTHER;
+    groups.set(st, [...(groups.get(st) ?? []), r]);
+  }
+  return [...groups.entries()]
+    .sort((a, b) => (a[0] === REGION_OTHER ? 1 : b[0] === REGION_OTHER ? -1 : a[0].localeCompare(b[0])))
+    .map(([state, rs]) => ({ state, rows: [...rs].sort((x, y) => nameOf(x).localeCompare(nameOf(y))) }));
 }
 
 /** A spot's cams as the page shows them: the first (lowest id) is the main cam, the rest follow

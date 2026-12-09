@@ -32,7 +32,8 @@ import { HEADLINE_HEIGHT_LABEL } from '@/lib/heightBasis';
 import { chartWindow, selectCurrentHour } from '@/lib/currentHour';
 import { breakTypeShown, spotInfoRows, tidePreferenceShown } from '@/lib/spotInfo';
 import { HOUR_PICKER_SPAN } from '@/lib/surfReport';
-import { fetchCamsForSpot } from '@/lib/cams';
+import { fetchCamsForSpot, fetchWorkingCamSpots } from '@/lib/cams';
+import { isCamDown, nearestWorkingCamSpots } from '@/lib/cam-utils';
 import { CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
 import { FORECAST_UPDATES } from '@/lib/updateCadence';
 import { siteUrl } from '@/lib/site-url';
@@ -239,6 +240,12 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
     spot.description?.includes(NEARBY_LEAD) ? loadNearbySpots(spot) : Promise.resolve([]),
   ]);
 
+  // A main cam that is offline (lib/cam-utils isCamDown) points to the two nearest spots with a
+  // working cam; the extra read happens only then.
+  const camNearby = cams[0] && isCamDown(cams[0])
+    ? nearestWorkingCamSpots(spot, await fetchWorkingCamSpots(), 2)
+    : [];
+
   // loadForecasts now reaches HOUR_PICKER_SPAN hours BACKWARDS (see its comment), so
   // forecasts[0] is no longer "now" — it is up to 12 hours ago. Split once, here, and let
   // every existing consumer keep its old meaning by reading `upcoming`.
@@ -403,11 +410,11 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           changes: one cam block either way. */}
       <div className="flex flex-col gap-6">
         <div className="order-2 lg:order-1 empty:hidden" data-cam-block>
-          {/* Live cams, as links only (nothing embedded) — the main cam's
-              card, then "More cams here" as a short list of links.
-              CamSection no-ops when cams is empty so the section
-              disappears cleanly. */}
-          <CamSection cams={cams} />
+          {/* Live cams, as links only (nothing embedded), under "<Spot> surf
+              cam" — the main cam's card (or its offline state), then "More
+              cams here" as a short list of links. CamSection no-ops when
+              cams is empty so the section disappears cleanly. */}
+          <CamSection cams={cams} spotName={spot.name} timeZone={timeZone} nearby={camNearby} />
         </div>
         <div className="order-1 lg:order-2 space-y-6" data-forecast-block>
 

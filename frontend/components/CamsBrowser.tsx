@@ -10,14 +10,18 @@ import type { Cam } from '@/lib/cam-utils';
 import {
   camCredit,
   camWatchUrl,
-  isCamLive,
+  groupByRegion,
+  isCamDown,
   providerLabel,
+  REGION_OTHER,
 } from '@/lib/cam-utils';
-// Pure string helper, no Supabase client — safe in a client component.
+// Pure string helpers, no Supabase client — safe in a client component.
 import { fmtHeightRange } from '@/lib/formatting';
+import { regionHref } from '@/lib/regionSlug';
 // Pure too: the type and the label tables, nothing that reaches the database.
 import type { HeightBasis } from '@/lib/heightBasis';
 import { HeightBasisMark } from './HeightBasisMark';
+import { SectionHeader } from './SectionHeader';
 import { StarRating } from './StarRating';
 
 const PROVIDER_BG: Record<string, string> = {
@@ -39,28 +43,20 @@ export type CamSpot = {
   height_basis: HeightBasis | null;
 };
 
+/** One spot and its cams, main cam first (lib/cam-utils splitCams). */
 export type CamRow = {
-  cam: Cam;
   spot: CamSpot | null;
+  slug: string;
+  cams: Cam[];
 };
 
-// Sort: best conditions first, then alphabetical by spot name. Cams
-// without a star reading (e.g. spot was deleted but cam row lingers)
-// sink to the bottom so we don't push known-good feeds down.
-function sortRows(a: CamRow, b: CamRow): number {
-  const sa = a.spot?.stars ?? -1;
-  const sb = b.spot?.stars ?? -1;
-  if (sa !== sb) return sb - sa;
-  const na = a.spot?.name ?? a.cam.cam_name;
-  const nb = b.spot?.name ?? b.cam.cam_name;
-  return na.localeCompare(nb);
-}
+const OTHER = REGION_OTHER;
 
-export function CamsBrowser({ rows, totalCount }: { rows: CamRow[]; totalCount: number }) {
+export function CamsBrowser({ rows }: { rows: CamRow[] }) {
   const [selectedState, setSelectedState] = useState<string | null>(null);
   const [query, setQuery] = useState('');
 
-  // States with at least one cam, with their counts. Alphabetical so
+  // States with at least one spot with a cam, with their counts. Alphabetical so
   // the pill row is scannable.
   const stateCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -74,23 +70,21 @@ export function CamsBrowser({ rows, totalCount }: { rows: CamRow[]; totalCount: 
     );
   }, [rows]);
 
-  // Filter (state) + search (spot name OR cam name, case-insensitive
-  // substring match). Recompute sort whenever the underlying list
-  // changes so the order is stable.
-  const filtered = useMemo(() => {
+  // Filter (state) + search (spot name OR any of its cam names, case-insensitive substring).
+  const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const out = rows.filter((r) => {
       if (selectedState && r.spot?.state !== selectedState) return false;
       if (q) {
         const sn = (r.spot?.name ?? '').toLowerCase();
-        const cn = r.cam.cam_name.toLowerCase();
-        if (!sn.includes(q) && !cn.includes(q)) return false;
+        if (!sn.includes(q) && !r.cams.some((c) => c.cam_name.toLowerCase().includes(q))) return false;
       }
       return true;
     });
-    return [...out].sort(sortRows);
+    return groupByRegion(out, (r) => r.spot?.state ?? null, (r) => r.spot?.name ?? r.slug);
   }, [rows, selectedState, query]);
 
+  const shown = groups.reduce((n, g) => n + g.rows.length, 0);
   const isFiltered = selectedState !== null || query.trim().length > 0;
 
   return (
@@ -124,22 +118,36 @@ export function CamsBrowser({ rows, totalCount }: { rows: CamRow[]; totalCount: 
         <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
       </div>
 
-      <div className="text-xs text-text-secondary tabular-nums">
-        {isFiltered
-          ? `Showing ${filtered.length} of ${totalCount} cams`
-          : `${totalCount} live feeds`}
-      </div>
+      {isFiltered && (
+        <div className="text-xs text-text-secondary tabular-nums">
+          Showing {shown} of {rows.length} spots
+        </div>
+      )}
 
-      {filtered.length === 0 ? (
+      {shown === 0 ? (
         <div className="rounded-xl border border-ink-600 bg-white p-8 text-center text-text-muted text-sm">
           No cams match your filter.
         </div>
       ) : (
-        // Uniform compact cards — same layout for every provider so the
-        // grid stays a tidy matrix instead of mixed-height tiles.
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {filtered.map((r) => (
-            <CamCard key={r.cam.id} row={r} />
+        // One section per region, spots A–Z; one card per spot, its main cam on it. Uniform
+        // compact cards — same layout for every provider so the grid stays a tidy matrix.
+        <div className="space-y-6">
+          {groups.map((g) => (
+            <section key={g.state} data-cam-region={g.state}>
+              <SectionHeader
+                title={g.state}
+                right={g.state === OTHER ? undefined : (
+                  <Link href={regionHref(g.state)} className="tap-44 text-xs font-bold text-link hover:underline">
+                    {g.state} forecast →
+                  </Link>
+                )}
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {g.rows.map((r) => (
+                  <CamCard key={r.slug} row={r} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}
@@ -148,29 +156,27 @@ export function CamsBrowser({ rows, totalCount }: { rows: CamRow[]; totalCount: 
 }
 
 function CamCard({ row }: { row: CamRow }) {
-  const { cam, spot } = row;
+  const { spot } = row;
+  const cam = row.cams[0];
+  const more = row.cams.length - 1;
   const providerCls = PROVIDER_BG[cam.provider] ?? 'bg-ink-800 text-text-secondary';
-  const live = isCamLive(cam);
+  // Offline only when the cam is down (two hard failures since its last ok check); a bot
+  // block or rate limit never shows it.
+  const down = isCamDown(cam);
   // Every cam is a link-out (nothing is embedded since 2026-12-08): the
   // watch link goes to the owner's page, credited ("Live cam from …").
   const externalUrl = camWatchUrl(cam);
-  const internalUrl = spot ? `/spot/${spot.slug}` : null;
+  const internalUrl = `/spot/${row.slug}`;
 
   return (
     <article className="flex h-full flex-col gap-2 rounded-xl border border-ink-600 bg-white shadow-card p-3.5 hover:border-cyan-500 transition">
       <div className="flex items-start justify-between gap-2">
-        {internalUrl ? (
-          <Link
-            href={internalUrl}
-            className="font-bold text-text-primary hover:text-cyan-600 truncate min-w-0"
-          >
-            {spot?.name ?? cam.spot_slug}
-          </Link>
-        ) : (
-          <span className="font-bold text-text-primary truncate min-w-0">
-            {spot?.name ?? cam.spot_slug}
-          </span>
-        )}
+        <Link
+          href={internalUrl}
+          className="font-bold text-text-primary hover:text-cyan-600 truncate min-w-0"
+        >
+          {spot?.name ?? row.slug}
+        </Link>
         <span
           className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest2 ${providerCls}`}
         >
@@ -180,7 +186,7 @@ function CamCard({ row }: { row: CamRow }) {
 
       <div className="flex items-center gap-2 text-xs text-text-secondary min-w-0">
         <span className="truncate">{cam.cam_name}</span>
-        {!live && (
+        {down && (
           <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest2 bg-ink-800 text-text-muted">
             Offline
           </span>
@@ -193,24 +199,22 @@ function CamCard({ row }: { row: CamRow }) {
         basis={spot?.height_basis ?? null}
       />
 
-      <div className="mt-auto pt-1">
-        {externalUrl ? (
+      <div className="mt-auto pt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+        {externalUrl && (
           <a
             href={externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block text-xs font-bold text-cyan-600 hover:underline"
+            className="tap-44 inline-block text-xs font-bold text-cyan-600 hover:underline"
           >
             {camCredit(cam)} →
           </a>
-        ) : internalUrl ? (
-          <Link
-            href={internalUrl}
-            className="inline-block text-xs font-bold text-cyan-600 hover:underline"
-          >
-            Watch live →
+        )}
+        {more > 0 && (
+          <Link href={internalUrl} className="tap-44 inline-block text-xs font-bold text-cyan-600 hover:underline">
+            {more} more cam{more === 1 ? '' : 's'}
           </Link>
-        ) : null}
+        )}
       </div>
     </article>
   );
