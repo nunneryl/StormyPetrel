@@ -238,9 +238,11 @@ def test_the_buoy_distance_only_when_far_or_its_own():
         "a number not in its facts: 50"]
 
 
-def test_an_unnamed_buoy_may_be_named_by_its_number():
+def test_a_buoy_is_never_named_by_its_number():
     p = dict(P, buoy=["41067", None, 30, "buoy"])
-    assert Dn.check_text(GOOD.replace("the Monterey buoy", "NDBC buoy 41067"), p) == []
+    assert Dn.check_text(GOOD.replace("the Monterey buoy", "NDBC buoy 41067"), p) == [
+        "a number not in its facts: 41067.", "a name not in its facts: NDBC"]
+    assert Dn.check_text(GOOD.replace("the Monterey buoy", "the nearest offshore buoy"), p) == []
 
 
 def test_names_inside_names_are_names():
@@ -280,8 +282,20 @@ def test_the_buoy_is_named_with_its_distance_only_when_it_matters(km, said):
     assert W._buoy(dict(P, buoy=["46042", "Monterey", km, "buoy"])) == said
 
 
-def test_an_unnamed_buoy_is_named_by_its_number():
-    assert W._buoy(dict(P, buoy=["ljpc1", None, 30, "station"])) == "NDBC buoy LJPC1"
+def test_an_unnamed_buoy_is_the_nearest_offshore_buoy():
+    assert W._buoy(dict(P, buoy=["41067", None, 30, "buoy"])) == "the nearest offshore buoy"
+    assert W._buoy(dict(P, buoy=["42032", None, 102, "buoy"])) == "the nearest offshore buoy, 102 km away"
+    text = W.write(dict(P, buoy=["41067", None, 30, "buoy"]), "alpha-point-california")
+    assert "the nearest offshore buoy" in text and "41067" not in text and "NDBC" not in text
+
+
+@pytest.mark.parametrize("cam, line", [
+    ("Alpha Surf Club", "There's a live cam from Alpha Surf Club"),
+    ("Alpha Point", "There's a live cam,"),          # the owner is named after the spot
+])
+def test_the_cam_line_is_plain(cam, line):
+    text = W.write(dict(P, cam=cam), "alpha-point-california")
+    assert line in text and "For a look" not in text, text
 
 
 def test_the_hand_made_spot():
@@ -380,12 +394,46 @@ def test_every_roster_buoy_within_150_km_has_its_ndbc_entry():
         assert b["name"] is None or not re.search(r"\(\d+\)|, [A-Z]{2}$| NM | - ", b["name"]), b
 
 
-def test_the_towns_file_is_what_geonames_gives():
+def test_the_towns_file_is_what_geonames_and_the_census_give():
     from pipeline import build_spot_towns as T
-    doc = T.build(ROSTER_FILE)
+    census = json.loads((ROOT / "pipeline" / "data" / "census_places.json").read_text(encoding="utf-8"))
+    doc = T.build(ROSTER_FILE, census)
     assert T.render(doc) == (ROOT / "pipeline" / "data" / "spot_towns.json").read_text(encoding="utf-8")
     for slug, t in doc["spots"].items():           # km is rounded to 0.1, so 5.0 can be either side
-        assert t["km"] <= T.TOWN_MAX_KM if t["place"] else t["km"] >= T.TOWN_MAX_KM, slug
+        assert t["place"] is None or t["km"] <= T.TOWN_MAX_KM, slug
+        assert not (t["place"] and t["name_place"]), slug
+    towns = doc["spots"]
+    # 1. the name holds a Census place: that is the place, and no other town is named. GeoNames
+    #    gives Oak Island Pier "Long Beach", merged into the town of Oak Island in 1999.
+    assert (towns["oak-island-pier"]["geonames"], towns["oak-island-pier"]["name_place"],
+            towns["oak-island-pier"]["place"]) == ("Long Beach", "Oak Island", None)
+    assert towns["rehoboth-beach"]["name_place"] == "Rehoboth Beach"
+    assert towns["c-street-ventura"]["name_place"] == "San Buenaventura (Ventura)"
+    # 2. GeoNames' place, a Census place near the spot: named
+    assert towns["gordon-pond"]["place"] == "Rehoboth Beach"
+    assert towns["emma-wood-state-beach"]["place"] == "Ventura"          # by its Census alias
+    assert towns["costellos"]["place"] == "North Hampton"                 # a New England town
+    # 3. not a current Census place: no town. La Jolla is part of San Diego; Opal Cliffs is not
+    #    a Census place
+    assert (towns["windansea-beach"]["geonames"], towns["windansea-beach"]["place"]) == ("La Jolla", None)
+    assert (towns["the-hook"]["geonames"], towns["the-hook"]["place"]) == ("Opal Cliffs", None)
+    for slug in ("oak-island-pier", "windansea-beach", "the-hook"):
+        assert "town" not in STORE[slug]["facts"], slug
+        assert " near " not in STORE[slug]["description"], slug
+
+
+@pytest.mark.parametrize("name, normed", [("Hale'iwa", "haleiwa"), ("St. Augustine Beach", "saint augustine beach"),
+                                          ("Manatí", "manati"), ("Ft. Pierce", "fort pierce"),
+                                          ("Avon-by-the-Sea", "avon by the sea")])
+def test_town_names_compare_without_accents_okina_or_abbreviations(name, normed):
+    from pipeline import build_spot_towns as T
+    assert T.norm(name) == normed
+
+
+def test_a_census_place_goes_by_its_alias_too():
+    from pipeline import build_spot_towns as T
+    assert T._variants("San Buenaventura (Ventura)") == {"san buenaventura", "ventura"}
+    assert T._variants("Urban Honolulu") == {"urban honolulu", "honolulu"}
 
 
 def test_the_default_context_reads_the_committed_files():
@@ -393,7 +441,7 @@ def test_the_default_context_reads_the_committed_files():
     ctx = Dn.default_context()
     assert len(ctx.spots) >= 600 and "daytona-beach" in ctx.cams and ctx.station_names["1612340"] == "Honolulu"
     assert ctx.buoy_names["51201"]["name"] == "Waimea Bay"
-    assert ctx.towns["15th-street-del-mar"]["place"] == "Del Mar"
+    assert ctx.towns["gordon-pond"]["place"] == "Rehoboth Beach"
 
 
 # --------------------------------------------------------------------------- #

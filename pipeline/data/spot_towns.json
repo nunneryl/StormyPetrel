@@ -1,3245 +1,4539 @@
 {
  "_comment": [
-  "Each active spot's town for its description: GeoNames' nearest populated place of 1,000",
-  "or more, used only within 5 km (place: null beyond). Built by",
-  "pipeline/build_spot_towns.py; do not hand-edit.",
-  "Source: GeoNames populated places of 1,000 or more (reverse_geocoder 1.5.1, offline)."
+  "Each active spot's town for its description (pipeline/build_spot_towns.py; do not hand-edit).",
+  "place: the town the description names, or null. name_place: the Census place the spot's",
+  "own name holds. geonames/km: GeoNames' nearest place and how far.",
+  "Sources: GeoNames populated places of 1,000 or more (reverse_geocoder 1.5.1, offline); US Census Bureau, 2024 Gazetteer Files: places (incorporated places and CDPs), and New England's town and city county subdivisions."
  ],
  "spots": {
   "15th-street-del-mar": {
-   "place": "Del Mar",
-   "nearest": "Del Mar",
-   "km": 0.3
+   "place": null,
+   "name_place": "Del Mar",
+   "geonames": "Del Mar",
+   "km": 0.3,
+   "why": "the name holds a Census place"
   },
   "16th-street-south": {
    "place": "Cocoa Beach",
-   "nearest": "Cocoa Beach",
-   "km": 2.8
+   "name_place": null,
+   "geonames": "Cocoa Beach",
+   "km": 2.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "3-mile": {
    "place": null,
-   "nearest": "Santa Cruz",
-   "km": 7.4
+   "name_place": null,
+   "geonames": "Santa Cruz",
+   "km": 7.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "30th-street-pier": {
    "place": "Avalon",
-   "nearest": "Avalon",
-   "km": 1.1
+   "name_place": null,
+   "geonames": "Avalon",
+   "km": 1.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "32nd-street": {
    "place": "Margate City",
-   "nearest": "Margate City",
-   "km": 2.2
+   "name_place": null,
+   "geonames": "Margate City",
+   "km": 2.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "38th-avenue": {
-   "place": "Opal Cliffs",
-   "nearest": "Opal Cliffs",
-   "km": 0.3
+   "place": null,
+   "name_place": null,
+   "geonames": "Opal Cliffs",
+   "km": 0.3,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "4-mile": {
    "place": null,
-   "nearest": "Bonny Doon",
-   "km": 8.8
+   "name_place": null,
+   "geonames": "Bonny Doon",
+   "km": 8.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "56th-street": {
    "place": "Sea Isle City",
-   "nearest": "Sea Isle City",
-   "km": 1.4
+   "name_place": null,
+   "geonames": "Sea Isle City",
+   "km": 1.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "61st-street-galveston": {
    "place": null,
-   "nearest": "Galveston",
-   "km": 5.9
+   "name_place": "Galveston",
+   "geonames": "Galveston",
+   "km": 5.9,
+   "why": "the name holds a Census place"
   },
   "a-street": {
    "place": "Saint Augustine Beach",
-   "nearest": "Saint Augustine Beach",
-   "km": 0.7
+   "name_place": null,
+   "geonames": "Saint Augustine Beach",
+   "km": 0.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "abalone-street": {
    "place": "Nags Head",
-   "nearest": "Nags Head",
-   "km": 3.6
+   "name_place": null,
+   "geonames": "Nags Head",
+   "km": 3.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "agate-beach": {
    "place": null,
-   "nearest": "Westhaven-Moonstone",
-   "km": 11.9
+   "name_place": null,
+   "geonames": "Westhaven-Moonstone",
+   "km": 11.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "agate-beach-newport": {
-   "place": "Newport",
-   "nearest": "Newport",
-   "km": 3.7
+   "place": null,
+   "name_place": "Newport",
+   "geonames": "Newport",
+   "km": 3.7,
+   "why": "the name holds a Census place"
   },
   "ala-moana-bowls": {
    "place": "Honolulu",
-   "nearest": "Honolulu",
-   "km": 3.3
+   "name_place": null,
+   "geonames": "Honolulu",
+   "km": 3.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "amelia-island": {
    "place": null,
-   "nearest": "Fernandina Beach",
-   "km": 5.9
+   "name_place": null,
+   "geonames": "Fernandina Beach",
+   "km": 5.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "anahola-bay": {
-   "place": "Anahola",
-   "nearest": "Anahola",
-   "km": 1.2
+   "place": null,
+   "name_place": "Anahola",
+   "geonames": "Anahola",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "andrew-molera-state-park": {
    "place": null,
-   "nearest": "Carmel Valley Village",
-   "km": 27.0
+   "name_place": null,
+   "geonames": "Carmel Valley Village",
+   "km": 27.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "antonio-s": {
    "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 3.9
+   "name_place": null,
+   "geonames": "Rincon",
+   "km": 3.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "asbury-park": {
-   "place": "Ocean Grove",
-   "nearest": "Ocean Grove",
-   "km": 0.9
+   "place": null,
+   "name_place": "Asbury Park",
+   "geonames": "Ocean Grove",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "asilomar-state-beach": {
    "place": "Pacific Grove",
-   "nearest": "Pacific Grove",
-   "km": 2.4
+   "name_place": null,
+   "geonames": "Pacific Grove",
+   "km": 2.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "assateague-island-md": {
    "place": null,
-   "nearest": "West Ocean City",
-   "km": 14.4
+   "name_place": null,
+   "geonames": "West Ocean City",
+   "km": 14.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "atlantic-beach": {
-   "place": "Atlantic Beach",
-   "nearest": "Atlantic Beach",
-   "km": 0.5
+   "place": null,
+   "name_place": "Atlantic Beach",
+   "geonames": "Atlantic Beach",
+   "km": 0.5,
+   "why": "the name holds a Census place"
   },
   "atlantic-beach-nc": {
-   "place": "Atlantic Beach",
-   "nearest": "Atlantic Beach",
-   "km": 0.4
+   "place": null,
+   "name_place": "Atlantic Beach",
+   "geonames": "Atlantic Beach",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "atlantic-blvd": {
    "place": "Neptune Beach",
-   "nearest": "Neptune Beach",
-   "km": 0.7
+   "name_place": null,
+   "geonames": "Neptune Beach",
+   "km": 0.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "atlantic-city": {
-   "place": "Atlantic City",
-   "nearest": "Atlantic City",
-   "km": 1.0
+   "place": null,
+   "name_place": "Atlantic City",
+   "geonames": "Atlantic City",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "avalanches": {
    "place": null,
-   "nearest": "Coronado",
-   "km": 9.9
+   "name_place": null,
+   "geonames": "Coronado",
+   "km": 9.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "avalon-jetty": {
-   "place": "Avalon",
-   "nearest": "Avalon",
-   "km": 1.3
+   "place": null,
+   "name_place": "Avalon",
+   "geonames": "Avalon",
+   "km": 1.3,
+   "why": "the name holds a Census place"
   },
   "avalon-nj": {
-   "place": "Avalon",
-   "nearest": "Avalon",
-   "km": 1.0
+   "place": null,
+   "name_place": "Avalon",
+   "geonames": "Avalon",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "avalon-pier": {
    "place": "Kill Devil Hills",
-   "nearest": "Kill Devil Hills",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Kill Devil Hills",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "avila-beach": {
-   "place": "Avila Beach",
-   "nearest": "Avila Beach",
-   "km": 0.3
+   "place": null,
+   "name_place": "Avila Beach",
+   "geonames": "Avila Beach",
+   "km": 0.3,
+   "why": "the name holds a Census place"
   },
   "aviones": {
    "place": null,
-   "nearest": "Carolina",
-   "km": 8.1
+   "name_place": null,
+   "geonames": "Carolina",
+   "km": 8.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "avon-by-the-sea": {
-   "place": "Avon-by-the-Sea",
-   "nearest": "Avon-by-the-Sea",
-   "km": 0.9
+   "place": null,
+   "name_place": "Avon-by-the-Sea",
+   "geonames": "Avon-by-the-Sea",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "avon-pier": {
    "place": null,
-   "nearest": "Buxton",
-   "km": 9.7
+   "name_place": "Avon",
+   "geonames": "Buxton",
+   "km": 9.7,
+   "why": "the name holds a Census place"
   },
   "backdoor-pipeline": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "baileys-beach": {
    "place": "Newport",
-   "nearest": "Newport",
-   "km": 3.8
+   "name_place": null,
+   "geonames": "Newport",
+   "km": 3.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "bandon-beach": {
-   "place": "Bandon",
-   "nearest": "Bandon",
-   "km": 3.3
+   "place": null,
+   "name_place": "Bandon",
+   "geonames": "Bandon",
+   "km": 3.3,
+   "why": "the name holds a Census place"
   },
   "banyans": {
    "place": "Holualoa",
-   "nearest": "Holualoa",
-   "km": 3.4
+   "name_place": null,
+   "geonames": "Holualoa",
+   "km": 3.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "banzai-pipeline": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 1.3
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 1.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "barbers-point": {
    "place": null,
-   "nearest": "Makakilo City",
-   "km": 6.0
+   "name_place": null,
+   "geonames": "Makakilo City",
+   "km": 6.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "barnegat-light": {
    "place": null,
-   "nearest": "Waretown",
-   "km": 9.1
+   "name_place": "Barnegat Light",
+   "geonames": "Waretown",
+   "km": 9.1,
+   "why": "the name holds a Census place"
   },
   "bastendorff-beach": {
    "place": "Barview",
-   "nearest": "Barview",
-   "km": 3.3
+   "name_place": null,
+   "geonames": "Barview",
+   "km": 3.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "bath-house": {
    "place": "Kill Devil Hills",
-   "nearest": "Kill Devil Hills",
-   "km": 2.5
+   "name_place": null,
+   "geonames": "Kill Devil Hills",
+   "km": 2.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "bathtub-beach": {
    "place": "Sewall's Point",
-   "nearest": "Sewall's Point",
-   "km": 4.5
+   "name_place": null,
+   "geonames": "Sewall's Point",
+   "km": 4.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "bay-head": {
-   "place": "Point Pleasant Beach",
-   "nearest": "Point Pleasant Beach",
-   "km": 1.8
+   "place": null,
+   "name_place": "Bay Head",
+   "geonames": "Point Pleasant Beach",
+   "km": 1.8,
+   "why": "the name holds a Census place"
   },
   "beach-haven": {
-   "place": "Beach Haven",
-   "nearest": "Beach Haven",
-   "km": 0.8
+   "place": null,
+   "name_place": "Beach Haven",
+   "geonames": "Beach Haven",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "bellows-beach": {
    "place": "Waimanalo",
-   "nearest": "Waimanalo",
-   "km": 2.3
+   "name_place": null,
+   "geonames": "Waimanalo",
+   "km": 2.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "belmar": {
-   "place": "Belmar",
-   "nearest": "Belmar",
-   "km": 1.0
+   "place": null,
+   "name_place": "Belmar",
+   "geonames": "Belmar",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "berts-bar": {
    "place": "Sullivans Island",
-   "nearest": "Sullivans Island",
-   "km": 0.7
+   "name_place": null,
+   "geonames": "Sullivans Island",
+   "km": 0.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "bethany-beach": {
-   "place": "Bethany Beach",
-   "nearest": "Bethany Beach",
-   "km": 0.2
+   "place": null,
+   "name_place": "Bethany Beach",
+   "geonames": "Bethany Beach",
+   "km": 0.2,
+   "why": "the name holds a Census place"
   },
   "big-beach-makena": {
    "place": null,
-   "nearest": "Keokea",
-   "km": 12.8
+   "name_place": "Makena",
+   "geonames": "Keokea",
+   "km": 12.8,
+   "why": "the name holds a Census place"
   },
   "bird-rock": {
-   "place": "La Jolla",
-   "nearest": "La Jolla",
-   "km": 3.7
+   "place": null,
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 3.7,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "black-pelican": {
    "place": "Kitty Hawk",
-   "nearest": "Kitty Hawk",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Kitty Hawk",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "black-rock-point": {
    "place": null,
-   "nearest": "Charlestown",
-   "km": 26.7
+   "name_place": null,
+   "geonames": "Charlestown",
+   "km": 26.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "blackbeard-island": {
    "place": null,
-   "nearest": "Darien",
-   "km": 27.3
+   "name_place": null,
+   "geonames": "Darien",
+   "km": 27.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "blackies": {
    "place": "Newport Beach",
-   "nearest": "Newport Beach",
-   "km": 1.1
+   "name_place": null,
+   "geonames": "Newport Beach",
+   "km": 1.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "bob-hall-pier": {
    "place": null,
-   "nearest": "Corpus Christi",
-   "km": 29.9
+   "name_place": null,
+   "geonames": "Corpus Christi",
+   "km": 29.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "boca-raton-inlet": {
-   "place": "Boca Raton",
-   "nearest": "Boca Raton",
-   "km": 2.9
+   "place": null,
+   "name_place": "Boca Raton",
+   "geonames": "Boca Raton",
+   "km": 2.9,
+   "why": "the name holds a Census place"
   },
   "bolinas": {
-   "place": "Bolinas",
-   "nearest": "Bolinas",
-   "km": 0.6
+   "place": null,
+   "name_place": "Bolinas",
+   "geonames": "Bolinas",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "bolsa-chica-state-beach": {
    "place": null,
-   "nearest": "Huntington Beach",
-   "km": 6.4
+   "name_place": null,
+   "geonames": "Huntington Beach",
+   "km": 6.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "bombora": {
    "place": "Honolulu",
-   "nearest": "Honolulu",
-   "km": 2.9
+   "name_place": null,
+   "geonames": "Honolulu",
+   "km": 2.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "boneyard": {
    "place": "Pacific Grove",
-   "nearest": "Pacific Grove",
-   "km": 2.7
+   "name_place": null,
+   "geonames": "Pacific Grove",
+   "km": 2.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "boynton-beach-inlet": {
-   "place": "Ocean Ridge",
-   "nearest": "Ocean Ridge",
-   "km": 0.2
+   "place": null,
+   "name_place": "Boynton Beach",
+   "geonames": "Ocean Ridge",
+   "km": 0.2,
+   "why": "the name holds a Census place"
   },
   "bradley-beach": {
-   "place": "Bradley Beach",
-   "nearest": "Bradley Beach",
-   "km": 0.7
+   "place": null,
+   "name_place": "Bradley Beach",
+   "geonames": "Bradley Beach",
+   "km": 0.7,
+   "why": "the name holds a Census place"
   },
   "breachway": {
    "place": "Charlestown",
-   "nearest": "Charlestown",
-   "km": 3.2
+   "name_place": null,
+   "geonames": "Charlestown",
+   "km": 3.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "breezy-point": {
    "place": null,
-   "nearest": "Coney Island",
-   "km": 6.2
+   "name_place": null,
+   "geonames": "Coney Island",
+   "km": 6.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "brigantine": {
-   "place": "Brigantine",
-   "nearest": "Brigantine",
-   "km": 0.6
+   "place": null,
+   "name_place": "Brigantine",
+   "geonames": "Brigantine",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "brigantine-jetty": {
-   "place": "Atlantic City",
-   "nearest": "Atlantic City",
-   "km": 1.9
+   "place": null,
+   "name_place": "Brigantine",
+   "geonames": "Atlantic City",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "broadway-beach": {
    "place": "West Cape May",
-   "nearest": "West Cape May",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "West Cape May",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "brookings-beach": {
-   "place": "Harbor",
-   "nearest": "Harbor",
-   "km": 1.3
+   "place": null,
+   "name_place": "Brookings",
+   "geonames": "Harbor",
+   "km": 1.3,
+   "why": "the name holds a Census place"
   },
   "brooks-street": {
    "place": "Laguna Beach",
-   "nearest": "Laguna Beach",
-   "km": 1.3
+   "name_place": null,
+   "geonames": "Laguna Beach",
+   "km": 1.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "bruce-s-beach": {
    "place": "Manhattan Beach",
-   "nearest": "Manhattan Beach",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Manhattan Beach",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "c-street-ventura": {
-   "place": "Ventura",
-   "nearest": "Ventura",
-   "km": 0.3
+   "place": null,
+   "name_place": "San Buenaventura (Ventura)",
+   "geonames": "Ventura",
+   "km": 0.3,
+   "why": "the name holds a Census place"
   },
   "cable-landing": {
    "place": "Los Osos",
-   "nearest": "Los Osos",
-   "km": 4.0
+   "name_place": null,
+   "geonames": "Los Osos",
+   "km": 4.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cabrillo-beach": {
-   "place": "San Pedro",
-   "nearest": "San Pedro",
-   "km": 3.5
+   "place": null,
+   "name_place": null,
+   "geonames": "San Pedro",
+   "km": 3.5,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "caesars-pier": {
    "place": "Atlantic City",
-   "nearest": "Atlantic City",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Atlantic City",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "campus-point-ucsb": {
    "place": "Isla Vista",
-   "nearest": "Isla Vista",
-   "km": 1.8
+   "name_place": null,
+   "geonames": "Isla Vista",
+   "km": 1.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cannon-beach": {
-   "place": "Cannon Beach",
-   "nearest": "Cannon Beach",
-   "km": 1.9
+   "place": null,
+   "name_place": "Cannon Beach",
+   "geonames": "Cannon Beach",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "canoes-waikiki": {
    "place": "Honolulu",
-   "nearest": "Honolulu",
-   "km": 4.8
+   "name_place": null,
+   "geonames": "Honolulu",
+   "km": 4.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "canova-beach-park": {
    "place": "Indian Harbour Beach",
-   "nearest": "Indian Harbour Beach",
-   "km": 1.5
+   "name_place": null,
+   "geonames": "Indian Harbour Beach",
+   "km": 1.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cape-disappointment": {
    "place": null,
-   "nearest": "Long Beach",
-   "km": 8.5
+   "name_place": null,
+   "geonames": "Long Beach",
+   "km": 8.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "cape-hatteras-lighthouse": {
    "place": "Buxton",
-   "nearest": "Buxton",
-   "km": 2.4
+   "name_place": null,
+   "geonames": "Buxton",
+   "km": 2.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cape-kiwanda": {
    "place": "Pacific City",
-   "nearest": "Pacific City",
-   "km": 2.5
+   "name_place": null,
+   "geonames": "Pacific City",
+   "km": 2.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cape-san-blas": {
    "place": null,
-   "nearest": "Port Saint Joe",
-   "km": 16.3
+   "name_place": null,
+   "geonames": "Port Saint Joe",
+   "km": 16.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "captiva": {
    "place": null,
-   "nearest": "Saint James City",
-   "km": 11.6
+   "name_place": "Captiva",
+   "geonames": "Saint James City",
+   "km": 11.6,
+   "why": "the name holds a Census place"
   },
   "cardiff-reef": {
    "place": "Encinitas",
-   "nearest": "Encinitas",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Encinitas",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "carlsbad-state-beach": {
-   "place": "Carlsbad",
-   "nearest": "Carlsbad",
-   "km": 0.8
+   "place": null,
+   "name_place": "Carlsbad",
+   "geonames": "Carlsbad",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "carmel-beach": {
    "place": "Carmel-by-the-Sea",
-   "nearest": "Carmel-by-the-Sea",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "Carmel-by-the-Sea",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "carolina-beach": {
-   "place": "Carolina Beach",
-   "nearest": "Carolina Beach",
-   "km": 0.4
+   "place": null,
+   "name_place": "Carolina Beach",
+   "geonames": "Carolina Beach",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "carolina-beach-pier": {
-   "place": "Sea Breeze",
-   "nearest": "Sea Breeze",
-   "km": 1.2
+   "place": null,
+   "name_place": "Carolina Beach",
+   "geonames": "Sea Breeze",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "carpinteria-state-beach": {
-   "place": "Carpinteria",
-   "nearest": "Carpinteria",
-   "km": 1.0
+   "place": null,
+   "name_place": "Carpinteria",
+   "geonames": "Carpinteria",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "caspar": {
    "place": null,
-   "nearest": "Fort Bragg",
-   "km": 9.5
+   "name_place": "Caspar",
+   "geonames": "Fort Bragg",
+   "km": 9.5,
+   "why": "the name holds a Census place"
   },
   "cayucos-pier": {
-   "place": "Cayucos",
-   "nearest": "Cayucos",
-   "km": 1.5
+   "place": null,
+   "name_place": "Cayucos",
+   "geonames": "Cayucos",
+   "km": 1.5,
+   "why": "the name holds a Census place"
   },
   "charlestown-town-beach": {
-   "place": "Charlestown",
-   "nearest": "Charlestown",
-   "km": 2.9
+   "place": null,
+   "name_place": "Charlestown",
+   "geonames": "Charlestown",
+   "km": 2.9,
+   "why": "the name holds a Census place"
   },
   "chart-house": {
    "place": null,
-   "nearest": "Topanga",
-   "km": 6.5
+   "name_place": null,
+   "geonames": "Topanga",
+   "km": 6.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "cherry-grove-pier": {
    "place": null,
-   "nearest": "Little River",
-   "km": 5.2
+   "name_place": null,
+   "geonames": "Little River",
+   "km": 5.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "chuns-reef": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 4.0
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 4.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "church": {
    "place": null,
-   "nearest": "San Clemente",
-   "km": 6.2
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 6.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "cisco-beach": {
    "place": null,
-   "nearest": "Nantucket",
-   "km": 5.7
+   "name_place": null,
+   "geonames": "Nantucket",
+   "km": 5.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "coast-guard-beach": {
    "place": "Eastham",
-   "nearest": "Eastham",
-   "km": 2.9
+   "name_place": null,
+   "geonames": "Eastham",
+   "km": 2.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cocoa-beach-pier": {
-   "place": "Cape Canaveral",
-   "nearest": "Cape Canaveral",
-   "km": 4.3
+   "place": null,
+   "name_place": "Cocoa Beach",
+   "geonames": "Cape Canaveral",
+   "km": 4.3,
+   "why": "the name holds a Census place"
   },
   "commercial-pier": {
    "place": "Lauderdale-by-the-Sea",
-   "nearest": "Lauderdale-by-the-Sea",
-   "km": 0.4
+   "name_place": null,
+   "geonames": "Lauderdale-by-the-Sea",
+   "km": 0.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "conant-ave": {
    "place": null,
-   "nearest": "Narragansett Pier",
-   "km": 7.4
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 7.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "coolidge": {
    "place": "Siesta Key",
-   "nearest": "Siesta Key",
-   "km": 2.5
+   "name_place": null,
+   "geonames": "Siesta Key",
+   "km": 2.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "corolla-beach": {
    "place": null,
-   "nearest": "Currituck",
-   "km": 18.5
+   "name_place": null,
+   "geonames": "Currituck",
+   "km": 18.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "corona-del-mar": {
-   "place": "San Joaquin Hills",
-   "nearest": "San Joaquin Hills",
-   "km": 4.2
+   "place": null,
+   "name_place": null,
+   "geonames": "San Joaquin Hills",
+   "km": 4.2,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "coronado-shores": {
-   "place": "Coronado",
-   "nearest": "Coronado",
-   "km": 0.6
+   "place": null,
+   "name_place": "Coronado",
+   "geonames": "Coronado",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "costellos": {
    "place": "North Hampton",
-   "nearest": "North Hampton",
-   "km": 4.8
+   "name_place": null,
+   "geonames": "North Hampton",
+   "km": 4.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cottons": {
    "place": "San Clemente",
-   "nearest": "San Clemente",
-   "km": 4.2
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 4.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "county-line": {
    "place": null,
-   "nearest": "Casa Conejo",
-   "km": 14.8
+   "name_place": null,
+   "geonames": "Casa Conejo",
+   "km": 14.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "cowell-s-beach-children-s-surfing-area": {
    "place": "Santa Cruz",
-   "nearest": "Santa Cruz",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Santa Cruz",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "crash-boat-beach": {
    "place": "Caban",
-   "nearest": "Caban",
-   "km": 3.3
+   "name_place": null,
+   "geonames": "Caban",
+   "km": 3.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "crescent-beach": {
-   "place": "Wells Beach Station",
-   "nearest": "Wells Beach Station",
-   "km": 3.5
+   "place": null,
+   "name_place": null,
+   "geonames": "Wells Beach Station",
+   "km": 3.5,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "crescent-city-beach": {
-   "place": "Bertsch-Oceanview",
-   "nearest": "Bertsch-Oceanview",
-   "km": 1.7
+   "place": null,
+   "name_place": "Crescent City",
+   "geonames": "Bertsch-Oceanview",
+   "km": 1.7,
+   "why": "the name holds a Census place"
   },
   "croatan-beach": {
    "place": "Virginia Beach",
-   "nearest": "Virginia Beach",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Virginia Beach",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cronkhite": {
    "place": null,
-   "nearest": "Marin City",
-   "km": 5.1
+   "name_place": null,
+   "geonames": "Marin City",
+   "km": 5.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "crystal-cove": {
    "place": "Laguna Beach",
-   "nearest": "Laguna Beach",
-   "km": 4.0
+   "name_place": null,
+   "geonames": "Laguna Beach",
+   "km": 4.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "cupsogue-beach": {
    "place": "East Moriches",
-   "nearest": "East Moriches",
-   "km": 4.6
+   "name_place": null,
+   "geonames": "East Moriches",
+   "km": 4.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "d-street-encinitas": {
-   "place": "Encinitas",
-   "nearest": "Encinitas",
-   "km": 1.1
+   "place": null,
+   "name_place": "Encinitas",
+   "geonames": "Encinitas",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "dana-point-california": {
-   "place": "Dana Point",
-   "nearest": "Dana Point",
-   "km": 1.7
+   "place": null,
+   "name_place": "Dana Point",
+   "geonames": "Dana Point",
+   "km": 1.7,
+   "why": "the name holds a Census place"
   },
   "dania-beach-pier": {
-   "place": "Dania Beach",
-   "nearest": "Dania Beach",
-   "km": 3.4
+   "place": null,
+   "name_place": "Dania Beach",
+   "geonames": "Dania Beach",
+   "km": 3.4,
+   "why": "the name holds a Census place"
   },
   "davenport-landing": {
    "place": null,
-   "nearest": "Bonny Doon",
-   "km": 5.5
+   "name_place": "Davenport",
+   "geonames": "Bonny Doon",
+   "km": 5.5,
+   "why": "the name holds a Census place"
   },
   "davis-park": {
    "place": null,
-   "nearest": "Blue Point",
-   "km": 7.3
+   "name_place": null,
+   "geonames": "Blue Point",
+   "km": 7.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "daytona-beach": {
-   "place": "Daytona Beach Shores",
-   "nearest": "Daytona Beach Shores",
-   "km": 0.6
+   "place": null,
+   "name_place": "Daytona Beach",
+   "geonames": "Daytona Beach Shores",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "deal": {
-   "place": "Asbury Park",
-   "nearest": "Asbury Park",
-   "km": 1.9
+   "place": null,
+   "name_place": "Deal",
+   "geonames": "Asbury Park",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "deep-hole": {
    "place": null,
-   "nearest": "Wakefield-Peacedale",
-   "km": 8.7
+   "name_place": null,
+   "geonames": "Wakefield-Peacedale",
+   "km": 8.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "deerfield-beach-pier": {
-   "place": "Hillsboro Beach",
-   "nearest": "Hillsboro Beach",
-   "km": 2.5
+   "place": null,
+   "name_place": "Deerfield Beach",
+   "geonames": "Hillsboro Beach",
+   "km": 2.5,
+   "why": "the name holds a Census place"
   },
   "del-mar-beach": {
-   "place": "Del Mar",
-   "nearest": "Del Mar",
-   "km": 1.6
+   "place": null,
+   "name_place": "Del Mar",
+   "geonames": "Del Mar",
+   "km": 1.6,
+   "why": "the name holds a Census place"
   },
   "delray-beach": {
-   "place": "Delray Beach",
-   "nearest": "Delray Beach",
-   "km": 1.6
+   "place": null,
+   "name_place": "Delray Beach",
+   "geonames": "Delray Beach",
+   "km": 1.6,
+   "why": "the name holds a Census place"
   },
   "destin-jetty": {
-   "place": "Destin",
-   "nearest": "Destin",
-   "km": 1.7
+   "place": null,
+   "name_place": "Destin",
+   "geonames": "Destin",
+   "km": 1.7,
+   "why": "the name holds a Census place"
   },
   "devereaux": {
    "place": "Marblehead",
-   "nearest": "Marblehead",
-   "km": 1.1
+   "name_place": null,
+   "geonames": "Marblehead",
+   "km": 1.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "devereux": {
    "place": "Isla Vista",
-   "nearest": "Isla Vista",
-   "km": 1.4
+   "name_place": null,
+   "geonames": "Isla Vista",
+   "km": 1.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "dewees-island": {
    "place": null,
-   "nearest": "Isle of Palms",
-   "km": 9.6
+   "name_place": null,
+   "geonames": "Isle of Palms",
+   "km": 9.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "dewey-beach": {
-   "place": "Rehoboth Beach",
-   "nearest": "Rehoboth Beach",
-   "km": 2.6
+   "place": null,
+   "name_place": "Dewey Beach",
+   "geonames": "Rehoboth Beach",
+   "km": 2.6,
+   "why": "the name holds a Census place"
   },
   "diamond-beach": {
-   "place": "Wildwood Crest",
-   "nearest": "Wildwood Crest",
-   "km": 2.8
+   "place": null,
+   "name_place": "Diamond Beach",
+   "geonames": "Wildwood Crest",
+   "km": 2.8,
+   "why": "the name holds a Census place"
   },
   "diamond-head-cliffs": {
    "place": null,
-   "nearest": "Honolulu",
-   "km": 8.0
+   "name_place": null,
+   "geonames": "Honolulu",
+   "km": 8.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "dillon-beach": {
    "place": null,
-   "nearest": "Bodega Bay",
-   "km": 11.5
+   "name_place": "Dillon Beach",
+   "geonames": "Bodega Bay",
+   "km": 11.5,
+   "why": "the name holds a Census place"
   },
   "ditch-plains": {
    "place": "Montauk",
-   "nearest": "Montauk",
-   "km": 3.4
+   "name_place": null,
+   "geonames": "Montauk",
+   "km": 3.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "dockweiler-beach": {
    "place": "El Segundo",
-   "nearest": "El Segundo",
-   "km": 3.6
+   "name_place": null,
+   "geonames": "El Segundo",
+   "km": 3.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "dogmans-rincon": {
-   "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 0.8
+   "place": null,
+   "name_place": "Rincón",
+   "geonames": "Rincon",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "doheny-state-beach": {
    "place": "Dana Point",
-   "nearest": "Dana Point",
-   "km": 1.3
+   "name_place": null,
+   "geonames": "Dana Point",
+   "km": 1.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "doran-beach": {
    "place": "Bodega Bay",
-   "nearest": "Bodega Bay",
-   "km": 2.4
+   "name_place": null,
+   "geonames": "Bodega Bay",
+   "km": 2.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "drakes-island": {
-   "place": "Wells Beach Station",
-   "nearest": "Wells Beach Station",
-   "km": 3.3
+   "place": null,
+   "name_place": null,
+   "geonames": "Wells Beach Station",
+   "km": 3.3,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "duck-pier": {
    "place": null,
-   "nearest": "Southern Shores",
-   "km": 5.1
+   "name_place": "Duck",
+   "geonames": "Southern Shores",
+   "km": 5.1,
+   "why": "the name holds a Census place"
   },
   "dunes-park": {
    "place": null,
-   "nearest": "Bradford",
-   "km": 8.2
+   "name_place": null,
+   "geonames": "Bradford",
+   "km": 8.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "east-beach": {
    "place": "Charlestown",
-   "nearest": "Charlestown",
-   "km": 3.4
+   "name_place": null,
+   "geonames": "Charlestown",
+   "km": 3.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "east-matunuck-state-beach": {
    "place": null,
-   "nearest": "Wakefield-Peacedale",
-   "km": 8.0
+   "name_place": null,
+   "geonames": "Wakefield-Peacedale",
+   "km": 8.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "edisto-beach": {
    "place": null,
-   "nearest": "Seabrook Island",
-   "km": 14.7
+   "name_place": "Edisto Beach",
+   "geonames": "Seabrook Island",
+   "km": 14.7,
+   "why": "the name holds a Census place"
   },
   "ehukai-beach-park": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "el-capitan-state-beach": {
    "place": null,
-   "nearest": "Santa Ynez",
-   "km": 18.1
+   "name_place": null,
+   "geonames": "Santa Ynez",
+   "km": 18.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "el-porto": {
    "place": "El Segundo",
-   "nearest": "El Segundo",
-   "km": 1.9
+   "name_place": null,
+   "geonames": "El Segundo",
+   "km": 1.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "electric-beach": {
    "place": "Nanakuli",
-   "nearest": "Nanakuli",
-   "km": 4.4
+   "name_place": null,
+   "geonames": "Nanakuli",
+   "km": 4.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "emerald-isle": {
-   "place": "Cape Carteret",
-   "nearest": "Cape Carteret",
-   "km": 4.4
+   "place": null,
+   "name_place": "Emerald Isle",
+   "geonames": "Cape Carteret",
+   "km": 4.4,
+   "why": "the name holds a Census place"
   },
   "emma-wood-state-beach": {
    "place": "Ventura",
-   "nearest": "Ventura",
-   "km": 2.8
+   "name_place": null,
+   "geonames": "Ventura",
+   "km": 2.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "englewood": {
-   "place": "Englewood",
-   "nearest": "Englewood",
-   "km": 2.8
+   "place": null,
+   "name_place": "Englewood",
+   "geonames": "Englewood",
+   "km": 2.8,
+   "why": "the name holds a Census place"
   },
   "faria-beach": {
    "place": null,
-   "nearest": "Oak View",
-   "km": 12.2
+   "name_place": null,
+   "geonames": "Oak View",
+   "km": 12.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "fenwick-island": {
    "place": null,
-   "nearest": "Bethany Beach",
-   "km": 9.1
+   "name_place": "Fenwick Island",
+   "geonames": "Bethany Beach",
+   "km": 9.1,
+   "why": "the name holds a Census place"
   },
   "fiji": {
    "place": "San Juan",
-   "nearest": "San Juan",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "San Juan",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "fire-island": {
    "place": null,
-   "nearest": "West Bay Shore",
-   "km": 10.0
+   "name_place": "Fire Island",
+   "geonames": "West Bay Shore",
+   "km": 10.0,
+   "why": "the name holds a Census place"
   },
   "first-beach": {
    "place": "Newport",
-   "nearest": "Newport",
-   "km": 1.9
+   "name_place": null,
+   "geonames": "Newport",
+   "km": 1.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "first-peak": {
-   "place": "Opal Cliffs",
-   "nearest": "Opal Cliffs",
-   "km": 0.9
+   "place": null,
+   "name_place": null,
+   "geonames": "Opal Cliffs",
+   "km": 0.9,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "first-street-jetty-vb": {
    "place": "Virginia Beach",
-   "nearest": "Virginia Beach",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Virginia Beach",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "flagler-ave": {
    "place": "New Smyrna Beach",
-   "nearest": "New Smyrna Beach",
-   "km": 3.4
+   "name_place": null,
+   "geonames": "New Smyrna Beach",
+   "km": 3.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "flagler-beach-pier": {
-   "place": "Flagler Beach",
-   "nearest": "Flagler Beach",
-   "km": 0.6
+   "place": null,
+   "name_place": "Flagler Beach",
+   "geonames": "Flagler Beach",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "flemings-beach": {
    "place": "Napili-Honokowai",
-   "nearest": "Napili-Honokowai",
-   "km": 3.9
+   "name_place": null,
+   "geonames": "Napili-Honokowai",
+   "km": 3.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "florence-south-jetty": {
-   "place": "Florence",
-   "nearest": "Florence",
-   "km": 4.8
+   "place": null,
+   "name_place": "Florence",
+   "geonames": "Florence",
+   "km": 4.8,
+   "why": "the name holds a Census place"
   },
   "flying-point-beach": {
    "place": "Southampton",
-   "nearest": "Southampton",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "Southampton",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "folly-beach-pier": {
-   "place": "Folly Beach",
-   "nearest": "Folly Beach",
-   "km": 0.2
+   "place": null,
+   "name_place": "Folly Beach",
+   "geonames": "Folly Beach",
+   "km": 0.2,
+   "why": "the name holds a Census place"
   },
   "folly-beach-washout": {
-   "place": "Folly Beach",
-   "nearest": "Folly Beach",
-   "km": 3.5
+   "place": null,
+   "name_place": "Folly Beach",
+   "geonames": "Folly Beach",
+   "km": 3.5,
+   "why": "the name holds a Census place"
   },
   "fort-clinch": {
    "place": "Fernandina Beach",
-   "nearest": "Fernandina Beach",
-   "km": 4.8
+   "name_place": null,
+   "geonames": "Fernandina Beach",
+   "km": 4.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "fort-fisher": {
    "place": "Kure Beach",
-   "nearest": "Kure Beach",
-   "km": 3.2
+   "name_place": null,
+   "geonames": "Kure Beach",
+   "km": 3.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "fort-lauderdale-beach": {
-   "place": "Sunrise",
-   "nearest": "Sunrise",
-   "km": 1.9
+   "place": null,
+   "name_place": "Fort Lauderdale",
+   "geonames": "Sunrise",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "fort-pierce-inlet": {
-   "place": "Fort Pierce",
-   "nearest": "Fort Pierce",
-   "km": 4.7
+   "place": null,
+   "name_place": "Fort Pierce",
+   "geonames": "Fort Pierce",
+   "km": 4.7,
+   "why": "the name holds a Census place"
   },
   "fort-point": {
    "place": null,
-   "nearest": "Sausalito",
-   "km": 5.4
+   "name_place": null,
+   "geonames": "Sausalito",
+   "km": 5.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "fortunes-rocks": {
    "place": null,
-   "nearest": "Old Orchard Beach",
-   "km": 10.4
+   "name_place": null,
+   "geonames": "Old Orchard Beach",
+   "km": 10.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "fox-hill": {
    "place": null,
-   "nearest": "Rye",
-   "km": 5.5
+   "name_place": null,
+   "geonames": "Rye",
+   "km": 5.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "fripp-island": {
    "place": null,
-   "nearest": "Port Royal",
-   "km": 21.2
+   "name_place": "Fripp Island",
+   "geonames": "Port Royal",
+   "km": 21.2,
+   "why": "the name holds a Census place"
   },
   "frisco-pier": {
    "place": null,
-   "nearest": "Buxton",
-   "km": 8.6
+   "name_place": "Frisco",
+   "geonames": "Buxton",
+   "km": 8.6,
+   "why": "the name holds a Census place"
   },
   "galveston-seawall": {
-   "place": "Galveston",
-   "nearest": "Galveston",
-   "km": 1.9
+   "place": null,
+   "name_place": "Galveston",
+   "geonames": "Galveston",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "garbage-beach": {
    "place": null,
-   "nearest": "Coronado",
-   "km": 6.3
+   "name_place": null,
+   "geonames": "Coronado",
+   "km": 6.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "garden-city-pier": {
-   "place": "Garden City",
-   "nearest": "Garden City",
-   "km": 2.1
+   "place": null,
+   "name_place": "Garden City",
+   "geonames": "Garden City",
+   "km": 2.1,
+   "why": "the name holds a Census place"
   },
   "gas-chambers-aguadilla": {
-   "place": "Caban",
-   "nearest": "Caban",
-   "km": 3.8
+   "place": null,
+   "name_place": "Aguadilla",
+   "geonames": "Caban",
+   "km": 3.8,
+   "why": "the name holds a Census place"
   },
   "gasparilla": {
    "place": null,
-   "nearest": "Rotonda",
-   "km": 9.1
+   "name_place": null,
+   "geonames": "Rotonda",
+   "km": 9.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "georgica-beach": {
    "place": "East Hampton",
-   "nearest": "East Hampton",
-   "km": 4.6
+   "name_place": null,
+   "geonames": "East Hampton",
+   "km": 4.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "gilgo-beach": {
    "place": null,
-   "nearest": "Copiague",
-   "km": 7.2
+   "name_place": "Gilgo",
+   "geonames": "Copiague",
+   "km": 7.2,
+   "why": "the name holds a Census place"
   },
   "gold-beach": {
-   "place": "Gold Beach",
-   "nearest": "Gold Beach",
-   "km": 1.0
+   "place": null,
+   "name_place": "Gold Beach",
+   "geonames": "Gold Beach",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "gooch-s-beach": {
    "place": "Kennebunkport",
-   "nearest": "Kennebunkport",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "Kennebunkport",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "good-harbor-beach": {
    "place": "Gloucester",
-   "nearest": "Gloucester",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Gloucester",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "gordon-pond": {
    "place": "Rehoboth Beach",
-   "nearest": "Rehoboth Beach",
-   "km": 3.4
+   "name_place": null,
+   "geonames": "Rehoboth Beach",
+   "km": 3.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "grant-street": {
    "place": "Cape May",
-   "nearest": "Cape May",
-   "km": 1.5
+   "name_place": null,
+   "geonames": "Cape May",
+   "km": 1.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "green-harbor": {
-   "place": "Green Harbor-Cedar Crest",
-   "nearest": "Green Harbor-Cedar Crest",
-   "km": 1.4
+   "place": null,
+   "name_place": "Green Harbor",
+   "geonames": "Green Harbor-Cedar Crest",
+   "km": 1.4,
+   "why": "the name holds a Census place"
   },
   "grover-beach": {
-   "place": "Grover Beach",
-   "nearest": "Grover Beach",
-   "km": 1.5
+   "place": null,
+   "name_place": "Grover Beach",
+   "geonames": "Grover Beach",
+   "km": 1.5,
+   "why": "the name holds a Census place"
   },
   "haggarty-s": {
    "place": "Palos Verdes Estates",
-   "nearest": "Palos Verdes Estates",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Palos Verdes Estates",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "haleiwa-ali-i-beach": {
-   "place": "Hale'iwa",
-   "nearest": "Hale'iwa",
-   "km": 0.7
+   "place": null,
+   "name_place": "Haleiwa",
+   "geonames": "Hale'iwa",
+   "km": 0.7,
+   "why": "the name holds a Census place"
   },
   "half-moon-bay": {
-   "place": "Half Moon Bay",
-   "nearest": "Half Moon Bay",
-   "km": 2.5
+   "place": null,
+   "name_place": "Half Moon Bay",
+   "geonames": "Half Moon Bay",
+   "km": 2.5,
+   "why": "the name holds a Census place"
   },
   "half-moon-bay-jetty": {
-   "place": "El Granada",
-   "nearest": "El Granada",
-   "km": 0.5
+   "place": null,
+   "name_place": "Half Moon Bay",
+   "geonames": "El Granada",
+   "km": 0.5,
+   "why": "the name holds a Census place"
   },
   "hammonds": {
    "place": "Montecito",
-   "nearest": "Montecito",
-   "km": 2.5
+   "name_place": null,
+   "geonames": "Montecito",
+   "km": 2.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "hampton-beach": {
-   "place": "Hampton Beach",
-   "nearest": "Hampton Beach",
-   "km": 0.5
+   "place": null,
+   "name_place": "Hampton Beach",
+   "geonames": "Hampton Beach",
+   "km": 0.5,
+   "why": "the name holds a Census place"
   },
   "hanalei-bay": {
-   "place": "Princeville",
-   "nearest": "Princeville",
-   "km": 3.0
+   "place": null,
+   "name_place": "Hanalei",
+   "geonames": "Princeville",
+   "km": 3.0,
+   "why": "the name holds a Census place"
   },
   "hapuna-beach": {
    "place": null,
-   "nearest": "Waikoloa Village",
-   "km": 6.6
+   "name_place": null,
+   "geonames": "Waikoloa Village",
+   "km": 6.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "harbor-beach": {
    "place": "York Harbor",
-   "nearest": "York Harbor",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "York Harbor",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "harvey-cedars": {
    "place": null,
-   "nearest": "Surf City",
-   "km": 5.4
+   "name_place": "Harvey Cedars",
+   "geonames": "Surf City",
+   "km": 5.4,
+   "why": "the name holds a Census place"
   },
   "hatteras-ferry-docks": {
    "place": null,
-   "nearest": "Buxton",
-   "km": 15.9
+   "name_place": "Hatteras",
+   "geonames": "Buxton",
+   "km": 15.9,
+   "why": "the name holds a Census place"
   },
   "haulover-inlet": {
    "place": "Bal Harbour",
-   "nearest": "Bal Harbour",
-   "km": 1.3
+   "name_place": null,
+   "geonames": "Bal Harbour",
+   "km": 1.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "hermosa-beach-california": {
-   "place": "Hermosa Beach",
-   "nearest": "Hermosa Beach",
-   "km": 1.1
+   "place": null,
+   "name_place": "Hermosa Beach",
+   "geonames": "Hermosa Beach",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "hermosa-beach-pier": {
-   "place": "Hermosa Beach",
-   "nearest": "Hermosa Beach",
-   "km": 0.4
+   "place": null,
+   "name_place": "Hermosa Beach",
+   "geonames": "Hermosa Beach",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "higgins-beach": {
    "place": "Scarborough",
-   "nearest": "Scarborough",
-   "km": 4.1
+   "name_place": null,
+   "geonames": "Scarborough",
+   "km": 4.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "hillsboro-beach": {
-   "place": "Hillsboro Beach",
-   "nearest": "Hillsboro Beach",
-   "km": 1.3
+   "place": null,
+   "name_place": "Hillsboro Beach",
+   "geonames": "Hillsboro Beach",
+   "km": 1.3,
+   "why": "the name holds a Census place"
   },
   "hillsboro-inlet": {
    "place": "Lighthouse Point",
-   "nearest": "Lighthouse Point",
-   "km": 2.1
+   "name_place": null,
+   "geonames": "Lighthouse Point",
+   "km": 2.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "hilton-head-island": {
    "place": null,
-   "nearest": "Hilton Head Island",
-   "km": 7.6
+   "name_place": "Hilton Head Island",
+   "geonames": "Hilton Head Island",
+   "km": 7.6,
+   "why": "the name holds a Census place"
   },
   "hither-hills": {
    "place": null,
-   "nearest": "Montauk",
-   "km": 7.1
+   "name_place": null,
+   "geonames": "Montauk",
+   "km": 7.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "ho-okipa": {
    "place": "Paia",
-   "nearest": "Paia",
-   "km": 3.6
+   "name_place": null,
+   "geonames": "Paia",
+   "km": 3.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "hobe-beach": {
    "place": null,
-   "nearest": "Hobe Sound",
-   "km": 5.2
+   "name_place": null,
+   "geonames": "Hobe Sound",
+   "km": 5.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "hobuck-beach": {
    "place": null,
-   "nearest": "Forks",
-   "km": 47.6
+   "name_place": null,
+   "geonames": "Forks",
+   "km": 47.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "holden-beach": {
    "place": null,
-   "nearest": "Shallotte",
-   "km": 9.3
+   "name_place": "Holden Beach",
+   "geonames": "Shallotte",
+   "km": 9.3,
+   "why": "the name holds a Census place"
   },
   "holyoke": {
    "place": "Beach Haven",
-   "nearest": "Beach Haven",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Beach Haven",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "honoli-i": {
    "place": "Wainaku",
-   "nearest": "Wainaku",
-   "km": 1.3
+   "name_place": null,
+   "geonames": "Wainaku",
+   "km": 1.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "honolua-bay": {
    "place": null,
-   "nearest": "Napili-Honokowai",
-   "km": 6.0
+   "name_place": null,
+   "geonames": "Napili-Honokowai",
+   "km": 6.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "horace-caldwell-pier": {
    "place": "Port Aransas",
-   "nearest": "Port Aransas",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Port Aransas",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "horseneck-beach": {
    "place": null,
-   "nearest": "Head of Westport",
-   "km": 13.0
+   "name_place": null,
+   "geonames": "Head of Westport",
+   "km": 13.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "hubbard-creek": {
    "place": "Port Orford",
-   "nearest": "Port Orford",
-   "km": 2.2
+   "name_place": null,
+   "geonames": "Port Orford",
+   "km": 2.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "humboldt-bay-jetty": {
    "place": "Bayview",
-   "nearest": "Bayview",
-   "km": 4.0
+   "name_place": null,
+   "geonames": "Bayview",
+   "km": 4.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "hunting-island": {
    "place": null,
-   "nearest": "Beaufort",
-   "km": 22.8
+   "name_place": null,
+   "geonames": "Beaufort",
+   "km": 22.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "huntington-beach-california": {
-   "place": "Huntington Beach",
-   "nearest": "Huntington Beach",
-   "km": 2.5
+   "place": null,
+   "name_place": "Huntington Beach",
+   "geonames": "Huntington Beach",
+   "km": 2.5,
+   "why": "the name holds a Census place"
   },
   "huntington-beach-pier": {
-   "place": "Huntington Beach",
-   "nearest": "Huntington Beach",
-   "km": 0.8
+   "place": null,
+   "name_place": "Huntington Beach",
+   "geonames": "Huntington Beach",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "huntington-cliffs": {
    "place": "Huntington Beach",
-   "nearest": "Huntington Beach",
-   "km": 2.2
+   "name_place": null,
+   "geonames": "Huntington Beach",
+   "km": 2.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "imperial-beach-california": {
-   "place": "Imperial Beach",
-   "nearest": "Imperial Beach",
-   "km": 2.0
+   "place": null,
+   "name_place": "Imperial Beach",
+   "geonames": "Imperial Beach",
+   "km": 2.0,
+   "why": "the name holds a Census place"
   },
   "imperial-beach-pier": {
-   "place": "Imperial Beach",
-   "nearest": "Imperial Beach",
-   "km": 2.1
+   "place": null,
+   "name_place": "Imperial Beach",
+   "geonames": "Imperial Beach",
+   "km": 2.1,
+   "why": "the name holds a Census place"
   },
   "indialantic": {
-   "place": "Indialantic",
-   "nearest": "Indialantic",
-   "km": 0.2
+   "place": null,
+   "name_place": "Indialantic",
+   "geonames": "Indialantic",
+   "km": 0.2,
+   "why": "the name holds a Census place"
   },
   "indian-beach-ecola": {
    "place": "Cannon Beach",
-   "nearest": "Cannon Beach",
-   "km": 0.4
+   "name_place": null,
+   "geonames": "Cannon Beach",
+   "km": 0.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "indian-river-inlet": {
    "place": null,
-   "nearest": "Bethany Beach",
-   "km": 7.7
+   "name_place": null,
+   "geonames": "Bethany Beach",
+   "km": 7.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "indian-rocks-beach": {
-   "place": "Belleair Beach",
-   "nearest": "Belleair Beach",
-   "km": 2.5
+   "place": null,
+   "name_place": "Indian Rocks Beach",
+   "geonames": "Belleair Beach",
+   "km": 2.5,
+   "why": "the name holds a Census place"
   },
   "indicators": {
    "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 3.2
+   "name_place": null,
+   "geonames": "Rincon",
+   "km": 3.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "isla-blanca-park": {
    "place": "South Padre Island",
-   "nearest": "South Padre Island",
-   "km": 3.7
+   "name_place": null,
+   "geonames": "South Padre Island",
+   "km": 3.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "island-beach-state-park": {
    "place": "Seaside Park",
-   "nearest": "Seaside Park",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Seaside Park",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "isle-of-palms": {
-   "place": "Isle of Palms",
-   "nearest": "Isle of Palms",
-   "km": 1.6
+   "place": null,
+   "name_place": "Isle of Palms",
+   "geonames": "Isle of Palms",
+   "km": 1.6,
+   "why": "the name holds a Census place"
   },
   "jacksonville-beach-pier": {
-   "place": "Jacksonville Beach",
-   "nearest": "Jacksonville Beach",
-   "km": 0.5
+   "place": null,
+   "name_place": "Jacksonville Beach",
+   "geonames": "Jacksonville Beach",
+   "km": 0.5,
+   "why": "the name holds a Census place"
   },
   "jalama-beach": {
    "place": null,
-   "nearest": "Lompoc",
-   "km": 15.3
+   "name_place": null,
+   "geonames": "Lompoc",
+   "km": 15.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "jekyll-island": {
    "place": null,
-   "nearest": "Saint Simons Island",
-   "km": 10.9
+   "name_place": "Jekyll Island",
+   "geonames": "Saint Simons Island",
+   "km": 10.9,
+   "why": "the name holds a Census place"
   },
   "jenner-beach": {
    "place": null,
-   "nearest": "Monte Rio",
-   "km": 10.7
+   "name_place": "Jenner",
+   "geonames": "Monte Rio",
+   "km": 10.7,
+   "why": "the name holds a Census place"
   },
   "jenness-beach": {
    "place": "Rye",
-   "nearest": "Rye",
-   "km": 3.3
+   "name_place": null,
+   "geonames": "Rye",
+   "km": 3.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "jennettes-pier": {
    "place": null,
-   "nearest": "Nags Head",
-   "km": 5.9
+   "name_place": null,
+   "geonames": "Nags Head",
+   "km": 5.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "jensen-beach": {
-   "place": "Hutchinson Island South",
-   "nearest": "Hutchinson Island South",
-   "km": 2.7
+   "place": null,
+   "name_place": "Jensen Beach",
+   "geonames": "Hutchinson Island South",
+   "km": 2.7,
+   "why": "the name holds a Census place"
   },
   "jetty-park-cocoa-beach": {
-   "place": "Cape Canaveral",
-   "nearest": "Cape Canaveral",
-   "km": 1.6
+   "place": null,
+   "name_place": "Cocoa Beach",
+   "geonames": "Cape Canaveral",
+   "km": 1.6,
+   "why": "the name holds a Census place"
   },
   "jobos-beach-isabela": {
-   "place": "San Antonio",
-   "nearest": "San Antonio",
-   "km": 2.9
+   "place": null,
+   "name_place": "Isabela",
+   "geonames": "San Antonio",
+   "km": 2.9,
+   "why": "the name holds a Census place"
   },
   "jolly-roger-pier": {
    "place": null,
-   "nearest": "Hampstead",
-   "km": 7.6
+   "name_place": null,
+   "geonames": "Hampstead",
+   "km": 7.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "jones-beach": {
    "place": "Point Lookout",
-   "nearest": "Point Lookout",
-   "km": 4.6
+   "name_place": null,
+   "geonames": "Point Lookout",
+   "km": 4.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "jp-luby-surf-park": {
    "place": null,
-   "nearest": "Port Aransas",
-   "km": 24.4
+   "name_place": null,
+   "geonames": "Port Aransas",
+   "km": 24.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "jug-handle": {
    "place": null,
-   "nearest": "Fort Bragg",
-   "km": 7.8
+   "name_place": null,
+   "geonames": "Fort Bragg",
+   "km": 7.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "juno-beach-pier": {
-   "place": "Juno Beach",
-   "nearest": "Juno Beach",
-   "km": 1.5
+   "place": null,
+   "name_place": "Juno Beach",
+   "geonames": "Juno Beach",
+   "km": 1.5,
+   "why": "the name holds a Census place"
   },
   "jupiter-inlet": {
-   "place": "Jupiter",
-   "nearest": "Jupiter",
-   "km": 2.7
+   "place": null,
+   "name_place": "Jupiter",
+   "geonames": "Jupiter",
+   "km": 2.7,
+   "why": "the name holds a Census place"
   },
   "kaisers": {
    "place": "Honolulu",
-   "nearest": "Honolulu",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Honolulu",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "kalaloch-beach": {
    "place": null,
-   "nearest": "Forks",
-   "km": 40.1
+   "name_place": null,
+   "geonames": "Forks",
+   "km": 40.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "kanaha-beach": {
    "place": "Kahului",
-   "nearest": "Kahului",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Kahului",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "keaau-beach": {
    "place": "Makaha",
-   "nearest": "Makaha",
-   "km": 3.7
+   "name_place": null,
+   "geonames": "Makaha",
+   "km": 3.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "key-west": {
-   "place": "Key West",
-   "nearest": "Key West",
-   "km": 0.9
+   "place": null,
+   "name_place": "Key West",
+   "geonames": "Key West",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "keyes-beach": {
-   "place": "Hyannis",
-   "nearest": "Hyannis",
-   "km": 2.1
+   "place": null,
+   "name_place": null,
+   "geonames": "Hyannis",
+   "km": 2.1,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "kiahuna-beach": {
    "place": "Koloa",
-   "nearest": "Koloa",
-   "km": 3.0
+   "name_place": null,
+   "geonames": "Koloa",
+   "km": 3.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "kiawah-island-beach": {
-   "place": "Kiawah Island",
-   "nearest": "Kiawah Island",
-   "km": 3.8
+   "place": null,
+   "name_place": "Kiawah Island",
+   "geonames": "Kiawah Island",
+   "km": 3.8,
+   "why": "the name holds a Census place"
   },
   "kill-devil-hills": {
-   "place": "Kill Devil Hills",
-   "nearest": "Kill Devil Hills",
-   "km": 1.0
+   "place": null,
+   "name_place": "Kill Devil Hills",
+   "geonames": "Kill Devil Hills",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "kitty-hawk-pier": {
-   "place": "Kitty Hawk",
-   "nearest": "Kitty Hawk",
-   "km": 4.1
+   "place": null,
+   "name_place": "Kitty Hawk",
+   "geonames": "Kitty Hawk",
+   "km": 4.1,
+   "why": "the name holds a Census place"
   },
   "kolekole-beach-park": {
    "place": null,
-   "nearest": "Pepeekeo",
-   "km": 5.7
+   "name_place": null,
+   "geonames": "Pepeekeo",
+   "km": 5.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "kure-beach": {
-   "place": "Kure Beach",
-   "nearest": "Kure Beach",
-   "km": 1.3
+   "place": null,
+   "name_place": "Kure Beach",
+   "geonames": "Kure Beach",
+   "km": 1.3,
+   "why": "the name holds a Census place"
   },
   "la-jolla-shores": {
-   "place": "La Jolla",
-   "nearest": "La Jolla",
-   "km": 1.9
+   "place": null,
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 1.9,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "la-pared-luquillo": {
-   "place": "Luquillo",
-   "nearest": "Luquillo",
-   "km": 0.6
+   "place": null,
+   "name_place": "Luquillo",
+   "geonames": "Luquillo",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "la-push-first-beach": {
    "place": null,
-   "nearest": "Forks",
-   "km": 19.5
+   "name_place": null,
+   "geonames": "Forks",
+   "km": 19.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "la-push-second-beach": {
    "place": null,
-   "nearest": "Forks",
-   "km": 19.1
+   "name_place": null,
+   "geonames": "Forks",
+   "km": 19.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "la-push-third-beach": {
    "place": null,
-   "nearest": "Forks",
-   "km": 17.2
+   "name_place": null,
+   "geonames": "Forks",
+   "km": 17.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "lahaina-breakwall": {
-   "place": "Lahaina",
-   "nearest": "Lahaina",
-   "km": 0.3
+   "place": null,
+   "name_place": "Lahaina",
+   "geonames": "Lahaina",
+   "km": 0.3,
+   "why": "the name holds a Census place"
   },
   "lake-worth-pier": {
-   "place": "Lake Worth",
-   "nearest": "Lake Worth",
-   "km": 2.2
+   "place": null,
+   "name_place": null,
+   "geonames": "Lake Worth",
+   "km": 2.2,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "laniakea": {
    "place": "Hale'iwa",
-   "nearest": "Hale'iwa",
-   "km": 4.1
+   "name_place": null,
+   "geonames": "Hale'iwa",
+   "km": 4.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "launiupoko": {
-   "place": "Lahaina",
-   "nearest": "Lahaina",
-   "km": 4.3
+   "place": null,
+   "name_place": "Launiupoko",
+   "geonames": "Lahaina",
+   "km": 4.3,
+   "why": "the name holds a Census place"
   },
   "law-street": {
    "place": null,
-   "nearest": "La Jolla",
-   "km": 5.2
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 5.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "leadbetter-beach": {
    "place": "Santa Barbara",
-   "nearest": "Santa Barbara",
-   "km": 2.2
+   "name_place": null,
+   "geonames": "Santa Barbara",
+   "km": 2.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "leo-carrillo-state-beach": {
    "place": null,
-   "nearest": "Malibu",
-   "km": 12.7
+   "name_place": null,
+   "geonames": "Malibu",
+   "km": 12.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "leucadia": {
    "place": "Encinitas",
-   "nearest": "Encinitas",
-   "km": 4.0
+   "name_place": null,
+   "geonames": "Encinitas",
+   "km": 4.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "lido-beach": {
-   "place": "Lido Beach",
-   "nearest": "Lido Beach",
-   "km": 1.7
+   "place": null,
+   "name_place": "Lido Beach",
+   "geonames": "Lido Beach",
+   "km": 1.7,
+   "why": "the name holds a Census place"
   },
   "lincoln-city-beach": {
-   "place": "Lincoln City",
-   "nearest": "Lincoln City",
-   "km": 4.5
+   "place": null,
+   "name_place": "Lincoln City",
+   "geonames": "Lincoln City",
+   "km": 4.5,
+   "why": "the name holds a Census place"
   },
   "log-cabins": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 0.3
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 0.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "long-beach-island": {
    "place": "Ship Bottom",
-   "nearest": "Ship Bottom",
-   "km": 1.0
+   "name_place": null,
+   "geonames": "Ship Bottom",
+   "km": 1.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "long-beach-ny": {
-   "place": "Long Beach",
-   "nearest": "Long Beach",
-   "km": 0.9
+   "place": null,
+   "name_place": "Long Beach",
+   "geonames": "Long Beach",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "long-beach-township": {
    "place": "Ship Bottom",
-   "nearest": "Ship Bottom",
-   "km": 3.3
+   "name_place": null,
+   "geonames": "Ship Bottom",
+   "km": 3.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "long-beach-wa": {
-   "place": "Long Beach",
-   "nearest": "Long Beach",
-   "km": 1.3
+   "place": null,
+   "name_place": "Long Beach",
+   "geonames": "Long Beach",
+   "km": 1.3,
+   "why": "the name holds a Census place"
   },
   "long-branch": {
-   "place": "Long Branch",
-   "nearest": "Long Branch",
-   "km": 1.4
+   "place": null,
+   "name_place": "Long Branch",
+   "geonames": "Long Branch",
+   "km": 1.4,
+   "why": "the name holds a Census place"
   },
   "long-point": {
    "place": null,
-   "nearest": "West Tisbury",
-   "km": 5.2
+   "name_place": null,
+   "geonames": "West Tisbury",
+   "km": 5.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "long-sands-beach": {
-   "place": "York Beach",
-   "nearest": "York Beach",
-   "km": 1.1
+   "place": null,
+   "name_place": null,
+   "geonames": "York Beach",
+   "km": 1.1,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "lori-wilson-park": {
    "place": "Cocoa Beach",
-   "nearest": "Cocoa Beach",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "Cocoa Beach",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "lovers-point": {
    "place": "Pacific Grove",
-   "nearest": "Pacific Grove",
-   "km": 1.0
+   "name_place": null,
+   "geonames": "Pacific Grove",
+   "km": 1.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "lower-trestles": {
    "place": null,
-   "nearest": "San Clemente",
-   "km": 5.6
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 5.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "lucy-vincent": {
    "place": null,
-   "nearest": "West Tisbury",
-   "km": 6.1
+   "name_place": null,
+   "geonames": "West Tisbury",
+   "km": 6.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "lunada-bay": {
    "place": "Rancho Palos Verdes",
-   "nearest": "Rancho Palos Verdes",
-   "km": 4.5
+   "name_place": null,
+   "geonames": "Rancho Palos Verdes",
+   "km": 4.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "lymans": {
    "place": "Holualoa",
-   "nearest": "Holualoa",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Holualoa",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "lynn-beach": {
-   "place": "Swampscott",
-   "nearest": "Swampscott",
-   "km": 0.7
+   "place": null,
+   "name_place": "Lynn",
+   "geonames": "Swampscott",
+   "km": 0.7,
+   "why": "the name holds a Census place"
   },
   "mackerricher": {
    "place": null,
-   "nearest": "Fort Bragg",
-   "km": 5.1
+   "name_place": null,
+   "geonames": "Fort Bragg",
+   "km": 5.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "madaket": {
    "place": null,
-   "nearest": "Nantucket",
-   "km": 9.0
+   "name_place": "Madaket",
+   "geonames": "Nantucket",
+   "km": 9.0,
+   "why": "the name holds a Census place"
   },
   "madeira-beach": {
-   "place": "Madeira Beach",
-   "nearest": "Madeira Beach",
-   "km": 0.9
+   "place": null,
+   "name_place": "Madeira Beach",
+   "geonames": "Madeira Beach",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "main-beach-east-hampton": {
-   "place": "East Hampton",
-   "nearest": "East Hampton",
-   "km": 1.9
+   "place": null,
+   "name_place": "East Hampton",
+   "geonames": "East Hampton",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "makaha": {
-   "place": "Makaha",
-   "nearest": "Makaha",
-   "km": 1.8
+   "place": null,
+   "name_place": "Makaha",
+   "geonames": "Makaha",
+   "km": 1.8,
+   "why": "the name holds a Census place"
   },
   "makapuu-beach-park": {
    "place": "Waimanalo Beach",
-   "nearest": "Waimanalo Beach",
-   "km": 5.0
+   "name_place": null,
+   "geonames": "Waimanalo Beach",
+   "km": 5.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "malibu-point": {
-   "place": "Malibu Beach",
-   "nearest": "Malibu Beach",
-   "km": 0.9
+   "place": null,
+   "name_place": "Malibu",
+   "geonames": "Malibu Beach",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "malibu-surfrider-beach": {
-   "place": "Malibu Beach",
-   "nearest": "Malibu Beach",
-   "km": 0.2
+   "place": null,
+   "name_place": "Malibu",
+   "geonames": "Malibu Beach",
+   "km": 0.2,
+   "why": "the name holds a Census place"
   },
   "manasquan-inlet": {
-   "place": "Point Pleasant Beach",
-   "nearest": "Point Pleasant Beach",
-   "km": 1.8
+   "place": null,
+   "name_place": "Manasquan",
+   "geonames": "Point Pleasant Beach",
+   "km": 1.8,
+   "why": "the name holds a Census place"
   },
   "manhattan-beach-pier": {
-   "place": "Manhattan Beach",
-   "nearest": "Manhattan Beach",
-   "km": 0.3
+   "place": null,
+   "name_place": "Manhattan Beach",
+   "geonames": "Manhattan Beach",
+   "km": 0.3,
+   "why": "the name holds a Census place"
   },
   "manresa-state-beach": {
    "place": "La Selva Beach",
-   "nearest": "La Selva Beach",
-   "km": 2.0
+   "name_place": null,
+   "geonames": "La Selva Beach",
+   "km": 2.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "mantoloking": {
    "place": null,
-   "nearest": "Point Pleasant",
-   "km": 5.2
+   "name_place": "Mantoloking",
+   "geonames": "Point Pleasant",
+   "km": 5.2,
+   "why": "the name holds a Census place"
   },
   "marconi-beach": {
    "place": "North Eastham",
-   "nearest": "North Eastham",
-   "km": 4.9
+   "name_place": null,
+   "geonames": "North Eastham",
+   "km": 4.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "margate": {
    "place": "Margate City",
-   "nearest": "Margate City",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "Margate City",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "margate-pier": {
    "place": "Margate City",
-   "nearest": "Margate City",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "Margate City",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "maria-s": {
    "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 2.9
+   "name_place": null,
+   "geonames": "Rincon",
+   "km": 2.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "marina-state-beach": {
-   "place": "Marina",
-   "nearest": "Marina",
-   "km": 1.9
+   "place": null,
+   "name_place": "Marina",
+   "geonames": "Marina",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "marineland": {
    "place": null,
-   "nearest": "Palm Coast",
-   "km": 9.5
+   "name_place": "Marineland",
+   "geonames": "Palm Coast",
+   "km": 9.5,
+   "why": "the name holds a Census place"
   },
   "marys": {
    "place": null,
-   "nearest": "Wakefield-Peacedale",
-   "km": 8.9
+   "name_place": null,
+   "geonames": "Wakefield-Peacedale",
+   "km": 8.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "matagorda-beach": {
    "place": null,
-   "nearest": "Palacios",
-   "km": 29.2
+   "name_place": "Matagorda",
+   "geonames": "Palacios",
+   "km": 29.2,
+   "why": "the name holds a Census place"
   },
   "matanzas-inlet": {
    "place": null,
-   "nearest": "Butler Beach",
-   "km": 10.9
+   "name_place": null,
+   "geonames": "Butler Beach",
+   "km": 10.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "matunuck": {
    "place": null,
-   "nearest": "Wakefield-Peacedale",
-   "km": 8.7
+   "name_place": null,
+   "geonames": "Wakefield-Peacedale",
+   "km": 8.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "mavericks-california": {
    "place": "Moss Beach",
-   "nearest": "Moss Beach",
-   "km": 4.0
+   "name_place": null,
+   "geonames": "Moss Beach",
+   "km": 4.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "mayport-poles": {
    "place": null,
-   "nearest": "Atlantic Beach",
-   "km": 5.4
+   "name_place": null,
+   "geonames": "Atlantic Beach",
+   "km": 5.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "mecox-beach": {
    "place": "Water Mill",
-   "nearest": "Water Mill",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Water Mill",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "mendocino": {
    "place": null,
-   "nearest": "Fort Bragg",
-   "km": 16.0
+   "name_place": "Mendocino",
+   "geonames": "Fort Bragg",
+   "km": 16.0,
+   "why": "the name holds a Census place"
   },
   "mesa-lane": {
    "place": "Santa Barbara",
-   "nearest": "Santa Barbara",
-   "km": 3.9
+   "name_place": null,
+   "geonames": "Santa Barbara",
+   "km": 3.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "mexico-beach": {
-   "place": "Mexico Beach",
-   "nearest": "Mexico Beach",
-   "km": 2.6
+   "place": null,
+   "name_place": "Mexico Beach",
+   "geonames": "Mexico Beach",
+   "km": 2.6,
+   "why": "the name holds a Census place"
   },
   "miacomet": {
    "place": "Nantucket",
-   "nearest": "Nantucket",
-   "km": 4.8
+   "name_place": null,
+   "geonames": "Nantucket",
+   "km": 4.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "middles": {
    "place": null,
-   "nearest": "San Clemente",
-   "km": 5.9
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 5.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "middles-isabela": {
-   "place": "Quebradillas",
-   "nearest": "Quebradillas",
-   "km": 3.9
+   "place": null,
+   "name_place": "Isabela",
+   "geonames": "Quebradillas",
+   "km": 3.9,
+   "why": "the name holds a Census place"
   },
   "miramar": {
    "place": "Montecito",
-   "nearest": "Montecito",
-   "km": 2.2
+   "name_place": null,
+   "geonames": "Montecito",
+   "km": 2.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "misquamicut-state-beach": {
    "place": null,
-   "nearest": "Westerly",
-   "km": 6.6
+   "name_place": "Misquamicut",
+   "geonames": "Westerly",
+   "km": 6.6,
+   "why": "the name holds a Census place"
   },
   "mission-beach": {
    "place": null,
-   "nearest": "La Jolla",
-   "km": 8.5
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 8.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "mitchell-s-cove": {
    "place": "Santa Cruz",
-   "nearest": "Santa Cruz",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Santa Cruz",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "mole-point": {
    "place": "Del Monte Forest",
-   "nearest": "Del Monte Forest",
-   "km": 2.9
+   "name_place": null,
+   "geonames": "Del Monte Forest",
+   "km": 2.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "monahans": {
    "place": "Narragansett Pier",
-   "nearest": "Narragansett Pier",
-   "km": 0.2
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 0.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "mondos": {
    "place": null,
-   "nearest": "Ventura",
-   "km": 8.9
+   "name_place": null,
+   "geonames": "Ventura",
+   "km": 8.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "monmouth": {
    "place": "Monmouth Beach",
-   "nearest": "Monmouth Beach",
-   "km": 1.1
+   "name_place": null,
+   "geonames": "Monmouth Beach",
+   "km": 1.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "monster-hole": {
    "place": null,
-   "nearest": "Micco",
-   "km": 5.4
+   "name_place": null,
+   "geonames": "Micco",
+   "km": 5.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "montara-state-beach": {
-   "place": "Montara",
-   "nearest": "Montara",
-   "km": 0.9
+   "place": null,
+   "name_place": "Montara",
+   "geonames": "Montara",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "montauk-point": {
    "place": null,
-   "nearest": "Montauk",
-   "km": 9.2
+   "name_place": "Montauk",
+   "geonames": "Montauk",
+   "km": 9.2,
+   "why": "the name holds a Census place"
   },
   "monterey-beach": {
-   "place": "Monterey",
-   "nearest": "Monterey",
-   "km": 1.2
+   "place": null,
+   "name_place": "Monterey",
+   "geonames": "Monterey",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "moody-point": {
-   "place": "Wells Beach Station",
-   "nearest": "Wells Beach Station",
-   "km": 4.7
+   "place": null,
+   "name_place": null,
+   "geonames": "Wells Beach Station",
+   "km": 4.7,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "moonlight-beach": {
    "place": "Encinitas",
-   "nearest": "Encinitas",
-   "km": 1.4
+   "name_place": null,
+   "geonames": "Encinitas",
+   "km": 1.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "moonstone-beach-humboldt": {
    "place": "Westhaven-Moonstone",
-   "nearest": "Westhaven-Moonstone",
-   "km": 1.9
+   "name_place": null,
+   "geonames": "Westhaven-Moonstone",
+   "km": 1.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "moonstone-beach-ri": {
    "place": null,
-   "nearest": "Charlestown",
-   "km": 6.2
+   "name_place": null,
+   "geonames": "Charlestown",
+   "km": 6.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "morro-rock": {
    "place": "Morro Bay",
-   "nearest": "Morro Bay",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Morro Bay",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "moss-landing": {
    "place": null,
-   "nearest": "Castroville",
-   "km": 5.2
+   "name_place": "Moss Landing",
+   "geonames": "Castroville",
+   "km": 5.2,
+   "why": "the name holds a Census place"
   },
   "mussel-shoals": {
    "place": null,
-   "nearest": "Carpinteria",
-   "km": 8.6
+   "name_place": null,
+   "geonames": "Carpinteria",
+   "km": 8.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "mustang-island": {
    "place": null,
-   "nearest": "Port Aransas",
-   "km": 9.3
+   "name_place": null,
+   "geonames": "Port Aransas",
+   "km": 9.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "myrtle-beach-state-park": {
    "place": null,
-   "nearest": "Myrtle Beach",
-   "km": 5.9
+   "name_place": "Myrtle Beach",
+   "geonames": "Myrtle Beach",
+   "km": 5.9,
+   "why": "the name holds a Census place"
   },
   "nags-head-pier": {
-   "place": "Nags Head",
-   "nearest": "Nags Head",
-   "km": 1.9
+   "place": null,
+   "name_place": "Nags Head",
+   "geonames": "Nags Head",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "nahant-beach": {
-   "place": "Lynn",
-   "nearest": "Lynn",
-   "km": 2.6
+   "place": null,
+   "name_place": "Nahant",
+   "geonames": "Lynn",
+   "km": 2.6,
+   "why": "the name holds a Census place"
   },
   "nantasket-beach": {
    "place": "Hingham",
-   "nearest": "Hingham",
-   "km": 4.4
+   "name_place": null,
+   "geonames": "Hingham",
+   "km": 4.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "nantucket-surf": {
    "place": null,
-   "nearest": "Nantucket",
-   "km": 10.3
+   "name_place": "Nantucket",
+   "geonames": "Nantucket",
+   "km": 10.3,
+   "why": "the name holds a Census place"
   },
   "naples-pier": {
-   "place": "Naples",
-   "nearest": "Naples",
-   "km": 1.8
+   "place": null,
+   "name_place": "Naples",
+   "geonames": "Naples",
+   "km": 1.8,
+   "why": "the name holds a Census place"
   },
   "narragansett-beach": {
-   "place": "Narragansett Pier",
-   "nearest": "Narragansett Pier",
-   "km": 0.3
+   "place": null,
+   "name_place": "Narragansett",
+   "geonames": "Narragansett Pier",
+   "km": 0.3,
+   "why": "the name holds a Census place"
   },
   "narrow-river": {
    "place": "Narragansett Pier",
-   "nearest": "Narragansett Pier",
-   "km": 1.5
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 1.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "natural-bridges": {
    "place": "Santa Cruz",
-   "nearest": "Santa Cruz",
-   "km": 3.9
+   "name_place": null,
+   "geonames": "Santa Cruz",
+   "km": 3.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "nauset-beach": {
    "place": "Eastham",
-   "nearest": "Eastham",
-   "km": 4.4
+   "name_place": null,
+   "geonames": "Eastham",
+   "km": 4.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "navarre-beach": {
-   "place": "Navarre",
-   "nearest": "Navarre",
-   "km": 2.6
+   "place": null,
+   "name_place": "Navarre Beach",
+   "geonames": "Navarre",
+   "km": 2.6,
+   "why": "the name holds a Census place"
   },
   "nelscott-reef": {
    "place": "Lincoln City",
-   "nearest": "Lincoln City",
-   "km": 0.6
+   "name_place": null,
+   "geonames": "Lincoln City",
+   "km": 0.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "new-brighton-reef": {
    "place": "Capitola",
-   "nearest": "Capitola",
-   "km": 1.5
+   "name_place": null,
+   "geonames": "Capitola",
+   "km": 1.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "new-smyrna-beach-inlet": {
-   "place": "Ponce Inlet",
-   "nearest": "Ponce Inlet",
-   "km": 4.1
+   "place": null,
+   "name_place": "New Smyrna Beach",
+   "geonames": "Ponce Inlet",
+   "km": 4.1,
+   "why": "the name holds a Census place"
   },
   "newport-beach-california": {
-   "place": "Newport Beach",
-   "nearest": "Newport Beach",
-   "km": 2.2
+   "place": null,
+   "name_place": "Newport Beach",
+   "geonames": "Newport Beach",
+   "km": 2.2,
+   "why": "the name holds a Census place"
   },
   "newport-jetties": {
    "place": "Newport Beach",
-   "nearest": "Newport Beach",
-   "km": 1.1
+   "name_place": null,
+   "geonames": "Newport Beach",
+   "km": 1.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "newport-point": {
    "place": "Newport Beach",
-   "nearest": "Newport Beach",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Newport Beach",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "nobadeer": {
    "place": null,
-   "nearest": "Nantucket",
-   "km": 5.0
+   "name_place": null,
+   "geonames": "Nantucket",
+   "km": 5.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "north-beach-rye": {
-   "place": "Rye",
-   "nearest": "Rye",
-   "km": 4.0
+   "place": null,
+   "name_place": "Rye",
+   "geonames": "Rye",
+   "km": 4.0,
+   "why": "the name holds a Census place"
   },
   "north-buxton": {
-   "place": "Buxton",
-   "nearest": "Buxton",
-   "km": 2.2
+   "place": null,
+   "name_place": "Buxton",
+   "geonames": "Buxton",
+   "km": 2.2,
+   "why": "the name holds a Census place"
   },
   "north-end-virginia-beach": {
    "place": null,
-   "nearest": "Virginia Beach",
-   "km": 6.0
+   "name_place": "Virginia Beach",
+   "geonames": "Virginia Beach",
+   "km": 6.0,
+   "why": "the name holds a Census place"
   },
   "north-jetty": {
    "place": null,
-   "nearest": "Sebastian",
-   "km": 5.6
+   "name_place": null,
+   "geonames": "Sebastian",
+   "km": 5.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "north-ocean-beach": {
    "place": null,
-   "nearest": "Daly City",
-   "km": 9.1
+   "name_place": null,
+   "geonames": "Daly City",
+   "km": 9.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "north-pea-island": {
    "place": null,
-   "nearest": "Wanchese",
-   "km": 14.5
+   "name_place": null,
+   "geonames": "Wanchese",
+   "km": 14.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "north-wildwood": {
-   "place": "North Wildwood",
-   "nearest": "North Wildwood",
-   "km": 1.2
+   "place": null,
+   "name_place": "North Wildwood",
+   "geonames": "North Wildwood",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "nye-beach": {
    "place": "Newport",
-   "nearest": "Newport",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Newport",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "oak-island-pier": {
-   "place": "Long Beach",
-   "nearest": "Long Beach",
-   "km": 3.4
+   "place": null,
+   "name_place": "Oak Island",
+   "geonames": "Long Beach",
+   "km": 3.4,
+   "why": "the name holds a Census place"
   },
   "ocean-ave": {
    "place": "Melbourne Beach",
-   "nearest": "Melbourne Beach",
-   "km": 0.4
+   "name_place": null,
+   "geonames": "Melbourne Beach",
+   "km": 0.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ocean-bay-park": {
    "place": null,
-   "nearest": "Great River",
-   "km": 8.5
+   "name_place": null,
+   "geonames": "Great River",
+   "km": 8.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "ocean-beach-pier-sd": {
    "place": null,
-   "nearest": "Coronado",
-   "km": 9.6
+   "name_place": null,
+   "geonames": "Coronado",
+   "km": 9.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "ocean-beach-sf": {
    "place": null,
-   "nearest": "Daly City",
-   "km": 6.9
+   "name_place": null,
+   "geonames": "Daly City",
+   "km": 6.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "ocean-city-md-28th-street": {
-   "place": "Ocean City",
-   "nearest": "Ocean City",
-   "km": 0.7
+   "place": null,
+   "name_place": "Ocean City",
+   "geonames": "Ocean City",
+   "km": 0.7,
+   "why": "the name holds a Census place"
   },
   "ocean-city-md-inlet": {
-   "place": "Ocean City",
-   "nearest": "Ocean City",
-   "km": 1.3
+   "place": null,
+   "name_place": "Ocean City",
+   "geonames": "Ocean City",
+   "km": 1.3,
+   "why": "the name holds a Census place"
   },
   "ocean-city-nj": {
-   "place": "Ocean City",
-   "nearest": "Ocean City",
-   "km": 1.2
+   "place": null,
+   "name_place": "Ocean City",
+   "geonames": "Ocean City",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "ocean-grove": {
-   "place": "Ocean Grove",
-   "nearest": "Ocean Grove",
-   "km": 0.4
+   "place": null,
+   "name_place": "Ocean Grove",
+   "geonames": "Ocean Grove",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "ocean-isle-beach": {
    "place": null,
-   "nearest": "Sunset Beach",
-   "km": 7.1
+   "name_place": "Ocean Isle Beach",
+   "geonames": "Sunset Beach",
+   "km": 7.1,
+   "why": "the name holds a Census place"
   },
   "ocean-reef-park": {
    "place": "Palm Beach Shores",
-   "nearest": "Palm Beach Shores",
-   "km": 0.9
+   "name_place": null,
+   "geonames": "Palm Beach Shores",
+   "km": 0.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ocean-shores": {
-   "place": "Ocean Shores",
-   "nearest": "Ocean Shores",
-   "km": 2.8
+   "place": null,
+   "name_place": "Ocean Shores",
+   "geonames": "Ocean Shores",
+   "km": 2.8,
+   "why": "the name holds a Census place"
   },
   "oceanside-harbor": {
-   "place": "Oceanside",
-   "nearest": "Oceanside",
-   "km": 1.9
+   "place": null,
+   "name_place": "Oceanside",
+   "geonames": "Oceanside",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "oceanside-pier": {
-   "place": "Oceanside",
-   "nearest": "Oceanside",
-   "km": 0.6
+   "place": null,
+   "name_place": "Oceanside",
+   "geonames": "Oceanside",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "ocracoke-beach": {
    "place": null,
-   "nearest": "Buxton",
-   "km": 43.2
+   "name_place": "Ocracoke",
+   "geonames": "Buxton",
+   "km": 43.2,
+   "why": "the name holds a Census place"
   },
   "off-the-wall": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 1.0
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 1.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ogunquit": {
-   "place": "Ogunquit",
-   "nearest": "Ogunquit",
-   "km": 0.9
+   "place": null,
+   "name_place": "Ogunquit",
+   "geonames": "Ogunquit",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "okaloosa-island-pier": {
    "place": "Fort Walton Beach",
-   "nearest": "Fort Walton Beach",
-   "km": 2.9
+   "name_place": null,
+   "geonames": "Fort Walton Beach",
+   "km": 2.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "old-orchard-beach": {
-   "place": "Old Orchard Beach",
-   "nearest": "Old Orchard Beach",
-   "km": 0.6
+   "place": null,
+   "name_place": "Old Orchard Beach",
+   "geonames": "Old Orchard Beach",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "oregon-inlet": {
    "place": null,
-   "nearest": "Wanchese",
-   "km": 11.1
+   "name_place": null,
+   "geonames": "Wanchese",
+   "km": 11.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "otter-rock": {
    "place": "Depoe Bay",
-   "nearest": "Depoe Bay",
-   "km": 1.4
+   "name_place": null,
+   "geonames": "Depoe Bay",
+   "km": 1.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "outer-banks-fishing-pier": {
    "place": null,
-   "nearest": "Wanchese",
-   "km": 7.0
+   "name_place": null,
+   "geonames": "Wanchese",
+   "km": 7.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "oxnard-beach": {
-   "place": "Oxnard Shores",
-   "nearest": "Oxnard Shores",
-   "km": 1.4
+   "place": null,
+   "name_place": "Oxnard",
+   "geonames": "Oxnard Shores",
+   "km": 1.4,
+   "why": "the name holds a Census place"
   },
   "p-p-kea-hawaii": {
-   "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 1.9
+   "place": null,
+   "name_place": "Pupukea",
+   "geonames": "Pupukea",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "pacific-beach": {
    "place": null,
-   "nearest": "La Jolla",
-   "km": 5.8
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 5.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pacific-beach-wa": {
    "place": null,
-   "nearest": "Ocean Shores",
-   "km": 26.6
+   "name_place": "Pacific Beach",
+   "geonames": "Ocean Shores",
+   "km": 26.6,
+   "why": "the name holds a Census place"
   },
   "pacific-city-beach": {
-   "place": "Pacific City",
-   "nearest": "Pacific City",
-   "km": 0.9
+   "place": null,
+   "name_place": "Pacific City",
+   "geonames": "Pacific City",
+   "km": 0.9,
+   "why": "the name holds a Census place"
   },
   "pacifica-linda-mar": {
-   "place": "Pacifica",
-   "nearest": "Pacifica",
-   "km": 1.8
+   "place": null,
+   "name_place": "Pacifica",
+   "geonames": "Pacifica",
+   "km": 1.8,
+   "why": "the name holds a Census place"
   },
   "pakala": {
    "place": "Waimea",
-   "nearest": "Waimea",
-   "km": 3.2
+   "name_place": null,
+   "geonames": "Waimea",
+   "km": 3.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "palm-beach": {
-   "place": "Palm Beach",
-   "nearest": "Palm Beach",
-   "km": 0.5
+   "place": null,
+   "name_place": "Palm Beach",
+   "geonames": "Palm Beach",
+   "km": 0.5,
+   "why": "the name holds a Census place"
   },
   "palmetto-pavilion": {
    "place": "Boca Raton",
-   "nearest": "Boca Raton",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "Boca Raton",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "palos-verdes-cove": {
    "place": "Palos Verdes Estates",
-   "nearest": "Palos Verdes Estates",
-   "km": 1.9
+   "name_place": null,
+   "geonames": "Palos Verdes Estates",
+   "km": 1.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "panama-city-beach-pier": {
    "place": null,
-   "nearest": "Laguna Beach",
-   "km": 5.2
+   "name_place": "Panama City Beach",
+   "geonames": "Laguna Beach",
+   "km": 5.2,
+   "why": "the name holds a Census place"
   },
   "patrick-air-force-base-beach": {
    "place": null,
-   "nearest": "South Patrick Shores",
-   "km": 6.3
+   "name_place": null,
+   "geonames": "South Patrick Shores",
+   "km": 6.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pawleys-island": {
    "place": null,
-   "nearest": "Murrells Inlet",
-   "km": 16.1
+   "name_place": "Pawleys Island",
+   "geonames": "Murrells Inlet",
+   "km": 16.1,
+   "why": "the name holds a Census place"
   },
   "pb-point": {
-   "place": "La Jolla",
-   "nearest": "La Jolla",
-   "km": 4.5
+   "place": null,
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 4.5,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "peahi-jaws": {
    "place": "Haiku-Pauwela",
-   "nearest": "Haiku-Pauwela",
-   "km": 4.1
+   "name_place": null,
+   "geonames": "Haiku-Pauwela",
+   "km": 4.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "pedro-point": {
    "place": "Pacifica",
-   "nearest": "Pacifica",
-   "km": 3.0
+   "name_place": null,
+   "geonames": "Pacifica",
+   "km": 3.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "pelican-beach": {
    "place": "Satellite Beach",
-   "nearest": "Satellite Beach",
-   "km": 0.9
+   "name_place": null,
+   "geonames": "Satellite Beach",
+   "km": 0.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "pensacola-beach": {
-   "place": "Gulf Breeze",
-   "nearest": "Gulf Breeze",
-   "km": 3.9
+   "place": null,
+   "name_place": "Pensacola",
+   "geonames": "Gulf Breeze",
+   "km": 3.9,
+   "why": "the name holds a Census place"
   },
   "pescadero": {
    "place": null,
-   "nearest": "Half Moon Bay",
-   "km": 22.1
+   "name_place": "Pescadero",
+   "geonames": "Half Moon Bay",
+   "km": 22.1,
+   "why": "the name holds a Census place"
   },
   "piedras-blancas": {
    "place": null,
-   "nearest": "Cambria",
-   "km": 21.8
+   "name_place": null,
+   "geonames": "Cambria",
+   "km": 21.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pier-village": {
    "place": "Long Branch",
-   "nearest": "Long Branch",
-   "km": 1.4
+   "name_place": null,
+   "geonames": "Long Branch",
+   "km": 1.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "pigeon-point": {
    "place": null,
-   "nearest": "Portola Valley",
-   "km": 26.6
+   "name_place": null,
+   "geonames": "Portola Valley",
+   "km": 26.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pilgrim-ave": {
    "place": null,
-   "nearest": "Narragansett Pier",
-   "km": 7.7
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 7.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pine-grove-beach": {
    "place": null,
-   "nearest": "Carolina",
-   "km": 9.3
+   "name_place": null,
+   "geonames": "Carolina",
+   "km": 9.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pine-point-beach": {
    "place": "Scarborough",
-   "nearest": "Scarborough",
-   "km": 4.3
+   "name_place": null,
+   "geonames": "Scarborough",
+   "km": 4.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "pine-trees-hawaii": {
    "place": null,
-   "nearest": "Kalaoa",
-   "km": 7.6
+   "name_place": null,
+   "geonames": "Kalaoa",
+   "km": 7.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pipes": {
    "place": "Encinitas",
-   "nearest": "Encinitas",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Encinitas",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "pirates-cove": {
    "place": "Rye",
-   "nearest": "Rye",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Rye",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "pismo-beach-pier": {
-   "place": "Pismo Beach",
-   "nearest": "Pismo Beach",
-   "km": 0.6
+   "place": null,
+   "name_place": "Pismo Beach",
+   "geonames": "Pismo Beach",
+   "km": 0.6,
+   "why": "the name holds a Census place"
   },
   "pitas-point": {
    "place": null,
-   "nearest": "Ventura",
-   "km": 9.8
+   "name_place": null,
+   "geonames": "Ventura",
+   "km": 9.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "playa-guajataca": {
    "place": "Quebradillas",
-   "nearest": "Quebradillas",
-   "km": 2.5
+   "name_place": null,
+   "geonames": "Quebradillas",
+   "km": 2.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "playa-kikita": {
    "place": "Dorado",
-   "nearest": "Dorado",
-   "km": 2.4
+   "name_place": null,
+   "geonames": "Dorado",
+   "km": 2.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "playa-manati": {
-   "place": "Barceloneta",
-   "nearest": "Barceloneta",
-   "km": 4.1
+   "place": null,
+   "name_place": "Manatí",
+   "geonames": "Barceloneta",
+   "km": 4.1,
+   "why": "the name holds a Census place"
   },
   "playalinda-beach": {
    "place": null,
-   "nearest": "Mims",
-   "km": 16.9
+   "name_place": null,
+   "geonames": "Mims",
+   "km": 16.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pleasure-point": {
-   "place": "Opal Cliffs",
-   "nearest": "Opal Cliffs",
-   "km": 1.0
+   "place": null,
+   "name_place": "Pleasure Point",
+   "geonames": "Opal Cliffs",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "plum-island": {
    "place": null,
-   "nearest": "Salisbury",
-   "km": 6.4
+   "name_place": null,
+   "geonames": "Salisbury",
+   "km": 6.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "point-arena": {
    "place": null,
-   "nearest": "Sea Ranch",
-   "km": 30.0
+   "name_place": "Point Arena",
+   "geonames": "Sea Ranch",
+   "km": 30.0,
+   "why": "the name holds a Census place"
   },
   "point-dume": {
    "place": "Malibu",
-   "nearest": "Malibu",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "Malibu",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "point-judith": {
    "place": null,
-   "nearest": "Narragansett Pier",
-   "km": 8.0
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 8.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "point-judith-south": {
    "place": null,
-   "nearest": "Narragansett Pier",
-   "km": 8.3
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 8.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "point-lookout": {
-   "place": "Point Lookout",
-   "nearest": "Point Lookout",
-   "km": 0.8
+   "place": null,
+   "name_place": "Point Lookout",
+   "geonames": "Point Lookout",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "point-pleasant-beach": {
-   "place": "Point Pleasant Beach",
-   "nearest": "Point Pleasant Beach",
-   "km": 1.1
+   "place": null,
+   "name_place": "Point Pleasant Beach",
+   "geonames": "Point Pleasant Beach",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "point-reyes-north": {
    "place": null,
-   "nearest": "Inverness",
-   "km": 10.7
+   "name_place": null,
+   "geonames": "Inverness",
+   "km": 10.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "poipu-beach": {
-   "place": "Koloa",
-   "nearest": "Koloa",
-   "km": 3.4
+   "place": null,
+   "name_place": "Poipu",
+   "geonames": "Koloa",
+   "km": 3.4,
+   "why": "the name holds a Census place"
   },
   "poles": {
    "place": "Montauk",
-   "nearest": "Montauk",
-   "km": 2.8
+   "name_place": null,
+   "geonames": "Montauk",
+   "km": 2.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "polihale-beach": {
    "place": null,
-   "nearest": "Kekaha",
-   "km": 14.3
+   "name_place": null,
+   "geonames": "Kekaha",
+   "km": 14.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pompano-beach-pier": {
-   "place": "Terra Mar",
-   "nearest": "Terra Mar",
-   "km": 2.3
+   "place": null,
+   "name_place": "Pompano Beach",
+   "geonames": "Terra Mar",
+   "km": 2.3,
+   "why": "the name holds a Census place"
   },
   "ponce-inlet": {
-   "place": "Ponce Inlet",
-   "nearest": "Ponce Inlet",
-   "km": 2.7
+   "place": null,
+   "name_place": "Ponce Inlet",
+   "geonames": "Ponce Inlet",
+   "km": 2.7,
+   "why": "the name holds a Census place"
   },
   "ponquogue-beach": {
    "place": "Hampton Bays",
-   "nearest": "Hampton Bays",
-   "km": 4.2
+   "name_place": null,
+   "geonames": "Hampton Bays",
+   "km": 4.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ponte-vedra-beach": {
-   "place": "Ponte Vedra Beach",
-   "nearest": "Ponte Vedra Beach",
-   "km": 1.3
+   "place": null,
+   "name_place": null,
+   "geonames": "Ponte Vedra Beach",
+   "km": 1.3,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "ponto-beach": {
    "place": null,
-   "nearest": "Encinitas",
-   "km": 5.8
+   "name_place": null,
+   "geonames": "Encinitas",
+   "km": 5.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "pools": {
    "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Rincon",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "popham-beach": {
    "place": null,
-   "nearest": "Phippsburg",
-   "km": 9.2
+   "name_place": null,
+   "geonames": "Phippsburg",
+   "km": 9.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "port-a-beach": {
    "place": "Port Aransas",
-   "nearest": "Port Aransas",
-   "km": 3.9
+   "name_place": null,
+   "geonames": "Port Aransas",
+   "km": 3.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "port-aransas-jetty": {
-   "place": "Port Aransas",
-   "nearest": "Port Aransas",
-   "km": 1.7
+   "place": null,
+   "name_place": "Port Aransas",
+   "geonames": "Port Aransas",
+   "km": 1.7,
+   "why": "the name holds a Census place"
   },
   "port-hueneme": {
-   "place": "Port Hueneme",
-   "nearest": "Port Hueneme",
-   "km": 1.0
+   "place": null,
+   "name_place": "Port Hueneme",
+   "geonames": "Port Hueneme",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "poverty-beach": {
    "place": "Cape May",
-   "nearest": "Cape May",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Cape May",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "puaena-point": {
    "place": "Hale'iwa",
-   "nearest": "Hale'iwa",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "Hale'iwa",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "publics-waikiki": {
    "place": null,
-   "nearest": "Honolulu",
-   "km": 5.8
+   "name_place": null,
+   "geonames": "Honolulu",
+   "km": 5.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "queen-street": {
    "place": "Cape May",
-   "nearest": "Cape May",
-   "km": 0.9
+   "name_place": null,
+   "geonames": "Cape May",
+   "km": 0.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "queens-waikiki": {
    "place": null,
-   "nearest": "Honolulu",
-   "km": 5.1
+   "name_place": null,
+   "geonames": "Honolulu",
+   "km": 5.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "quincy-ave": {
    "place": "Margate City",
-   "nearest": "Margate City",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Margate City",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "radars": {
    "place": null,
-   "nearest": "Montauk",
-   "km": 7.7
+   "name_place": null,
+   "geonames": "Montauk",
+   "km": 7.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "rat-beach": {
    "place": "Palos Verdes Estates",
-   "nearest": "Palos Verdes Estates",
-   "km": 0.7
+   "name_place": null,
+   "geonames": "Palos Verdes Estates",
+   "km": 0.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "redington-pier": {
    "place": "North Redington Beach",
-   "nearest": "North Redington Beach",
-   "km": 0.5
+   "name_place": null,
+   "geonames": "North Redington Beach",
+   "km": 0.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "redondo-beach-california": {
-   "place": "Redondo Beach",
-   "nearest": "Redondo Beach",
-   "km": 1.4
+   "place": null,
+   "name_place": "Redondo Beach",
+   "geonames": "Redondo Beach",
+   "km": 1.4,
+   "why": "the name holds a Census place"
   },
   "redondo-breakwater": {
    "place": "Redondo Beach",
-   "nearest": "Redondo Beach",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Redondo Beach",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "refugio-state-beach": {
    "place": null,
-   "nearest": "Santa Ynez",
-   "km": 17.2
+   "name_place": null,
+   "geonames": "Santa Ynez",
+   "km": 17.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "rehoboth-beach": {
-   "place": "Rehoboth Beach",
-   "nearest": "Rehoboth Beach",
-   "km": 1.0
+   "place": null,
+   "name_place": "Rehoboth Beach",
+   "geonames": "Rehoboth Beach",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "reid-state-park": {
    "place": null,
-   "nearest": "Phippsburg",
-   "km": 8.4
+   "name_place": null,
+   "geonames": "Phippsburg",
+   "km": 8.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "revere-beach": {
-   "place": "Revere",
-   "nearest": "Revere",
-   "km": 2.5
+   "place": null,
+   "name_place": "Revere",
+   "geonames": "Revere",
+   "km": 2.5,
+   "why": "the name holds a Census place"
   },
   "rialto-beach": {
    "place": null,
-   "nearest": "Forks",
-   "km": 19.3
+   "name_place": null,
+   "geonames": "Forks",
+   "km": 19.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "richardson-beach": {
    "place": null,
-   "nearest": "Hilo",
-   "km": 8.0
+   "name_place": null,
+   "geonames": "Hilo",
+   "km": 8.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "rincon": {
    "place": "Carpinteria",
-   "nearest": "Carpinteria",
-   "km": 4.7
+   "name_place": null,
+   "geonames": "Carpinteria",
+   "km": 4.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "rincon-domes": {
-   "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 3.5
+   "place": null,
+   "name_place": "Rincón",
+   "geonames": "Rincon",
+   "km": 3.5,
+   "why": "the name holds a Census place"
   },
   "river-jetties": {
    "place": "Newport Beach",
-   "nearest": "Newport Beach",
-   "km": 2.9
+   "name_place": null,
+   "geonames": "Newport Beach",
+   "km": 2.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "roads-end": {
    "place": null,
-   "nearest": "Lincoln City",
-   "km": 6.3
+   "name_place": null,
+   "geonames": "Lincoln City",
+   "km": 6.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "robert-moses-state-park": {
    "place": null,
-   "nearest": "Babylon",
-   "km": 9.2
+   "name_place": null,
+   "geonames": "Babylon",
+   "km": 9.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "rockaway-67th-street": {
    "place": null,
-   "nearest": "Inwood",
-   "km": 5.8
+   "name_place": null,
+   "geonames": "Inwood",
+   "km": 5.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "rockaway-90th-street": {
    "place": null,
-   "nearest": "Inwood",
-   "km": 7.9
+   "name_place": null,
+   "geonames": "Inwood",
+   "km": 7.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "rockaway-beach": {
    "place": null,
-   "nearest": "Inwood",
-   "km": 6.7
+   "name_place": null,
+   "geonames": "Inwood",
+   "km": 6.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "rockaway-beach-pacifica": {
-   "place": "Pacifica",
-   "nearest": "Pacifica",
-   "km": 1.1
+   "place": null,
+   "name_place": "Pacifica",
+   "geonames": "Pacifica",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "rockpile": {
    "place": "Isla Vista",
-   "nearest": "Isla Vista",
-   "km": 3.7
+   "name_place": null,
+   "geonames": "Isla Vista",
+   "km": 3.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "rockpile-laguna": {
    "place": "Laguna Beach",
-   "nearest": "Laguna Beach",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "Laguna Beach",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "rocky-point": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 2.3
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 2.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "rodanthe": {
    "place": null,
-   "nearest": "Wanchese",
-   "km": 31.9
+   "name_place": "Rodanthe",
+   "geonames": "Wanchese",
+   "km": 31.9,
+   "why": "the name holds a Census place"
   },
   "ruggles": {
    "place": "Newport",
-   "nearest": "Newport",
-   "km": 2.9
+   "name_place": null,
+   "geonames": "Newport",
+   "km": 2.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "s-turns": {
    "place": null,
-   "nearest": "Wanchese",
-   "km": 30.5
+   "name_place": null,
+   "geonames": "Wanchese",
+   "km": 30.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "salisbury": {
-   "place": "Salisbury",
-   "nearest": "Salisbury",
-   "km": 3.7
+   "place": null,
+   "name_place": "Salisbury",
+   "geonames": "Salisbury",
+   "km": 3.7,
+   "why": "the name holds a Census place"
   },
   "salmon-creek-beach": {
-   "place": "Bodega Bay",
-   "nearest": "Bodega Bay",
-   "km": 2.0
+   "place": null,
+   "name_place": "Salmon Creek",
+   "geonames": "Bodega Bay",
+   "km": 2.0,
+   "why": "the name holds a Census place"
   },
   "salt-creek": {
    "place": "Dana Point",
-   "nearest": "Dana Point",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Dana Point",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "saltaire": {
    "place": null,
-   "nearest": "Great River",
-   "km": 9.9
+   "name_place": "Saltaire",
+   "geonames": "Great River",
+   "km": 9.9,
+   "why": "the name holds a Census place"
   },
   "salty-brine": {
    "place": null,
-   "nearest": "Wakefield-Peacedale",
-   "km": 8.0
+   "name_place": null,
+   "geonames": "Wakefield-Peacedale",
+   "km": 8.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "salvo": {
    "place": null,
-   "nearest": "Buxton",
-   "km": 30.7
+   "name_place": "Salvo",
+   "geonames": "Buxton",
+   "km": 30.7,
+   "why": "the name holds a Census place"
   },
   "san-clemente-beach": {
-   "place": "San Clemente",
-   "nearest": "San Clemente",
-   "km": 2.8
+   "place": null,
+   "name_place": "San Clemente",
+   "geonames": "San Clemente",
+   "km": 2.8,
+   "why": "the name holds a Census place"
   },
   "san-diego-blacks-beach": {
-   "place": "La Jolla",
-   "nearest": "La Jolla",
-   "km": 4.1
+   "place": null,
+   "name_place": "San Diego",
+   "geonames": "La Jolla",
+   "km": 4.1,
+   "why": "the name holds a Census place"
   },
   "san-elijo-state-beach": {
    "place": "Encinitas",
-   "nearest": "Encinitas",
-   "km": 1.9
+   "name_place": null,
+   "geonames": "Encinitas",
+   "km": 1.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "san-onofre": {
    "place": null,
-   "nearest": "San Clemente",
-   "km": 7.4
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 7.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "san-simeon": {
    "place": null,
-   "nearest": "Cambria",
-   "km": 8.2
+   "name_place": "San Simeon",
+   "geonames": "Cambria",
+   "km": 8.2,
+   "why": "the name holds a Census place"
   },
   "sand-dollar-beach": {
    "place": null,
-   "nearest": "King City",
-   "km": 44.6
+   "name_place": null,
+   "geonames": "King City",
+   "km": 44.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "sandbridge-beach": {
    "place": null,
-   "nearest": "Virginia Beach",
-   "km": 12.3
+   "name_place": null,
+   "geonames": "Virginia Beach",
+   "km": 12.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "sandspit": {
    "place": "Santa Barbara",
-   "nearest": "Santa Barbara",
-   "km": 2.0
+   "name_place": null,
+   "geonames": "Santa Barbara",
+   "km": 2.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "sandy-beach": {
    "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Rincon",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "sandy-beach-oahu": {
    "place": null,
-   "nearest": "Waimanalo Beach",
-   "km": 6.2
+   "name_place": null,
+   "geonames": "Waimanalo Beach",
+   "km": 6.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "sandy-hook": {
    "place": null,
-   "nearest": "Highlands",
-   "km": 5.1
+   "name_place": null,
+   "geonames": "Highlands",
+   "km": 5.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "santa-monica-beach": {
-   "place": "Santa Monica",
-   "nearest": "Santa Monica",
-   "km": 1.5
+   "place": null,
+   "name_place": "Santa Monica",
+   "geonames": "Santa Monica",
+   "km": 1.5,
+   "why": "the name holds a Census place"
   },
   "santa-monica-pier": {
-   "place": "Santa Monica",
-   "nearest": "Santa Monica",
-   "km": 1.5
+   "place": null,
+   "name_place": "Santa Monica",
+   "geonames": "Santa Monica",
+   "km": 1.5,
+   "why": "the name holds a Census place"
   },
   "satellite-beach": {
-   "place": "Satellite Beach",
-   "nearest": "Satellite Beach",
-   "km": 0.4
+   "place": null,
+   "name_place": "Satellite Beach",
+   "geonames": "Satellite Beach",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "scarborough": {
    "place": null,
-   "nearest": "Narragansett Pier",
-   "km": 5.4
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 5.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "scarborough-beach": {
-   "place": "Scarborough",
-   "nearest": "Scarborough",
-   "km": 4.2
+   "place": null,
+   "name_place": "Scarborough",
+   "geonames": "Scarborough",
+   "km": 4.2,
+   "why": "the name holds a Census place"
   },
   "scituate": {
-   "place": "Scituate",
-   "nearest": "Scituate",
-   "km": 1.1
+   "place": null,
+   "name_place": "Scituate",
+   "geonames": "Scituate",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "scotts-creek": {
    "place": null,
-   "nearest": "Bonny Doon",
-   "km": 7.4
+   "name_place": null,
+   "geonames": "Bonny Doon",
+   "km": 7.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "scripps-pier": {
-   "place": "La Jolla",
-   "nearest": "La Jolla",
-   "km": 2.8
+   "place": null,
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 2.8,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "sea-bright": {
-   "place": "Sea Bright",
-   "nearest": "Sea Bright",
-   "km": 0.4
+   "place": null,
+   "name_place": "Sea Bright",
+   "geonames": "Sea Bright",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "sea-girt": {
-   "place": "Sea Girt",
-   "nearest": "Sea Girt",
-   "km": 0.7
+   "place": null,
+   "name_place": "Sea Girt",
+   "geonames": "Sea Girt",
+   "km": 0.7,
+   "why": "the name holds a Census place"
   },
   "sea-island": {
    "place": null,
-   "nearest": "Saint Simons Island",
-   "km": 7.6
+   "name_place": null,
+   "geonames": "Saint Simons Island",
+   "km": 7.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "sea-isle-city": {
-   "place": "Sea Isle City",
-   "nearest": "Sea Isle City",
-   "km": 0.4
+   "place": null,
+   "name_place": "Sea Isle City",
+   "geonames": "Sea Isle City",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "seal-beach-jetty": {
-   "place": "Seal Beach",
-   "nearest": "Seal Beach",
-   "km": 1.1
+   "place": null,
+   "name_place": "Seal Beach",
+   "geonames": "Seal Beach",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "seal-beach-pier": {
-   "place": "Seal Beach",
-   "nearest": "Seal Beach",
-   "km": 0.5
+   "place": null,
+   "name_place": "Seal Beach",
+   "geonames": "Seal Beach",
+   "km": 0.5,
+   "why": "the name holds a Census place"
   },
   "seaside-cove": {
-   "place": "Seaside",
-   "nearest": "Seaside",
-   "km": 2.2
+   "place": null,
+   "name_place": "Seaside",
+   "geonames": "Seaside",
+   "km": 2.2,
+   "why": "the name holds a Census place"
   },
   "seaside-heights": {
-   "place": "Seaside Heights",
-   "nearest": "Seaside Heights",
-   "km": 0.4
+   "place": null,
+   "name_place": "Seaside Heights",
+   "geonames": "Seaside Heights",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "seaside-park": {
-   "place": "Seaside Heights",
-   "nearest": "Seaside Heights",
-   "km": 1.1
+   "place": null,
+   "name_place": "Seaside Park",
+   "geonames": "Seaside Heights",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "seaside-reef": {
    "place": "Solana Beach",
-   "nearest": "Solana Beach",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "Solana Beach",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "seaside-road": {
    "place": "Atlantic City",
-   "nearest": "Atlantic City",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Atlantic City",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "seaview-pier": {
    "place": null,
-   "nearest": "Sneads Ferry",
-   "km": 5.6
+   "name_place": null,
+   "geonames": "Sneads Ferry",
+   "km": 5.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "sebastian-inlet": {
    "place": null,
-   "nearest": "Sebastian",
-   "km": 5.7
+   "name_place": "Sebastian",
+   "geonames": "Sebastian",
+   "km": 5.7,
+   "why": "the name holds a Census place"
   },
   "second-beach-newport": {
-   "place": "Newport East",
-   "nearest": "Newport East",
-   "km": 4.3
+   "place": null,
+   "name_place": "Newport",
+   "geonames": "Newport East",
+   "km": 4.3,
+   "why": "the name holds a Census place"
   },
   "second-peak": {
-   "place": "Opal Cliffs",
-   "nearest": "Opal Cliffs",
-   "km": 0.8
+   "place": null,
+   "name_place": null,
+   "geonames": "Opal Cliffs",
+   "km": 0.8,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "sewer-peak": {
-   "place": "Opal Cliffs",
-   "nearest": "Opal Cliffs",
-   "km": 1.1
+   "place": null,
+   "name_place": null,
+   "geonames": "Opal Cliffs",
+   "km": 1.1,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "shacks-beach": {
    "place": "San Antonio",
-   "nearest": "San Antonio",
-   "km": 2.4
+   "name_place": null,
+   "geonames": "San Antonio",
+   "km": 2.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "sharp-park": {
    "place": "Pacifica",
-   "nearest": "Pacifica",
-   "km": 2.3
+   "name_place": null,
+   "geonames": "Pacifica",
+   "km": 2.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "shell-beach": {
    "place": "Pismo Beach",
-   "nearest": "Pismo Beach",
-   "km": 2.5
+   "name_place": null,
+   "geonames": "Pismo Beach",
+   "km": 2.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "shell-beach-north": {
    "place": "Avila Beach",
-   "nearest": "Avila Beach",
-   "km": 4.1
+   "name_place": null,
+   "geonames": "Avila Beach",
+   "km": 4.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "shelter-cove": {
    "place": null,
-   "nearest": "Redway",
-   "km": 22.9
+   "name_place": "Shelter Cove",
+   "geonames": "Redway",
+   "km": 22.9,
+   "why": "the name holds a Census place"
   },
   "shi-shi-beach": {
    "place": null,
-   "nearest": "Forks",
-   "km": 41.1
+   "name_place": null,
+   "geonames": "Forks",
+   "km": 41.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "shinnecock-inlet": {
    "place": "Hampton Bays",
-   "nearest": "Hampton Bays",
-   "km": 5.0
+   "name_place": null,
+   "geonames": "Hampton Bays",
+   "km": 5.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ship-bottom": {
-   "place": "Ship Bottom",
-   "nearest": "Ship Bottom",
-   "km": 1.2
+   "place": null,
+   "name_place": "Ship Bottom",
+   "geonames": "Ship Bottom",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "shitpipe": {
    "place": "El Segundo",
-   "nearest": "El Segundo",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "El Segundo",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "short-sands-beach-oswald-west": {
    "place": null,
-   "nearest": "Cannon Beach",
-   "km": 14.5
+   "name_place": null,
+   "geonames": "Cannon Beach",
+   "km": 14.5,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "short-sands-beach-york": {
-   "place": "York Beach",
-   "nearest": "York Beach",
-   "km": 0.4
+   "place": null,
+   "name_place": "York",
+   "geonames": "York Beach",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "siesta-key": {
-   "place": "South Sarasota",
-   "nearest": "South Sarasota",
-   "km": 3.2
+   "place": null,
+   "name_place": "Siesta Key",
+   "geonames": "South Sarasota",
+   "km": 3.2,
+   "why": "the name holds a Census place"
   },
   "silver-strand": {
    "place": "Channel Islands Beach",
-   "nearest": "Channel Islands Beach",
-   "km": 0.9
+   "name_place": null,
+   "geonames": "Channel Islands Beach",
+   "km": 0.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "smith-point-beach": {
    "place": "Mastic Beach",
-   "nearest": "Mastic Beach",
-   "km": 4.0
+   "name_place": null,
+   "geonames": "Mastic Beach",
+   "km": 4.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "solana-beach": {
-   "place": "Solana Beach",
-   "nearest": "Solana Beach",
-   "km": 0.5
+   "place": null,
+   "name_place": "Solana Beach",
+   "geonames": "Solana Beach",
+   "km": 0.5,
+   "why": "the name holds a Census place"
   },
   "south-beach-miami": {
-   "place": "Miami Beach",
-   "nearest": "Miami Beach",
-   "km": 1.9
+   "place": null,
+   "name_place": "Miami",
+   "geonames": "Miami Beach",
+   "km": 1.9,
+   "why": "the name holds a Census place"
   },
   "south-beach-newport": {
-   "place": "Newport",
-   "nearest": "Newport",
-   "km": 4.3
+   "place": null,
+   "name_place": "Newport",
+   "geonames": "Newport",
+   "km": 4.3,
+   "why": "the name holds a Census place"
   },
   "south-beach-state-park": {
    "place": "Edgartown",
-   "nearest": "Edgartown",
-   "km": 4.7
+   "name_place": null,
+   "geonames": "Edgartown",
+   "km": 4.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "south-end": {
    "place": null,
-   "nearest": "Ocean City",
-   "km": 8.3
+   "name_place": null,
+   "geonames": "Ocean City",
+   "km": 8.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "south-island": {
    "place": null,
-   "nearest": "Georgetown",
-   "km": 26.1
+   "name_place": null,
+   "geonames": "Georgetown",
+   "km": 26.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "south-ocean-beach": {
    "place": null,
-   "nearest": "Broadmoor",
-   "km": 6.0
+   "name_place": null,
+   "geonames": "Broadmoor",
+   "km": 6.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "south-padre-island": {
-   "place": "South Padre Island",
-   "nearest": "South Padre Island",
-   "km": 1.2
+   "place": null,
+   "name_place": "South Padre Island",
+   "geonames": "South Padre Island",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "spessard": {
    "place": "Melbourne Beach",
-   "nearest": "Melbourne Beach",
-   "km": 3.0
+   "name_place": null,
+   "geonames": "Melbourne Beach",
+   "km": 3.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "spoils": {
    "place": "Sunrise",
-   "nearest": "Sunrise",
-   "km": 4.4
+   "name_place": null,
+   "geonames": "Sunrise",
+   "km": 4.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "spring-ave": {
    "place": "Anna Maria",
-   "nearest": "Anna Maria",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "Anna Maria",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "spring-lake": {
-   "place": "Spring Lake",
-   "nearest": "Spring Lake",
-   "km": 0.8
+   "place": null,
+   "name_place": "Spring Lake",
+   "geonames": "Spring Lake",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "squibnocket": {
    "place": null,
-   "nearest": "West Tisbury",
-   "km": 10.6
+   "name_place": null,
+   "geonames": "West Tisbury",
+   "km": 10.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "st-andrews-park": {
    "place": "Lower Grand Lagoon",
-   "nearest": "Lower Grand Lagoon",
-   "km": 2.7
+   "name_place": null,
+   "geonames": "Lower Grand Lagoon",
+   "km": 2.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "st-augustine-beach-pier": {
-   "place": "Saint Augustine Beach",
-   "nearest": "Saint Augustine Beach",
-   "km": 0.8
+   "place": null,
+   "name_place": "St. Augustine Beach",
+   "geonames": "Saint Augustine Beach",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "st-catherines-island": {
    "place": null,
-   "nearest": "Montgomery",
-   "km": 35.9
+   "name_place": null,
+   "geonames": "Montgomery",
+   "km": 35.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "st-pete-beach": {
-   "place": "Treasure Island",
-   "nearest": "Treasure Island",
-   "km": 2.9
+   "place": null,
+   "name_place": "St. Pete Beach",
+   "geonames": "Treasure Island",
+   "km": 2.9,
+   "why": "the name holds a Census place"
   },
   "st-simons-island": {
-   "place": "Saint Simons Island",
-   "nearest": "Saint Simons Island",
-   "km": 2.1
+   "place": null,
+   "name_place": "St. Simons",
+   "geonames": "Saint Simons Island",
+   "km": 2.1,
+   "why": "the name holds a Census place"
   },
   "steamer-lane": {
    "place": "Santa Cruz",
-   "nearest": "Santa Cruz",
-   "km": 2.6
+   "name_place": null,
+   "geonames": "Santa Cruz",
+   "km": 2.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "steps-beach-rincon": {
-   "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 2.3
+   "place": null,
+   "name_place": "Rincón",
+   "geonames": "Rincon",
+   "km": 2.3,
+   "why": "the name holds a Census place"
   },
   "stinson-beach": {
-   "place": "Bolinas",
-   "nearest": "Bolinas",
-   "km": 3.4
+   "place": null,
+   "name_place": "Stinson Beach",
+   "geonames": "Bolinas",
+   "km": 3.4,
+   "why": "the name holds a Census place"
   },
   "stone-harbor": {
    "place": null,
-   "nearest": "North Wildwood",
-   "km": 5.6
+   "name_place": "Stone Harbor",
+   "geonames": "North Wildwood",
+   "km": 5.6,
+   "why": "the name holds a Census place"
   },
   "stone-steps": {
    "place": null,
-   "nearest": "Carlsbad",
-   "km": 6.9
+   "name_place": null,
+   "geonames": "Carlsbad",
+   "km": 6.9,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "strands-beach": {
    "place": "Dana Point",
-   "nearest": "Dana Point",
-   "km": 1.8
+   "name_place": null,
+   "geonames": "Dana Point",
+   "km": 1.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "strathmere": {
    "place": null,
-   "nearest": "Sea Isle City",
-   "km": 6.0
+   "name_place": "Strathmere",
+   "geonames": "Sea Isle City",
+   "km": 6.0,
+   "why": "the name holds a Census place"
   },
   "straws-point": {
    "place": "Rye",
-   "nearest": "Rye",
-   "km": 3.0
+   "name_place": null,
+   "geonames": "Rye",
+   "km": 3.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "suicide-s": {
    "place": "Waikoloa Village",
-   "nearest": "Waikoloa Village",
-   "km": 4.3
+   "name_place": null,
+   "geonames": "Waikoloa Village",
+   "km": 4.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "sunny-isles": {
    "place": "Sunny Isles Beach",
-   "nearest": "Sunny Isles Beach",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "Sunny Isles Beach",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "sunset-beach-hawaii": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 3.0
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 3.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "sunset-beach-nc": {
-   "place": "Sunset Beach",
-   "nearest": "Sunset Beach",
-   "km": 2.0
+   "place": null,
+   "name_place": "Sunset Beach",
+   "geonames": "Sunset Beach",
+   "km": 2.0,
+   "why": "the name holds a Census place"
   },
   "sunset-cliffs": {
    "place": null,
-   "nearest": "Coronado",
-   "km": 7.8
+   "name_place": null,
+   "geonames": "Coronado",
+   "km": 7.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "sunset-point": {
    "place": null,
-   "nearest": "Santa Monica",
-   "km": 6.1
+   "name_place": null,
+   "geonames": "Santa Monica",
+   "km": 6.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "surf-beach-vandenberg": {
    "place": null,
-   "nearest": "Vandenberg Air Force Base",
-   "km": 10.8
+   "name_place": null,
+   "geonames": "Vandenberg Air Force Base",
+   "km": 10.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "surf-city-nc": {
-   "place": "Surf City",
-   "nearest": "Surf City",
-   "km": 0.4
+   "place": null,
+   "name_place": "Surf City",
+   "geonames": "Surf City",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "surf-city-nj": {
-   "place": "Surf City",
-   "nearest": "Surf City",
-   "km": 0.4
+   "place": null,
+   "name_place": "Surf City",
+   "geonames": "Surf City",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "surfers-beach-aguadilla": {
-   "place": "San Antonio",
-   "nearest": "San Antonio",
-   "km": 4.1
+   "place": null,
+   "name_place": "Aguadilla",
+   "geonames": "San Antonio",
+   "km": 4.1,
+   "why": "the name holds a Census place"
   },
   "surfside-beach-sc": {
-   "place": "Surfside Beach",
-   "nearest": "Surfside Beach",
-   "km": 0.3
+   "place": null,
+   "name_place": "Surfside Beach",
+   "geonames": "Surfside Beach",
+   "km": 0.3,
+   "why": "the name holds a Census place"
   },
   "surfside-beach-tx": {
    "place": null,
-   "nearest": "Oyster Creek",
-   "km": 7.6
+   "name_place": "Surfside Beach",
+   "geonames": "Oyster Creek",
+   "km": 7.6,
+   "why": "the name holds a Census place"
   },
   "surfside-california": {
    "place": "Seal Beach",
-   "nearest": "Seal Beach",
-   "km": 2.5
+   "name_place": null,
+   "geonames": "Seal Beach",
+   "km": 2.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "surfside-jetty": {
    "place": "Seal Beach",
-   "nearest": "Seal Beach",
-   "km": 2.0
+   "name_place": null,
+   "geonames": "Seal Beach",
+   "km": 2.0,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "swamis": {
    "place": "Encinitas",
-   "nearest": "Encinitas",
-   "km": 0.4
+   "name_place": null,
+   "geonames": "Encinitas",
+   "km": 0.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "t-street-beach": {
    "place": "San Clemente",
-   "nearest": "San Clemente",
-   "km": 1.3
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 1.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "table-tops-aguadilla": {
-   "place": "San Antonio",
-   "nearest": "San Antonio",
-   "km": 4.6
+   "place": null,
+   "name_place": "Aguadilla",
+   "geonames": "San Antonio",
+   "km": 4.6,
+   "why": "the name holds a Census place"
   },
   "tamarack": {
    "place": "Carlsbad",
-   "nearest": "Carlsbad",
-   "km": 1.3
+   "name_place": null,
+   "geonames": "Carlsbad",
+   "km": 1.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "tarpits": {
    "place": "Carpinteria",
-   "nearest": "Carpinteria",
-   "km": 2.3
+   "name_place": null,
+   "geonames": "Carpinteria",
+   "km": 2.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ten-mile-beach": {
    "place": null,
-   "nearest": "Fort Bragg",
-   "km": 10.6
+   "name_place": null,
+   "geonames": "Fort Bragg",
+   "km": 10.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "terrace": {
    "place": "Montauk",
-   "nearest": "Montauk",
-   "km": 1.5
+   "name_place": null,
+   "geonames": "Montauk",
+   "km": 1.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "thalia-street": {
    "place": "Laguna Beach",
-   "nearest": "Laguna Beach",
-   "km": 0.8
+   "name_place": null,
+   "geonames": "Laguna Beach",
+   "km": 0.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "the-cove": {
    "place": "West Cape May",
-   "nearest": "West Cape May",
-   "km": 1.1
+   "name_place": null,
+   "geonames": "West Cape May",
+   "km": 1.1,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "the-hook": {
-   "place": "Opal Cliffs",
-   "nearest": "Opal Cliffs",
-   "km": 0.2
+   "place": null,
+   "name_place": null,
+   "geonames": "Opal Cliffs",
+   "km": 0.2,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "the-k-s": {
    "place": null,
-   "nearest": "Narragansett Pier",
-   "km": 7.8
+   "name_place": null,
+   "geonames": "Narragansett Pier",
+   "km": 7.8,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "the-pier-beach": {
    "place": "San Clemente",
-   "nearest": "San Clemente",
-   "km": 1.2
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 1.2,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "the-point-buxton": {
-   "place": "Buxton",
-   "nearest": "Buxton",
-   "km": 4.9
+   "place": null,
+   "name_place": "Buxton",
+   "geonames": "Buxton",
+   "km": 4.9,
+   "why": "the name holds a Census place"
   },
   "the-rocks": {
    "place": "Wildwood Crest",
-   "nearest": "Wildwood Crest",
-   "km": 4.4
+   "name_place": null,
+   "geonames": "Wildwood Crest",
+   "km": 4.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "the-wall-hampton": {
-   "place": "Hampton Beach",
-   "nearest": "Hampton Beach",
-   "km": 1.4
+   "place": null,
+   "name_place": "Hampton",
+   "geonames": "Hampton Beach",
+   "km": 1.4,
+   "why": "the name holds a Census place"
   },
   "the-wedge": {
-   "place": "San Joaquin Hills",
-   "nearest": "San Joaquin Hills",
-   "km": 4.8
+   "place": null,
+   "name_place": null,
+   "geonames": "San Joaquin Hills",
+   "km": 4.8,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "third-beach-newport": {
-   "place": "Newport East",
-   "nearest": "Newport East",
-   "km": 4.4
+   "place": null,
+   "name_place": "Newport",
+   "geonames": "Newport East",
+   "km": 4.4,
+   "why": "the name holds a Census place"
   },
   "thousand-peaks-maui": {
    "place": null,
-   "nearest": "Lahaina",
-   "km": 11.4
+   "name_place": null,
+   "geonames": "Lahaina",
+   "km": 11.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "tijuana-slough": {
    "place": "Imperial Beach",
-   "nearest": "Imperial Beach",
-   "km": 3.4
+   "name_place": null,
+   "geonames": "Imperial Beach",
+   "km": 3.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "toes-over": {
    "place": "Capitola",
-   "nearest": "Capitola",
-   "km": 0.5
+   "name_place": null,
+   "geonames": "Capitola",
+   "km": 0.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "tokeland": {
    "place": null,
-   "nearest": "Westport",
-   "km": 20.8
+   "name_place": "Tokeland",
+   "geonames": "Westport",
+   "km": 20.8,
+   "why": "the name holds a Census place"
   },
   "topanga-beach": {
-   "place": "Las Flores",
-   "nearest": "Las Flores",
-   "km": 4.9
+   "place": null,
+   "name_place": "Topanga",
+   "geonames": "Las Flores",
+   "km": 4.9,
+   "why": "the name holds a Census place"
   },
   "topsail-beach": {
    "place": null,
-   "nearest": "Hampstead",
-   "km": 6.9
+   "name_place": "Topsail Beach",
+   "geonames": "Hampstead",
+   "km": 6.9,
+   "why": "the name holds a Census place"
   },
   "torrance-beach": {
-   "place": "Palos Verdes Estates",
-   "nearest": "Palos Verdes Estates",
-   "km": 1.1
+   "place": null,
+   "name_place": "Torrance",
+   "geonames": "Palos Verdes Estates",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "torrey-pines-state-beach": {
    "place": "Del Mar",
-   "nearest": "Del Mar",
-   "km": 3.3
+   "name_place": null,
+   "geonames": "Del Mar",
+   "km": 3.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "tourmaline": {
-   "place": "La Jolla",
-   "nearest": "La Jolla",
-   "km": 4.8
+   "place": null,
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 4.8,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "trails": {
    "place": null,
-   "nearest": "San Clemente",
-   "km": 9.3
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 9.3,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "treasure-island-fl": {
-   "place": "Treasure Island",
-   "nearest": "Treasure Island",
-   "km": 0.8
+   "place": null,
+   "name_place": "Treasure Island",
+   "geonames": "Treasure Island",
+   "km": 0.8,
+   "why": "the name holds a Census place"
   },
   "tres-palmas": {
    "place": "Rincon",
-   "nearest": "Rincon",
-   "km": 1.8
+   "name_place": null,
+   "geonames": "Rincon",
+   "km": 1.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "trestles": {
    "place": null,
-   "nearest": "San Clemente",
-   "km": 5.4
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 5.4,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "trinidad-state-beach": {
-   "place": "Westhaven-Moonstone",
-   "nearest": "Westhaven-Moonstone",
-   "km": 4.3
+   "place": null,
+   "name_place": "Trinidad",
+   "geonames": "Westhaven-Moonstone",
+   "km": 4.3,
+   "why": "the name holds a Census place"
   },
   "tunnels-beach": {
    "place": null,
-   "nearest": "Princeville",
-   "km": 8.6
+   "name_place": null,
+   "geonames": "Princeville",
+   "km": 8.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "turtle-bay": {
    "place": null,
-   "nearest": "Kahuku",
-   "km": 5.6
+   "name_place": null,
+   "geonames": "Kahuku",
+   "km": 5.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "turtle-cove-montauk": {
    "place": null,
-   "nearest": "Montauk",
-   "km": 8.1
+   "name_place": "Montauk",
+   "geonames": "Montauk",
+   "km": 8.1,
+   "why": "the name holds a Census place"
   },
   "twin-piers": {
    "place": "Bradenton Beach",
-   "nearest": "Bradenton Beach",
-   "km": 0.9
+   "name_place": null,
+   "geonames": "Bradenton Beach",
+   "km": 0.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "tybee-island": {
-   "place": "Tybee Island",
-   "nearest": "Tybee Island",
-   "km": 1.1
+   "place": null,
+   "name_place": "Tybee Island",
+   "geonames": "Tybee Island",
+   "km": 1.1,
+   "why": "the name holds a Census place"
   },
   "upper-trestles": {
    "place": "San Clemente",
-   "nearest": "San Clemente",
-   "km": 4.9
+   "name_place": null,
+   "geonames": "San Clemente",
+   "km": 4.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "velzyland": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 4.4
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 4.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "venice-beach-breakwater": {
    "place": "Marina del Rey",
-   "nearest": "Marina del Rey",
-   "km": 2.4
+   "name_place": null,
+   "geonames": "Marina del Rey",
+   "km": 2.4,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "venice-beach-fl": {
-   "place": "Venice",
-   "nearest": "Venice",
-   "km": 0.7
+   "place": null,
+   "name_place": "Venice",
+   "geonames": "Venice",
+   "km": 0.7,
+   "why": "the name holds a Census place"
   },
   "venice-beach-pier": {
    "place": "Marina del Rey",
-   "nearest": "Marina del Rey",
-   "km": 1.7
+   "name_place": null,
+   "geonames": "Marina del Rey",
+   "km": 1.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ventnor-pier": {
    "place": "Ventnor City",
-   "nearest": "Ventnor City",
-   "km": 0.6
+   "name_place": null,
+   "geonames": "Ventnor City",
+   "km": 0.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "ventura-harbor": {
-   "place": "Ventura",
-   "nearest": "Ventura",
-   "km": 4.3
+   "place": null,
+   "name_place": "San Buenaventura (Ventura)",
+   "geonames": "Ventura",
+   "km": 4.3,
+   "why": "the name holds a Census place"
   },
   "ventura-point": {
-   "place": "Ventura",
-   "nearest": "Ventura",
-   "km": 1.3
+   "place": null,
+   "name_place": "San Buenaventura (Ventura)",
+   "geonames": "Ventura",
+   "km": 1.3,
+   "why": "the name holds a Census place"
   },
   "vero-pier": {
    "place": null,
-   "nearest": "Vero Beach",
-   "km": 5.1
+   "name_place": null,
+   "geonames": "Vero Beach",
+   "km": 5.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "vilano-beach": {
-   "place": "Villano Beach",
-   "nearest": "Villano Beach",
-   "km": 2.5
+   "place": null,
+   "name_place": "Vilano Beach",
+   "geonames": "Villano Beach",
+   "km": 2.5,
+   "why": "the name holds a Census place"
   },
   "virginia-beach-oceanfront": {
-   "place": "Virginia Beach",
-   "nearest": "Virginia Beach",
-   "km": 1.2
+   "place": null,
+   "name_place": "Virginia Beach",
+   "geonames": "Virginia Beach",
+   "km": 1.2,
+   "why": "the name holds a Census place"
   },
   "waddell-creek": {
    "place": null,
-   "nearest": "Bonny Doon",
-   "km": 13.1
+   "name_place": null,
+   "geonames": "Bonny Doon",
+   "km": 13.1,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "waimea-bay": {
    "place": "Pupukea",
-   "nearest": "Pupukea",
-   "km": 1.6
+   "name_place": null,
+   "geonames": "Pupukea",
+   "km": 1.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "weekapaug": {
    "place": null,
-   "nearest": "Bradford",
-   "km": 8.1
+   "name_place": "Weekapaug",
+   "geonames": "Bradford",
+   "km": 8.1,
+   "why": "the name holds a Census place"
   },
   "wells-beach": {
-   "place": "Wells Beach Station",
-   "nearest": "Wells Beach Station",
-   "km": 2.9
+   "place": null,
+   "name_place": "Wells",
+   "geonames": "Wells Beach Station",
+   "km": 2.9,
+   "why": "the name holds a Census place"
   },
   "west-end-long-beach": {
-   "place": "Atlantic Beach",
-   "nearest": "Atlantic Beach",
-   "km": 1.0
+   "place": null,
+   "name_place": "Long Beach",
+   "geonames": "Atlantic Beach",
+   "km": 1.0,
+   "why": "the name holds a Census place"
   },
   "westport": {
    "place": null,
-   "nearest": "Fort Bragg",
-   "km": 21.6
+   "name_place": null,
+   "geonames": "Fort Bragg",
+   "km": 21.6,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "westport-jetty": {
-   "place": "Westport",
-   "nearest": "Westport",
-   "km": 3.0
+   "place": null,
+   "name_place": "Westport",
+   "geonames": "Westport",
+   "km": 3.0,
+   "why": "the name holds a Census place"
   },
   "westport-light-state-park": {
-   "place": "Westport",
-   "nearest": "Westport",
-   "km": 2.1
+   "place": null,
+   "name_place": "Westport",
+   "geonames": "Westport",
+   "km": 2.1,
+   "why": "the name holds a Census place"
   },
   "whiskey-run-beach": {
    "place": null,
-   "nearest": "Bandon",
-   "km": 10.2
+   "name_place": null,
+   "geonames": "Bandon",
+   "km": 10.2,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "white-plains-beach": {
    "place": "'Ewa Gentry",
-   "nearest": "'Ewa Gentry",
-   "km": 4.3
+   "name_place": null,
+   "geonames": "'Ewa Gentry",
+   "km": 4.3,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "white-point": {
-   "place": "San Pedro",
-   "nearest": "San Pedro",
-   "km": 3.5
+   "place": null,
+   "name_place": null,
+   "geonames": "San Pedro",
+   "km": 3.5,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "whitney-beach": {
    "place": "Longboat Key",
-   "nearest": "Longboat Key",
-   "km": 3.5
+   "name_place": null,
+   "geonames": "Longboat Key",
+   "km": 3.5,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "wilbur-by-the-sea": {
    "place": "Port Orange",
-   "nearest": "Port Orange",
-   "km": 3.7
+   "name_place": null,
+   "geonames": "Port Orange",
+   "km": 3.7,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "wild-dunes": {
    "place": "Isle of Palms",
-   "nearest": "Isle of Palms",
-   "km": 4.6
+   "name_place": null,
+   "geonames": "Isle of Palms",
+   "km": 4.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "wilderness": {
    "place": null,
-   "nearest": "Caban",
-   "km": 5.7
+   "name_place": null,
+   "geonames": "Caban",
+   "km": 5.7,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "wildwood": {
-   "place": "Wildwood",
-   "nearest": "Wildwood",
-   "km": 1.5
+   "place": null,
+   "name_place": "Wildwood",
+   "geonames": "Wildwood",
+   "km": 1.5,
+   "why": "the name holds a Census place"
   },
   "will-rogers": {
    "place": "Santa Monica",
-   "nearest": "Santa Monica",
-   "km": 4.8
+   "name_place": null,
+   "geonames": "Santa Monica",
+   "km": 4.8,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "wind-and-sea": {
-   "place": "Opal Cliffs",
-   "nearest": "Opal Cliffs",
-   "km": 1.3
+   "place": null,
+   "name_place": null,
+   "geonames": "Opal Cliffs",
+   "km": 1.3,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "windansea-beach": {
-   "place": "La Jolla",
-   "nearest": "La Jolla",
-   "km": 1.9
+   "place": null,
+   "name_place": null,
+   "geonames": "La Jolla",
+   "km": 1.9,
+   "why": "GeoNames' nearest place is not a current Census place near the spot"
   },
   "windjammer": {
    "place": "Isle of Palms",
-   "nearest": "Isle of Palms",
-   "km": 0.9
+   "name_place": null,
+   "geonames": "Isle of Palms",
+   "km": 0.9,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "winthrop-jetty": {
-   "place": "Winthrop",
-   "nearest": "Winthrop",
-   "km": 2.0
+   "place": null,
+   "name_place": "Winthrop",
+   "geonames": "Winthrop",
+   "km": 2.0,
+   "why": "the name holds a Census place"
   },
   "wooden-jetty": {
    "place": "Beach Haven",
-   "nearest": "Beach Haven",
-   "km": 3.6
+   "name_place": null,
+   "geonames": "Beach Haven",
+   "km": 3.6,
+   "why": "GeoNames' nearest place, a Census place"
   },
   "wrightsville-beach": {
-   "place": "Wrightsville Beach",
-   "nearest": "Wrightsville Beach",
-   "km": 0.4
+   "place": null,
+   "name_place": "Wrightsville Beach",
+   "geonames": "Wrightsville Beach",
+   "km": 0.4,
+   "why": "the name holds a Census place"
   },
   "wrightsville-beach-south": {
-   "place": "Wrightsville Beach",
-   "nearest": "Wrightsville Beach",
-   "km": 2.4
+   "place": null,
+   "name_place": "Wrightsville Beach",
+   "geonames": "Wrightsville Beach",
+   "km": 2.4,
+   "why": "the name holds a Census place"
   },
   "yokohama-bay": {
    "place": null,
-   "nearest": "Makaha Valley",
-   "km": 9.0
+   "name_place": null,
+   "geonames": "Makaha Valley",
+   "km": 9.0,
+   "why": "GeoNames' nearest place is over 5 km away"
   },
   "zuma-beach": {
    "place": "Malibu",
-   "nearest": "Malibu",
-   "km": 1.0
+   "name_place": null,
+   "geonames": "Malibu",
+   "km": 1.0,
+   "why": "GeoNames' nearest place, a Census place"
   }
  }
 }

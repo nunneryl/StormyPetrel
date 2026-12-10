@@ -127,27 +127,31 @@ def _when(p, rng):
     bs, ow = p.get("best_swell"), p.get("offshore_wind")
     if bs and ow:
         return rng.choice([
-            f"It works best on {_a(bs)} {bs} swell, with wind from the {ow}, which blows offshore here.",
+            f"It works best on {_a(bs)} {bs} swell, with an offshore wind from the {ow}.",
             f"{_a(bs).capitalize()} {bs} swell is the one to wait for, and {_a(ow)} {ow} wind is offshore.",
             f"Swell from the {bs} lines it up best; wind from the {ow} blows offshore.",
-            f"The swell it wants comes from the {bs}. Pair it with {_a(ow)} {ow} wind, which is offshore here.",
-            f"Look for {_a(bs)} {bs} swell and a wind from the {ow}, offshore at this spot.",
+            f"The swell it wants comes from the {bs}, and the offshore wind is from the {ow}.",
+            f"Look for {_a(bs)} {bs} swell; the offshore wind is from the {ow}.",
             f"Wait for swell from the {bs} and wind from the {ow}, which is offshore here.",
             f"The best swell here comes from the {bs}; the offshore wind is from the {ow}.",
+            f"It wants {_a(bs)} {bs} swell and {_a(ow)} {ow} wind, which blows offshore.",
         ])
     if bs:
         return f"It works best on {_a(bs)} {bs} swell."
     if ow:
-        return f"Wind from the {ow} blows offshore here."
+        return f"The offshore wind is from the {ow}."
     return None
 
 
 def _buoy(p):
+    """The nearest buoy as the text names it: 'the Monterey buoy', or 'the nearest offshore buoy'
+    when NDBC gives it no name (never its number), with its distance only when it matters: over
+    BUOY_FAR_KM, or BUOY_OWN_KM or less."""
     buoy = p.get("buoy")
     if not buoy:
         return None
-    bid, name, km, kind = buoy
-    ref = f"the {name} {kind}" if name else f"NDBC buoy {str(bid).upper()}"
+    _bid, name, km, kind = buoy
+    ref = f"the {name} {kind}" if name else "the nearest offshore buoy"
     if km > BUOY_FAR_KM:
         ref += f", {km} km away"
     elif km <= BUOY_OWN_KM:
@@ -157,20 +161,24 @@ def _buoy(p):
 
 def _closing(p, rng):
     cam, buoy = p.get("cam"), _buoy(p)
+    named = bool(buoy) and bool(p["buoy"][1])
     if cam and cam.strip().lower() == p["name"].strip().lower():
         # The cam's owner is named after the spot (Scarborough Beach): "a live cam from Scarborough
         # Beach" would read as the beach's own and say its name twice. Just "a live cam".
-        return (rng.choice([f"There is a live cam, and the nearest buoy is {buoy}.",
-                            f"A live cam shows the water; the nearest buoy is {buoy}."]) if buoy
-                else rng.choice(["There is a live cam.", "A live cam shows the water."]))
-    if cam and buoy:
-        return rng.choice([f"A live cam from {cam} shows the water, and the nearest buoy is {buoy}.",
-                           f"For a look, there is a live cam from {cam}; the nearest buoy is {buoy}."])
-    if cam:
-        return rng.choice([f"A live cam from {cam} shows the water.",
-                           f"There is a live cam from {cam}."])
+        cam_line = "There's a live cam"
+    elif cam:
+        cam_line = f"There's a live cam from {cam}"
+    else:
+        cam_line = None
+    if cam_line and buoy:
+        return (rng.choice([f"{cam_line}, and the nearest buoy is {buoy}.",
+                            f"{cam_line}, and wave readings come from {buoy}."]) if named
+                else f"{cam_line}, and wave readings come from {buoy}.")
+    if cam_line:
+        return cam_line + "."
     if buoy:
-        return rng.choice([f"The nearest buoy is {buoy}.", f"The closest wave reading comes from {buoy}."])
+        return (rng.choice([f"The nearest buoy is {buoy}.", f"Wave readings come from {buoy}."])
+                if named else f"Wave readings come from {buoy}.")
     return None
 
 

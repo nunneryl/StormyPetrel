@@ -326,7 +326,7 @@ BUOY_OWN_KM = 5           # ...or within this, where it reads as the spot's own
 # Words that may open a sentence (the rest of a sentence's capitals must be the facts' names).
 STARTERS = frozenset("""a aim an and any as at best between but closest facing for from given here
 high in it its look low mid nearest on once open pair plan swell that the then there this tide tides
-wait watch when where whatever wind with without your""".split())
+wait watch wave when where whatever wind with without your there's""".split())
 
 _DIR = re.compile(r"\b((?:north|south)(?:east|west)?|east|west)((?:-(?:(?:north|south)(?:east|west)?|east|west))*)"
                   r"(?:erly|ern|ward|wards)?\b", re.I)
@@ -356,7 +356,7 @@ _TIDE_ALLOWED = {"low": {"low"}, "low_mid": {"low", "mid"}, "mid": {"mid"}, "mid
 
 def allowed_names(p):
     """Every name the facts hold, longest first: what the text may capitalise mid-sentence."""
-    names = [p.get("name"), p.get("state"), p.get("town"), p.get("cam"), "NOAA", "NDBC"]
+    names = [p.get("name"), p.get("state"), p.get("town"), p.get("cam")]
     buoy, tide = p.get("buoy"), p.get("tide_station")
     if buoy and buoy[1]:
         names += [buoy[1], f"{buoy[1]} {buoy[3]}"]       # "the Bethany Beach buoy" is the buoy's name
@@ -377,11 +377,9 @@ def allowed_numbers(p):
     buoy = p.get("buoy")
     nums = set()
     if buoy:
-        bid, name, km, _kind = buoy
+        km = buoy[2]
         if km > BUOY_FAR_KM or km <= BUOY_OWN_KM:
             nums.add(str(km))
-        if not name:
-            nums.add(str(bid).upper())
     return nums
 
 
