@@ -498,7 +498,7 @@ def test_the_rating_reads_them_only_for_the_beach_break_ceiling():
     # all 56 unverified spots it moved in run 30 were sand beaches and jetties. Any other
     # use of either value in the rating is still a change to argue for, so the rater's
     # reads are pinned to that one function. The bottom is otherwise read only by the
-    # descriptions (pipeline/descriptions.py). tide_free_pass.py names both keys only to
+    # descriptions (pipeline/descriptions.py, description_writer.py). tide_free_pass.py names both keys only to
     # find, in the research results, the pages whose location check passed.
     readers = []
     for folder in ("pipeline", os.path.join("pipeline", "forecast")):
@@ -510,9 +510,8 @@ def test_the_rating_reads_them_only_for_the_beach_break_ceiling():
                     readers.append(os.path.join(folder, name).replace(os.sep, "/"))
     assert readers == [
         "pipeline/audit_review_queue.py", "pipeline/config.py",
-        "pipeline/db_import.py", "pipeline/descriptions.py", "pipeline/face_compare.py",
-        "pipeline/generate_descriptions.py",
-        "pipeline/import_break_type_research.py", "pipeline/interpret.py",
+        "pipeline/db_import.py", "pipeline/description_writer.py", "pipeline/descriptions.py",
+        "pipeline/face_compare.py", "pipeline/import_break_type_research.py", "pipeline/interpret.py",
         "pipeline/research_break_type.py", "pipeline/scrape_surf_forecast.py",
         "pipeline/star_preview.py", "pipeline/tide_free_pass.py",
         "pipeline/verify_spots.py", "pipeline/forecast/nwps_nearshore.py"]

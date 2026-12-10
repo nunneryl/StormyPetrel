@@ -257,7 +257,8 @@ const SPOT_FIELDS = {
 // 28: its description names two nearby spots: one inside the box the page asks the spots table
 // for (Stamp Test Gap, same point), one far outside it (Stamp Test Tide Times, 39.36 N).
 const WITH_ROW = { ...SPOT_FIELDS, id: 990001, slug: 'stamp-test-point', name: 'Stamp Test Point',
-  description: 'Stamp Test Point is a reef break in California. Nearby spots: Stamp Test Gap (1 km) and Stamp Test Tide Times (268 km).' };
+  description: 'Stamp Test Point is a reef break in California. It faces south.\n\nWind from the north blows '
+    + 'offshore here.\n\nNearby spots: Stamp Test Gap (1 km) and Stamp Test Tide Times (268 km).' };
 // Rows only from 3 hours ahead, so no row covers the hour the page renders in.
 const NO_ROW = { ...SPOT_FIELDS, id: 990002, slug: 'stamp-test-gap', name: 'Stamp Test Gap' };
 // 8: the sources. Fields from the committed roster; coordinates rounded.
@@ -1218,7 +1219,11 @@ async function main(): Promise<void> {
   // 28: the description's nearby spots link to their pages (lib/spotDescription.ts).
   {
     const html = (await load(WITH_ROW.slug)).html.replace(/<!-- -->/g, '');
-    const desc = html.slice(html.indexOf('data-spot-description'), html.indexOf('</p>', html.indexOf('data-spot-description')));
+    const desc = html.slice(html.indexOf('data-spot-description'), html.indexOf('</div>', html.indexOf('data-spot-description')));
+    eq(`${WITH_ROW.slug}: the description's two paragraphs and its nearby line, one <p> each`,
+      (desc.match(/<p>/g) ?? []).length, 3);
+    check('...the paragraphs as written', desc.includes('<p>Stamp Test Point is a reef break in California. It faces south.</p>')
+      && desc.includes('<p>Wind from the north blows offshore here.</p>') && desc.includes('<p>Nearby spots: '), desc);
     check(`${WITH_ROW.slug}: a nearby spot inside the box is a link to its page`,
       /<a [^>]*href="\/spot\/stamp-test-gap"[^>]*>Stamp Test Gap<\/a> \(1 km\) and /.test(desc), desc);
     check('...one the box does not hold stays plain text', desc.includes(' and Stamp Test Tide Times (268 km).')

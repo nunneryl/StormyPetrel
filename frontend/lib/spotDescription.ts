@@ -1,10 +1,14 @@
 /**
  * THE SPOT DESCRIPTION, WITH ITS NEARBY SPOTS AS LINKS.
  *
- * spots.description is plain text, written by pipeline/generate_descriptions.py from template t4
- * (pipeline/descriptions.py). Its last sentence, when the spot has neighbours within 25 km, is
+ * spots.description is plain text, written once from the spot's facts and stored
+ * (pipeline/descriptions.py, descriptions v3): two short paragraphs separated by a blank line, then,
+ * when the spot has neighbours within 25 km, a last line of its own:
  *
  *     Nearby spots: Backdoor Pipeline (1 km), Off The Wall (1 km) and Ehukai Beach Park (1 km).
+ *
+ * The page shows each paragraph as its own <p> (descriptionParagraphs). A description from before
+ * v3 is one paragraph with the nearby sentence at its end, and still renders and links the same way.
  *
  * The spot page lists nearby spots nowhere else, so that sentence's names become links here. The
  * text stays plain in the database (and in the page's meta description, which never used it): the
@@ -27,13 +31,13 @@ export type DescriptionPart = { text: string; slug?: string };
 type NearbyItem = { name: string; km: string; sep: string };
 
 /**
- * The nearby sentence's items, or null when *description* has none or it is not in the template's
- * exact shape: "Nearby spots: " at the start or after ". ", then "<name> (<n> km)" items joined by
- * ", " and " and ", then a final "." that ends the text.
+ * The nearby sentence's items, or null when *description* has none or it is not in the exact shape:
+ * "Nearby spots: " at the start, after ". " or on a line of its own (after a blank line), then
+ * "<name> (<n> km)" items joined by ", " and " and ", then a final "." that ends the text.
  */
 export function nearbyItems(description: string): { head: string; items: NearbyItem[] } | null {
   const at = description.lastIndexOf(NEARBY_LEAD);
-  if (at < 0 || (at > 0 && description.slice(at - 2, at) !== '. ')) return null;
+  if (at < 0 || (at > 0 && !['. ', '\n\n'].includes(description.slice(at - 2, at)))) return null;
   const tail = description.slice(at + NEARBY_LEAD.length);
   const item = /(.+?) \((\d+ km)\)(, | and |\.$)/y;
   const items: NearbyItem[] = [];
@@ -78,6 +82,19 @@ export function descriptionParts(
     else out.push({ ...p });
     return out;
   }, []);
+}
+
+/**
+ * *description*'s paragraphs (split on blank lines), each cut into text and links by
+ * descriptionParts: one <p> each on the page.
+ */
+export function descriptionParagraphs(
+  description: string,
+  spots: ReadonlyArray<{ slug: string; name: string }>,
+  selfSlug?: string,
+): DescriptionPart[][] {
+  return description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    .map((p) => descriptionParts(p, spots, selfSlug));
 }
 
 /**

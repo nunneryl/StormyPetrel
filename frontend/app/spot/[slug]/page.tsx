@@ -40,7 +40,7 @@ import { siteUrl } from '@/lib/site-url';
 import { spotReportHref } from '@/lib/contact';
 import { CDIP_HOMEPAGE, showsCdipCredit } from '@/lib/cdipCredit';
 import { tideTimingOnly, timingOnlyCaption } from '@/lib/tideTiming';
-import { descriptionParts, nearbyBox, NEARBY_LEAD } from '@/lib/spotDescription';
+import { descriptionParagraphs, nearbyBox, NEARBY_LEAD } from '@/lib/spotDescription';
 import { withDisplayName } from '@/lib/spotName';
 import { spotDescription, spotTitle, todaySummary } from '@/lib/seoMeta';
 
@@ -387,22 +387,27 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           old or more (lib/modelRunAge). Display only: no rating reads it. */}
       <ModelRunAge rows={forecasts} serverNowMs={nowMs} timeZone={timeZone} />
 
-      {/* Factual blurb from pipeline.generate_descriptions. Renders
-          nothing (no placeholder) when the column is still null so
-          unprocessed spots don't show a gap. The names in its "Nearby spots" sentence link to
-          those spots' pages (lib/spotDescription); the page lists nearby spots nowhere else. */}
+      {/* The spot's description, written once from its facts (pipeline/descriptions.py): two short
+          paragraphs and its "Nearby spots" line, one <p> each. Renders nothing (no placeholder)
+          when the column is still null so unprocessed spots don't show a gap. The names in the
+          "Nearby spots" line link to those spots' pages (lib/spotDescription); the page lists
+          nearby spots nowhere else. */}
       {spot.description && (
-        <p className="text-ink2-muted text-[16px] leading-relaxed max-w-4xl" data-spot-description>
-          {descriptionParts(spot.description, nearbySpots, spot.slug).map((part, i) =>
-            part.slug ? (
-              <Link key={i} href={`/spot/${part.slug}`} className="text-link hover:underline">
-                {part.text}
-              </Link>
-            ) : (
-              part.text
-            ),
-          )}
-        </p>
+        <div className="text-ink2-muted text-[16px] leading-relaxed max-w-4xl space-y-3" data-spot-description>
+          {descriptionParagraphs(spot.description, nearbySpots, spot.slug).map((parts, j) => (
+            <p key={j}>
+              {parts.map((part, i) =>
+                part.slug ? (
+                  <Link key={i} href={`/spot/${part.slug}`} className="text-link hover:underline">
+                    {part.text}
+                  </Link>
+                ) : (
+                  part.text
+                ),
+              )}
+            </p>
+          ))}
+        </div>
       )}
 
       {/* ON A PHONE THE CAM COMES AFTER THE FORECAST. The tiles and the surf-report card come first,
