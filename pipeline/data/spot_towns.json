@@ -1,0 +1,3245 @@
+{
+ "_comment": [
+  "Each active spot's town for its description: GeoNames' nearest populated place of 1,000",
+  "or more, used only within 5 km (place: null beyond). Built by",
+  "pipeline/build_spot_towns.py; do not hand-edit.",
+  "Source: GeoNames populated places of 1,000 or more (reverse_geocoder 1.5.1, offline)."
+ ],
+ "spots": {
+  "15th-street-del-mar": {
+   "place": "Del Mar",
+   "nearest": "Del Mar",
+   "km": 0.3
+  },
+  "16th-street-south": {
+   "place": "Cocoa Beach",
+   "nearest": "Cocoa Beach",
+   "km": 2.8
+  },
+  "3-mile": {
+   "place": null,
+   "nearest": "Santa Cruz",
+   "km": 7.4
+  },
+  "30th-street-pier": {
+   "place": "Avalon",
+   "nearest": "Avalon",
+   "km": 1.1
+  },
+  "32nd-street": {
+   "place": "Margate City",
+   "nearest": "Margate City",
+   "km": 2.2
+  },
+  "38th-avenue": {
+   "place": "Opal Cliffs",
+   "nearest": "Opal Cliffs",
+   "km": 0.3
+  },
+  "4-mile": {
+   "place": null,
+   "nearest": "Bonny Doon",
+   "km": 8.8
+  },
+  "56th-street": {
+   "place": "Sea Isle City",
+   "nearest": "Sea Isle City",
+   "km": 1.4
+  },
+  "61st-street-galveston": {
+   "place": null,
+   "nearest": "Galveston",
+   "km": 5.9
+  },
+  "a-street": {
+   "place": "Saint Augustine Beach",
+   "nearest": "Saint Augustine Beach",
+   "km": 0.7
+  },
+  "abalone-street": {
+   "place": "Nags Head",
+   "nearest": "Nags Head",
+   "km": 3.6
+  },
+  "agate-beach": {
+   "place": null,
+   "nearest": "Westhaven-Moonstone",
+   "km": 11.9
+  },
+  "agate-beach-newport": {
+   "place": "Newport",
+   "nearest": "Newport",
+   "km": 3.7
+  },
+  "ala-moana-bowls": {
+   "place": "Honolulu",
+   "nearest": "Honolulu",
+   "km": 3.3
+  },
+  "amelia-island": {
+   "place": null,
+   "nearest": "Fernandina Beach",
+   "km": 5.9
+  },
+  "anahola-bay": {
+   "place": "Anahola",
+   "nearest": "Anahola",
+   "km": 1.2
+  },
+  "andrew-molera-state-park": {
+   "place": null,
+   "nearest": "Carmel Valley Village",
+   "km": 27.0
+  },
+  "antonio-s": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 3.9
+  },
+  "asbury-park": {
+   "place": "Ocean Grove",
+   "nearest": "Ocean Grove",
+   "km": 0.9
+  },
+  "asilomar-state-beach": {
+   "place": "Pacific Grove",
+   "nearest": "Pacific Grove",
+   "km": 2.4
+  },
+  "assateague-island-md": {
+   "place": null,
+   "nearest": "West Ocean City",
+   "km": 14.4
+  },
+  "atlantic-beach": {
+   "place": "Atlantic Beach",
+   "nearest": "Atlantic Beach",
+   "km": 0.5
+  },
+  "atlantic-beach-nc": {
+   "place": "Atlantic Beach",
+   "nearest": "Atlantic Beach",
+   "km": 0.4
+  },
+  "atlantic-blvd": {
+   "place": "Neptune Beach",
+   "nearest": "Neptune Beach",
+   "km": 0.7
+  },
+  "atlantic-city": {
+   "place": "Atlantic City",
+   "nearest": "Atlantic City",
+   "km": 1.0
+  },
+  "avalanches": {
+   "place": null,
+   "nearest": "Coronado",
+   "km": 9.9
+  },
+  "avalon-jetty": {
+   "place": "Avalon",
+   "nearest": "Avalon",
+   "km": 1.3
+  },
+  "avalon-nj": {
+   "place": "Avalon",
+   "nearest": "Avalon",
+   "km": 1.0
+  },
+  "avalon-pier": {
+   "place": "Kill Devil Hills",
+   "nearest": "Kill Devil Hills",
+   "km": 1.6
+  },
+  "avila-beach": {
+   "place": "Avila Beach",
+   "nearest": "Avila Beach",
+   "km": 0.3
+  },
+  "aviones": {
+   "place": null,
+   "nearest": "Carolina",
+   "km": 8.1
+  },
+  "avon-by-the-sea": {
+   "place": "Avon-by-the-Sea",
+   "nearest": "Avon-by-the-Sea",
+   "km": 0.9
+  },
+  "avon-pier": {
+   "place": null,
+   "nearest": "Buxton",
+   "km": 9.7
+  },
+  "backdoor-pipeline": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 1.2
+  },
+  "baileys-beach": {
+   "place": "Newport",
+   "nearest": "Newport",
+   "km": 3.8
+  },
+  "bandon-beach": {
+   "place": "Bandon",
+   "nearest": "Bandon",
+   "km": 3.3
+  },
+  "banyans": {
+   "place": "Holualoa",
+   "nearest": "Holualoa",
+   "km": 3.4
+  },
+  "banzai-pipeline": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 1.3
+  },
+  "barbers-point": {
+   "place": null,
+   "nearest": "Makakilo City",
+   "km": 6.0
+  },
+  "barnegat-light": {
+   "place": null,
+   "nearest": "Waretown",
+   "km": 9.1
+  },
+  "bastendorff-beach": {
+   "place": "Barview",
+   "nearest": "Barview",
+   "km": 3.3
+  },
+  "bath-house": {
+   "place": "Kill Devil Hills",
+   "nearest": "Kill Devil Hills",
+   "km": 2.5
+  },
+  "bathtub-beach": {
+   "place": "Sewall's Point",
+   "nearest": "Sewall's Point",
+   "km": 4.5
+  },
+  "bay-head": {
+   "place": "Point Pleasant Beach",
+   "nearest": "Point Pleasant Beach",
+   "km": 1.8
+  },
+  "beach-haven": {
+   "place": "Beach Haven",
+   "nearest": "Beach Haven",
+   "km": 0.8
+  },
+  "bellows-beach": {
+   "place": "Waimanalo",
+   "nearest": "Waimanalo",
+   "km": 2.3
+  },
+  "belmar": {
+   "place": "Belmar",
+   "nearest": "Belmar",
+   "km": 1.0
+  },
+  "berts-bar": {
+   "place": "Sullivans Island",
+   "nearest": "Sullivans Island",
+   "km": 0.7
+  },
+  "bethany-beach": {
+   "place": "Bethany Beach",
+   "nearest": "Bethany Beach",
+   "km": 0.2
+  },
+  "big-beach-makena": {
+   "place": null,
+   "nearest": "Keokea",
+   "km": 12.8
+  },
+  "bird-rock": {
+   "place": "La Jolla",
+   "nearest": "La Jolla",
+   "km": 3.7
+  },
+  "black-pelican": {
+   "place": "Kitty Hawk",
+   "nearest": "Kitty Hawk",
+   "km": 1.6
+  },
+  "black-rock-point": {
+   "place": null,
+   "nearest": "Charlestown",
+   "km": 26.7
+  },
+  "blackbeard-island": {
+   "place": null,
+   "nearest": "Darien",
+   "km": 27.3
+  },
+  "blackies": {
+   "place": "Newport Beach",
+   "nearest": "Newport Beach",
+   "km": 1.1
+  },
+  "bob-hall-pier": {
+   "place": null,
+   "nearest": "Corpus Christi",
+   "km": 29.9
+  },
+  "boca-raton-inlet": {
+   "place": "Boca Raton",
+   "nearest": "Boca Raton",
+   "km": 2.9
+  },
+  "bolinas": {
+   "place": "Bolinas",
+   "nearest": "Bolinas",
+   "km": 0.6
+  },
+  "bolsa-chica-state-beach": {
+   "place": null,
+   "nearest": "Huntington Beach",
+   "km": 6.4
+  },
+  "bombora": {
+   "place": "Honolulu",
+   "nearest": "Honolulu",
+   "km": 2.9
+  },
+  "boneyard": {
+   "place": "Pacific Grove",
+   "nearest": "Pacific Grove",
+   "km": 2.7
+  },
+  "boynton-beach-inlet": {
+   "place": "Ocean Ridge",
+   "nearest": "Ocean Ridge",
+   "km": 0.2
+  },
+  "bradley-beach": {
+   "place": "Bradley Beach",
+   "nearest": "Bradley Beach",
+   "km": 0.7
+  },
+  "breachway": {
+   "place": "Charlestown",
+   "nearest": "Charlestown",
+   "km": 3.2
+  },
+  "breezy-point": {
+   "place": null,
+   "nearest": "Coney Island",
+   "km": 6.2
+  },
+  "brigantine": {
+   "place": "Brigantine",
+   "nearest": "Brigantine",
+   "km": 0.6
+  },
+  "brigantine-jetty": {
+   "place": "Atlantic City",
+   "nearest": "Atlantic City",
+   "km": 1.9
+  },
+  "broadway-beach": {
+   "place": "West Cape May",
+   "nearest": "West Cape May",
+   "km": 1.6
+  },
+  "brookings-beach": {
+   "place": "Harbor",
+   "nearest": "Harbor",
+   "km": 1.3
+  },
+  "brooks-street": {
+   "place": "Laguna Beach",
+   "nearest": "Laguna Beach",
+   "km": 1.3
+  },
+  "bruce-s-beach": {
+   "place": "Manhattan Beach",
+   "nearest": "Manhattan Beach",
+   "km": 1.2
+  },
+  "c-street-ventura": {
+   "place": "Ventura",
+   "nearest": "Ventura",
+   "km": 0.3
+  },
+  "cable-landing": {
+   "place": "Los Osos",
+   "nearest": "Los Osos",
+   "km": 4.0
+  },
+  "cabrillo-beach": {
+   "place": "San Pedro",
+   "nearest": "San Pedro",
+   "km": 3.5
+  },
+  "caesars-pier": {
+   "place": "Atlantic City",
+   "nearest": "Atlantic City",
+   "km": 1.6
+  },
+  "campus-point-ucsb": {
+   "place": "Isla Vista",
+   "nearest": "Isla Vista",
+   "km": 1.8
+  },
+  "cannon-beach": {
+   "place": "Cannon Beach",
+   "nearest": "Cannon Beach",
+   "km": 1.9
+  },
+  "canoes-waikiki": {
+   "place": "Honolulu",
+   "nearest": "Honolulu",
+   "km": 4.8
+  },
+  "canova-beach-park": {
+   "place": "Indian Harbour Beach",
+   "nearest": "Indian Harbour Beach",
+   "km": 1.5
+  },
+  "cape-disappointment": {
+   "place": null,
+   "nearest": "Long Beach",
+   "km": 8.5
+  },
+  "cape-hatteras-lighthouse": {
+   "place": "Buxton",
+   "nearest": "Buxton",
+   "km": 2.4
+  },
+  "cape-kiwanda": {
+   "place": "Pacific City",
+   "nearest": "Pacific City",
+   "km": 2.5
+  },
+  "cape-san-blas": {
+   "place": null,
+   "nearest": "Port Saint Joe",
+   "km": 16.3
+  },
+  "captiva": {
+   "place": null,
+   "nearest": "Saint James City",
+   "km": 11.6
+  },
+  "cardiff-reef": {
+   "place": "Encinitas",
+   "nearest": "Encinitas",
+   "km": 2.6
+  },
+  "carlsbad-state-beach": {
+   "place": "Carlsbad",
+   "nearest": "Carlsbad",
+   "km": 0.8
+  },
+  "carmel-beach": {
+   "place": "Carmel-by-the-Sea",
+   "nearest": "Carmel-by-the-Sea",
+   "km": 0.8
+  },
+  "carolina-beach": {
+   "place": "Carolina Beach",
+   "nearest": "Carolina Beach",
+   "km": 0.4
+  },
+  "carolina-beach-pier": {
+   "place": "Sea Breeze",
+   "nearest": "Sea Breeze",
+   "km": 1.2
+  },
+  "carpinteria-state-beach": {
+   "place": "Carpinteria",
+   "nearest": "Carpinteria",
+   "km": 1.0
+  },
+  "caspar": {
+   "place": null,
+   "nearest": "Fort Bragg",
+   "km": 9.5
+  },
+  "cayucos-pier": {
+   "place": "Cayucos",
+   "nearest": "Cayucos",
+   "km": 1.5
+  },
+  "charlestown-town-beach": {
+   "place": "Charlestown",
+   "nearest": "Charlestown",
+   "km": 2.9
+  },
+  "chart-house": {
+   "place": null,
+   "nearest": "Topanga",
+   "km": 6.5
+  },
+  "cherry-grove-pier": {
+   "place": null,
+   "nearest": "Little River",
+   "km": 5.2
+  },
+  "chuns-reef": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 4.0
+  },
+  "church": {
+   "place": null,
+   "nearest": "San Clemente",
+   "km": 6.2
+  },
+  "cisco-beach": {
+   "place": null,
+   "nearest": "Nantucket",
+   "km": 5.7
+  },
+  "coast-guard-beach": {
+   "place": "Eastham",
+   "nearest": "Eastham",
+   "km": 2.9
+  },
+  "cocoa-beach-pier": {
+   "place": "Cape Canaveral",
+   "nearest": "Cape Canaveral",
+   "km": 4.3
+  },
+  "commercial-pier": {
+   "place": "Lauderdale-by-the-Sea",
+   "nearest": "Lauderdale-by-the-Sea",
+   "km": 0.4
+  },
+  "conant-ave": {
+   "place": null,
+   "nearest": "Narragansett Pier",
+   "km": 7.4
+  },
+  "coolidge": {
+   "place": "Siesta Key",
+   "nearest": "Siesta Key",
+   "km": 2.5
+  },
+  "corolla-beach": {
+   "place": null,
+   "nearest": "Currituck",
+   "km": 18.5
+  },
+  "corona-del-mar": {
+   "place": "San Joaquin Hills",
+   "nearest": "San Joaquin Hills",
+   "km": 4.2
+  },
+  "coronado-shores": {
+   "place": "Coronado",
+   "nearest": "Coronado",
+   "km": 0.6
+  },
+  "costellos": {
+   "place": "North Hampton",
+   "nearest": "North Hampton",
+   "km": 4.8
+  },
+  "cottons": {
+   "place": "San Clemente",
+   "nearest": "San Clemente",
+   "km": 4.2
+  },
+  "county-line": {
+   "place": null,
+   "nearest": "Casa Conejo",
+   "km": 14.8
+  },
+  "cowell-s-beach-children-s-surfing-area": {
+   "place": "Santa Cruz",
+   "nearest": "Santa Cruz",
+   "km": 1.6
+  },
+  "crash-boat-beach": {
+   "place": "Caban",
+   "nearest": "Caban",
+   "km": 3.3
+  },
+  "crescent-beach": {
+   "place": "Wells Beach Station",
+   "nearest": "Wells Beach Station",
+   "km": 3.5
+  },
+  "crescent-city-beach": {
+   "place": "Bertsch-Oceanview",
+   "nearest": "Bertsch-Oceanview",
+   "km": 1.7
+  },
+  "croatan-beach": {
+   "place": "Virginia Beach",
+   "nearest": "Virginia Beach",
+   "km": 3.5
+  },
+  "cronkhite": {
+   "place": null,
+   "nearest": "Marin City",
+   "km": 5.1
+  },
+  "crystal-cove": {
+   "place": "Laguna Beach",
+   "nearest": "Laguna Beach",
+   "km": 4.0
+  },
+  "cupsogue-beach": {
+   "place": "East Moriches",
+   "nearest": "East Moriches",
+   "km": 4.6
+  },
+  "d-street-encinitas": {
+   "place": "Encinitas",
+   "nearest": "Encinitas",
+   "km": 1.1
+  },
+  "dana-point-california": {
+   "place": "Dana Point",
+   "nearest": "Dana Point",
+   "km": 1.7
+  },
+  "dania-beach-pier": {
+   "place": "Dania Beach",
+   "nearest": "Dania Beach",
+   "km": 3.4
+  },
+  "davenport-landing": {
+   "place": null,
+   "nearest": "Bonny Doon",
+   "km": 5.5
+  },
+  "davis-park": {
+   "place": null,
+   "nearest": "Blue Point",
+   "km": 7.3
+  },
+  "daytona-beach": {
+   "place": "Daytona Beach Shores",
+   "nearest": "Daytona Beach Shores",
+   "km": 0.6
+  },
+  "deal": {
+   "place": "Asbury Park",
+   "nearest": "Asbury Park",
+   "km": 1.9
+  },
+  "deep-hole": {
+   "place": null,
+   "nearest": "Wakefield-Peacedale",
+   "km": 8.7
+  },
+  "deerfield-beach-pier": {
+   "place": "Hillsboro Beach",
+   "nearest": "Hillsboro Beach",
+   "km": 2.5
+  },
+  "del-mar-beach": {
+   "place": "Del Mar",
+   "nearest": "Del Mar",
+   "km": 1.6
+  },
+  "delray-beach": {
+   "place": "Delray Beach",
+   "nearest": "Delray Beach",
+   "km": 1.6
+  },
+  "destin-jetty": {
+   "place": "Destin",
+   "nearest": "Destin",
+   "km": 1.7
+  },
+  "devereaux": {
+   "place": "Marblehead",
+   "nearest": "Marblehead",
+   "km": 1.1
+  },
+  "devereux": {
+   "place": "Isla Vista",
+   "nearest": "Isla Vista",
+   "km": 1.4
+  },
+  "dewees-island": {
+   "place": null,
+   "nearest": "Isle of Palms",
+   "km": 9.6
+  },
+  "dewey-beach": {
+   "place": "Rehoboth Beach",
+   "nearest": "Rehoboth Beach",
+   "km": 2.6
+  },
+  "diamond-beach": {
+   "place": "Wildwood Crest",
+   "nearest": "Wildwood Crest",
+   "km": 2.8
+  },
+  "diamond-head-cliffs": {
+   "place": null,
+   "nearest": "Honolulu",
+   "km": 8.0
+  },
+  "dillon-beach": {
+   "place": null,
+   "nearest": "Bodega Bay",
+   "km": 11.5
+  },
+  "ditch-plains": {
+   "place": "Montauk",
+   "nearest": "Montauk",
+   "km": 3.4
+  },
+  "dockweiler-beach": {
+   "place": "El Segundo",
+   "nearest": "El Segundo",
+   "km": 3.6
+  },
+  "dogmans-rincon": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 0.8
+  },
+  "doheny-state-beach": {
+   "place": "Dana Point",
+   "nearest": "Dana Point",
+   "km": 1.3
+  },
+  "doran-beach": {
+   "place": "Bodega Bay",
+   "nearest": "Bodega Bay",
+   "km": 2.4
+  },
+  "drakes-island": {
+   "place": "Wells Beach Station",
+   "nearest": "Wells Beach Station",
+   "km": 3.3
+  },
+  "duck-pier": {
+   "place": null,
+   "nearest": "Southern Shores",
+   "km": 5.1
+  },
+  "dunes-park": {
+   "place": null,
+   "nearest": "Bradford",
+   "km": 8.2
+  },
+  "east-beach": {
+   "place": "Charlestown",
+   "nearest": "Charlestown",
+   "km": 3.4
+  },
+  "east-matunuck-state-beach": {
+   "place": null,
+   "nearest": "Wakefield-Peacedale",
+   "km": 8.0
+  },
+  "edisto-beach": {
+   "place": null,
+   "nearest": "Seabrook Island",
+   "km": 14.7
+  },
+  "ehukai-beach-park": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 1.6
+  },
+  "el-capitan-state-beach": {
+   "place": null,
+   "nearest": "Santa Ynez",
+   "km": 18.1
+  },
+  "el-porto": {
+   "place": "El Segundo",
+   "nearest": "El Segundo",
+   "km": 1.9
+  },
+  "electric-beach": {
+   "place": "Nanakuli",
+   "nearest": "Nanakuli",
+   "km": 4.4
+  },
+  "emerald-isle": {
+   "place": "Cape Carteret",
+   "nearest": "Cape Carteret",
+   "km": 4.4
+  },
+  "emma-wood-state-beach": {
+   "place": "Ventura",
+   "nearest": "Ventura",
+   "km": 2.8
+  },
+  "englewood": {
+   "place": "Englewood",
+   "nearest": "Englewood",
+   "km": 2.8
+  },
+  "faria-beach": {
+   "place": null,
+   "nearest": "Oak View",
+   "km": 12.2
+  },
+  "fenwick-island": {
+   "place": null,
+   "nearest": "Bethany Beach",
+   "km": 9.1
+  },
+  "fiji": {
+   "place": "San Juan",
+   "nearest": "San Juan",
+   "km": 1.7
+  },
+  "fire-island": {
+   "place": null,
+   "nearest": "West Bay Shore",
+   "km": 10.0
+  },
+  "first-beach": {
+   "place": "Newport",
+   "nearest": "Newport",
+   "km": 1.9
+  },
+  "first-peak": {
+   "place": "Opal Cliffs",
+   "nearest": "Opal Cliffs",
+   "km": 0.9
+  },
+  "first-street-jetty-vb": {
+   "place": "Virginia Beach",
+   "nearest": "Virginia Beach",
+   "km": 2.6
+  },
+  "flagler-ave": {
+   "place": "New Smyrna Beach",
+   "nearest": "New Smyrna Beach",
+   "km": 3.4
+  },
+  "flagler-beach-pier": {
+   "place": "Flagler Beach",
+   "nearest": "Flagler Beach",
+   "km": 0.6
+  },
+  "flemings-beach": {
+   "place": "Napili-Honokowai",
+   "nearest": "Napili-Honokowai",
+   "km": 3.9
+  },
+  "florence-south-jetty": {
+   "place": "Florence",
+   "nearest": "Florence",
+   "km": 4.8
+  },
+  "flying-point-beach": {
+   "place": "Southampton",
+   "nearest": "Southampton",
+   "km": 1.7
+  },
+  "folly-beach-pier": {
+   "place": "Folly Beach",
+   "nearest": "Folly Beach",
+   "km": 0.2
+  },
+  "folly-beach-washout": {
+   "place": "Folly Beach",
+   "nearest": "Folly Beach",
+   "km": 3.5
+  },
+  "fort-clinch": {
+   "place": "Fernandina Beach",
+   "nearest": "Fernandina Beach",
+   "km": 4.8
+  },
+  "fort-fisher": {
+   "place": "Kure Beach",
+   "nearest": "Kure Beach",
+   "km": 3.2
+  },
+  "fort-lauderdale-beach": {
+   "place": "Sunrise",
+   "nearest": "Sunrise",
+   "km": 1.9
+  },
+  "fort-pierce-inlet": {
+   "place": "Fort Pierce",
+   "nearest": "Fort Pierce",
+   "km": 4.7
+  },
+  "fort-point": {
+   "place": null,
+   "nearest": "Sausalito",
+   "km": 5.4
+  },
+  "fortunes-rocks": {
+   "place": null,
+   "nearest": "Old Orchard Beach",
+   "km": 10.4
+  },
+  "fox-hill": {
+   "place": null,
+   "nearest": "Rye",
+   "km": 5.5
+  },
+  "fripp-island": {
+   "place": null,
+   "nearest": "Port Royal",
+   "km": 21.2
+  },
+  "frisco-pier": {
+   "place": null,
+   "nearest": "Buxton",
+   "km": 8.6
+  },
+  "galveston-seawall": {
+   "place": "Galveston",
+   "nearest": "Galveston",
+   "km": 1.9
+  },
+  "garbage-beach": {
+   "place": null,
+   "nearest": "Coronado",
+   "km": 6.3
+  },
+  "garden-city-pier": {
+   "place": "Garden City",
+   "nearest": "Garden City",
+   "km": 2.1
+  },
+  "gas-chambers-aguadilla": {
+   "place": "Caban",
+   "nearest": "Caban",
+   "km": 3.8
+  },
+  "gasparilla": {
+   "place": null,
+   "nearest": "Rotonda",
+   "km": 9.1
+  },
+  "georgica-beach": {
+   "place": "East Hampton",
+   "nearest": "East Hampton",
+   "km": 4.6
+  },
+  "gilgo-beach": {
+   "place": null,
+   "nearest": "Copiague",
+   "km": 7.2
+  },
+  "gold-beach": {
+   "place": "Gold Beach",
+   "nearest": "Gold Beach",
+   "km": 1.0
+  },
+  "gooch-s-beach": {
+   "place": "Kennebunkport",
+   "nearest": "Kennebunkport",
+   "km": 1.7
+  },
+  "good-harbor-beach": {
+   "place": "Gloucester",
+   "nearest": "Gloucester",
+   "km": 2.6
+  },
+  "gordon-pond": {
+   "place": "Rehoboth Beach",
+   "nearest": "Rehoboth Beach",
+   "km": 3.4
+  },
+  "grant-street": {
+   "place": "Cape May",
+   "nearest": "Cape May",
+   "km": 1.5
+  },
+  "green-harbor": {
+   "place": "Green Harbor-Cedar Crest",
+   "nearest": "Green Harbor-Cedar Crest",
+   "km": 1.4
+  },
+  "grover-beach": {
+   "place": "Grover Beach",
+   "nearest": "Grover Beach",
+   "km": 1.5
+  },
+  "haggarty-s": {
+   "place": "Palos Verdes Estates",
+   "nearest": "Palos Verdes Estates",
+   "km": 1.2
+  },
+  "haleiwa-ali-i-beach": {
+   "place": "Hale'iwa",
+   "nearest": "Hale'iwa",
+   "km": 0.7
+  },
+  "half-moon-bay": {
+   "place": "Half Moon Bay",
+   "nearest": "Half Moon Bay",
+   "km": 2.5
+  },
+  "half-moon-bay-jetty": {
+   "place": "El Granada",
+   "nearest": "El Granada",
+   "km": 0.5
+  },
+  "hammonds": {
+   "place": "Montecito",
+   "nearest": "Montecito",
+   "km": 2.5
+  },
+  "hampton-beach": {
+   "place": "Hampton Beach",
+   "nearest": "Hampton Beach",
+   "km": 0.5
+  },
+  "hanalei-bay": {
+   "place": "Princeville",
+   "nearest": "Princeville",
+   "km": 3.0
+  },
+  "hapuna-beach": {
+   "place": null,
+   "nearest": "Waikoloa Village",
+   "km": 6.6
+  },
+  "harbor-beach": {
+   "place": "York Harbor",
+   "nearest": "York Harbor",
+   "km": 0.8
+  },
+  "harvey-cedars": {
+   "place": null,
+   "nearest": "Surf City",
+   "km": 5.4
+  },
+  "hatteras-ferry-docks": {
+   "place": null,
+   "nearest": "Buxton",
+   "km": 15.9
+  },
+  "haulover-inlet": {
+   "place": "Bal Harbour",
+   "nearest": "Bal Harbour",
+   "km": 1.3
+  },
+  "hermosa-beach-california": {
+   "place": "Hermosa Beach",
+   "nearest": "Hermosa Beach",
+   "km": 1.1
+  },
+  "hermosa-beach-pier": {
+   "place": "Hermosa Beach",
+   "nearest": "Hermosa Beach",
+   "km": 0.4
+  },
+  "higgins-beach": {
+   "place": "Scarborough",
+   "nearest": "Scarborough",
+   "km": 4.1
+  },
+  "hillsboro-beach": {
+   "place": "Hillsboro Beach",
+   "nearest": "Hillsboro Beach",
+   "km": 1.3
+  },
+  "hillsboro-inlet": {
+   "place": "Lighthouse Point",
+   "nearest": "Lighthouse Point",
+   "km": 2.1
+  },
+  "hilton-head-island": {
+   "place": null,
+   "nearest": "Hilton Head Island",
+   "km": 7.6
+  },
+  "hither-hills": {
+   "place": null,
+   "nearest": "Montauk",
+   "km": 7.1
+  },
+  "ho-okipa": {
+   "place": "Paia",
+   "nearest": "Paia",
+   "km": 3.6
+  },
+  "hobe-beach": {
+   "place": null,
+   "nearest": "Hobe Sound",
+   "km": 5.2
+  },
+  "hobuck-beach": {
+   "place": null,
+   "nearest": "Forks",
+   "km": 47.6
+  },
+  "holden-beach": {
+   "place": null,
+   "nearest": "Shallotte",
+   "km": 9.3
+  },
+  "holyoke": {
+   "place": "Beach Haven",
+   "nearest": "Beach Haven",
+   "km": 1.2
+  },
+  "honoli-i": {
+   "place": "Wainaku",
+   "nearest": "Wainaku",
+   "km": 1.3
+  },
+  "honolua-bay": {
+   "place": null,
+   "nearest": "Napili-Honokowai",
+   "km": 6.0
+  },
+  "horace-caldwell-pier": {
+   "place": "Port Aransas",
+   "nearest": "Port Aransas",
+   "km": 1.2
+  },
+  "horseneck-beach": {
+   "place": null,
+   "nearest": "Head of Westport",
+   "km": 13.0
+  },
+  "hubbard-creek": {
+   "place": "Port Orford",
+   "nearest": "Port Orford",
+   "km": 2.2
+  },
+  "humboldt-bay-jetty": {
+   "place": "Bayview",
+   "nearest": "Bayview",
+   "km": 4.0
+  },
+  "hunting-island": {
+   "place": null,
+   "nearest": "Beaufort",
+   "km": 22.8
+  },
+  "huntington-beach-california": {
+   "place": "Huntington Beach",
+   "nearest": "Huntington Beach",
+   "km": 2.5
+  },
+  "huntington-beach-pier": {
+   "place": "Huntington Beach",
+   "nearest": "Huntington Beach",
+   "km": 0.8
+  },
+  "huntington-cliffs": {
+   "place": "Huntington Beach",
+   "nearest": "Huntington Beach",
+   "km": 2.2
+  },
+  "imperial-beach-california": {
+   "place": "Imperial Beach",
+   "nearest": "Imperial Beach",
+   "km": 2.0
+  },
+  "imperial-beach-pier": {
+   "place": "Imperial Beach",
+   "nearest": "Imperial Beach",
+   "km": 2.1
+  },
+  "indialantic": {
+   "place": "Indialantic",
+   "nearest": "Indialantic",
+   "km": 0.2
+  },
+  "indian-beach-ecola": {
+   "place": "Cannon Beach",
+   "nearest": "Cannon Beach",
+   "km": 0.4
+  },
+  "indian-river-inlet": {
+   "place": null,
+   "nearest": "Bethany Beach",
+   "km": 7.7
+  },
+  "indian-rocks-beach": {
+   "place": "Belleair Beach",
+   "nearest": "Belleair Beach",
+   "km": 2.5
+  },
+  "indicators": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 3.2
+  },
+  "isla-blanca-park": {
+   "place": "South Padre Island",
+   "nearest": "South Padre Island",
+   "km": 3.7
+  },
+  "island-beach-state-park": {
+   "place": "Seaside Park",
+   "nearest": "Seaside Park",
+   "km": 2.6
+  },
+  "isle-of-palms": {
+   "place": "Isle of Palms",
+   "nearest": "Isle of Palms",
+   "km": 1.6
+  },
+  "jacksonville-beach-pier": {
+   "place": "Jacksonville Beach",
+   "nearest": "Jacksonville Beach",
+   "km": 0.5
+  },
+  "jalama-beach": {
+   "place": null,
+   "nearest": "Lompoc",
+   "km": 15.3
+  },
+  "jekyll-island": {
+   "place": null,
+   "nearest": "Saint Simons Island",
+   "km": 10.9
+  },
+  "jenner-beach": {
+   "place": null,
+   "nearest": "Monte Rio",
+   "km": 10.7
+  },
+  "jenness-beach": {
+   "place": "Rye",
+   "nearest": "Rye",
+   "km": 3.3
+  },
+  "jennettes-pier": {
+   "place": null,
+   "nearest": "Nags Head",
+   "km": 5.9
+  },
+  "jensen-beach": {
+   "place": "Hutchinson Island South",
+   "nearest": "Hutchinson Island South",
+   "km": 2.7
+  },
+  "jetty-park-cocoa-beach": {
+   "place": "Cape Canaveral",
+   "nearest": "Cape Canaveral",
+   "km": 1.6
+  },
+  "jobos-beach-isabela": {
+   "place": "San Antonio",
+   "nearest": "San Antonio",
+   "km": 2.9
+  },
+  "jolly-roger-pier": {
+   "place": null,
+   "nearest": "Hampstead",
+   "km": 7.6
+  },
+  "jones-beach": {
+   "place": "Point Lookout",
+   "nearest": "Point Lookout",
+   "km": 4.6
+  },
+  "jp-luby-surf-park": {
+   "place": null,
+   "nearest": "Port Aransas",
+   "km": 24.4
+  },
+  "jug-handle": {
+   "place": null,
+   "nearest": "Fort Bragg",
+   "km": 7.8
+  },
+  "juno-beach-pier": {
+   "place": "Juno Beach",
+   "nearest": "Juno Beach",
+   "km": 1.5
+  },
+  "jupiter-inlet": {
+   "place": "Jupiter",
+   "nearest": "Jupiter",
+   "km": 2.7
+  },
+  "kaisers": {
+   "place": "Honolulu",
+   "nearest": "Honolulu",
+   "km": 3.5
+  },
+  "kalaloch-beach": {
+   "place": null,
+   "nearest": "Forks",
+   "km": 40.1
+  },
+  "kanaha-beach": {
+   "place": "Kahului",
+   "nearest": "Kahului",
+   "km": 3.5
+  },
+  "keaau-beach": {
+   "place": "Makaha",
+   "nearest": "Makaha",
+   "km": 3.7
+  },
+  "key-west": {
+   "place": "Key West",
+   "nearest": "Key West",
+   "km": 0.9
+  },
+  "keyes-beach": {
+   "place": "Hyannis",
+   "nearest": "Hyannis",
+   "km": 2.1
+  },
+  "kiahuna-beach": {
+   "place": "Koloa",
+   "nearest": "Koloa",
+   "km": 3.0
+  },
+  "kiawah-island-beach": {
+   "place": "Kiawah Island",
+   "nearest": "Kiawah Island",
+   "km": 3.8
+  },
+  "kill-devil-hills": {
+   "place": "Kill Devil Hills",
+   "nearest": "Kill Devil Hills",
+   "km": 1.0
+  },
+  "kitty-hawk-pier": {
+   "place": "Kitty Hawk",
+   "nearest": "Kitty Hawk",
+   "km": 4.1
+  },
+  "kolekole-beach-park": {
+   "place": null,
+   "nearest": "Pepeekeo",
+   "km": 5.7
+  },
+  "kure-beach": {
+   "place": "Kure Beach",
+   "nearest": "Kure Beach",
+   "km": 1.3
+  },
+  "la-jolla-shores": {
+   "place": "La Jolla",
+   "nearest": "La Jolla",
+   "km": 1.9
+  },
+  "la-pared-luquillo": {
+   "place": "Luquillo",
+   "nearest": "Luquillo",
+   "km": 0.6
+  },
+  "la-push-first-beach": {
+   "place": null,
+   "nearest": "Forks",
+   "km": 19.5
+  },
+  "la-push-second-beach": {
+   "place": null,
+   "nearest": "Forks",
+   "km": 19.1
+  },
+  "la-push-third-beach": {
+   "place": null,
+   "nearest": "Forks",
+   "km": 17.2
+  },
+  "lahaina-breakwall": {
+   "place": "Lahaina",
+   "nearest": "Lahaina",
+   "km": 0.3
+  },
+  "lake-worth-pier": {
+   "place": "Lake Worth",
+   "nearest": "Lake Worth",
+   "km": 2.2
+  },
+  "laniakea": {
+   "place": "Hale'iwa",
+   "nearest": "Hale'iwa",
+   "km": 4.1
+  },
+  "launiupoko": {
+   "place": "Lahaina",
+   "nearest": "Lahaina",
+   "km": 4.3
+  },
+  "law-street": {
+   "place": null,
+   "nearest": "La Jolla",
+   "km": 5.2
+  },
+  "leadbetter-beach": {
+   "place": "Santa Barbara",
+   "nearest": "Santa Barbara",
+   "km": 2.2
+  },
+  "leo-carrillo-state-beach": {
+   "place": null,
+   "nearest": "Malibu",
+   "km": 12.7
+  },
+  "leucadia": {
+   "place": "Encinitas",
+   "nearest": "Encinitas",
+   "km": 4.0
+  },
+  "lido-beach": {
+   "place": "Lido Beach",
+   "nearest": "Lido Beach",
+   "km": 1.7
+  },
+  "lincoln-city-beach": {
+   "place": "Lincoln City",
+   "nearest": "Lincoln City",
+   "km": 4.5
+  },
+  "log-cabins": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 0.3
+  },
+  "long-beach-island": {
+   "place": "Ship Bottom",
+   "nearest": "Ship Bottom",
+   "km": 1.0
+  },
+  "long-beach-ny": {
+   "place": "Long Beach",
+   "nearest": "Long Beach",
+   "km": 0.9
+  },
+  "long-beach-township": {
+   "place": "Ship Bottom",
+   "nearest": "Ship Bottom",
+   "km": 3.3
+  },
+  "long-beach-wa": {
+   "place": "Long Beach",
+   "nearest": "Long Beach",
+   "km": 1.3
+  },
+  "long-branch": {
+   "place": "Long Branch",
+   "nearest": "Long Branch",
+   "km": 1.4
+  },
+  "long-point": {
+   "place": null,
+   "nearest": "West Tisbury",
+   "km": 5.2
+  },
+  "long-sands-beach": {
+   "place": "York Beach",
+   "nearest": "York Beach",
+   "km": 1.1
+  },
+  "lori-wilson-park": {
+   "place": "Cocoa Beach",
+   "nearest": "Cocoa Beach",
+   "km": 1.7
+  },
+  "lovers-point": {
+   "place": "Pacific Grove",
+   "nearest": "Pacific Grove",
+   "km": 1.0
+  },
+  "lower-trestles": {
+   "place": null,
+   "nearest": "San Clemente",
+   "km": 5.6
+  },
+  "lucy-vincent": {
+   "place": null,
+   "nearest": "West Tisbury",
+   "km": 6.1
+  },
+  "lunada-bay": {
+   "place": "Rancho Palos Verdes",
+   "nearest": "Rancho Palos Verdes",
+   "km": 4.5
+  },
+  "lymans": {
+   "place": "Holualoa",
+   "nearest": "Holualoa",
+   "km": 3.5
+  },
+  "lynn-beach": {
+   "place": "Swampscott",
+   "nearest": "Swampscott",
+   "km": 0.7
+  },
+  "mackerricher": {
+   "place": null,
+   "nearest": "Fort Bragg",
+   "km": 5.1
+  },
+  "madaket": {
+   "place": null,
+   "nearest": "Nantucket",
+   "km": 9.0
+  },
+  "madeira-beach": {
+   "place": "Madeira Beach",
+   "nearest": "Madeira Beach",
+   "km": 0.9
+  },
+  "main-beach-east-hampton": {
+   "place": "East Hampton",
+   "nearest": "East Hampton",
+   "km": 1.9
+  },
+  "makaha": {
+   "place": "Makaha",
+   "nearest": "Makaha",
+   "km": 1.8
+  },
+  "makapuu-beach-park": {
+   "place": "Waimanalo Beach",
+   "nearest": "Waimanalo Beach",
+   "km": 5.0
+  },
+  "malibu-point": {
+   "place": "Malibu Beach",
+   "nearest": "Malibu Beach",
+   "km": 0.9
+  },
+  "malibu-surfrider-beach": {
+   "place": "Malibu Beach",
+   "nearest": "Malibu Beach",
+   "km": 0.2
+  },
+  "manasquan-inlet": {
+   "place": "Point Pleasant Beach",
+   "nearest": "Point Pleasant Beach",
+   "km": 1.8
+  },
+  "manhattan-beach-pier": {
+   "place": "Manhattan Beach",
+   "nearest": "Manhattan Beach",
+   "km": 0.3
+  },
+  "manresa-state-beach": {
+   "place": "La Selva Beach",
+   "nearest": "La Selva Beach",
+   "km": 2.0
+  },
+  "mantoloking": {
+   "place": null,
+   "nearest": "Point Pleasant",
+   "km": 5.2
+  },
+  "marconi-beach": {
+   "place": "North Eastham",
+   "nearest": "North Eastham",
+   "km": 4.9
+  },
+  "margate": {
+   "place": "Margate City",
+   "nearest": "Margate City",
+   "km": 0.8
+  },
+  "margate-pier": {
+   "place": "Margate City",
+   "nearest": "Margate City",
+   "km": 0.8
+  },
+  "maria-s": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 2.9
+  },
+  "marina-state-beach": {
+   "place": "Marina",
+   "nearest": "Marina",
+   "km": 1.9
+  },
+  "marineland": {
+   "place": null,
+   "nearest": "Palm Coast",
+   "km": 9.5
+  },
+  "marys": {
+   "place": null,
+   "nearest": "Wakefield-Peacedale",
+   "km": 8.9
+  },
+  "matagorda-beach": {
+   "place": null,
+   "nearest": "Palacios",
+   "km": 29.2
+  },
+  "matanzas-inlet": {
+   "place": null,
+   "nearest": "Butler Beach",
+   "km": 10.9
+  },
+  "matunuck": {
+   "place": null,
+   "nearest": "Wakefield-Peacedale",
+   "km": 8.7
+  },
+  "mavericks-california": {
+   "place": "Moss Beach",
+   "nearest": "Moss Beach",
+   "km": 4.0
+  },
+  "mayport-poles": {
+   "place": null,
+   "nearest": "Atlantic Beach",
+   "km": 5.4
+  },
+  "mecox-beach": {
+   "place": "Water Mill",
+   "nearest": "Water Mill",
+   "km": 3.5
+  },
+  "mendocino": {
+   "place": null,
+   "nearest": "Fort Bragg",
+   "km": 16.0
+  },
+  "mesa-lane": {
+   "place": "Santa Barbara",
+   "nearest": "Santa Barbara",
+   "km": 3.9
+  },
+  "mexico-beach": {
+   "place": "Mexico Beach",
+   "nearest": "Mexico Beach",
+   "km": 2.6
+  },
+  "miacomet": {
+   "place": "Nantucket",
+   "nearest": "Nantucket",
+   "km": 4.8
+  },
+  "middles": {
+   "place": null,
+   "nearest": "San Clemente",
+   "km": 5.9
+  },
+  "middles-isabela": {
+   "place": "Quebradillas",
+   "nearest": "Quebradillas",
+   "km": 3.9
+  },
+  "miramar": {
+   "place": "Montecito",
+   "nearest": "Montecito",
+   "km": 2.2
+  },
+  "misquamicut-state-beach": {
+   "place": null,
+   "nearest": "Westerly",
+   "km": 6.6
+  },
+  "mission-beach": {
+   "place": null,
+   "nearest": "La Jolla",
+   "km": 8.5
+  },
+  "mitchell-s-cove": {
+   "place": "Santa Cruz",
+   "nearest": "Santa Cruz",
+   "km": 2.6
+  },
+  "mole-point": {
+   "place": "Del Monte Forest",
+   "nearest": "Del Monte Forest",
+   "km": 2.9
+  },
+  "monahans": {
+   "place": "Narragansett Pier",
+   "nearest": "Narragansett Pier",
+   "km": 0.2
+  },
+  "mondos": {
+   "place": null,
+   "nearest": "Ventura",
+   "km": 8.9
+  },
+  "monmouth": {
+   "place": "Monmouth Beach",
+   "nearest": "Monmouth Beach",
+   "km": 1.1
+  },
+  "monster-hole": {
+   "place": null,
+   "nearest": "Micco",
+   "km": 5.4
+  },
+  "montara-state-beach": {
+   "place": "Montara",
+   "nearest": "Montara",
+   "km": 0.9
+  },
+  "montauk-point": {
+   "place": null,
+   "nearest": "Montauk",
+   "km": 9.2
+  },
+  "monterey-beach": {
+   "place": "Monterey",
+   "nearest": "Monterey",
+   "km": 1.2
+  },
+  "moody-point": {
+   "place": "Wells Beach Station",
+   "nearest": "Wells Beach Station",
+   "km": 4.7
+  },
+  "moonlight-beach": {
+   "place": "Encinitas",
+   "nearest": "Encinitas",
+   "km": 1.4
+  },
+  "moonstone-beach-humboldt": {
+   "place": "Westhaven-Moonstone",
+   "nearest": "Westhaven-Moonstone",
+   "km": 1.9
+  },
+  "moonstone-beach-ri": {
+   "place": null,
+   "nearest": "Charlestown",
+   "km": 6.2
+  },
+  "morro-rock": {
+   "place": "Morro Bay",
+   "nearest": "Morro Bay",
+   "km": 1.6
+  },
+  "moss-landing": {
+   "place": null,
+   "nearest": "Castroville",
+   "km": 5.2
+  },
+  "mussel-shoals": {
+   "place": null,
+   "nearest": "Carpinteria",
+   "km": 8.6
+  },
+  "mustang-island": {
+   "place": null,
+   "nearest": "Port Aransas",
+   "km": 9.3
+  },
+  "myrtle-beach-state-park": {
+   "place": null,
+   "nearest": "Myrtle Beach",
+   "km": 5.9
+  },
+  "nags-head-pier": {
+   "place": "Nags Head",
+   "nearest": "Nags Head",
+   "km": 1.9
+  },
+  "nahant-beach": {
+   "place": "Lynn",
+   "nearest": "Lynn",
+   "km": 2.6
+  },
+  "nantasket-beach": {
+   "place": "Hingham",
+   "nearest": "Hingham",
+   "km": 4.4
+  },
+  "nantucket-surf": {
+   "place": null,
+   "nearest": "Nantucket",
+   "km": 10.3
+  },
+  "naples-pier": {
+   "place": "Naples",
+   "nearest": "Naples",
+   "km": 1.8
+  },
+  "narragansett-beach": {
+   "place": "Narragansett Pier",
+   "nearest": "Narragansett Pier",
+   "km": 0.3
+  },
+  "narrow-river": {
+   "place": "Narragansett Pier",
+   "nearest": "Narragansett Pier",
+   "km": 1.5
+  },
+  "natural-bridges": {
+   "place": "Santa Cruz",
+   "nearest": "Santa Cruz",
+   "km": 3.9
+  },
+  "nauset-beach": {
+   "place": "Eastham",
+   "nearest": "Eastham",
+   "km": 4.4
+  },
+  "navarre-beach": {
+   "place": "Navarre",
+   "nearest": "Navarre",
+   "km": 2.6
+  },
+  "nelscott-reef": {
+   "place": "Lincoln City",
+   "nearest": "Lincoln City",
+   "km": 0.6
+  },
+  "new-brighton-reef": {
+   "place": "Capitola",
+   "nearest": "Capitola",
+   "km": 1.5
+  },
+  "new-smyrna-beach-inlet": {
+   "place": "Ponce Inlet",
+   "nearest": "Ponce Inlet",
+   "km": 4.1
+  },
+  "newport-beach-california": {
+   "place": "Newport Beach",
+   "nearest": "Newport Beach",
+   "km": 2.2
+  },
+  "newport-jetties": {
+   "place": "Newport Beach",
+   "nearest": "Newport Beach",
+   "km": 1.1
+  },
+  "newport-point": {
+   "place": "Newport Beach",
+   "nearest": "Newport Beach",
+   "km": 1.6
+  },
+  "nobadeer": {
+   "place": null,
+   "nearest": "Nantucket",
+   "km": 5.0
+  },
+  "north-beach-rye": {
+   "place": "Rye",
+   "nearest": "Rye",
+   "km": 4.0
+  },
+  "north-buxton": {
+   "place": "Buxton",
+   "nearest": "Buxton",
+   "km": 2.2
+  },
+  "north-end-virginia-beach": {
+   "place": null,
+   "nearest": "Virginia Beach",
+   "km": 6.0
+  },
+  "north-jetty": {
+   "place": null,
+   "nearest": "Sebastian",
+   "km": 5.6
+  },
+  "north-ocean-beach": {
+   "place": null,
+   "nearest": "Daly City",
+   "km": 9.1
+  },
+  "north-pea-island": {
+   "place": null,
+   "nearest": "Wanchese",
+   "km": 14.5
+  },
+  "north-wildwood": {
+   "place": "North Wildwood",
+   "nearest": "North Wildwood",
+   "km": 1.2
+  },
+  "nye-beach": {
+   "place": "Newport",
+   "nearest": "Newport",
+   "km": 1.6
+  },
+  "oak-island-pier": {
+   "place": "Long Beach",
+   "nearest": "Long Beach",
+   "km": 3.4
+  },
+  "ocean-ave": {
+   "place": "Melbourne Beach",
+   "nearest": "Melbourne Beach",
+   "km": 0.4
+  },
+  "ocean-bay-park": {
+   "place": null,
+   "nearest": "Great River",
+   "km": 8.5
+  },
+  "ocean-beach-pier-sd": {
+   "place": null,
+   "nearest": "Coronado",
+   "km": 9.6
+  },
+  "ocean-beach-sf": {
+   "place": null,
+   "nearest": "Daly City",
+   "km": 6.9
+  },
+  "ocean-city-md-28th-street": {
+   "place": "Ocean City",
+   "nearest": "Ocean City",
+   "km": 0.7
+  },
+  "ocean-city-md-inlet": {
+   "place": "Ocean City",
+   "nearest": "Ocean City",
+   "km": 1.3
+  },
+  "ocean-city-nj": {
+   "place": "Ocean City",
+   "nearest": "Ocean City",
+   "km": 1.2
+  },
+  "ocean-grove": {
+   "place": "Ocean Grove",
+   "nearest": "Ocean Grove",
+   "km": 0.4
+  },
+  "ocean-isle-beach": {
+   "place": null,
+   "nearest": "Sunset Beach",
+   "km": 7.1
+  },
+  "ocean-reef-park": {
+   "place": "Palm Beach Shores",
+   "nearest": "Palm Beach Shores",
+   "km": 0.9
+  },
+  "ocean-shores": {
+   "place": "Ocean Shores",
+   "nearest": "Ocean Shores",
+   "km": 2.8
+  },
+  "oceanside-harbor": {
+   "place": "Oceanside",
+   "nearest": "Oceanside",
+   "km": 1.9
+  },
+  "oceanside-pier": {
+   "place": "Oceanside",
+   "nearest": "Oceanside",
+   "km": 0.6
+  },
+  "ocracoke-beach": {
+   "place": null,
+   "nearest": "Buxton",
+   "km": 43.2
+  },
+  "off-the-wall": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 1.0
+  },
+  "ogunquit": {
+   "place": "Ogunquit",
+   "nearest": "Ogunquit",
+   "km": 0.9
+  },
+  "okaloosa-island-pier": {
+   "place": "Fort Walton Beach",
+   "nearest": "Fort Walton Beach",
+   "km": 2.9
+  },
+  "old-orchard-beach": {
+   "place": "Old Orchard Beach",
+   "nearest": "Old Orchard Beach",
+   "km": 0.6
+  },
+  "oregon-inlet": {
+   "place": null,
+   "nearest": "Wanchese",
+   "km": 11.1
+  },
+  "otter-rock": {
+   "place": "Depoe Bay",
+   "nearest": "Depoe Bay",
+   "km": 1.4
+  },
+  "outer-banks-fishing-pier": {
+   "place": null,
+   "nearest": "Wanchese",
+   "km": 7.0
+  },
+  "oxnard-beach": {
+   "place": "Oxnard Shores",
+   "nearest": "Oxnard Shores",
+   "km": 1.4
+  },
+  "p-p-kea-hawaii": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 1.9
+  },
+  "pacific-beach": {
+   "place": null,
+   "nearest": "La Jolla",
+   "km": 5.8
+  },
+  "pacific-beach-wa": {
+   "place": null,
+   "nearest": "Ocean Shores",
+   "km": 26.6
+  },
+  "pacific-city-beach": {
+   "place": "Pacific City",
+   "nearest": "Pacific City",
+   "km": 0.9
+  },
+  "pacifica-linda-mar": {
+   "place": "Pacifica",
+   "nearest": "Pacifica",
+   "km": 1.8
+  },
+  "pakala": {
+   "place": "Waimea",
+   "nearest": "Waimea",
+   "km": 3.2
+  },
+  "palm-beach": {
+   "place": "Palm Beach",
+   "nearest": "Palm Beach",
+   "km": 0.5
+  },
+  "palmetto-pavilion": {
+   "place": "Boca Raton",
+   "nearest": "Boca Raton",
+   "km": 1.7
+  },
+  "palos-verdes-cove": {
+   "place": "Palos Verdes Estates",
+   "nearest": "Palos Verdes Estates",
+   "km": 1.9
+  },
+  "panama-city-beach-pier": {
+   "place": null,
+   "nearest": "Laguna Beach",
+   "km": 5.2
+  },
+  "patrick-air-force-base-beach": {
+   "place": null,
+   "nearest": "South Patrick Shores",
+   "km": 6.3
+  },
+  "pawleys-island": {
+   "place": null,
+   "nearest": "Murrells Inlet",
+   "km": 16.1
+  },
+  "pb-point": {
+   "place": "La Jolla",
+   "nearest": "La Jolla",
+   "km": 4.5
+  },
+  "peahi-jaws": {
+   "place": "Haiku-Pauwela",
+   "nearest": "Haiku-Pauwela",
+   "km": 4.1
+  },
+  "pedro-point": {
+   "place": "Pacifica",
+   "nearest": "Pacifica",
+   "km": 3.0
+  },
+  "pelican-beach": {
+   "place": "Satellite Beach",
+   "nearest": "Satellite Beach",
+   "km": 0.9
+  },
+  "pensacola-beach": {
+   "place": "Gulf Breeze",
+   "nearest": "Gulf Breeze",
+   "km": 3.9
+  },
+  "pescadero": {
+   "place": null,
+   "nearest": "Half Moon Bay",
+   "km": 22.1
+  },
+  "piedras-blancas": {
+   "place": null,
+   "nearest": "Cambria",
+   "km": 21.8
+  },
+  "pier-village": {
+   "place": "Long Branch",
+   "nearest": "Long Branch",
+   "km": 1.4
+  },
+  "pigeon-point": {
+   "place": null,
+   "nearest": "Portola Valley",
+   "km": 26.6
+  },
+  "pilgrim-ave": {
+   "place": null,
+   "nearest": "Narragansett Pier",
+   "km": 7.7
+  },
+  "pine-grove-beach": {
+   "place": null,
+   "nearest": "Carolina",
+   "km": 9.3
+  },
+  "pine-point-beach": {
+   "place": "Scarborough",
+   "nearest": "Scarborough",
+   "km": 4.3
+  },
+  "pine-trees-hawaii": {
+   "place": null,
+   "nearest": "Kalaoa",
+   "km": 7.6
+  },
+  "pipes": {
+   "place": "Encinitas",
+   "nearest": "Encinitas",
+   "km": 1.2
+  },
+  "pirates-cove": {
+   "place": "Rye",
+   "nearest": "Rye",
+   "km": 3.5
+  },
+  "pismo-beach-pier": {
+   "place": "Pismo Beach",
+   "nearest": "Pismo Beach",
+   "km": 0.6
+  },
+  "pitas-point": {
+   "place": null,
+   "nearest": "Ventura",
+   "km": 9.8
+  },
+  "playa-guajataca": {
+   "place": "Quebradillas",
+   "nearest": "Quebradillas",
+   "km": 2.5
+  },
+  "playa-kikita": {
+   "place": "Dorado",
+   "nearest": "Dorado",
+   "km": 2.4
+  },
+  "playa-manati": {
+   "place": "Barceloneta",
+   "nearest": "Barceloneta",
+   "km": 4.1
+  },
+  "playalinda-beach": {
+   "place": null,
+   "nearest": "Mims",
+   "km": 16.9
+  },
+  "pleasure-point": {
+   "place": "Opal Cliffs",
+   "nearest": "Opal Cliffs",
+   "km": 1.0
+  },
+  "plum-island": {
+   "place": null,
+   "nearest": "Salisbury",
+   "km": 6.4
+  },
+  "point-arena": {
+   "place": null,
+   "nearest": "Sea Ranch",
+   "km": 30.0
+  },
+  "point-dume": {
+   "place": "Malibu",
+   "nearest": "Malibu",
+   "km": 0.8
+  },
+  "point-judith": {
+   "place": null,
+   "nearest": "Narragansett Pier",
+   "km": 8.0
+  },
+  "point-judith-south": {
+   "place": null,
+   "nearest": "Narragansett Pier",
+   "km": 8.3
+  },
+  "point-lookout": {
+   "place": "Point Lookout",
+   "nearest": "Point Lookout",
+   "km": 0.8
+  },
+  "point-pleasant-beach": {
+   "place": "Point Pleasant Beach",
+   "nearest": "Point Pleasant Beach",
+   "km": 1.1
+  },
+  "point-reyes-north": {
+   "place": null,
+   "nearest": "Inverness",
+   "km": 10.7
+  },
+  "poipu-beach": {
+   "place": "Koloa",
+   "nearest": "Koloa",
+   "km": 3.4
+  },
+  "poles": {
+   "place": "Montauk",
+   "nearest": "Montauk",
+   "km": 2.8
+  },
+  "polihale-beach": {
+   "place": null,
+   "nearest": "Kekaha",
+   "km": 14.3
+  },
+  "pompano-beach-pier": {
+   "place": "Terra Mar",
+   "nearest": "Terra Mar",
+   "km": 2.3
+  },
+  "ponce-inlet": {
+   "place": "Ponce Inlet",
+   "nearest": "Ponce Inlet",
+   "km": 2.7
+  },
+  "ponquogue-beach": {
+   "place": "Hampton Bays",
+   "nearest": "Hampton Bays",
+   "km": 4.2
+  },
+  "ponte-vedra-beach": {
+   "place": "Ponte Vedra Beach",
+   "nearest": "Ponte Vedra Beach",
+   "km": 1.3
+  },
+  "ponto-beach": {
+   "place": null,
+   "nearest": "Encinitas",
+   "km": 5.8
+  },
+  "pools": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 3.5
+  },
+  "popham-beach": {
+   "place": null,
+   "nearest": "Phippsburg",
+   "km": 9.2
+  },
+  "port-a-beach": {
+   "place": "Port Aransas",
+   "nearest": "Port Aransas",
+   "km": 3.9
+  },
+  "port-aransas-jetty": {
+   "place": "Port Aransas",
+   "nearest": "Port Aransas",
+   "km": 1.7
+  },
+  "port-hueneme": {
+   "place": "Port Hueneme",
+   "nearest": "Port Hueneme",
+   "km": 1.0
+  },
+  "poverty-beach": {
+   "place": "Cape May",
+   "nearest": "Cape May",
+   "km": 2.6
+  },
+  "puaena-point": {
+   "place": "Hale'iwa",
+   "nearest": "Hale'iwa",
+   "km": 1.7
+  },
+  "publics-waikiki": {
+   "place": null,
+   "nearest": "Honolulu",
+   "km": 5.8
+  },
+  "queen-street": {
+   "place": "Cape May",
+   "nearest": "Cape May",
+   "km": 0.9
+  },
+  "queens-waikiki": {
+   "place": null,
+   "nearest": "Honolulu",
+   "km": 5.1
+  },
+  "quincy-ave": {
+   "place": "Margate City",
+   "nearest": "Margate City",
+   "km": 1.6
+  },
+  "radars": {
+   "place": null,
+   "nearest": "Montauk",
+   "km": 7.7
+  },
+  "rat-beach": {
+   "place": "Palos Verdes Estates",
+   "nearest": "Palos Verdes Estates",
+   "km": 0.7
+  },
+  "redington-pier": {
+   "place": "North Redington Beach",
+   "nearest": "North Redington Beach",
+   "km": 0.5
+  },
+  "redondo-beach-california": {
+   "place": "Redondo Beach",
+   "nearest": "Redondo Beach",
+   "km": 1.4
+  },
+  "redondo-breakwater": {
+   "place": "Redondo Beach",
+   "nearest": "Redondo Beach",
+   "km": 1.2
+  },
+  "refugio-state-beach": {
+   "place": null,
+   "nearest": "Santa Ynez",
+   "km": 17.2
+  },
+  "rehoboth-beach": {
+   "place": "Rehoboth Beach",
+   "nearest": "Rehoboth Beach",
+   "km": 1.0
+  },
+  "reid-state-park": {
+   "place": null,
+   "nearest": "Phippsburg",
+   "km": 8.4
+  },
+  "revere-beach": {
+   "place": "Revere",
+   "nearest": "Revere",
+   "km": 2.5
+  },
+  "rialto-beach": {
+   "place": null,
+   "nearest": "Forks",
+   "km": 19.3
+  },
+  "richardson-beach": {
+   "place": null,
+   "nearest": "Hilo",
+   "km": 8.0
+  },
+  "rincon": {
+   "place": "Carpinteria",
+   "nearest": "Carpinteria",
+   "km": 4.7
+  },
+  "rincon-domes": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 3.5
+  },
+  "river-jetties": {
+   "place": "Newport Beach",
+   "nearest": "Newport Beach",
+   "km": 2.9
+  },
+  "roads-end": {
+   "place": null,
+   "nearest": "Lincoln City",
+   "km": 6.3
+  },
+  "robert-moses-state-park": {
+   "place": null,
+   "nearest": "Babylon",
+   "km": 9.2
+  },
+  "rockaway-67th-street": {
+   "place": null,
+   "nearest": "Inwood",
+   "km": 5.8
+  },
+  "rockaway-90th-street": {
+   "place": null,
+   "nearest": "Inwood",
+   "km": 7.9
+  },
+  "rockaway-beach": {
+   "place": null,
+   "nearest": "Inwood",
+   "km": 6.7
+  },
+  "rockaway-beach-pacifica": {
+   "place": "Pacifica",
+   "nearest": "Pacifica",
+   "km": 1.1
+  },
+  "rockpile": {
+   "place": "Isla Vista",
+   "nearest": "Isla Vista",
+   "km": 3.7
+  },
+  "rockpile-laguna": {
+   "place": "Laguna Beach",
+   "nearest": "Laguna Beach",
+   "km": 0.8
+  },
+  "rocky-point": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 2.3
+  },
+  "rodanthe": {
+   "place": null,
+   "nearest": "Wanchese",
+   "km": 31.9
+  },
+  "ruggles": {
+   "place": "Newport",
+   "nearest": "Newport",
+   "km": 2.9
+  },
+  "s-turns": {
+   "place": null,
+   "nearest": "Wanchese",
+   "km": 30.5
+  },
+  "salisbury": {
+   "place": "Salisbury",
+   "nearest": "Salisbury",
+   "km": 3.7
+  },
+  "salmon-creek-beach": {
+   "place": "Bodega Bay",
+   "nearest": "Bodega Bay",
+   "km": 2.0
+  },
+  "salt-creek": {
+   "place": "Dana Point",
+   "nearest": "Dana Point",
+   "km": 2.6
+  },
+  "saltaire": {
+   "place": null,
+   "nearest": "Great River",
+   "km": 9.9
+  },
+  "salty-brine": {
+   "place": null,
+   "nearest": "Wakefield-Peacedale",
+   "km": 8.0
+  },
+  "salvo": {
+   "place": null,
+   "nearest": "Buxton",
+   "km": 30.7
+  },
+  "san-clemente-beach": {
+   "place": "San Clemente",
+   "nearest": "San Clemente",
+   "km": 2.8
+  },
+  "san-diego-blacks-beach": {
+   "place": "La Jolla",
+   "nearest": "La Jolla",
+   "km": 4.1
+  },
+  "san-elijo-state-beach": {
+   "place": "Encinitas",
+   "nearest": "Encinitas",
+   "km": 1.9
+  },
+  "san-onofre": {
+   "place": null,
+   "nearest": "San Clemente",
+   "km": 7.4
+  },
+  "san-simeon": {
+   "place": null,
+   "nearest": "Cambria",
+   "km": 8.2
+  },
+  "sand-dollar-beach": {
+   "place": null,
+   "nearest": "King City",
+   "km": 44.6
+  },
+  "sandbridge-beach": {
+   "place": null,
+   "nearest": "Virginia Beach",
+   "km": 12.3
+  },
+  "sandspit": {
+   "place": "Santa Barbara",
+   "nearest": "Santa Barbara",
+   "km": 2.0
+  },
+  "sandy-beach": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 3.5
+  },
+  "sandy-beach-oahu": {
+   "place": null,
+   "nearest": "Waimanalo Beach",
+   "km": 6.2
+  },
+  "sandy-hook": {
+   "place": null,
+   "nearest": "Highlands",
+   "km": 5.1
+  },
+  "santa-monica-beach": {
+   "place": "Santa Monica",
+   "nearest": "Santa Monica",
+   "km": 1.5
+  },
+  "santa-monica-pier": {
+   "place": "Santa Monica",
+   "nearest": "Santa Monica",
+   "km": 1.5
+  },
+  "satellite-beach": {
+   "place": "Satellite Beach",
+   "nearest": "Satellite Beach",
+   "km": 0.4
+  },
+  "scarborough": {
+   "place": null,
+   "nearest": "Narragansett Pier",
+   "km": 5.4
+  },
+  "scarborough-beach": {
+   "place": "Scarborough",
+   "nearest": "Scarborough",
+   "km": 4.2
+  },
+  "scituate": {
+   "place": "Scituate",
+   "nearest": "Scituate",
+   "km": 1.1
+  },
+  "scotts-creek": {
+   "place": null,
+   "nearest": "Bonny Doon",
+   "km": 7.4
+  },
+  "scripps-pier": {
+   "place": "La Jolla",
+   "nearest": "La Jolla",
+   "km": 2.8
+  },
+  "sea-bright": {
+   "place": "Sea Bright",
+   "nearest": "Sea Bright",
+   "km": 0.4
+  },
+  "sea-girt": {
+   "place": "Sea Girt",
+   "nearest": "Sea Girt",
+   "km": 0.7
+  },
+  "sea-island": {
+   "place": null,
+   "nearest": "Saint Simons Island",
+   "km": 7.6
+  },
+  "sea-isle-city": {
+   "place": "Sea Isle City",
+   "nearest": "Sea Isle City",
+   "km": 0.4
+  },
+  "seal-beach-jetty": {
+   "place": "Seal Beach",
+   "nearest": "Seal Beach",
+   "km": 1.1
+  },
+  "seal-beach-pier": {
+   "place": "Seal Beach",
+   "nearest": "Seal Beach",
+   "km": 0.5
+  },
+  "seaside-cove": {
+   "place": "Seaside",
+   "nearest": "Seaside",
+   "km": 2.2
+  },
+  "seaside-heights": {
+   "place": "Seaside Heights",
+   "nearest": "Seaside Heights",
+   "km": 0.4
+  },
+  "seaside-park": {
+   "place": "Seaside Heights",
+   "nearest": "Seaside Heights",
+   "km": 1.1
+  },
+  "seaside-reef": {
+   "place": "Solana Beach",
+   "nearest": "Solana Beach",
+   "km": 1.2
+  },
+  "seaside-road": {
+   "place": "Atlantic City",
+   "nearest": "Atlantic City",
+   "km": 2.6
+  },
+  "seaview-pier": {
+   "place": null,
+   "nearest": "Sneads Ferry",
+   "km": 5.6
+  },
+  "sebastian-inlet": {
+   "place": null,
+   "nearest": "Sebastian",
+   "km": 5.7
+  },
+  "second-beach-newport": {
+   "place": "Newport East",
+   "nearest": "Newport East",
+   "km": 4.3
+  },
+  "second-peak": {
+   "place": "Opal Cliffs",
+   "nearest": "Opal Cliffs",
+   "km": 0.8
+  },
+  "sewer-peak": {
+   "place": "Opal Cliffs",
+   "nearest": "Opal Cliffs",
+   "km": 1.1
+  },
+  "shacks-beach": {
+   "place": "San Antonio",
+   "nearest": "San Antonio",
+   "km": 2.4
+  },
+  "sharp-park": {
+   "place": "Pacifica",
+   "nearest": "Pacifica",
+   "km": 2.3
+  },
+  "shell-beach": {
+   "place": "Pismo Beach",
+   "nearest": "Pismo Beach",
+   "km": 2.5
+  },
+  "shell-beach-north": {
+   "place": "Avila Beach",
+   "nearest": "Avila Beach",
+   "km": 4.1
+  },
+  "shelter-cove": {
+   "place": null,
+   "nearest": "Redway",
+   "km": 22.9
+  },
+  "shi-shi-beach": {
+   "place": null,
+   "nearest": "Forks",
+   "km": 41.1
+  },
+  "shinnecock-inlet": {
+   "place": "Hampton Bays",
+   "nearest": "Hampton Bays",
+   "km": 5.0
+  },
+  "ship-bottom": {
+   "place": "Ship Bottom",
+   "nearest": "Ship Bottom",
+   "km": 1.2
+  },
+  "shitpipe": {
+   "place": "El Segundo",
+   "nearest": "El Segundo",
+   "km": 1.7
+  },
+  "short-sands-beach-oswald-west": {
+   "place": null,
+   "nearest": "Cannon Beach",
+   "km": 14.5
+  },
+  "short-sands-beach-york": {
+   "place": "York Beach",
+   "nearest": "York Beach",
+   "km": 0.4
+  },
+  "siesta-key": {
+   "place": "South Sarasota",
+   "nearest": "South Sarasota",
+   "km": 3.2
+  },
+  "silver-strand": {
+   "place": "Channel Islands Beach",
+   "nearest": "Channel Islands Beach",
+   "km": 0.9
+  },
+  "smith-point-beach": {
+   "place": "Mastic Beach",
+   "nearest": "Mastic Beach",
+   "km": 4.0
+  },
+  "solana-beach": {
+   "place": "Solana Beach",
+   "nearest": "Solana Beach",
+   "km": 0.5
+  },
+  "south-beach-miami": {
+   "place": "Miami Beach",
+   "nearest": "Miami Beach",
+   "km": 1.9
+  },
+  "south-beach-newport": {
+   "place": "Newport",
+   "nearest": "Newport",
+   "km": 4.3
+  },
+  "south-beach-state-park": {
+   "place": "Edgartown",
+   "nearest": "Edgartown",
+   "km": 4.7
+  },
+  "south-end": {
+   "place": null,
+   "nearest": "Ocean City",
+   "km": 8.3
+  },
+  "south-island": {
+   "place": null,
+   "nearest": "Georgetown",
+   "km": 26.1
+  },
+  "south-ocean-beach": {
+   "place": null,
+   "nearest": "Broadmoor",
+   "km": 6.0
+  },
+  "south-padre-island": {
+   "place": "South Padre Island",
+   "nearest": "South Padre Island",
+   "km": 1.2
+  },
+  "spessard": {
+   "place": "Melbourne Beach",
+   "nearest": "Melbourne Beach",
+   "km": 3.0
+  },
+  "spoils": {
+   "place": "Sunrise",
+   "nearest": "Sunrise",
+   "km": 4.4
+  },
+  "spring-ave": {
+   "place": "Anna Maria",
+   "nearest": "Anna Maria",
+   "km": 0.8
+  },
+  "spring-lake": {
+   "place": "Spring Lake",
+   "nearest": "Spring Lake",
+   "km": 0.8
+  },
+  "squibnocket": {
+   "place": null,
+   "nearest": "West Tisbury",
+   "km": 10.6
+  },
+  "st-andrews-park": {
+   "place": "Lower Grand Lagoon",
+   "nearest": "Lower Grand Lagoon",
+   "km": 2.7
+  },
+  "st-augustine-beach-pier": {
+   "place": "Saint Augustine Beach",
+   "nearest": "Saint Augustine Beach",
+   "km": 0.8
+  },
+  "st-catherines-island": {
+   "place": null,
+   "nearest": "Montgomery",
+   "km": 35.9
+  },
+  "st-pete-beach": {
+   "place": "Treasure Island",
+   "nearest": "Treasure Island",
+   "km": 2.9
+  },
+  "st-simons-island": {
+   "place": "Saint Simons Island",
+   "nearest": "Saint Simons Island",
+   "km": 2.1
+  },
+  "steamer-lane": {
+   "place": "Santa Cruz",
+   "nearest": "Santa Cruz",
+   "km": 2.6
+  },
+  "steps-beach-rincon": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 2.3
+  },
+  "stinson-beach": {
+   "place": "Bolinas",
+   "nearest": "Bolinas",
+   "km": 3.4
+  },
+  "stone-harbor": {
+   "place": null,
+   "nearest": "North Wildwood",
+   "km": 5.6
+  },
+  "stone-steps": {
+   "place": null,
+   "nearest": "Carlsbad",
+   "km": 6.9
+  },
+  "strands-beach": {
+   "place": "Dana Point",
+   "nearest": "Dana Point",
+   "km": 1.8
+  },
+  "strathmere": {
+   "place": null,
+   "nearest": "Sea Isle City",
+   "km": 6.0
+  },
+  "straws-point": {
+   "place": "Rye",
+   "nearest": "Rye",
+   "km": 3.0
+  },
+  "suicide-s": {
+   "place": "Waikoloa Village",
+   "nearest": "Waikoloa Village",
+   "km": 4.3
+  },
+  "sunny-isles": {
+   "place": "Sunny Isles Beach",
+   "nearest": "Sunny Isles Beach",
+   "km": 1.7
+  },
+  "sunset-beach-hawaii": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 3.0
+  },
+  "sunset-beach-nc": {
+   "place": "Sunset Beach",
+   "nearest": "Sunset Beach",
+   "km": 2.0
+  },
+  "sunset-cliffs": {
+   "place": null,
+   "nearest": "Coronado",
+   "km": 7.8
+  },
+  "sunset-point": {
+   "place": null,
+   "nearest": "Santa Monica",
+   "km": 6.1
+  },
+  "surf-beach-vandenberg": {
+   "place": null,
+   "nearest": "Vandenberg Air Force Base",
+   "km": 10.8
+  },
+  "surf-city-nc": {
+   "place": "Surf City",
+   "nearest": "Surf City",
+   "km": 0.4
+  },
+  "surf-city-nj": {
+   "place": "Surf City",
+   "nearest": "Surf City",
+   "km": 0.4
+  },
+  "surfers-beach-aguadilla": {
+   "place": "San Antonio",
+   "nearest": "San Antonio",
+   "km": 4.1
+  },
+  "surfside-beach-sc": {
+   "place": "Surfside Beach",
+   "nearest": "Surfside Beach",
+   "km": 0.3
+  },
+  "surfside-beach-tx": {
+   "place": null,
+   "nearest": "Oyster Creek",
+   "km": 7.6
+  },
+  "surfside-california": {
+   "place": "Seal Beach",
+   "nearest": "Seal Beach",
+   "km": 2.5
+  },
+  "surfside-jetty": {
+   "place": "Seal Beach",
+   "nearest": "Seal Beach",
+   "km": 2.0
+  },
+  "swamis": {
+   "place": "Encinitas",
+   "nearest": "Encinitas",
+   "km": 0.4
+  },
+  "t-street-beach": {
+   "place": "San Clemente",
+   "nearest": "San Clemente",
+   "km": 1.3
+  },
+  "table-tops-aguadilla": {
+   "place": "San Antonio",
+   "nearest": "San Antonio",
+   "km": 4.6
+  },
+  "tamarack": {
+   "place": "Carlsbad",
+   "nearest": "Carlsbad",
+   "km": 1.3
+  },
+  "tarpits": {
+   "place": "Carpinteria",
+   "nearest": "Carpinteria",
+   "km": 2.3
+  },
+  "ten-mile-beach": {
+   "place": null,
+   "nearest": "Fort Bragg",
+   "km": 10.6
+  },
+  "terrace": {
+   "place": "Montauk",
+   "nearest": "Montauk",
+   "km": 1.5
+  },
+  "thalia-street": {
+   "place": "Laguna Beach",
+   "nearest": "Laguna Beach",
+   "km": 0.8
+  },
+  "the-cove": {
+   "place": "West Cape May",
+   "nearest": "West Cape May",
+   "km": 1.1
+  },
+  "the-hook": {
+   "place": "Opal Cliffs",
+   "nearest": "Opal Cliffs",
+   "km": 0.2
+  },
+  "the-k-s": {
+   "place": null,
+   "nearest": "Narragansett Pier",
+   "km": 7.8
+  },
+  "the-pier-beach": {
+   "place": "San Clemente",
+   "nearest": "San Clemente",
+   "km": 1.2
+  },
+  "the-point-buxton": {
+   "place": "Buxton",
+   "nearest": "Buxton",
+   "km": 4.9
+  },
+  "the-rocks": {
+   "place": "Wildwood Crest",
+   "nearest": "Wildwood Crest",
+   "km": 4.4
+  },
+  "the-wall-hampton": {
+   "place": "Hampton Beach",
+   "nearest": "Hampton Beach",
+   "km": 1.4
+  },
+  "the-wedge": {
+   "place": "San Joaquin Hills",
+   "nearest": "San Joaquin Hills",
+   "km": 4.8
+  },
+  "third-beach-newport": {
+   "place": "Newport East",
+   "nearest": "Newport East",
+   "km": 4.4
+  },
+  "thousand-peaks-maui": {
+   "place": null,
+   "nearest": "Lahaina",
+   "km": 11.4
+  },
+  "tijuana-slough": {
+   "place": "Imperial Beach",
+   "nearest": "Imperial Beach",
+   "km": 3.4
+  },
+  "toes-over": {
+   "place": "Capitola",
+   "nearest": "Capitola",
+   "km": 0.5
+  },
+  "tokeland": {
+   "place": null,
+   "nearest": "Westport",
+   "km": 20.8
+  },
+  "topanga-beach": {
+   "place": "Las Flores",
+   "nearest": "Las Flores",
+   "km": 4.9
+  },
+  "topsail-beach": {
+   "place": null,
+   "nearest": "Hampstead",
+   "km": 6.9
+  },
+  "torrance-beach": {
+   "place": "Palos Verdes Estates",
+   "nearest": "Palos Verdes Estates",
+   "km": 1.1
+  },
+  "torrey-pines-state-beach": {
+   "place": "Del Mar",
+   "nearest": "Del Mar",
+   "km": 3.3
+  },
+  "tourmaline": {
+   "place": "La Jolla",
+   "nearest": "La Jolla",
+   "km": 4.8
+  },
+  "trails": {
+   "place": null,
+   "nearest": "San Clemente",
+   "km": 9.3
+  },
+  "treasure-island-fl": {
+   "place": "Treasure Island",
+   "nearest": "Treasure Island",
+   "km": 0.8
+  },
+  "tres-palmas": {
+   "place": "Rincon",
+   "nearest": "Rincon",
+   "km": 1.8
+  },
+  "trestles": {
+   "place": null,
+   "nearest": "San Clemente",
+   "km": 5.4
+  },
+  "trinidad-state-beach": {
+   "place": "Westhaven-Moonstone",
+   "nearest": "Westhaven-Moonstone",
+   "km": 4.3
+  },
+  "tunnels-beach": {
+   "place": null,
+   "nearest": "Princeville",
+   "km": 8.6
+  },
+  "turtle-bay": {
+   "place": null,
+   "nearest": "Kahuku",
+   "km": 5.6
+  },
+  "turtle-cove-montauk": {
+   "place": null,
+   "nearest": "Montauk",
+   "km": 8.1
+  },
+  "twin-piers": {
+   "place": "Bradenton Beach",
+   "nearest": "Bradenton Beach",
+   "km": 0.9
+  },
+  "tybee-island": {
+   "place": "Tybee Island",
+   "nearest": "Tybee Island",
+   "km": 1.1
+  },
+  "upper-trestles": {
+   "place": "San Clemente",
+   "nearest": "San Clemente",
+   "km": 4.9
+  },
+  "velzyland": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 4.4
+  },
+  "venice-beach-breakwater": {
+   "place": "Marina del Rey",
+   "nearest": "Marina del Rey",
+   "km": 2.4
+  },
+  "venice-beach-fl": {
+   "place": "Venice",
+   "nearest": "Venice",
+   "km": 0.7
+  },
+  "venice-beach-pier": {
+   "place": "Marina del Rey",
+   "nearest": "Marina del Rey",
+   "km": 1.7
+  },
+  "ventnor-pier": {
+   "place": "Ventnor City",
+   "nearest": "Ventnor City",
+   "km": 0.6
+  },
+  "ventura-harbor": {
+   "place": "Ventura",
+   "nearest": "Ventura",
+   "km": 4.3
+  },
+  "ventura-point": {
+   "place": "Ventura",
+   "nearest": "Ventura",
+   "km": 1.3
+  },
+  "vero-pier": {
+   "place": null,
+   "nearest": "Vero Beach",
+   "km": 5.1
+  },
+  "vilano-beach": {
+   "place": "Villano Beach",
+   "nearest": "Villano Beach",
+   "km": 2.5
+  },
+  "virginia-beach-oceanfront": {
+   "place": "Virginia Beach",
+   "nearest": "Virginia Beach",
+   "km": 1.2
+  },
+  "waddell-creek": {
+   "place": null,
+   "nearest": "Bonny Doon",
+   "km": 13.1
+  },
+  "waimea-bay": {
+   "place": "Pupukea",
+   "nearest": "Pupukea",
+   "km": 1.6
+  },
+  "weekapaug": {
+   "place": null,
+   "nearest": "Bradford",
+   "km": 8.1
+  },
+  "wells-beach": {
+   "place": "Wells Beach Station",
+   "nearest": "Wells Beach Station",
+   "km": 2.9
+  },
+  "west-end-long-beach": {
+   "place": "Atlantic Beach",
+   "nearest": "Atlantic Beach",
+   "km": 1.0
+  },
+  "westport": {
+   "place": null,
+   "nearest": "Fort Bragg",
+   "km": 21.6
+  },
+  "westport-jetty": {
+   "place": "Westport",
+   "nearest": "Westport",
+   "km": 3.0
+  },
+  "westport-light-state-park": {
+   "place": "Westport",
+   "nearest": "Westport",
+   "km": 2.1
+  },
+  "whiskey-run-beach": {
+   "place": null,
+   "nearest": "Bandon",
+   "km": 10.2
+  },
+  "white-plains-beach": {
+   "place": "'Ewa Gentry",
+   "nearest": "'Ewa Gentry",
+   "km": 4.3
+  },
+  "white-point": {
+   "place": "San Pedro",
+   "nearest": "San Pedro",
+   "km": 3.5
+  },
+  "whitney-beach": {
+   "place": "Longboat Key",
+   "nearest": "Longboat Key",
+   "km": 3.5
+  },
+  "wilbur-by-the-sea": {
+   "place": "Port Orange",
+   "nearest": "Port Orange",
+   "km": 3.7
+  },
+  "wild-dunes": {
+   "place": "Isle of Palms",
+   "nearest": "Isle of Palms",
+   "km": 4.6
+  },
+  "wilderness": {
+   "place": null,
+   "nearest": "Caban",
+   "km": 5.7
+  },
+  "wildwood": {
+   "place": "Wildwood",
+   "nearest": "Wildwood",
+   "km": 1.5
+  },
+  "will-rogers": {
+   "place": "Santa Monica",
+   "nearest": "Santa Monica",
+   "km": 4.8
+  },
+  "wind-and-sea": {
+   "place": "Opal Cliffs",
+   "nearest": "Opal Cliffs",
+   "km": 1.3
+  },
+  "windansea-beach": {
+   "place": "La Jolla",
+   "nearest": "La Jolla",
+   "km": 1.9
+  },
+  "windjammer": {
+   "place": "Isle of Palms",
+   "nearest": "Isle of Palms",
+   "km": 0.9
+  },
+  "winthrop-jetty": {
+   "place": "Winthrop",
+   "nearest": "Winthrop",
+   "km": 2.0
+  },
+  "wooden-jetty": {
+   "place": "Beach Haven",
+   "nearest": "Beach Haven",
+   "km": 3.6
+  },
+  "wrightsville-beach": {
+   "place": "Wrightsville Beach",
+   "nearest": "Wrightsville Beach",
+   "km": 0.4
+  },
+  "wrightsville-beach-south": {
+   "place": "Wrightsville Beach",
+   "nearest": "Wrightsville Beach",
+   "km": 2.4
+  },
+  "yokohama-bay": {
+   "place": null,
+   "nearest": "Makaha Valley",
+   "km": 9.0
+  },
+  "zuma-beach": {
+   "place": "Malibu",
+   "nearest": "Malibu",
+   "km": 1.0
+  }
+ }
+}

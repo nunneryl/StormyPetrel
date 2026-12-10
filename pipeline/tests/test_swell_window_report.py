@@ -54,13 +54,14 @@ def test_regression_lists_only_hawaii_and_puerto_rico_spots_that_narrowed_near_t
     assert rep["totals"]["before"]["tiers"] == {"sheltered": 5}
 
 
-def test_a_description_is_stale_when_its_v2_signature_no_longer_matches():
+def test_a_description_is_stale_when_its_v3_signature_no_longer_matches():
     old = _spot()
     cache = {"test-spot": {"signature": description_signature(description_payload(spot_fields(old)))}}
     assert R.stale_descriptions([old], cache) == []
-    # since template t4 the optimal direction is the Optimal conditions card's, not the description's
-    assert R.stale_descriptions([_spot(optimal=250)], cache) == []
+    # the description states the best swell as a compass word: 272 is still 'west', 250 is not
+    assert R.stale_descriptions([_spot(optimal=272)], cache) == []
+    assert R.stale_descriptions([_spot(optimal=250)], cache) == ["test-spot"]
     changed = _spot(break_type="reef", break_type_source="researched")
     assert R.stale_descriptions([changed], cache) == ["test-spot"]
-    # a version-1 signature is never blanked by db_import, so it is not counted
-    assert R.stale_descriptions([_spot(optimal=250)], {"test-spot": {"signature": "abc"}}) == []
+    # a template-era signature ('v2:') is never blanked by db_import, so it is not counted
+    assert R.stale_descriptions([_spot(optimal=250)], {"test-spot": {"signature": "v2:abc"}}) == []

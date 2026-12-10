@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import pytest
 
+import hashlib
 import json
 import tempfile
 from pathlib import Path
@@ -95,132 +96,113 @@ def test_unmoved_spot_still_preserves_absent_fields():
 
 
 # --------------------------------------------------------------------------- #
-# Descriptions under signature v2 (pipeline/descriptions.py)                   #
+# Descriptions v3: written once, stored with their facts (pipeline/descriptions.py) #
 # --------------------------------------------------------------------------- #
-# Steamer Lane as the roster gives it. Its payload under template t4, with no facts from beyond its
-# own row (the fixture below empties the Context; tide stated because its source is researched):
-#   {"bottom":"rock","break_type":"point","name":"Steamer Lane","state":"California",
-#    "tide_preference":"all"}
-# and its signature, 'v2:' + sha1("t4\n" + that)[:16], computed with hashlib directly:
+# Steamer Lane as the roster gives it. With no facts from beyond its own row (the fixture below
+# empties the Context), its facts are, by hand: facing 128 -> 'southeast' (128/22.5 = 5.7 -> point 6),
+# window 180..315 -> 'south'..'northwest', best swell 225 -> 'southwest', offshore 308 -> 'northwest'
+# (13.7 -> point 14), and the tide stated because its source is researched:
 STEAMER = {"name": "Steamer Lane", "lat": 36.9513, "lng": -122.0266, "region_hint": "California",
            "orientation_deg": 128, "offshore_wind_deg": 308, "optimal_swell_dir": 225,
            "swell_window_arcs": [{"min": 180, "max": 315}], "tide_preference": "all",
            "tide_preference_source": "researched",
            "break_type": "point", "break_type_source": "researched",
            "bottom": "rock", "bottom_source": "researched", "is_valid_surf_spot": True}
-STEAMER_V2 = "v2:e3cfaeb7005c1559"
+STEAMER_FACTS = ('{"best_swell":"southwest","bottom":"rock","break_type":"point","facing":"southeast",'
+                 '"name":"Steamer Lane","offshore_wind":"northwest","state":"California",'
+                 '"tide_preference":"all","window":[["south","northwest"]]}')
+STEAMER_V3 = "v3:" + hashlib.sha1(("f1\n" + STEAMER_FACTS).encode()).hexdigest()[:16]
+STEAMER_TEXT = ("Steamer Lane is a point break over rock in California. It faces southeast, with a "
+                "swell window from south to northwest.\n\nIt works best on a southwest swell, with "
+                "wind from the northwest, which blows offshore here. Any tide will do.")
 STEAMER_ROW = {"slug": "steamer-lane", "name": "Steamer Lane", "lat": 36.9513, "lng": -122.0266,
                "state": "California", "orientation_deg": 128,
-               "description": "Steamer Lane is a point break over rock.",
-               "description_signature": STEAMER_V2}
+               "description": "Steamer Lane, as the live row has it.",
+               "description_signature": STEAMER_V3}
 
 
 @pytest.fixture(autouse=True)
 def _no_outside_facts(monkeypatch):
-    """The description payload from the spot's own row only (tests/test_descriptions_v2.py covers
-    the Context of other spots, best months, cams and station names)."""
+    """The facts from the spot's own row only, and a store holding Steamer Lane's text for exactly
+    those facts (tests/test_descriptions.py covers the committed store and Context)."""
     from pipeline import descriptions
     monkeypatch.setattr(descriptions, "default_context", lambda: descriptions.Context([]))
+    store = {"steamer-lane": {"description": STEAMER_TEXT, "signature": STEAMER_V3,
+                              "facts": json.loads(STEAMER_FACTS), "written": "2026-12-10"}}
+    monkeypatch.setattr(descriptions, "stored_descriptions", lambda: store)
+    return store
 
 
-STEAMER_TEXT = ("Steamer Lane is a point break in California over a rock bottom. It works at all "
-                "stages of the tide.")
+def test_the_facts_and_signature_are_the_hand_worked_ones():
+    from pipeline import descriptions
+    payload = descriptions.description_payload(db_import._spot_record(dict(STEAMER)))
+    assert descriptions.canonical(payload) == STEAMER_FACTS
+    assert descriptions.description_signature(payload) == STEAMER_V3
 
 
-def test_the_import_writes_the_template_text_and_its_signature():
-    """The pipeline writes the descriptions itself (db_import.description_columns): template text
-    from the roster's facts, with the signature of exactly that payload."""
+def test_the_import_writes_the_stored_text_and_its_signature():
     up = _run_import([dict(STEAMER_ROW)], [dict(STEAMER)])["steamer-lane"]
     assert up["description"] == STEAMER_TEXT
-    assert up["description_signature"] == STEAMER_V2
+    assert up["description_signature"] == STEAMER_V3
 
 
-def test_a_changed_fact_rewrites_the_text_on_the_same_run():
-    """The research import corrects a break type: the next run states the new one. Nothing is left
-    blank waiting for a manual step."""
-    up = _run_import([dict(STEAMER_ROW)], [dict(STEAMER, break_type="reef")])["steamer-lane"]
-    assert up["description"] == ("Steamer Lane is a reef break in California over a rock bottom. "
-                                 "It works at all stages of the tide.")
-    assert up["description_signature"] == "v2:4308cdd30847fe59"   # the reef payload, by hashlib
+def test_a_new_spot_gets_its_stored_description_on_its_first_run():
+    up = _run_import([], [dict(STEAMER)])["steamer-lane"]
+    assert up["description"] == STEAMER_TEXT and up["description_signature"] == STEAMER_V3
 
 
-def test_a_source_crossing_the_stated_line_drops_the_facts_it_no_longer_states():
-    recalled = dict(STEAMER, break_type_source="model_recall", bottom_source="model_recall")
-    up = _run_import([dict(STEAMER_ROW)], [recalled])["steamer-lane"]
-    assert up["description"] == ("Steamer Lane is a surf spot in California. It works at all stages "
-                                 "of the tide.")
+def test_the_template_text_live_today_is_replaced():
+    row = dict(STEAMER_ROW, description="Steamer Lane is a point break.",
+               description_signature="v2:e3cfaeb7005c1559")
+    up = _run_import([row], [dict(STEAMER)])["steamer-lane"]
+    assert up["description"] == STEAMER_TEXT and up["description_signature"] == STEAMER_V3
 
 
-def test_the_text_is_rendered_from_the_roster_before_the_database_fills_it():
-    """A roster spot without tide_preference or its source: the database's researched 'low' is merged
-    into the row, but the description says what the roster says, as generate_descriptions does."""
+def test_the_text_is_read_from_the_roster_before_the_database_fills_it():
+    """A roster spot without tide_preference: the database's researched 'low' is merged into the
+    row, but the facts are the roster's, so no stored text matches them and the row (signed with the
+    old facts) is blanked rather than left to state a tide the roster no longer gives."""
     no_tide = {k: v for k, v in STEAMER.items()
                if k not in ("tide_preference", "tide_preference_source")}
     row = dict(STEAMER_ROW, tide_preference="low", tide_preference_source="researched")
     up = _run_import([row], [no_tide])["steamer-lane"]
-    assert up["description"] == "Steamer Lane is a point break in California over a rock bottom."
-    assert up["description_signature"] == "v2:70a54ab2e6a87ed3"   # that payload, by hashlib
+    assert up["description"] is None
     assert up["tide_preference"] == "low"
 
 
-@pytest.mark.parametrize("stored", ["a1b2c3d4e5f60718", None, "absent"])
-def test_a_version_1_or_missing_signature_is_replaced_too(stored):
-    row = dict(STEAMER_ROW, description_signature=stored)
-    if stored == "absent":
-        del row["description_signature"]
-    up = _run_import([row], [dict(STEAMER)])["steamer-lane"]
-    assert up["description"] == STEAMER_TEXT and up["description_signature"] == STEAMER_V2
-
-
-def test_a_new_spot_gets_its_description_on_its_first_run():
-    up = _run_import([], [dict(STEAMER)])["steamer-lane"]
-    assert up["description"] == STEAMER_TEXT and up["description_signature"] == STEAMER_V2
-
-
-def _failing_check(monkeypatch):
-    from pipeline import generate_descriptions
-    monkeypatch.setattr(generate_descriptions, "check_description", lambda text, payload: ["too long"])
-
-
-def test_a_text_failing_the_check_keeps_a_stored_one_that_still_matches(monkeypatch):
-    _failing_check(monkeypatch)
-    up = _run_import([dict(STEAMER_ROW)], [dict(STEAMER)])["steamer-lane"]
-    assert up["description"] == "Steamer Lane is a point break over rock."
-    assert up["description_signature"] == STEAMER_V2
-
-
-def test_a_text_failing_the_check_blanks_a_stored_one_that_no_longer_matches(monkeypatch):
-    _failing_check(monkeypatch)
+def test_a_changed_fact_with_no_stored_text_blanks_a_row_written_from_the_old_facts():
     up = _run_import([dict(STEAMER_ROW)], [dict(STEAMER, break_type="reef")])["steamer-lane"]
-    assert up["description"] is None and up["description_signature"] == STEAMER_V2
+    assert up["description"] is None and up["description_signature"] == STEAMER_V3
 
 
-def test_a_new_spot_whose_text_fails_the_check_gets_none_not_a_missing_key(monkeypatch):
-    _failing_check(monkeypatch)
-    up = _run_import([], [dict(STEAMER)])["steamer-lane"]
+def test_a_changed_fact_with_no_stored_text_leaves_a_template_row_alone():
+    """A row from before v3 (signed 'v2:') is left as it is until a v3 text replaces it."""
+    row = dict(STEAMER_ROW, description="Steamer Lane is a point break.",
+               description_signature="v2:e3cfaeb7005c1559")
+    up = _run_import([row], [dict(STEAMER, break_type="reef")])["steamer-lane"]
+    assert up["description"] == "Steamer Lane is a point break."
+    assert up["description_signature"] == "v2:e3cfaeb7005c1559"
+
+
+def test_a_new_spot_with_no_stored_text_gets_none_not_a_missing_key():
+    up = _run_import([], [dict(STEAMER, break_type="reef")])["steamer-lane"]
     assert "description" in up and up["description"] is None
     assert "description_signature" in up and up["description_signature"] is None
 
 
-def test_the_committed_roster_imports_with_no_description_rejected(monkeypatch, caplog):
-    """Every committed spot's description passes the check inside the import, so a run writes all
-    of them (the empty Context here; tests/test_descriptions.py checks the full one)."""
-    roster = json.loads((Path(__file__).resolve().parents[2] / "pipeline" / "spots_enriched.json")
-                        .read_text())
-    ups = _run_import([], roster)
-    assert len(ups) >= 600
-    assert all(u["description"] and u["description_signature"].startswith("v2:") for u in ups.values())
-    assert "failed the output check" not in caplog.text
+def test_a_stored_text_failing_the_check_is_not_written(_no_outside_facts, caplog):
+    _no_outside_facts["steamer-lane"]["description"] = STEAMER_TEXT.replace("point break", "reef break")
+    up = _run_import([dict(STEAMER_ROW)], [dict(STEAMER)])["steamer-lane"]
+    assert up["description"] == "Steamer Lane, as the live row has it."      # the row's, kept
+    assert "a break type not in its facts: reef" in caplog.text
 
 
 def test_an_already_blank_description_is_not_counted_again():
-    row = dict(STEAMER_ROW, description=None)
-    assert db_import.description_blank_reason(
-        db_import._spot_record(dict(STEAMER, break_type="reef")), row) is None
-    # the reef payload, signed with hashlib: break_type "reef" in place of "point"
-    assert db_import.description_blank_reason(
-        db_import._spot_record(dict(STEAMER, break_type="reef")), STEAMER_ROW) == (
-        "signature v2:e3cfaeb7005c1559 != v2:4308cdd30847fe59")
+    reef = db_import._spot_record(dict(STEAMER, break_type="reef"))
+    assert db_import.description_blank_reason(reef, dict(STEAMER_ROW, description=None)) is None
+    reason = db_import.description_blank_reason(reef, STEAMER_ROW)
+    assert reason.startswith(f"signature {STEAMER_V3} != v3:") and len(reason) == len(
+        f"signature {STEAMER_V3} != {STEAMER_V3}")
 
 
 def test_fallback_buoy_ids_maps_from_source_defaulting_to_empty():

@@ -1,374 +1,312 @@
-# Spot descriptions: 12 samples (draft, nothing live)
+# Spot descriptions v3: 20 random ones for review
 
-Draft for review. No live description changes: the site's descriptions are still written by the template in `pipeline/descriptions.py` on every pipeline run.
+Each of the 647 active spots' descriptions is written once from its facts, checked against them and stored with them in `pipeline/data/spot_descriptions.json`. Nothing here is live: the site still shows the template text until this PR merges and the next pipeline run writes the stored texts.
 
-## The rules these follow
+**How they are built**
 
-- **Facts only from what we can stand behind:**
-  - the roster's break type and bottom, only where their source is reviewed, researched or scraped (`descriptions.STATED_SOURCES`);
-  - from that research, only a plain left/right and exposed/sheltered (`evidence_traits`), never its other details or wording;
-  - a tide preference only where it is researched;
-  - our own data: which way the beach faces, the swell window, the best swell direction, the offshore wind, the nearest buoy and tide station, and the cam.
-- **Never stated:** hazards, crowds, localism, parking or history, a model-recall field, or an unattributed tide preference.
-- **The town:**
-  - from the spot's own name where it has one;
-  - otherwise the nearest populated place in GeoNames (the `reverse_geocoder` package the pipeline already lists);
-  - each sample says which.
-- **Shape:** two short paragraphs, 80-140 words. Thin spots get less rather than padding.
-- **Paragraph 2:** says the Optimal conditions card's swell, wind and tide in plain words, alongside the window and the buoy, not as its four rows.
-- **Voice:** no marketing words. Each sample is checked for a list of them, and none is used.
+- **Facts only.** The facts are:
+  - break type and bottom from a reviewed, researched or scraped source;
+  - from the research quote, only left/right and exposed/sheltered;
+  - tide preference from a stated source;
+  - our own facing, swell window, best swell and offshore wind, in compass words;
+  - the nearest buoy within 150 km, the main cam, and up to 3 spots within 25 km;
+  - the town: GeoNames' nearest place within 5 km.
+- **Shape.** Paragraph 1 says what the spot is and where. Paragraph 2 says when to surf it. A closing line covers the cam and buoy, with the buoy's distance only when it is over 50 km or within 5 km. The "Nearby spots" line comes last.
+- **The checker** (`check_text`) fails a text that holds any of these:
+  - a direction, number, name, break, bottom, side, tide, cam or buoy not in its facts;
+  - a degree, an internal term or a marketing word;
+  - a claim no fact holds (hazards, crowds, seasons, wave quality, piers, inlets and so on).
+- **Rewrites.** A text is rewritten only when one of its facts changes; CI fails until it is.
 
-## How many can have a full description
+**Length.** The texts are shorter than the 80–140 words asked for, because facts only and no inferences leave less to say:
 
-- **647 active spots** in the roster: 649 entries, less 2 marked not a surf spot.
-- **Full description possible: 435.**
-  - This needs a sourced break type plus a sourced bottom or a plain left/right or exposed/sheltered trait, so paragraph 1 can say what the break is.
-  - 123 of these also have a researched tide preference.
-- **Short: 212.**
-  - 184 of these have no sourced break type at all; the rest have a break type with nothing more about it.
-  - A short one says where the spot is, which way it faces, what swell reaches it, its best swell and wind, and its buoy and cam, in about 50-70 words.
-  - 167 spots have no sourced fact beyond our own data, close to the 168 that now just repeat the card.
+| | Spots | Min | Median | Max | 80 or more |
+|---|---|---|---|---|---|
+| Full (break type plus bottom or trait) | 435 | 36 | 57 | 90 | 4 |
+| Short (no sourced break type, or type only) | 212 | 33 | 50 | 82 | 1 |
 
-| Region | Full | Short |
-|---|---|---|
-| Delaware | 2 | 4 |
-| Florida Atlantic | 32 | 26 |
-| Georgia | 3 | 3 |
-| Gulf | 9 | 27 |
-| Hawaii | 52 | 3 |
-| Long Island | 12 | 18 |
-| Maryland | 2 | 1 |
-| NC south | 5 | 12 |
-| New England | 58 | 18 |
-| New Jersey | 34 | 23 |
-| NorCal | 60 | 15 |
-| Oregon | 18 | 2 |
-| Outer Banks | 2 | 20 |
-| Puerto Rico | 20 | 4 |
-| SoCal | 110 | 15 |
-| South Carolina | 6 | 12 |
-| Virginia | 3 | 2 |
-| Washington | 7 | 7 |
+**Where the short ones are** (a later research pass can source their break types):
 
-## The samples
+| Region | Short | Full | Short with no sourced break type |
+|---|---|---|---|
+| Gulf | 33 | 14 | 28 |
+| New Jersey | 23 | 34 | 20 |
+| Outer Banks | 22 | 3 | 22 |
+| Florida Atlantic | 20 | 27 | 15 |
+| New England | 18 | 58 | 17 |
+| Long Island | 18 | 12 | 18 |
+| SoCal | 15 | 109 | 11 |
+| NorCal | 15 | 61 | 12 |
+| South Carolina | 12 | 6 | 10 |
+| NC south | 10 | 4 | 9 |
+| Washington | 7 | 7 | 6 |
+| Delaware | 4 | 2 | 4 |
+| Puerto Rico | 4 | 20 | 3 |
+| Hawaii | 3 | 52 | 2 |
+| Georgia | 3 | 3 | 2 |
+| Oregon | 2 | 18 | 2 |
+| Virginia | 2 | 3 | 2 |
+| Maryland | 1 | 2 | 1 |
 
-Richness: 3 rich (Deerfield Beach Pier, Leadbetter Beach, Davenport Landing), 3 thin (Duck Pier, Nye Beach, Queens), and 6 in between.
+## The 20
 
-### 1. Manasquan Inlet (New Jersey): inlet (beach break), middle
+Picked at random (seed 1), at most 2 per state, 10 full and 10 short.
 
-**New** (90 words):
+**1. Imperial Beach** · California · full · 46 words
 
-> Manasquan Inlet, by Point Pleasant Beach, is an exposed beach break over sand. The shore here faces east, and the swell window runs from east-northeast all the way round to south, so most Atlantic swells have a way in.
+> Imperial Beach is an exposed beach break on the California coast. It faces west, with a swell window from south to west-northwest.
 >
-> The one to wait for comes out of the east-southeast, ideally with a west wind blowing straight offshore and the tide somewhere around the middle. The nearest wave buoy is New York Harbor Entrance, 41 km away; NOAA's tide station sits right at the inlet, and a SurfChex camera watches it.
-
-**Current:**
-
-> Manasquan Inlet is an exposed beach break in New Jersey over a sand bottom. It works best around mid tide. Its nearest wave buoy is the New York Harbor Entrance buoy (NDBC 44065), 41 km away, and its tides come from NOAA's Manasquan Inlet, USCG Station station, 1 km away. This page has a live cam from SurfChex. Nearby spots: Point Pleasant Beach (2 km), Bay Head (3 km) and Sea Girt (3 km).
-
-**Facts used:**
-
-- town: GeoNames nearest place (Point Pleasant Beach)
-- break type: beach (researched: surf-forecast.com)
-- bottom: sand (researched: swell-intel.com)
-- exposed (research text, evidence_traits)
-- tide: mid (researched)
-- faces 80° E (manual)
-- swell window 57°-183° (NWPS)
-- best swell 120° ESE
-- offshore wind 260° W
-- buoy NDBC 44065, 41 km
-- tide station: Manasquan Inlet, USCG Station, 0.1 km
-- cam: SurfChex (cam_seed.json)
-
-### 2. Turtle Cove Montauk (Long Island, NY): point, middle
-
-**New** (87 words):
-
-> Turtle Cove is a right-hand point break over rock in Montauk, New York. Its shore faces east-southeast, and it takes swell from a wide arc, east-northeast through to southwest.
+> Look for a west-southwest swell and a wind from the east, offshore at this spot. The nearest buoy is the Point Loma South buoy.
 >
-> Southeast swell lines it up best. When that comes with a west-northwest wind, the wind is blowing offshore and the faces stay clean. The closest wave reading is the Block Island buoy, 63 km away, so allow for the distance when you read it. Tide times come from NOAA's Fort Pond Bay station in Montauk, 8 km away.
-
-**Current:**
-
-> Turtle Cove Montauk is a right-hand point break in New York over a rock bottom. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 63 km away, and its tides come from NOAA's Montauk, Fort Pond Bay station, 8 km away. Nearby spots: Radars (1 km), Montauk Point (1 km) and Ditch Plains (5 km).
-
-**Facts used:**
-
-- town: GeoNames nearest place (Montauk), also in the spot's name
-- break type: point (researched: swell-intel.com)
-- bottom: rock (researched: swell-intel.com)
-- right-hand (research text, evidence_traits)
-- faces 121° ESE (manual)
-- swell window 77°-215° (NWPS)
-- best swell 144° SE
-- offshore wind 301° WNW
-- buoy NDBC 44097, 63 km
-- tide station: Montauk, Fort Pond Bay, 8 km
-- tide preference NOT used (unattributed)
-
-### 3. Duck Pier (Outer Banks, NC): pier (type not sourced), thin
-
-**New** (66 words):
-
-> Duck Pier is on the North Carolina shore at Duck, where the beach faces east-northeast. Swell can reach it from due north round to south-southeast.
+> Nearby spots: Imperial Beach Pier (1 km), Tijuana Slough (3 km) and Coronado Shores (12 km).
 >
-> It is at its best when the swell comes from the east-northeast, square to the beach, and the wind is from the west-southwest, offshore. The Duck FRF buoy is only 4 km away, close enough to read as the spot's own.
 
-**Current:**
+<sub>Live today: Imperial Beach is an exposed beach break in California. Its nearest wave buoy is the Point Loma South buoy (NDBC 46232), 28 km away, and its tides come from NOAA's Imperial Beach station, 2 km away. Nearby spots: Imperial Beach Pier (1 km), Tijuana Slough (3 km) and Coronado Shores (12 km).</sub>
 
-> Duck Pier is a surf spot in North Carolina. Its nearest wave buoy is the Duck FRF buoy (NDBC 44056), 4 km away, and its tides come from NOAA's Duck Pier station, 1 km away. Nearby spots: Kitty Hawk Pier (10 km), Black Pelican (14 km) and Avalon Pier (17 km).
+<sub>Facts used: break type: beach (researched); from the research quote: exposed; our data: facing west, window south–west-northwest, best swell west-southwest, offshore east; buoy: NDBC 46232 Point Loma South, 28 km; nearby: 3 within 25 km</sub>
 
-**Facts used:**
+**2. Vero Pier** · Florida · full · 54 words
 
-- town: from the spot's name (GeoNames gives Southern Shores)
-- faces 72° ENE (manual)
-- swell window 353°-147° (NWPS)
-- best swell 68° ENE
-- offshore wind 252° WSW
-- buoy NDBC 44056, 4 km
-- break type and bottom NOT used (model recall)
-- tide preference NOT used (unattributed)
-
-### 4. Deerfield Beach Pier (Florida Atlantic): pier (beach break), rich
-
-**New** (100 words):
-
-> The beach break beside Deerfield Beach Pier is exposed, sand-bottomed and throws both lefts and rights. The beach faces almost due east. It is open from north-northeast to south, apart from a narrow slice to the southeast, between 127° and 145°, that swell does not get through.
+> Vero Pier is an exposed beach break over a sandy bottom on the Florida coast. The shore faces east-northeast, and swell reaches it from north to south-southeast.
 >
-> An east swell running straight onto the sand is the one it wants, and a west wind is offshore. The tide is not a factor: it works at every stage. The City of Deerfield Beach has a live cam on the water, and the nearest buoy is off Hollywood Beach, 35 km away.
-
-**Current:**
-
-> Deerfield Beach Pier is an exposed beach break in Florida with both lefts and rights over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 35 km away, and its tides come from NOAA's Deerfield Beach, Hillsboro River station, 1 km away. This page has a live cam from City of Deerfield Beach. Nearby spots: Hillsboro Beach (1 km), Boca Raton Inlet (2 km) and Palmetto Pavilion (4 km).
-
-**Facts used:**
-
-- town: from the spot's name (GeoNames gives Hillsboro Beach)
-- break type: beach (researched: surfguru.com)
-- bottom: sand (researched: surfguru.com)
-- exposed; lefts and rights (research text, evidence_traits)
-- tide: all (researched)
-- faces 89° E (manual)
-- swell window 17°-127° and 145°-175° (NWPS)
-- best swell 96° E
-- offshore wind 269° W
-- buoy NDBC 41122, 35 km
-- cam: City of Deerfield Beach
-
-### 5. Madeira Beach (Gulf (Florida)): beach, middle
-
-**New** (88 words):
-
-> Madeira Beach is an exposed beach break on the Gulf, over sand, with peaks that go left and right. The shore faces southwest and is open to swell from due south round to west-northwest.
+> The best swell here comes from the east-northeast; the offshore wind is from the west-southwest. Aim for high tide. The nearest buoy is the Fort Pierce buoy.
 >
-> It lines up best on a southwest swell, and the offshore wind is a northeasterly. The Egmont Channel Entrance buoy, 26 km away, is the closest wave reading, and a USGS camera from its St. Petersburg coastal science center looks over the beach. Tide times come from NOAA's Long Key station, 6 km away.
-
-**Current:**
-
-> Madeira Beach is an exposed beach break in Florida with both lefts and rights over a sand bottom. Its nearest wave buoy is the Egmont Channel Entrance buoy (NDBC 42098), 26 km away, and its tides come from NOAA's Long Key, 0.5mi N. of Corey Causeway station, 6 km away. This page has a live cam from USGS St. Petersburg Coastal & Marine Science Center. Nearby spots: Redington Pier (2 km), Treasure Island FL (6 km) and St. Pete Beach (8 km).
-
-**Facts used:**
-
-- town: GeoNames nearest place (Madeira Beach), also the spot's name
-- break type: beach (researched: surfguru.com)
-- bottom: sand (researched: surfguru.com)
-- exposed; lefts and rights (research text, evidence_traits)
-- faces 225° SW (manual)
-- swell window 169°-299° (NWPS)
-- best swell 232° SW
-- offshore wind 45° NE
-- buoy NDBC 42098, 26 km
-- tide station: Long Key, 0.5mi N. of Corey Causeway, 6 km
-- cam: USGS St. Petersburg Coastal & Marine Science Center
-- tide preference: none held
-
-### 6. Destin Jetty (Gulf (Florida panhandle)): jetty, middle (thin side)
-
-**New** (82 words):
-
-> Destin Jetty is a jetty break in Destin, on a south-facing stretch of the Florida panhandle. It is open to swell from east-southeast round to west.
+> Nearby spots: Fort Pierce Inlet (23 km), North Jetty (23 km) and Sebastian Inlet (23 km).
 >
-> A straight south swell is ideal, with a north wind blowing offshore. The nearest wave buoy, off Orange Beach, is 106 km away, so treat it as a read on the Gulf rather than on this jetty. NOAA's East Pass station, 2 km away, gives the tide times, and the Destin Chamber runs a live cam.
 
-**Current:**
+<sub>Live today: Vero Pier is an exposed beach break in Florida over a sand bottom. It works best around high tide. Its nearest wave buoy is the Fort Pierce buoy (NDBC 41114), 19 km away, and its tides come from NOAA's Sebastian Inlet bridge station, 23 km away. Nearby spots: Fort Pierce Inlet (23 km), North Jetty (23 km) and Sebastian Inlet (23 km).</sub>
 
-> Destin Jetty is a jetty break in Florida. Its nearest wave buoy is the Orange Beach buoy (NDBC 42012), 106 km away, and its tides come from NOAA's East Pass (Destin) station, 2 km away. This page has a live cam from Destin Chamber. Nearby spots: Okaloosa Island Pier (8 km).
+<sub>Facts used: break type: beach (researched); from the research quote: exposed; bottom: sand (researched); tide: high (researched); our data: facing east-northeast, window north–south-southeast, best swell east-northeast, offshore west-southwest; buoy: NDBC 41114 Fort Pierce, 19 km; nearby: 3 within 25 km</sub>
 
-**Facts used:**
+**3. Leucadia** · California · full · 54 words
 
-- town: GeoNames nearest place (Destin), also in the spot's name
-- break type: jetty (reviewed)
-- faces 184° S (manual)
-- swell window 104°-264° (NWPS)
-- best swell 184° S
-- offshore wind 4° N
-- buoy NDBC 42012, 106 km
-- tide station: East Pass (Destin), 2 km
-- cam: Destin Chamber
-- bottom NOT used (model recall)
-- tide preference NOT used (unattributed)
-
-### 7. Leadbetter Beach (SoCal): point, rich
-
-**New** (101 words):
-
-> Leadbetter Beach, in Santa Barbara, is a right-hand point break over a mixed bottom. The beach itself faces southeast, yet its best swell arrives from the west, well round from straight on, so the waves come to it along the point rather than square to the sand.
+> Leucadia is an exposed beach break over sand near Encinitas, California. Facing west-southwest, it is open to swell from south round to northwest.
 >
-> Its swell window has two openings: a narrow one from the southeast and a wider one from south-southwest to west-northwest. Swell from due south, between them, does not reach it. Look for a west swell, a northwest wind offshore and a low to mid tide. The East Santa Barbara buoy is 22 km away.
-
-**Current:**
-
-> Leadbetter Beach is a right-hand point break in California over a mixed bottom. It works best from low to mid tide. Its nearest wave buoy is the East Santa Barbara buoy (NDBC 46053), 22 km away, and its tides come from NOAA's Santa Barbara station, 1 km away. Nearby spots: Sandspit (1 km), Mesa Lane (3 km) and Hammonds (6 km).
-
-**Facts used:**
-
-- town: GeoNames nearest place (Santa Barbara)
-- break type: point (researched: surfnerd.com)
-- bottom: mixed (researched: surfnerd.com)
-- right-hand (research text, evidence_traits)
-- tide: low to mid (researched)
-- faces 144° SE (manual)
-- swell window 127°-166° and 202°-290° (NWPS)
-- best swell 265° W
-- offshore wind 324° NW
-- buoy NDBC 46053, 22 km
-- inferred, not sourced: the best swell (265°) is 121° round from the way the beach faces (144°), hence 'along the point rather than square to the sand'
-
-### 8. The Wedge (SoCal): jetty, middle
-
-**New** (91 words):
-
-> The Wedge is a jetty break over sand at the entrance to Newport Bay. The beach faces south-southwest, and the swell window comes in two parts: south-southeast to southwest, and a narrow slot from west-southwest to west.
+> The best swell here comes from the west; the offshore wind is from the east-northeast. Any tide will do. The nearest buoy is the Leucadia Nearshore buoy, just 1 km away.
 >
-> Its best swell comes from the south-southwest, almost straight on. A north-northeast wind is the offshore one. Its swell window is read from CDIP's nearshore MOP model rather than from NWPS. San Pedro South, 28 km away, is the nearest wave buoy, and NOAA's tide station sits at the harbour entrance, 1 km off.
-
-**Current:**
-
-> The Wedge is a jetty break in California over a sand bottom. Its nearest wave buoy is the San Pedro South buoy (NDBC 46253), 28 km away, and its tides come from NOAA's Newport Bay Entrance, Corona del Mar station, 1 km away. Nearby spots: Corona Del Mar (1 km), Newport Beach (3 km) and Newport Point (4 km).
-
-**Facts used:**
-
-- town: the NOAA tide station's name, Newport Bay Entrance (GeoNames gives the San Joaquin Hills census area)
-- break type: jetty (researched: mondo.surf)
-- bottom: sand (researched: mondo.surf)
-- faces 210° SSW (manual)
-- swell window 153°-232° and 256°-279° (CDIP MOP)
-- best swell 212° SSW
-- offshore wind 30° NNE
-- buoy NDBC 46253, 28 km
-- tide station: Newport Bay Entrance, Corona del Mar, 1 km
-- tide preference NOT used (unattributed)
-
-### 9. Davenport Landing (NorCal): reef, rich
-
-**New** (87 words):
-
-> Davenport Landing is a left-hand reef break over rock near Davenport, on the Santa Cruz County coast. The coast here faces southwest, open to swell from due south round to west-northwest.
+> Nearby spots: Ponto Beach (2 km), Moonlight Beach (3 km) and D Street Encinitas (3 km).
 >
-> A southwest swell lines it up best, and the wind you want is from the northeast, blowing offshore. This is a low-tide spot, so plan your session around the low. The Monterey buoy, 31 km away, gives the nearest wave reading; tide times come from NOAA's Año Nuevo Island station, 15 km up the coast.
 
-**Current:**
+<sub>Live today: Leucadia is an exposed beach break in California over a sand bottom. It works at all stages of the tide. Its nearest wave buoy is the Leucadia Nearshore buoy (NDBC 46274), 1 km away, and its tides come from NOAA's La Jolla (Scripps Institution Wharf) station, 23 km away. Nearby spots: Ponto Beach (2 km), Moonlight Beach (3 km) and D Street Encinitas (3 km).</sub>
 
-> Davenport Landing is a left-hand reef break in California over a rock bottom. It works best around low tide. Its nearest wave buoy is the Monterey buoy (NDBC 46042), 31 km away, and its tides come from NOAA's Ano Nuevo Island station, 15 km away. Nearby spots: Scotts Creek (5 km), 4 Mile (8 km) and 3 Mile (9 km).
+<sub>Facts used: town: Encinitas (GeoNames, within 5 km); break type: beach (researched); from the research quote: exposed; bottom: sand (researched); tide: all (researched); our data: facing west-southwest, window south–northwest, best swell west, offshore east-northeast; buoy: NDBC 46274 Leucadia Nearshore, 1 km; nearby: 3 within 25 km</sub>
 
-**Facts used:**
+**4. Davis Park** · New York · short · 52 words
 
-- town: from the spot's name (GeoNames gives Bonny Doon); county from GeoNames
-- break type: reef (researched: yeeew.com)
-- bottom: rock (researched: yeeew.com)
-- left-hand (research text, evidence_traits)
-- tide: low (researched)
-- faces 225° SW (manual)
-- swell window 169°-295° (NWPS)
-- best swell 232° SW
-- offshore wind 45° NE
-- buoy NDBC 46042, 31 km
-- tide station: Año Nuevo Island, 15 km
-
-### 10. Nye Beach (Oregon): (type not sourced), thin
-
-**New** (54 words):
-
-> Nye Beach is in Newport, Oregon, on a shore that faces due west. It is open to swell from south-southwest round to north-northwest.
+> Davis Park, on the New York coast, faces south-southeast and takes swell from east round to west-southwest.
 >
-> A west swell suits it best, and an east wind blows offshore. The OOI Newport Shelf buoy, 19 km away, is the nearest wave reading, and NANOOS runs a live cam.
-
-**Current:**
-
-> Nye Beach is a surf spot in Oregon. Its nearest wave buoy is the OOI Newport Shelf buoy (NDBC 46097), 19 km away, and its tides come from NOAA's Yaquina Uscg Sta, Newport station, 2 km away. This page has a live cam from NANOOS. Nearby spots: Agate Beach Newport (2 km), South Beach Newport (5 km) and Otter Rock (17 km).
-
-**Facts used:**
-
-- town: GeoNames nearest place (Newport)
-- faces 270° W (manual)
-- swell window 193°-327° (NWPS)
-- best swell 260° W
-- offshore wind 90° E
-- buoy NDBC 46097, 19 km
-- cam: NANOOS
-- break type and bottom NOT used (model recall)
-- tide preference NOT used (unattributed)
-
-### 11. Queens Waikiki (Hawaii (Oahu)): (type not sourced), thin
-
-**New** (63 words):
-
-> Queens breaks over a mixed bottom off Waikiki, in Honolulu. The shore faces southwest, and swell reaches it from south-southeast round to west.
+> It works best on a south-southeast swell, with wind from the north-northwest, which blows offshore here. For a look, there is a live cam from FireIsland.com; the nearest buoy is the Long Island buoy.
 >
-> Its best swell comes from the south-southwest, and a northeast wind blows offshore. The Pearl Harbor Entrance buoy, 14 km away, is the closest wave reading, and a live cam from the Waikiki Beach Marriott looks out over the water.
-
-**Current:**
-
-> Queens Waikiki is a surf spot in Hawaii over a mixed bottom. Its nearest wave buoy is the Pearl Harbor Entrance buoy (NDBC 51211), 14 km away, and its tides come from NOAA's Honolulu station, 5 km away. This page has a live cam from Waikiki Beach Marriott. Nearby spots: Canoes Waikiki (1 km), Publics Waikiki (1 km) and Kaisers (2 km).
-
-**Facts used:**
-
-- town: Waikiki from the spot's name; Honolulu from GeoNames
-- bottom: mixed (researched: mondo.surf)
-- faces 233° SW (manual)
-- swell window 157°-267° (NWPS)
-- best swell 212° SSW
-- offshore wind 53° NE
-- buoy NDBC 51211, 14 km
-- cam: Waikiki Beach Marriott
-- break type NOT used (model recall)
-- tide preference NOT used (unattributed)
-
-### 12. Matunuck (New England (Rhode Island)): reef, middle
-
-**New** (86 words):
-
-> Matunuck, on the Rhode Island shore, is a sheltered reef break over a mixed bottom. It faces south, with a swell window that runs from east round to west-southwest.
+> Nearby spots: Ocean Bay Park (12 km), Smith Point Beach (13 km) and Saltaire (17 km).
 >
-> Straight south swell suits it, with a north wind blowing offshore, and it works at every stage of the tide. Ocean Mist runs a live cam here. The closest wave reading is the Block Island buoy, 57 km away, and tide times come from NOAA's station at Point Judith's Harbor of Refuge, 5 km along the shore.
 
-**Current:**
+<sub>Live today: Davis Park is a surf spot in New York. Its nearest wave buoy is the Long Island buoy (NDBC 44025), 49 km away, and its tides come from NOAA's Smith Point Bridge, Narrow Bay station, 13 km away. This page has a live cam from FireIsland.com. Nearby spots: Ocean Bay Park (12 km), Smith Point Beach (13 km) and Saltaire (17 km).</sub>
 
-> Matunuck is a sheltered reef break in Rhode Island over a mixed bottom. It works at all stages of the tide. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 57 km away, and its tides come from NOAA's Point Judith, Harbor of Refuge station, 5 km away. This page has a live cam from Ocean Mist. Nearby spots: Deep Hole (1 km), Marys (1 km) and East Matunuck State Beach (1 km).
+<sub>Facts used: our data: facing south-southeast, window east–west-southwest, best swell south-southeast, offshore north-northwest; buoy: NDBC 44025 Long Island, 49 km; cam: FireIsland.com (cam list); nearby: 3 within 25 km</sub>
 
-**Facts used:**
+**5. Oak Island Pier** · North Carolina · short · 52 words
 
-- town: the spot's own name (Matunuck is the village); GeoNames gives Wakefield-Peacedale
-- break type: reef (researched: surf-forecast.com)
-- bottom: mixed (researched: yeeew.com)
-- sheltered (research text, evidence_traits)
-- tide: all (researched)
-- faces 175° S (manual)
-- swell window 95°-255° (NWPS)
-- best swell 175° S
-- offshore wind 355° N
-- buoy NDBC 44097, 57 km
-- tide station: Point Judith, Harbor of Refuge, 5 km
-- cam: Ocean Mist
+> Oak Island Pier, near Long Beach in North Carolina, faces south-southwest and takes swell from southeast round to west-southwest.
+>
+> The best swell here comes from the south; the offshore wind is from the north-northeast. For a look, there is a live cam from SurfChex; the nearest buoy is the Wilmington Harbor buoy.
+>
+> Nearby spots: Fort Fisher (17 km), Kure Beach (18 km) and Holden Beach (22 km).
+>
 
-## Before any of this goes live: questions for you
+<sub>Live today: Oak Island Pier is a surf spot in North Carolina. Its nearest wave buoy is the Wilmington Harbor buoy (NDBC 41108), 21 km away, and its tides come from NOAA's Federal Point station, 18 km away. This page has a live cam from SurfChex. Nearby spots: Fort Fisher (17 km), Kure Beach (18 km) and Holden Beach (22 km).</sub>
 
-1. **Nearby spots.** Today every description ends with "Nearby spots: A (n km), B (n km)". The spot page turns those names into links (`frontend/lib/spotDescription.ts`), and nothing else on the page lists them. The samples leave the sentence out, which would lose those links. Options:
-   - keep it as a short third line;
-   - or give nearby spots their own small list on the page.
-2. **How to write 435 full and 212 short ones.** These 12 were written by hand from the facts listed. The pipeline writes descriptions from a template on every run, and a model was tried in 2026-10 and dropped because it produced self-talk on the thinnest spots (`pipeline/descriptions.py`, "Why a template, not a model"). Two ways forward:
-   - a richer template with several phrasings per fact, chosen per spot, so neighbours don't read alike. It stays checkable and needs no new process;
-   - written once per spot from the same facts (by hand or with a model), each checked against its fact list and stored with it, and rewritten only when a fact changes.
-3. **Inferences.** A few lines reason from our numbers rather than state them, such as Leadbetter's swell coming "along the point". They are marked in the fact lists. Say whether that kind of line is welcome or should go.
+<sub>Facts used: town: Long Beach (GeoNames, within 5 km); our data: facing south-southwest, window southeast–west-southwest, best swell south, offshore north-northeast; buoy: NDBC 41108 Wilmington Harbor, 21 km; cam: SurfChex (cam list); nearby: 3 within 25 km</sub>
+
+**6. 30th Street Pier** · New Jersey · full · 55 words
+
+> 30th Street Pier is an exposed beach break near Avalon, New Jersey. It faces east-southeast, with a swell window from northeast to south-southwest.
+>
+> Any tide will do. Look for an east-southeast swell and a wind from the west-northwest, offshore at this spot. The closest wave reading comes from the Bethany Beach buoy, 68 km away.
+>
+> Nearby spots: Avalon NJ (1 km), Avalon Jetty (2 km) and 56th Street (6 km).
+>
+
+<sub>Live today: 30th Street Pier is an exposed beach break in New Jersey. It works at all stages of the tide. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 68 km away, and its tides come from NOAA's Stone Harbor, Great Channel station, 6 km away. Nearby spots: Avalon NJ (1 km), Avalon Jetty (2 km) and 56th Street (6 km).</sub>
+
+<sub>Facts used: town: Avalon (GeoNames, within 5 km); break type: beach (researched); from the research quote: exposed; tide: all (researched); our data: facing east-southeast, window northeast–south-southwest, best swell east-southeast, offshore west-northwest; buoy: NDBC 44084 Bethany Beach, 68 km; nearby: 3 within 25 km</sub>
+
+**7. Laniakea** · Hawaii · full · 45 words
+
+> Laniakea is a reef break on a rock bottom near Hale'iwa, Hawaii. It faces northwest, with a swell window from west to north-northeast.
+>
+> Swell from the northwest lines it up best; wind from the southeast blows offshore. The nearest buoy is the Waimea Bay buoy.
+>
+> Nearby spots: Chuns Reef (1 km), Puaena Point (3 km) and Haleiwa Ali'i Beach (3 km).
+>
+
+<sub>Live today: Laniakea is a reef break in Hawaii over a rock bottom. Its nearest wave buoy is the Waimea Bay buoy (NDBC 51201), 6 km away, and its tides come from NOAA's Haleiwa, Waialua Bay station, 3 km away. Nearby spots: Chuns Reef (1 km), Puaena Point (3 km) and Haleiwa Ali'i Beach (3 km).</sub>
+
+<sub>Facts used: town: Hale'iwa (GeoNames, within 5 km); break type: reef (researched); bottom: rock (researched); our data: facing northwest, window west–north-northeast, best swell northwest, offshore southeast; buoy: NDBC 51201 Waimea Bay, 6 km; nearby: 3 within 25 km</sub>
+
+**8. Cape Disappointment** · Washington · short · 44 words
+
+> Cape Disappointment is on the Washington coast. Facing west-southwest, it is open to swell from south round to north-northwest.
+>
+> A west swell is the one to wait for, and an east-northeast wind is offshore. The closest wave reading comes from the Clatsop Spit buoy.
+>
+> Nearby spots: Long Beach WA (9 km).
+>
+
+<sub>Live today: Cape Disappointment is a surf spot in Washington. Its nearest wave buoy is the Clatsop Spit buoy (NDBC 46243), 8 km away, and its tides come from NOAA's Columbia River entrance (N. Jetty) station, 2 km away. Nearby spots: Long Beach WA (9 km).</sub>
+
+<sub>Facts used: our data: facing west-southwest, window south–north-northwest, best swell west, offshore east-northeast; buoy: NDBC 46243 Clatsop Spit, 8 km; nearby: 1 within 25 km</sub>
+
+**9. Sea Island** · Georgia · full · 59 words
+
+> Sea Island is an exposed beach break over sand on the Georgia coast. Facing southeast, it is open to swell from east-northeast round to south.
+>
+> The swell it wants comes from the east-southeast. Pair it with a northwest wind, which is offshore here. Mid to high tide suits it. The closest wave reading comes from the Grays Reef buoy.
+>
+> Nearby spots: St Simons Island (10 km) and Jekyll Island (18 km).
+>
+
+<sub>Live today: Sea Island is an exposed beach break in Georgia over a sand bottom. It works best from mid to high tide. Its nearest wave buoy is the Grays Reef buoy (NDBC 41008), 48 km away. Nearby spots: St Simons Island (10 km) and Jekyll Island (18 km).</sub>
+
+<sub>Facts used: break type: beach (researched); from the research quote: exposed; bottom: sand (researched); tide: mid_high (researched); our data: facing southeast, window east-northeast–south, best swell east-southeast, offshore northwest; buoy: NDBC 41008 Grays Reef, 48 km; nearby: 2 within 25 km</sub>
+
+**10. S-Turns** · North Carolina · short · 56 words
+
+> S-Turns is on the North Carolina coast. It faces east-northeast, with a swell window from north round to south-southeast and from south-southwest to southwest. Between those, the swell window is closed.
+>
+> The best swell here comes from the east; the offshore wind is from the west-southwest. The closest wave reading comes from the Oregon Inlet buoy.
+>
+> Nearby spots: Rodanthe (1 km), Salvo (8 km) and North Pea Island (18 km).
+>
+
+<sub>Live today: S-Turns is a surf spot in North Carolina. Its nearest wave buoy is the Oregon Inlet buoy (NDBC 44095), 20 km away, and its tides come from NOAA's Oregon Inlet (USCG Station) station, 19 km away. Nearby spots: Rodanthe (1 km), Salvo (8 km) and North Pea Island (18 km).</sub>
+
+<sub>Facts used: our data: facing east-northeast, window north–south-southeast + south-southwest–southwest, best swell east, offshore west-southwest; buoy: NDBC 44095 Oregon Inlet, 20 km; nearby: 3 within 25 km</sub>
+
+**11. Indicators** · Puerto Rico · full · 55 words
+
+> Indicators, near Rincon in Puerto Rico, is a point break over a rocky bottom. The shore faces west, and swell reaches it from south round to north-northeast.
+>
+> Wait for swell from the north-northwest and wind from the east, which is offshore here. The closest wave reading comes from the Rincon buoy, just 2 km away.
+>
+> Nearby spots: Maria's (1 km), Rincon Domes (1 km) and Steps Beach Rincon (1 km).
+>
+
+<sub>Live today: Indicators is a point break in Puerto Rico over a rock bottom. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 2 km away, and its tides come from NOAA's Mayaguez station, 20 km away. Nearby spots: Maria's (1 km), Rincon Domes (1 km) and Steps Beach Rincon (1 km).</sub>
+
+<sub>Facts used: town: Rincon (GeoNames, within 5 km); break type: point (researched); bottom: rock (researched); our data: facing west, window south–north-northeast, best swell north-northwest, offshore east; buoy: NDBC 41115 Rincon, 2 km; nearby: 3 within 25 km</sub>
+
+**12. Kiahuna Beach** · Hawaii · short · 35 words
+
+> Kiahuna Beach, near Koloa in Hawaii, faces southwest and takes swell from east round to west. Its bottom is sand.
+>
+> Look for a south swell and a wind from the northeast, offshore at this spot.
+>
+> Nearby spots: Poipu Beach (1 km) and Pakala (21 km).
+>
+
+<sub>Live today: Kiahuna Beach is a surf spot in Hawaii over a sand bottom. Its tides come from NOAA's Nawiliwili station, 14 km away. Nearby spots: Poipu Beach (1 km) and Pakala (21 km).</sub>
+
+<sub>Facts used: town: Koloa (GeoNames, within 5 km); bottom: sand (researched); our data: facing southwest, window east–west, best swell south, offshore northeast; nearby: 2 within 25 km</sub>
+
+**13. Kiawah Island Beach** · South Carolina · short · 49 words
+
+> Kiawah Island Beach, on the South Carolina coast, faces south-southeast and takes swell from east round to southwest.
+>
+> A south-southeast swell is the one to wait for, and a north-northwest wind is offshore. A live cam from EarthCam shows the water, and the nearest buoy is NDBC buoy 41076.
+>
+> Nearby spots: Folly Beach Pier (18 km), Edisto Beach (20 km) and Folly Beach Washout (22 km).
+>
+
+<sub>Live today: Kiawah Island Beach is a surf spot in South Carolina. Its nearest wave buoy is NDBC buoy 41076, 44 km away, and its tides come from NOAA's Kiawah River Bridge station, 1 km away. This page has a live cam from EarthCam. Nearby spots: Folly Beach Pier (18 km), Edisto Beach (20 km) and Folly Beach Washout (22 km).</sub>
+
+<sub>Facts used: our data: facing south-southeast, window east–southwest, best swell south-southeast, offshore north-northwest; buoy: NDBC 41076, 44 km; cam: EarthCam (cam list); nearby: 3 within 25 km</sub>
+
+**14. Stone Harbor** · New Jersey · full · 65 words
+
+> Stone Harbor is a beach break on a sand bottom in New Jersey. It faces southeast, with a swell window from northeast round to south.
+>
+> Look for an east-southeast swell and a wind from the northwest, offshore at this spot. For a look, there is a live cam from Stone Harbor Property Owners Association; the nearest buoy is the Bethany Beach buoy, 61 km away.
+>
+> Nearby spots: North Wildwood (5 km), 30th Street Pier (7 km) and Avalon NJ (7 km).
+>
+
+<sub>Live today: Stone Harbor is a beach break in New Jersey over a sand bottom. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 61 km away, and its tides come from NOAA's Stone Harbor, Great Channel station, 1 km away. This page has a live cam from Stone Harbor Property Owners Association. Nearby spots: North Wildwood (5 km), 30th Street Pier (7 km) and Avalon NJ (7 km).</sub>
+
+<sub>Facts used: break type: beach (researched); bottom: sand (researched); our data: facing southeast, window northeast–south, best swell east-southeast, offshore northwest; buoy: NDBC 44084 Bethany Beach, 61 km; cam: Stone Harbor Property Owners Association (cam list); nearby: 3 within 25 km</sub>
+
+**15. Gordon Pond** · Delaware · short · 42 words
+
+> Gordon Pond, near Rehoboth Beach in Delaware, faces east and takes swell from northeast round to south-southeast.
+>
+> Look for an east-southeast swell and a wind from the west, offshore at this spot. The closest wave reading comes from the Bethany Beach buoy.
+>
+> Nearby spots: Rehoboth Beach (4 km), Dewey Beach (6 km) and Indian River Inlet (16 km).
+>
+
+<sub>Live today: Gordon Pond is a surf spot in Delaware. Its nearest wave buoy is the Bethany Beach buoy (NDBC 44084), 24 km away, and its tides come from NOAA's Rehoboth Beach station, 4 km away. Nearby spots: Rehoboth Beach (4 km), Dewey Beach (6 km) and Indian River Inlet (16 km).</sub>
+
+<sub>Facts used: town: Rehoboth Beach (GeoNames, within 5 km); our data: facing east, window northeast–south-southeast, best swell east-southeast, offshore west; buoy: NDBC 44084 Bethany Beach, 24 km; nearby: 3 within 25 km</sub>
+
+**16. Dania Beach Pier** · Florida · full · 72 words
+
+> Dania Beach Pier, in Florida, is a beach break on a mixed bottom. The shore faces east, and swell reaches it from north-northeast round to east-southeast and from southeast to south. Swell from between those does not get in.
+>
+> Swell from the east lines it up best; wind from the west blows offshore. For a look, there is a live cam from Live Beaches; the nearest buoy is the Hollywood Beach buoy.
+>
+> Nearby spots: Spoils (4 km), Fort Lauderdale Beach (10 km) and Sunny Isles (14 km).
+>
+
+<sub>Live today: Dania Beach Pier is a beach break in Florida over a mixed bottom. Its nearest wave buoy is the Hollywood Beach buoy (NDBC 41122), 7 km away, and its tides come from NOAA's Whiskey Creek, south entrance, ICWW station, 1 km away. This page has a live cam from Live Beaches. Nearby spots: Spoils (4 km), Fort Lauderdale Beach (10 km) and Sunny Isles (14 km).</sub>
+
+<sub>Facts used: break type: beach (researched); bottom: mixed (researched); our data: facing east, window north-northeast–east-southeast + southeast–south, best swell east, offshore west; buoy: NDBC 41122 Hollywood Beach, 7 km; cam: Live Beaches (cam list); nearby: 3 within 25 km</sub>
+
+**17. Matagorda Beach** · Texas · short · 43 words
+
+> Matagorda Beach, on the Texas coast, faces south-southeast and takes swell from east-northeast round to southwest.
+>
+> A south-southeast swell is the one to wait for, and a north-northwest wind is offshore. The closest wave reading comes from NDBC buoy 42032, 102 km away.
+>
+
+<sub>Live today: Matagorda Beach is a surf spot in Texas. Its nearest wave buoy is NDBC buoy 42032, 102 km away, and its tides come from NOAA's East Matagorda station, 11 km away.</sub>
+
+<sub>Facts used: our data: facing south-southeast, window east-northeast–southwest, best swell south-southeast, offshore north-northwest; buoy: NDBC 42032, 102 km</sub>
+
+**18. Pools** · Puerto Rico · full · 60 words
+
+> Pools, near Rincon in Puerto Rico, is a reef break over a rocky bottom with lefts as well as rights. The shore faces north-northwest, and swell reaches it from south-southwest to north-northeast.
+>
+> Wait for swell from the west-northwest and wind from the south-southeast, which is offshore here. The closest wave reading comes from the Rincon buoy, just 2 km away.
+>
+> Nearby spots: Sandy Beach (1 km), Rincon Domes (1 km) and Indicators (1 km).
+>
+
+<sub>Live today: Pools is a reef break in Puerto Rico with both lefts and rights over a rock bottom. Its nearest wave buoy is the Rincon buoy (NDBC 41115), 2 km away, and its tides come from NOAA's Mayaguez station, 20 km away. Nearby spots: Sandy Beach (1 km), Rincon Domes (1 km) and Indicators (1 km).</sub>
+
+<sub>Facts used: town: Rincon (GeoNames, within 5 km); break type: reef (researched); from the research quote: lefts and rights; bottom: rock (researched); our data: facing north-northwest, window south-southwest–north-northeast, best swell west-northwest, offshore south-southeast; buoy: NDBC 41115 Rincon, 2 km; nearby: 3 within 25 km</sub>
+
+**19. Charlestown Town Beach** · Rhode Island · short · 69 words
+
+> Charlestown Town Beach is in Rhode Island. It faces southeast, with a swell window from east to south-southeast and from south to southwest. Between those, the swell window is closed.
+>
+> The best swell here comes from the south-southeast; the offshore wind is from the northwest. For a look, there is a live cam from Town of Charlestown RI; the nearest buoy is the Block Island buoy, 61 km away.
+>
+> Nearby spots: Breachway (1 km), East Beach (1 km) and Moonstone Beach RI (6 km).
+>
+
+<sub>Live today: Charlestown Town Beach is a surf spot in Rhode Island. Its nearest wave buoy is the Block Island buoy (NDBC 44097), 61 km away, and its tides come from NOAA's Weekapaug Point, Block Island Sound station, 12 km away. This page has a live cam from Town of Charlestown RI. Nearby spots: Breachway (1 km), East Beach (1 km) and Moonstone Beach RI (6 km).</sub>
+
+<sub>Facts used: our data: facing southeast, window east–south-southeast + south–southwest, best swell south-southeast, offshore northwest; buoy: NDBC 44097 Block Island, 61 km; cam: Town of Charlestown RI (cam list); nearby: 3 within 25 km</sub>
+
+**20. La Push Second Beach** · Washington · short · 48 words
+
+> La Push Second Beach sits on the Washington coast. Facing southwest, it is open to swell from south-southeast round to northwest.
+>
+> It works best on a southwest swell, with wind from the northeast, which blows offshore here. The nearest buoy is the Cape Elizabeth buoy, 60 km away.
+>
+> Nearby spots: La Push Third Beach (3 km), La Push First Beach (3 km) and Rialto Beach (4 km).
+>
+
+<sub>Live today: La Push Second Beach is a surf spot in Washington. Its nearest wave buoy is the Cape Elizabeth buoy (NDBC 46041), 60 km away, and its tides come from NOAA's La Push, Quillayute River station, 1 km away. Nearby spots: La Push Third Beach (3 km), La Push First Beach (3 km) and Rialto Beach (4 km).</sub>
+
+<sub>Facts used: our data: facing southwest, window south-southeast–northwest, best swell southwest, offshore northeast; buoy: NDBC 46041 Cape Elizabeth, 60 km; nearby: 3 within 25 km</sub>
 

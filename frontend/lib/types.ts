@@ -50,8 +50,9 @@ export type Spot = {
    *  carry tide_norm but no tide_level_ft, and the page shows the tide's times, not feet
    *  (lib/tideTiming.ts). Absent on a row read before the column existed: read as false. */
   tide_height_suppressed?: boolean | null;
-  /** 2-3 sentence factual blurb seeded by generate_descriptions and
-   *  edited manually thereafter. Null until generation runs. */
+  /** The spot's description, written once from its facts and stored (pipeline/descriptions.py):
+   *  two short paragraphs and a "Nearby spots" line, separated by blank lines. Null until one is
+   *  written. */
   description: string | null;
   /** Swell-source provenance: "cdip_mop" for spots fed by the CDIP MOP
    *  nearshore model (drives the CDIP attribution credit), else null. */

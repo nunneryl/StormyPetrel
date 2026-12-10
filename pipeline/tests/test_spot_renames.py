@@ -71,7 +71,7 @@ def test_the_slugs_are_the_new_ones():
 
 def test_the_migration_carries_the_texts_of_its_day():
     """025 wrote the template-t3 texts the cache held on the day of the rename. The cache has
-    since moved on (template t4, descriptions v2); the import test below holds the CURRENT cache
+    since moved on (descriptions v3, written once and stored); the import test below holds the CURRENT
     entry of each renamed spot against the import's own check instead."""
     cache = json.loads(_read("pipeline/data/spot_descriptions.json"))
     rows = {slug: (text, sig, old) for slug, text, sig, old in re.findall(
@@ -80,7 +80,7 @@ def test_the_migration_carries_the_texts_of_its_day():
     assert set(rows) == set(NEW)
     for slug, text in TEXT.items():
         assert rows[slug][0] == text, slug
-        assert cache[slug]["description"].startswith(NEW[slug] + " is "), slug
+        assert NEW[slug] in cache[slug]["description"], slug
     # The signatures the two spots carried before the rename (the cache entries it replaced).
     assert rows["indialantic"][2] == "v2:6afa2725115ca62f"
     assert rows["ventnor-pier"][2] == "v2:a7d8dfda534b4b61"

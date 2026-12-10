@@ -14,7 +14,7 @@ inside a window. Totals, before and after:
   * optimals more than 90 degrees from the facing,
   * spots whose facing is outside every arc,
   * NWPS trust tiers (nwps_nearshore._spot_tier),
-  * descriptions the next db_import would flag for a rewrite: the stored v2 signature in
+  * descriptions the next db_import would flag for a rewrite: the stored v3 signature in
     pipeline/data/spot_descriptions.json no longer matches the spot's payload.
 The regression check lists every Hawaii and Puerto Rico spot whose open window WITHIN 90
 degrees of its facing got narrower, with the degrees lost. Membership is
@@ -29,9 +29,8 @@ import sys
 from collections import Counter
 
 from .db_import import _slugify
-from .descriptions import description_payload, description_signature, is_v2, spot_fields
+from .descriptions import STORED as DESCRIPTION_CACHE, description_payload, description_signature, is_current, spot_fields
 from .forecast.nwps_nearshore import _spot_tier
-from .generate_descriptions import OUTPUT_FILE as DESCRIPTION_CACHE
 from .interpret import in_any_arc
 
 STEP = 0.5
@@ -73,13 +72,13 @@ def measure(spot):
 
 
 def stale_descriptions(spots, cache):
-    """Slugs whose stored v2 signature no longer matches the spot's payload."""
+    """Slugs whose stored v3 signature no longer matches the spot's payload."""
     out = []
     for s in spots:
         slug = _slugify(s.get("name"))
         rec = cache.get(slug) or {}
         sig = rec.get("signature")
-        if is_v2(sig) and sig != description_signature(description_payload(spot_fields(s))):
+        if is_current(sig) and sig != description_signature(description_payload(spot_fields(s))):
             out.append(slug)
     return sorted(out)
 
