@@ -310,9 +310,11 @@ def test_a_spots_count_reads_only_that_spots_rows(conn, big):
     one = _plan(conn, f"SELECT count(*) FROM {big}.forecasts WHERE spot_id = 419 AND {month}")
     scans = [n for n in _scans(one) if "Scan" in n["Node Type"]]
     assert [n["Node Type"] for n in scans] in (["Index Only Scan"], ["Index Scan"]), scans
-    assert scans[0]["Index Name"].endswith("spot_id_valid_time_idx") and scans[0]["Plan Rows"] <= 1100
+    # The estimate comes from ANALYZE's sample, so it is not exact (1,000 rows; CI estimated
+    # 1,600 once): the bound is the order of magnitude, one spot's rows against the month's.
+    assert scans[0]["Index Name"].endswith("spot_id_valid_time_idx") and scans[0]["Plan Rows"] <= 20_000
     whole = _plan(conn, f"SELECT count(*) FROM {big}.forecasts WHERE {month}")
-    assert max(n["Plan Rows"] for n in _scans(whole) if "Scan" in n["Node Type"]) >= 900_000
+    assert max(n["Plan Rows"] for n in _scans(whole) if "Scan" in n["Node Type"]) >= 500_000
 
 
 @needs_db
