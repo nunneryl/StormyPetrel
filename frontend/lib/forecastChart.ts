@@ -92,10 +92,20 @@ export function axisLabel(iso: string, tz: string): string {
 
 export function buildForecastChart(
   rows: readonly ChartRow[],
-  opts: { timeZone: string; offshoreDeg: number | null; windowArcs: readonly WindowArc[] | null | undefined; facingDeg: number | null | undefined; timingOnly: boolean },
+  opts: { timeZone: string; offshoreDeg: number | null; windowArcs: readonly WindowArc[] | null | undefined; facingDeg: number | null | undefined; timingOnly: boolean;
+    /** Now. When given, the columns start from now (as before, from the rows at or after it), and
+     *  EVERY high and low from now on is drawn: the tide is also read one hour back, so a turn in
+     *  the first hour is found, and a turn before today's first three-hour column (Galveston's
+     *  5:20pm high on a page built at 3:05pm) is drawn at the left edge of today, with its own
+     *  time. Without it, only turns inside the columns are drawn (the chart before 2026-12-10). */
+    nowMs?: number },
 ): ForecastChartData {
-  const { timeZone: tz, offshoreDeg, windowArcs, facingDeg, timingOnly } = opts;
-  const hourly = [...rows].filter((r) => Number.isFinite(Date.parse(r.valid_time))).sort((a, b) => Date.parse(a.valid_time) - Date.parse(b.valid_time));
+  const { timeZone: tz, offshoreDeg, windowArcs, facingDeg, timingOnly, nowMs } = opts;
+  const sorted = [...rows].filter((r) => Number.isFinite(Date.parse(r.valid_time))).sort((a, b) => Date.parse(a.valid_time) - Date.parse(b.valid_time));
+  const hourly = nowMs === undefined ? sorted : sorted.filter((r) => Date.parse(r.valid_time) >= nowMs);
+  // The tide's own rows: from one hour before now when now is given, so a turn just after now has
+  // the point before it.
+  const tideRows = nowMs === undefined ? sorted : sorted.filter((r) => Date.parse(r.valid_time) >= nowMs - H);
   const sampled = hourly.filter((r) => isThreeHourMark(r.valid_time, tz));
   const byDay = new Map<string, ChartRow[]>();
   for (const r of sampled) {
@@ -111,13 +121,18 @@ export function buildForecastChart(
   // The tide, hourly, on one scale for all five days.
   const tideOf = (r: ChartRow) => (timingOnly ? r.tide_norm : r.tide_level_ft);
   const end = shown.length ? Date.parse(shown[shown.length - 1].valid_time) + STEP : 0;
-  const tidePts = hourly
+  const tidePts = tideRows
     .map((r) => ({ t: Date.parse(r.valid_time), v: tideOf(r) }))
     .filter((p): p is { t: number; v: number } => p.v !== null && p.v !== undefined && Number.isFinite(p.v) && p.t <= end);
-  const tLo = Math.min(...tidePts.map((p) => p.v));
-  const tHi = Math.max(...tidePts.map((p) => p.v));
+  // The curve and its scale from now on, as before (the hour read back only finds a turn).
+  const scalePts = nowMs === undefined ? tidePts : tidePts.filter((p) => p.t >= nowMs);
+  const tLo = Math.min(...scalePts.map((p) => p.v));
+  const tHi = Math.max(...scalePts.map((p) => p.v));
   const ty = (v: number) => (tHi > tLo ? (v - tLo) / (tHi - tLo) : 0.5);
-  const turns = tideTurns(tidePts.map((p) => ({ t: p.t, iso: new Date(p.t).toISOString(), norm: p.v })));
+  const turns = tideTurns(tidePts.map((p) => ({ t: p.t, iso: new Date(p.t).toISOString(), norm: p.v })))
+    .filter((tr) => nowMs === undefined || tr.t >= nowMs);
+  // The first column's time: a turn from now until then is drawn at the left edge of today.
+  const firstStart = sampled.length ? Date.parse(sampled[0].valid_time) : Infinity;
 
   const days: ChartDay[] = [];
   for (const [key, dayRows] of byDay) {
@@ -147,14 +162,16 @@ export function buildForecastChart(
       key,
       label: fmtDay(dayRows[0].valid_time, tz),
       cols,
-      tide: tidePts.filter((p) => p.t >= start - H && p.t <= start + span + H).map((p) => ({ x: xOf(p.t), y: ty(p.v) })),
+      tide: scalePts.filter((p) => p.t >= start - H && p.t <= start + span + H).map((p) => ({ x: xOf(p.t), y: ty(p.v) })),
       turns: turns
-        .filter((tr) => tr.t >= start && tr.t < start + span)
+        .filter((tr) => (tr.t >= start && tr.t < start + span)
+          || (nowMs !== undefined && start === firstStart && tr.t < start))
         .map((tr) => ({
-          x: xOf(tr.t),
+          x: Math.max(0, xOf(tr.t)),
           // tideTurns clamps its level to 0..1 (it is written for tide positions), so the marker
-          // sits on the nearest hourly point of the curve instead.
-          y: ty(tidePts.reduce((m, p) => (Math.abs(p.t - tr.t) < Math.abs(m.t - tr.t) ? p : m)).v),
+          // sits on the nearest hourly point of the curve instead; a turn before today's first
+          // column, drawn at its left edge, sits on the curve at that edge.
+          y: ty(tidePts.reduce((m, p) => (Math.abs(p.t - Math.max(tr.t, start)) < Math.abs(m.t - Math.max(tr.t, start)) ? p : m)).v),
           kind: tr.kind,
           text: `${tr.kind === 'high' ? 'H' : 'L'} ${fmtClock(new Date(tr.t).toISOString(), tz)}`,
         })),
