@@ -174,6 +174,9 @@ WORKFLOWS = {
         "pipeline.nwps_stale_gate",
         # loads each refreshed page once (GET only); standard library, imports no pipeline module
         "pipeline.warm_pages",
+        # posts the refreshed pages' URLs to IndexNow; reads revalidated_paths.json; standard
+        # library, imports no pipeline module
+        "pipeline.indexnow",
         # writes forecast_leads and model_at_buoys after the push (migration 030); reads
         # ratings.json, ww3.json, the GRIB cache and the spots table; never a report
         "pipeline.accuracy_capture",

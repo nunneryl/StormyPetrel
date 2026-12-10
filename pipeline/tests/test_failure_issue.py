@@ -320,13 +320,13 @@ def test_every_failing_step_is_listed_the_first_named_as_the_failure():
 
 
 def test_a_failed_job_with_no_failed_step_says_so_and_points_at_the_log():
-    jobs = [{"name": "resolve-cams (YouTube live IDs)", "conclusion": "failure", "steps": [
+    jobs = [{"name": "cams-check (daily link check)", "conclusion": "failure", "steps": [
         {"name": "Set up job", "conclusion": "success"}]}]
-    assert FI.failure_lines(["resolve-cams"], needs(resolve_cams="failure"), jobs) == [
-        "- job `resolve-cams` failed",
-        "- failing step: none recorded in resolve-cams (YouTube live IDs); see its log"]
-    assert FI.failure_lines(["resolve-cams"], needs(resolve_cams="failure"), []) == [
-        "- job `resolve-cams` failed",
+    assert FI.failure_lines(["cams-check"], needs(cams_check="failure"), jobs) == [
+        "- job `cams-check` failed",
+        "- failing step: none recorded in cams-check (daily link check); see its log"]
+    assert FI.failure_lines(["cams-check"], needs(cams_check="failure"), []) == [
+        "- job `cams-check` failed",
         "- failing step: no failed job in this run's job list; see the run"]
 
 
@@ -482,8 +482,8 @@ def test_a_pull_request_is_never_taken_for_the_issue():
 
 def test_issues_of_another_workflow_are_not_touched():
     gh = FakeGitHub(issues=[{"number": 230, "title": "t", "state": "open",
-                             "labels": ["cron-failure", "resolve-cams"],
-                             "body": '<!-- failure-issue {"failing": ["resolve-cams"]} -->'}],
+                             "labels": ["cron-failure", "cams-check"],
+                             "body": '<!-- failure-issue {"failing": ["cams-check"]} -->'}],
                     jobs=FAILED_DAILY)
     FI.report(gh, ctx(), needs(daily_report="failure"))
     assert gh.open_issues() == [230, 231] and gh.issues[230]["comments"] == []
@@ -657,13 +657,13 @@ def _run(server, event="schedule", results=None, run="2121", raw_needs=None):
         "NO_PROXY": "127.0.0.1,localhost",
         "GITHUB_API_URL": server.url, "GITHUB_SERVER_URL": "https://github.com",
         "GITHUB_REPOSITORY": REPO, "GITHUB_RUN_ID": "3729837" + run, "GITHUB_RUN_NUMBER": run,
-        "GITHUB_RUN_ATTEMPT": "1", "GITHUB_WORKFLOW": "resolve-cams", "GITHUB_EVENT_NAME": event,
+        "GITHUB_RUN_ATTEMPT": "1", "GITHUB_WORKFLOW": "cams-check", "GITHUB_EVENT_NAME": event,
     })
     names = _action_env()
     assert names == {"FAILURE_ISSUE_NEEDS": "${{ inputs.needs }}",
                      "GITHUB_TOKEN": "${{ inputs.token }}"}, names
     env["FAILURE_ISSUE_NEEDS"] = raw_needs if raw_needs is not None else json.dumps(
-        {"resolve-cams": {"result": results or "failure", "outputs": {}}})
+        {"cams-check": {"result": results or "failure", "outputs": {}}})
     env["GITHUB_TOKEN"] = "t0ken"
     return subprocess.run([sys.executable, str(SCRIPT)], env=env, capture_output=True,
                           text=True, timeout=60)
@@ -671,8 +671,8 @@ def _run(server, event="schedule", results=None, run="2121", raw_needs=None):
 
 @pytest.fixture
 def server():
-    jobs = [{"name": "resolve-cams (YouTube live IDs)", "conclusion": "failure", "html_url": "h",
-             "steps": [{"name": "Resolve cam embeds", "conclusion": "failure"}]}]
+    jobs = [{"name": "cams-check (daily link check)", "conclusion": "failure", "html_url": "h",
+             "steps": [{"name": "Check every cam's page", "conclusion": "failure"}]}]
     s = _Server(FakeGitHub(jobs=jobs))
     yield s
     s.close()
@@ -681,11 +681,11 @@ def server():
 def test_the_script_opens_then_closes_over_real_http(server):
     done = _run(server)
     assert done.returncode == 0, done.stdout + done.stderr
-    assert done.stdout == "resolve-cams: failed ['resolve-cams']; opened #201\n"
+    assert done.stdout == "cams-check: failed ['cams-check']; opened #201\n"
     first = server.seen[0]
     assert (first["method"], first["path"], first["query"]) == (
         "GET", "/repos/o/r/issues",
-        {"state": "open", "labels": "cron-failure,resolve-cams", "per_page": "100"})
+        {"state": "open", "labels": "cron-failure,cams-check", "per_page": "100"})
     for r in server.seen:
         h = {k.lower(): v for k, v in r["headers"].items()}
         assert h["authorization"] == "Bearer t0ken"
@@ -695,23 +695,23 @@ def test_the_script_opens_then_closes_over_real_http(server):
         ("GET", "/repos/o/r/issues"),
         ("GET", "/repos/o/r/actions/runs/37298372121/attempts/1/jobs"),
         ("GET", "/repos/o/r/labels/cron-failure"),
-        ("GET", "/repos/o/r/labels/resolve-cams"),
+        ("GET", "/repos/o/r/labels/cams-check"),
         ("POST", "/repos/o/r/labels"),
         ("POST", "/repos/o/r/issues")]
-    assert server.seen[-1]["body"]["title"] == "[cron] resolve-cams failing"
-    assert "- failing step: **Resolve cam embeds** in [resolve-cams (YouTube live IDs)](h)" in (
+    assert server.seen[-1]["body"]["title"] == "[cron] cams-check failing"
+    assert "- failing step: **Check every cam's page** in [cams-check (daily link check)](h)" in (
         server.seen[-1]["body"]["body"])
 
     done = _run(server, results="success", run="2122")
     assert done.returncode == 0, done.stdout + done.stderr
-    assert done.stdout == "resolve-cams: succeeded ['resolve-cams']; closed #201\n"
+    assert done.stdout == "cams-check: succeeded ['cams-check']; closed #201\n"
     assert server.seen[-1]["method"] == "PATCH" and server.seen[-1]["body"]["state"] == "closed"
 
 
 def test_the_script_sends_nothing_for_a_pull_request_run(server):
     done = _run(server, event="pull_request")
     assert done.returncode == 0, done.stdout + done.stderr
-    assert done.stdout == "resolve-cams: a pull_request run is not reported\n"
+    assert done.stdout == "cams-check: a pull_request run is not reported\n"
     assert server.seen == []
 
 

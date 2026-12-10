@@ -285,6 +285,16 @@ jobs:
         timeout-minutes: 10
         run: python -m pipeline.warm_pages pipeline/forecast_data/revalidated_paths.json
 
+      - name: Tell search engines which pages changed (IndexNow)
+        # The pages revalidate just refreshed, plus /cams and the sitemap, in one POST to
+        # api.indexnow.org (pipeline/indexnow.py). The key is public by design and is served at
+        # the site root (frontend/public/<key>.txt). continue-on-error, its own timeout, and the
+        # module exits 0 whatever IndexNow answers: it can never fail or hold up the run.
+        if: ${{ !cancelled() && steps.revalidate.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python -m pipeline.indexnow pipeline/forecast_data/revalidated_paths.json
+
       - name: Fail the run if NWPS is stale for many offices
         # An early warning of a NOAA product change or a broken NWPS fetch: 5 or more offices
         # with no cycle, a cycle behind the newest listed, or one 24 h old (pipeline/
