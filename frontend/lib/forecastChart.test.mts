@@ -80,5 +80,46 @@ const at = (s: string) => page.indexOf(s);
 check('the page: the strip, then the chart, then the table toggle', at('<WeekStrip days={weekDays}') < at('<ForecastChart data={forecastChart} />')
   && at('<ForecastChart data={forecastChart} />') < at('<ForecastTableToggle>') && at('<ForecastTableToggle>') < at('<ForecastGrid '));
 
+// EVERY HIGH AND LOW FROM NOW ON (2026-12-10). Today's columns start at the next three-hour mark,
+// so a turn between now and that column used to fall outside every day (Galveston's 5:20pm high on
+// a page built at 3:05pm), and one in the first hour after now was never found (it needs the hourly
+// point before it, which is in the past). Worked by hand: a 12-hour tide with highs at 22:30 and
+// 10:30 UTC (2:30pm and 2:30am PST) and lows at 04:30 and 16:30 UTC. Rows hourly from 20:00 UTC
+// (noon PST) on 3 Dec; now is 22:05 UTC (2:05pm PST). Today's columns are 3pm, 6pm and 9pm PST
+// (23:00 UTC to 08:00 UTC, 9 hours), so the 2:30pm high is before the first column and is found
+// only with the 22:00 UTC point, which is before now. The 8:30pm low sits 5.5 h into today's
+// 9 h: x = 0.6111.
+{
+  const T = Date.parse('2026-12-03T20:00:00Z');
+  const tideRows: ChartRow[] = Array.from({ length: 60 }, (_, i) => ({
+    valid_time: new Date(T + i * H).toISOString(), stars: 2, face_ft: 2, wind_speed: 4, wind_dir: 70,
+    tide_level_ft: 2 + 2 * Math.cos((2 * Math.PI * (i - 2.5)) / 12),
+    tide_norm: 0.5 + 0.5 * Math.cos((2 * Math.PI * (i - 2.5)) / 12),
+    swell_source: 'nwps', swell_tp: 13, swell_dp: 265, tp: 13, dp: 265,
+  }));
+  const now = Date.parse('2026-12-03T22:05:00Z');
+  const upcoming = tideRows.filter((r) => Date.parse(r.valid_time) >= now);
+  const before = buildForecastChart(upcoming, opts);                    // as the page called it
+  const after = buildForecastChart(tideRows, { ...opts, nowMs: now });  // every row, with now
+  const texts = (c: typeof after) => c.days[0].turns.map((t) => t.text).join(', ');
+  check('before: today missed the 2:30pm high, 25 minutes after now', texts(before) === 'L 8:30pm', texts(before));
+  check('after: today draws it, then the 8:30pm low', texts(after) === 'H 2:30pm, L 8:30pm', texts(after));
+  const [hi, lo] = after.days[0].turns;
+  check('...the high, before the first column, at the left edge of today, on the curve there',
+    hi.x === 0 && Math.abs(hi.y - after.days[0].tide.reduce((m, p) => (Math.abs(p.x) < Math.abs(m.x) ? p : m)).y) < 1e-9,
+    JSON.stringify(hi));
+  check('...the low where it was: 5.5 h into today\'s 9 h', Math.abs(lo.x - 5.5 / 9) < 1e-9 && lo.x === before.days[0].turns[0].x);
+  check('nothing else about the chart changes: the same days, columns, labels, bars, readouts and tide curve',
+    JSON.stringify(after.days.map((d) => ({ ...d, turns: undefined }))) === JSON.stringify(before.days.map((d) => ({ ...d, turns: undefined })))
+    && after.maxFt === before.maxFt && after.maxMph === before.maxMph);
+  check('...and every later day\'s turns are the same', JSON.stringify(after.days.slice(1).map((d) => d.turns))
+    === JSON.stringify(before.days.slice(1).map((d) => d.turns)));
+  const later = buildForecastChart(tideRows, { ...opts, nowMs: Date.parse('2026-12-03T22:40:00Z') });
+  check('a turn before now is not drawn', texts(later) === 'L 8:30pm', texts(later));
+  const page = read('app/spot/[slug]/page.tsx');
+  check('the spot page passes every row and now', page.includes('const forecastChart = buildForecastChart(forecasts, {')
+    && page.includes('facingDeg: spot.orientation_deg, timingOnly, nowMs,'));
+}
+
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('forecastChart: all passed');
