@@ -262,9 +262,11 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
   }
   const upcoming = forecasts.filter((r) => new Date(r.valid_time).getTime() >= nowMs);
   // The compact 5-day chart's columns, bars, tide curve and readouts, from the same rows.
-  const forecastChart = buildForecastChart(upcoming, {
+  // Every row, with now: the columns start from now as before, and every high and low from now
+  // on is drawn, including one before today's first three-hour column.
+  const forecastChart = buildForecastChart(forecasts, {
     timeZone, offshoreDeg: spot.offshore_wind_deg ?? null, windowArcs: spot.swell_window_arcs,
-    facingDeg: spot.orientation_deg, timingOnly,
+    facingDeg: spot.orientation_deg, timingOnly, nowMs,
   });
   // The strip above the hour-by-hour grid: the best of each of the next five days, by the
   // homepage strips' own rule (lib/spotWeek.ts).
