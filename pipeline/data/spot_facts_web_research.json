@@ -1,0 +1,543 @@
+{
+ "_comment": [
+  "Break types and bottoms for spots whose descriptions were short, researched on the web on",
+  "2026-12-10 (pass 1: Gulf, Outer Banks, New Jersey, Long Island). Each value is on its page",
+  "word for word (fetched and checked), from a surf site, for a page about this spot within 5 km",
+  "and naming no other state. Imported into spots_enriched.json as 'researched' by",
+  "pipeline/import_web_research.py. Reviewed by Lukas before import, including Georgica Beach",
+  "(surfnerd spells it 'Georgia (East Hampton)'), Captiva ('Tween Waters', 0.6 km) and Sandy Hook",
+  "(3.5 km south on the same peninsula)."
+ ],
+ "spots": {
+  "32nd-street": {
+   "name": "32nd Street",
+   "region": "New Jersey",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/32nd-street",
+    "quote": "32nd Street breaks over sand."
+   },
+   "location": "Surfnerd '32nd Street' in Longport, NJ at 39.31443,-74.51863, about 0.2 km from the target 39.3131,-74.5198."
+  },
+  "avon-pier": {
+   "name": "Avon Pier",
+   "region": "Outer Banks",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surf-forecast.com/breaks/Avon-Pier",
+    "quote": "Avon Pier in North Carolina is an exposed beach break that has reliable surf and can work at any time of the year."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/avon-pier",
+    "quote": "Avon Pier is a sand-bottom beachbreak with shifting peaks spread north and south of the pier."
+   },
+   "location": "surf-forecast lists Avon Pier, Carolina North, Lat Long 35.35 N 75.50 W; surfnerd places it in Avon, Outer Banks, at 35.34726,-75.49898. Both match the target (35.3473,-75.4996)."
+  },
+  "bob-hall-pier": {
+   "name": "Bob Hall Pier",
+   "region": "Gulf",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/bob-hall-pier",
+    "quote": "Stable, shallow sandbars sit on both sides of the pier and pull in the full range of swells, firing off punchy waves with steep drops and fast walls that reward strong surfers."
+   },
+   "location": "Surfnerd Bob Hall Pier, Corpus Christi TX, coordinates 27.5808,-97.2177 vs target 27.5823,-97.2182 (~0.2 km); surf-forecast page is Bob Hall Pier in Texas."
+  },
+  "cape-san-blas": {
+   "name": "Cape San Blas",
+   "region": "Gulf",
+   "break_type": {
+    "value": "point",
+    "url": "https://www.surfnerd.com/surf-forecast/cape-san-blas",
+    "quote": "Cape San Blas is a right-hand pointbreak tucked at the southern tip of a sand spit southeast of Mexico Beach, along Florida's emerald coast."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/cape-san-blas",
+    "quote": "The point breaks over sand and, depending on the day, can throw both rights and lefts."
+   },
+   "location": "Surfnerd Cape San Blas coordinates 29.6767,-85.3689 vs target 29.676,-85.3653 (~0.35 km)."
+  },
+  "captiva": {
+   "name": "Captiva",
+   "region": "Gulf",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/tween-waters",
+    "quote": "Tween Waters is a beachbreak that runs along the sand in front of the Tween Waters marina, about a mile and a half south of Redfish Pass."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/tween-waters",
+    "quote": "Tween Waters is a right-and-left beach break over sand."
+   },
+   "location": "Surfnerd 'Tween Waters', surf spot in Captiva; coordinates 26.5122,-82.1928 vs target 26.5175,-82.1929 (~0.6 km)."
+  },
+  "corolla-beach": {
+   "name": "Corolla Beach",
+   "region": "Outer Banks",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surf-forecast.com/breaks/Corolla-Lighthouse",
+    "quote": "Corolla Lighthouse in North Carolina is an exposed beach break"
+   },
+   "location": "The wannasurf spot is 'Corolla' in North Carolina (no coordinates given). Its access text says to turn at 'the only stoplight light in Corolla' and use any beach access, so it covers the Corolla town beach, which is the target."
+  },
+  "cupsogue-beach": {
+   "name": "Cupsogue Beach",
+   "region": "Long Island",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/cupsogue",
+    "quote": "Cupsogue is a fun beachbreak on the barrier island at West Hampton, tucked between Shinnecock Inlet and Moriches Inlet."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/cupsogue",
+    "quote": "The bottom is sand throughout."
+   },
+   "location": "Surfnerd 'Cupsogue' page geo 40.7656,-72.7428 (target 40.7689,-72.7352); text places it at West Hampton between Shinnecock and Moriches Inlets."
+  },
+  "destin-jetty": {
+   "name": "Destin Jetty",
+   "region": "Gulf",
+   "break_type": {
+    "value": "jetty",
+    "url": "https://www.surfnerd.com/surf-forecast/jetty-east",
+    "quote": "Jetty East is a right-and-left jetty break over sand."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/jetty-east",
+    "quote": "It breaks over a sandy bottom along the Emerald Coast, so named for the color of the water, with rights and lefts peeling off the jetty."
+   },
+   "location": "Surfnerd 'Jetty East' (also known as Jetty East Condos), listed as a surf spot in Destin; page coordinates 30.3809,-86.5065 vs target 30.3812,-86.5061 (~50 m)."
+  },
+  "duck-pier": {
+   "name": "Duck Pier",
+   "region": "Outer Banks",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/duck-pier",
+    "quote": "Duck Pier is a sand-bottom beach and pier break on the Dare County coast."
+   },
+   "location": "surfnerd Duck Pier is in Duck, Outer Banks, at 36.18221,-75.75014, which matches the target (36.1829,-75.7481). The page refers to the Duck Research Pier."
+  },
+  "englewood": {
+   "name": "Englewood",
+   "region": "Gulf",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/englewood",
+    "quote": "It's a sand-bottom beach break that rates as poor overall, though like anywhere it can turn on when the setup lines up."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/englewood",
+    "quote": "It's a sand-bottom beach break that rates as poor overall, though like anywhere it can turn on when the setup lines up."
+   },
+   "location": "Surfnerd 'Englewood', surf spot in Manasota Key, south of Venice; coordinates 26.9101,-82.3535 vs target 26.9476,-82.3761 (~4.7 km, both on Manasota Key/Englewood)."
+  },
+  "frisco-pier": {
+   "name": "Frisco Pier",
+   "region": "Outer Banks",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/frisco-pier",
+    "quote": "More often than not, mushy, barely catchable peaks stand up into dumpy, impossibly fast closeouts the moment they hit the hard-packed sandbar."
+   },
+   "location": "surfnerd Frisco Pier is in Frisco, Outer Banks, at 35.22404,-75.63569, matching the target (35.2282,-75.6239). surf-forecast 'Frisco Pier/Cape Hatteras' is at 35.22 N 75.65 W."
+  },
+  "georgica-beach": {
+   "name": "Georgica Beach",
+   "region": "Long Island",
+   "break_type": {
+    "value": "jetty",
+    "url": "https://www.surfnerd.com/surf-forecast/georgia-east-hampton",
+    "quote": "Georgia (East Hampton) is a sand-bottomed jetty break that peels both left and right."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/georgia-east-hampton",
+    "quote": "Georgia (East Hampton) is a sand-bottomed jetty break that peels both left and right."
+   },
+   "location": "Surfnerd geo 40.932232,-72.219096, essentially identical to target 40.9318,-72.22; 'Georgia' is a misspelling of Georgica, East Hampton."
+  },
+  "gilgo-beach": {
+   "name": "Gilgo Beach",
+   "region": "Long Island",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/gilgo-beach",
+    "quote": "Gilgo Beach is a sand-bottomed beach break out on Long Island's barrier islands, a quiet stretch of state and town beach parks that feels a world away from the rest of the island."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/gilgo-beach",
+    "quote": "Gilgo Beach is a sand-bottomed beach break out on Long Island's barrier islands, a quiet stretch of state and town beach parks that feels a world away from the rest of the island."
+   },
+   "location": "Surfnerd geo 40.61695,-73.39376 matches target 40.6168,-73.3953."
+  },
+  "grant-street": {
+   "name": "Grant Street",
+   "region": "New Jersey",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/grant-street-beach",
+    "quote": "Grant Street Beach breaks over sand."
+   },
+   "location": "Surfnerd 'Grant Street Beach' in Cape May at 38.9287,-74.9212, within 0.1 km of the target 38.9283,-74.9208."
+  },
+  "harvey-cedars": {
+   "name": "Harvey Cedars",
+   "region": "New Jersey",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/harvey-cedars",
+    "quote": "Harvey Cedars is one of the heavy beachbreaks strung along Long Beach Island, on the stretch that runs from Barnegat Lighthouse State Park through Loveladies down to Northbeach."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/harvey-cedars",
+    "quote": "Harvey Cedars breaks over sand."
+   },
+   "location": "Surfnerd 'Harvey Cedars' at 39.6979,-74.1357, about 0.6 km from the target. The page places it in Harvey Cedars, NJ."
+  },
+  "horace-caldwell-pier": {
+   "name": "Horace Caldwell Pier",
+   "region": "Gulf",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/horace-caldwell-pier",
+    "quote": "Horace Caldwell Pier is a sand-bottom pier break in Port Aransas that peaks up on both sides and serves consistent bowls, breaking both left and right."
+   },
+   "location": "Surfnerd coordinates 27.8252,-97.0512 vs target 27.827,-97.052 (~0.2 km), Port Aransas TX; surf-forecast lists 27.84N 97.05W, Texas."
+  },
+  "indian-rocks-beach": {
+   "name": "Indian Rocks Beach",
+   "region": "Gulf",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/indian-rocks-beach",
+    "quote": "Indian Rocks Beach is a sand-bottomed beachbreak on Florida's Gulf coast, spread across a run of access points named after the streets that reach them, like 6th Avenue, 4th Avenue, 2nd Avenue, and Central."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/indian-rocks-beach",
+    "quote": "Indian Rocks Beach is a sand-bottomed beachbreak on Florida's Gulf coast, spread across a run of access points named after the streets that reach them, like 6th Avenue, 4th Avenue, 2nd Avenue, and Central."
+   },
+   "location": "Surfnerd page for Indian Rocks Beach, Florida Gulf coast; page coordinates 27.882,-82.854 vs target 27.9017,-82.8503 (~2 km, same beach town)."
+  },
+  "jennettes-pier": {
+   "name": "Jennettes Pier",
+   "region": "Outer Banks",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/jennettes-pier",
+    "quote": "Jennette's Pier is a sand-bottomed pier break that peels both left and right."
+   },
+   "location": "surf-forecast Jennette's Pier is at 35.93 N 75.61 W; surfnerd is in Nags Head at 35.91032,-75.59515. Both match the target (35.9104,-75.5944)."
+  },
+  "jones-beach": {
+   "name": "Jones Beach",
+   "region": "Long Island",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surf-forecast.com/breaks/Jones-Beach-State-Park",
+    "quote": "Jones Beach State Park in Long Island NY is an exposed beach break that has reasonably consistent surf and can work at any time of the year."
+   },
+   "location": "surf-forecast page coords 40.5802,-73.5622 (~3 km west of target 40.5866,-73.5267), Long Island NY."
+  },
+  "kitty-hawk-pier": {
+   "name": "Kitty Hawk Pier",
+   "region": "Outer Banks",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/kitty-hawk-pier",
+    "quote": "Kitty Hawk Pier is a sand-bottomed pier break that peels both left and right and picks up just about any swell, holding its shape even when the size jumps up."
+   },
+   "location": "surf-forecast Kitty Hawk Pier is at 36.11 N 75.71 W; surfnerd is in Kitty Hawk at 36.10162,-75.70997; wannasurf kitty_hawk_pier is at 36 6.101'N 75 42.67'W. All match the target (36.1014,-75.7109)."
+  },
+  "lido-beach": {
+   "name": "Lido Beach",
+   "region": "Long Island",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/lido-beach-new-york",
+    "quote": "Lido Beach is a sand-bottomed beachbreak that, on the right day, ranks among the better spots on the East Coast."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/lido-beach-new-york",
+    "quote": "Lido Beach is a sand-bottomed beachbreak that, on the right day, ranks among the better spots on the East Coast."
+   },
+   "location": "Surfnerd geo 40.58433,-73.62953 (~2 km west of target 40.5837,-73.6067); page compares it with nearby Long Beach."
+  },
+  "matagorda-beach": {
+   "name": "Matagorda Beach",
+   "region": "Gulf",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/matagorda",
+    "quote": "The deep water of the Colorado River inlet channel funnels swell onto shallow sandbars, so pushy waves jack up fast over just a foot or two of water."
+   },
+   "location": "Surfnerd Matagorda (Colorado River mouth) at 28.5962,-95.9743; surf-forecast Matagorda at 28.59N 95.98W; target 28.6098,-95.94 (~3.6 km, same Matagorda Beach at the river mouth)."
+  },
+  "mexico-beach": {
+   "name": "Mexico Beach",
+   "region": "Gulf",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/mexico-beach",
+    "quote": "The pier is the main event, and when it turns on it delivers hollow, powerful right-hand tubes over a sand bottom."
+   },
+   "location": "Surfnerd page for Mexico Beach, Florida Emerald Coast; page coordinates 29.948,-85.425 vs target 29.9308,-85.4022 (~3 km, same town)."
+  },
+  "nags-head-pier": {
+   "name": "Nags Head Pier",
+   "region": "Outer Banks",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/nags-head-pier",
+    "quote": "Nags Head Pier is a sand-bottom break on the Outer Banks and a historical hot spot dating back to the 1960s."
+   },
+   "location": "surf-forecast Nags Head Pier is at 35.97 N 75.63 W; surfnerd is in Nags Head at 35.97407,-75.62899. Both match the target (35.9736,-75.6304)."
+  },
+  "naples-pier": {
+   "name": "Naples Pier",
+   "region": "Gulf",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/naples-pier",
+    "quote": "Waves peel over sand on either side of the pier, giving both beach and pier peaks."
+   },
+   "location": "Surfnerd Naples Pier coordinates 26.1314,-81.8090 vs target 26.1317,-81.8083 (<100 m). surf-forecast page is 'Naples Pier' in Florida (its listed lat/long 26.07N 81.80W is ~7 km off, but name and state match)."
+  },
+  "navarre-beach": {
+   "name": "Navarre Beach",
+   "region": "Gulf",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/navarre-beach",
+    "quote": "The sandy bottom serves up both rights and lefts, and on a decent mid-size swell it can turn into a fun, long beachbreak."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/navarre-beach",
+    "quote": "The sandy bottom serves up both rights and lefts, and on a decent mid-size swell it can turn into a fun, long beachbreak."
+   },
+   "location": "Surfnerd page for Navarre Beach, Florida Panhandle; coordinates 30.3792,-86.8558 vs target 30.3784,-86.8618 (~0.6 km)."
+  },
+  "okaloosa-island-pier": {
+   "name": "Okaloosa Island Pier",
+   "region": "Gulf",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/okaloosa-pier",
+    "quote": "Okaloosa Pier is one of the Florida Panhandle's go-to beachbreaks, sitting at Fort Walton Beach between Pensacola and Panama City Beach."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/okaloosa-pier",
+    "quote": "Wedgey peaks scatter around the pier over a sand bottom, with the odd woody remnant from the old pier still lurking here and there."
+   },
+   "location": "Surfnerd 'Okaloosa Pier' at Fort Walton Beach (Okaloosa Island); coordinates 30.3902,-86.5934 vs target 30.3921,-86.5931 (~0.2 km)."
+  },
+  "outer-banks-fishing-pier": {
+   "name": "Outer Banks Fishing Pier",
+   "region": "Outer Banks",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/outer-banks-pier",
+    "quote": "Outer Banks Pier is a sand-bottomed beach break that peels on both sides of the pier, serving up both lefts and rights."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/outer-banks-pier",
+    "quote": "Outer Banks Pier is a sand-bottomed beach break that peels on both sides of the pier, serving up both lefts and rights."
+   },
+   "location": "surfnerd Outer Banks Pier is in Nags Head (South Nags Head), at 35.88592,-75.58080, matching the target (35.8855,-75.5817). surf-forecast Outer Banks Pier is at 35.88 N 75.58 W."
+  },
+  "ponquogue-beach": {
+   "name": "Ponquogue Beach",
+   "region": "Long Island",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surf-forecast.com/breaks/Ponquogue-The-Bowl",
+    "quote": "Ponquogue The Bowl in Long Island New York is an exposed beach break that has pretty consitent surf and can work at any time of the year."
+   },
+   "location": "surf-forecast 'Ponquogue The Bowl' coords 40.84,-72.48; Surfnerd 'The Bowl' geo 40.8408,-72.4799 and text says 'The Bowl sits at the east end of Ponquogue Beach, shaped by a river jetty.' Both ~1.4 km east of target 40.8353,-72.4958."
+  },
+  "port-a-beach": {
+   "name": "Port A Beach",
+   "region": "Gulf",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surf-forecast.com/breaks/Port-Aransas",
+    "quote": "Port Aransas in Texas is an exposed beach break that only works once in a while."
+   },
+   "location": "surf-forecast 'Port Aransas' break, Texas, 27.83N 97.05W; target 'Port A Beach' 27.8004,-97.0723 (~4 km; Port A = Port Aransas beach)."
+  },
+  "robert-moses-state-park": {
+   "name": "Robert Moses State Park",
+   "region": "Long Island",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/robert-moses-state-park",
+    "quote": "It's a sand-bottom beach break offering both lefts and rights, split into four fields that each surf a little differently."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/robert-moses-state-park",
+    "quote": "It's a sand-bottom beach break offering both lefts and rights, split into four fields that each surf a little differently."
+   },
+   "location": "Surfnerd geo 40.621091,-73.26135 (target 40.6204,-73.2799); the page's previous sentence names Robert Moses State Park on Fire Island."
+  },
+  "rockaway-90th-street": {
+   "name": "Rockaway 90th Street",
+   "region": "Long Island",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/rockaway",
+    "quote": "Rockaway is the closest surfing beach to New York City, a sand-bottomed beachbreak that peels both left and right."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/rockaway",
+    "quote": "Rockaway is the closest surfing beach to New York City, a sand-bottomed beachbreak that peels both left and right."
+   },
+   "location": "Surfnerd 'Rockaway' geo 40.580933,-73.816289, about 0.5 km from target 40.5799,-73.8223 (Beach 90th St)."
+  },
+  "s-turns": {
+   "name": "S-Turns",
+   "region": "Outer Banks",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/s-turns-north-carolina",
+    "quote": "S Turns is a heavy beach break that has drawn media attention in recent years, with comparisons to Hossegor."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/s-turns-north-carolina",
+    "quote": "It produces top-to-bottom barrels that break close to the beach over sand, and it sits in the middle of a long stretch of quality waves."
+   },
+   "location": "surfnerd S Turns is in Rodanthe, Outer Banks, at 35.608032,-75.464208, matching the target (35.6077,-75.4648). Note that surfnerd/s-turns (without -north-carolina) is a Maui spot."
+  },
+  "salvo": {
+   "name": "Salvo",
+   "region": "Outer Banks",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/waves-and-salvo",
+    "quote": "Waves and Salvo are neighboring stretches of Outer Banks beachbreak just south of Rodanthe, breaking over sand with both lefts and rights."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/waves-and-salvo",
+    "quote": "Waves and Salvo are neighboring stretches of Outer Banks beachbreak just south of Rodanthe, breaking over sand with both lefts and rights."
+   },
+   "location": "The surfnerd spot 'Waves and Salvo' is in Salvo, Outer Banks, at 35.5457,-75.4648, about 1 km north of the target (35.5363,-75.4659)."
+  },
+  "sandy-hook": {
+   "name": "Sandy Hook",
+   "region": "New Jersey",
+   "break_type": {
+    "value": "point",
+    "url": "https://www.surfnerd.com/surf-forecast/sandy-hook",
+    "quote": "Sandy Hook is a right point break over sand."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/sandy-hook",
+    "quote": "Sandy Hook is a right point break over sand."
+   },
+   "location": "Surfnerd spot named exactly 'Sandy Hook' at 40.4175,-73.9794 (Middletown, NJ), about 3.5 km south of the target point 40.449,-73.9824, on the same Sandy Hook peninsula."
+  },
+  "ship-bottom": {
+   "name": "Ship Bottom",
+   "region": "New Jersey",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/ship-bottom",
+    "quote": "Ship Bottom is a right-and-left beach break over sand."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/ship-bottom",
+    "quote": "Ship Bottom is a right-and-left beach break over sand."
+   },
+   "location": "Surfnerd 'Ship Bottom' at 39.6508,-74.1715, practically the same as the target 39.65,-74.1699."
+  },
+  "the-cove": {
+   "name": "The Cove",
+   "region": "New Jersey",
+   "break_type": {
+    "value": "point",
+    "url": "https://www.surf-forecast.com/breaks/The-Cove-Cape-May",
+    "quote": "The Cove Cape May in New Jersey is a reasonably exposed point break that has quite consistent surf and can work at any time of the year."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/the-cove-2",
+    "quote": "The Cove breaks over sand."
+   },
+   "location": "surf-forecast 'The Cove Cape May' at 38.93,-74.94, Surfnerd 'The Cove' (the-cove-2, Cape May) at 38.9289,-74.9358, and Wannasurf the_cove_cape_may at 38.9286,-74.9347. All are within about 0.2 km of the target 38.9298,-74.9373."
+  },
+  "the-rocks": {
+   "name": "The Rocks",
+   "region": "New Jersey",
+   "break_type": {
+    "value": "jetty",
+    "url": "https://www.surfnerd.com/surf-forecast/the-rocks",
+    "quote": "The Rocks is a right-and-left jetty break over sand."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/the-rocks",
+    "quote": "The Rocks is a right-and-left jetty break over sand."
+   },
+   "location": "Surfnerd 'The Rocks' at 38.942988,-74.862452 (Lower Township, at the Cape May Inlet Coast Guard base), essentially identical to the target 38.9421,-74.862."
+  },
+  "twin-piers": {
+   "name": "Twin Piers",
+   "region": "Gulf",
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/twin-piers",
+    "quote": "It breaks over a sand bottom as both a beach and pier break, peeling both right and left."
+   },
+   "location": "Surfnerd Twin Piers, Bradenton Beach; coordinates 27.4608,-82.6992 vs target 27.4609,-82.6987 (<100 m)."
+  },
+  "whitney-beach": {
+   "name": "Whitney Beach",
+   "region": "Gulf",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/whitney-beach",
+    "quote": "Whitney Beach is a sandy beach break on the south end of Longboat Key, right across the street from the Whitney Shopping Center."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/whitney-beach",
+    "quote": "Whitney Beach is a right-and-left beach break over sand."
+   },
+   "location": "Surfnerd Whitney Beach, Longboat Key; coordinates 27.4271,-82.6811 vs target 27.4315,-82.687 (~0.7 km)."
+  },
+  "wildwood": {
+   "name": "Wildwood",
+   "region": "New Jersey",
+   "break_type": {
+    "value": "beach",
+    "url": "https://www.surfnerd.com/surf-forecast/wildwood-five-mile-island",
+    "quote": "Wildwood/ Five Mile Island is a left-and-right beach break over sand."
+   },
+   "bottom": {
+    "value": "sand",
+    "url": "https://www.surfnerd.com/surf-forecast/wildwood-five-mile-island",
+    "quote": "Wildwood/ Five Mile Island is a left-and-right beach break over sand."
+   },
+   "location": "Surfnerd 'Wildwood/ Five Mile Island' at 38.9713,-74.8229 (Wildwood Crest), about 1.2 km from the target 38.9786,-74.812."
+  }
+ }
+}
