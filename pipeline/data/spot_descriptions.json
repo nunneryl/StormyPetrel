@@ -2141,10 +2141,11 @@
     "written": "2026-12-10"
   },
   "bethany-beach": {
-    "description": "Bethany Beach, in Delaware, faces east and takes swell from northeast round to south-southeast.\n\nWait for swell from the east and wind from the west, which is offshore here. There's a live cam from Town of Bethany Beach, and the nearest buoy is the Bethany Beach buoy, just 1 km away.\n\nNearby spots: Indian River Inlet (8 km), Fenwick Island (9 km) and Dewey Beach (18 km).",
+    "description": "Bethany Beach, in Delaware, faces east and takes swell from northeast round to south-southeast. Its bottom is sand.\n\nWait for swell from the east and wind from the west, which is offshore here. There's a live cam from Town of Bethany Beach, and the nearest buoy is the Bethany Beach buoy, just 1 km away.\n\nNearby spots: Indian River Inlet (8 km), Fenwick Island (9 km) and Dewey Beach (18 km).",
     "facts": {
       "name": "Bethany Beach",
       "state": "Delaware",
+      "bottom": "sand",
       "buoy": [
         "44084",
         "Bethany Beach",
@@ -2182,7 +2183,7 @@
       "best_swell": "east",
       "offshore_wind": "west"
     },
-    "signature": "v3:7d63f1b5f33b4bd1",
+    "signature": "v3:3cffadf28e6d1980",
     "written": "2026-12-10"
   },
   "big-beach-makena": {
@@ -2358,10 +2359,12 @@
     "written": "2026-12-10"
   },
   "blackbeard-island": {
-    "description": "Blackbeard Island, on the Georgia coast, faces east-southeast and takes swell from northeast round to south.\n\nThe swell it wants comes from the east-southeast, and the offshore wind is from the west-northwest. Wave readings come from the Grays Reef buoy.\n\nNearby spots: St. Catherines Island (14 km).",
+    "description": "Blackbeard Island, on the Georgia coast, is a beach break over a sandy bottom. Facing east-southeast, it is open to swell from northeast round to south.\n\nSwell from the east-southeast lines it up best; wind from the west-northwest blows offshore. Wave readings come from the Grays Reef buoy.\n\nNearby spots: St. Catherines Island (14 km).",
     "facts": {
       "name": "Blackbeard Island",
       "state": "Georgia",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41008",
         "Grays Reef",
@@ -2384,7 +2387,7 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:5839fa521e55f699",
+    "signature": "v3:c4c2d0e4310edf1f",
     "written": "2026-12-10"
   },
   "blackies": {
@@ -2578,10 +2581,13 @@
     "written": "2026-12-10"
   },
   "bolsa-chica-state-beach": {
-    "description": "Bolsa Chica State Beach is on the California coast. The shore faces southwest, and swell reaches it from south-southeast to southwest and from west-southwest to west. Swell from between those does not get in.\n\nThe swell it wants comes from the south-southwest, and the offshore wind is from the northeast. Wave readings come from the Long Beach Channel buoy.\n\nNearby spots: Surfside (4 km), Huntington Cliffs (5 km) and Surfside Jetty (5 km).",
+    "description": "Bolsa Chica State Beach is a sheltered beach break over a sandy bottom on the California coast. It faces southwest, with a swell window from south-southeast round to southwest and from west-southwest to west. Swell from between those does not get in.\n\nThe swell it wants comes from the south-southwest, and the offshore wind is from the northeast. The nearest buoy is the Long Beach Channel buoy.\n\nNearby spots: Surfside (4 km), Huntington Cliffs (5 km) and Surfside Jetty (5 km).",
     "facts": {
       "name": "Bolsa Chica State Beach",
       "state": "California",
+      "break_type": "beach",
+      "exposure": "sheltered",
+      "bottom": "sand",
       "buoy": [
         "46256",
         "Long Beach Channel",
@@ -2622,7 +2628,7 @@
       "best_swell": "south-southwest",
       "offshore_wind": "northeast"
     },
-    "signature": "v3:386da2cb65271499",
+    "signature": "v3:acea676de0e274b2",
     "written": "2026-12-10"
   },
   "bombora": {
@@ -2821,12 +2827,13 @@
     "written": "2026-12-10"
   },
   "breachway": {
-    "description": "Breachway is a jetty break near Charlestown, Rhode Island. It faces south, with a swell window from east to south-southeast and from south to southwest. Between those, the swell window is closed.\n\nSwell from the south-southeast lines it up best; wind from the north blows offshore. The nearest buoy is the Buzzards Bay buoy, 51 km away.\n\nNearby spots: Charlestown Town Beach (1 km), East Beach (1 km) and Moonstone Beach RI (6 km).",
+    "description": "Breachway, near Charlestown, Rhode Island, is a jetty break over a sandy bottom. It faces south, with a swell window from east round to south-southeast and from south round to southwest. Between those, the swell window is closed.\n\nSwell from the south-southeast lines it up best; wind from the north blows offshore. The nearest buoy is the Buzzards Bay buoy, 51 km away.\n\nNearby spots: Charlestown Town Beach (1 km), East Beach (1 km) and Moonstone Beach RI (6 km).",
     "facts": {
       "name": "Breachway",
       "state": "Rhode Island",
       "town": "Charlestown",
       "break_type": "jetty",
+      "bottom": "sand",
       "buoy": [
         "44085",
         "Buzzards Bay",
@@ -2867,7 +2874,7 @@
       "best_swell": "south-southeast",
       "offshore_wind": "north"
     },
-    "signature": "v3:d80b71c8feb37b34",
+    "signature": "v3:bc1ff5750fd896b3",
     "written": "2026-12-10"
   },
   "breezy-point": {
@@ -3818,10 +3825,11 @@
     "written": "2026-12-10"
   },
   "carlsbad-state-beach": {
-    "description": "Carlsbad State Beach sits in California. It faces west-southwest, with a swell window from south round to northwest.\n\nSwell from the west-southwest lines it up best; wind from the east-northeast blows offshore. There's a live cam from HDOnTap, and the nearest buoy is the Leucadia Nearshore buoy.\n\nNearby spots: Tamarack (1 km), Oceanside Pier (6 km) and Stone Steps (6 km).",
+    "description": "Carlsbad State Beach, in California, is a beach break. It faces west-southwest, with a swell window from south to northwest.\n\nSwell from the west-southwest lines it up best; wind from the east-northeast blows offshore. There's a live cam from HDOnTap, and the nearest buoy is the Leucadia Nearshore buoy.\n\nNearby spots: Tamarack (1 km), Oceanside Pier (6 km) and Stone Steps (6 km).",
     "facts": {
       "name": "Carlsbad State Beach",
       "state": "California",
+      "break_type": "beach",
       "buoy": [
         "46274",
         "Leucadia Nearshore",
@@ -3859,7 +3867,7 @@
       "best_swell": "west-southwest",
       "offshore_wind": "east-northeast"
     },
-    "signature": "v3:96de9106d8ec0856",
+    "signature": "v3:98f4365b061cbb05",
     "written": "2026-12-10"
   },
   "carmel-beach": {
@@ -3951,10 +3959,11 @@
     "written": "2026-12-10"
   },
   "carolina-beach-pier": {
-    "description": "Carolina Beach Pier sits in North Carolina. The shore faces east-southeast, and swell reaches it from northeast round to south.\n\nIt wants an east-southeast swell and a west-northwest wind, which blows offshore. There's a live cam from SurfChex, and wave readings come from the Masonboro Inlet buoy.\n\nNearby spots: Carolina Beach (3 km), Kure Beach (8 km) and Fort Fisher (10 km).",
+    "description": "Carolina Beach Pier sits in North Carolina. Its bottom is sand. The shore faces east-southeast, and swell reaches it from northeast round to south.\n\nIt wants an east-southeast swell and a west-northwest wind, which blows offshore. There's a live cam from SurfChex, and wave readings come from the Masonboro Inlet buoy.\n\nNearby spots: Carolina Beach (3 km), Kure Beach (8 km) and Fort Fisher (10 km).",
     "facts": {
       "name": "Carolina Beach Pier",
       "state": "North Carolina",
+      "bottom": "sand",
       "buoy": [
         "41110",
         "Masonboro Inlet",
@@ -3992,7 +4001,7 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:26a69d7bf677f923",
+    "signature": "v3:d776fd495bc40e35",
     "written": "2026-12-10"
   },
   "carpinteria-state-beach": {
@@ -4179,10 +4188,12 @@
     "written": "2026-12-10"
   },
   "chart-house": {
-    "description": "Chart House is in California. The shore faces south, and swell reaches it from south-southeast to west-southwest.\n\nIt works best on a south-southwest swell, with an offshore wind from the north. The nearest buoy is the Topanga Nearshore buoy, just 2 km away.\n\nNearby spots: Topanga Beach (1 km), Sunset Point (2 km) and Will Rogers (3 km).",
+    "description": "Chart House is a point break over a rocky bottom in California. Facing south, it is open to swell from south-southeast to west-southwest.\n\nSwell from the south-southwest lines it up best; wind from the north blows offshore. The nearest buoy is the Topanga Nearshore buoy, just 2 km away.\n\nNearby spots: Topanga Beach (1 km), Sunset Point (2 km) and Will Rogers (3 km).",
     "facts": {
       "name": "Chart House",
       "state": "California",
+      "break_type": "point",
+      "bottom": "rock",
       "buoy": [
         "46268",
         "Topanga Nearshore",
@@ -4219,14 +4230,17 @@
       "best_swell": "south-southwest",
       "offshore_wind": "north"
     },
-    "signature": "v3:7c50533b74a86754",
+    "signature": "v3:efc0b774e34cb45e",
     "written": "2026-12-10"
   },
   "cherry-grove-pier": {
-    "description": "Cherry Grove Pier is in South Carolina. Facing south-southeast, it is open to swell from east-northeast to southwest.\n\nIt wants a south-southeast swell and a north-northwest wind, which blows offshore. There's a live cam from Prince Resort, and wave readings come from the Wilmington Harbor buoy, 58 km away.\n\nNearby spots: Sunset Beach NC (12 km) and Ocean Isle Beach (19 km).",
+    "description": "Cherry Grove Pier is an exposed beach break over a sandy bottom in South Carolina. Facing south-southeast, it is open to swell from east-northeast to southwest.\n\nIt wants a south-southeast swell and a north-northwest wind, which blows offshore. There's a live cam from Prince Resort, and wave readings come from the Wilmington Harbor buoy, 58 km away.\n\nNearby spots: Sunset Beach NC (12 km) and Ocean Isle Beach (19 km).",
     "facts": {
       "name": "Cherry Grove Pier",
       "state": "South Carolina",
+      "break_type": "beach",
+      "exposure": "exposed",
+      "bottom": "sand",
       "buoy": [
         "41108",
         "Wilmington Harbor",
@@ -4260,7 +4274,7 @@
       "best_swell": "south-southeast",
       "offshore_wind": "north-northwest"
     },
-    "signature": "v3:4fcc4897e1a32d35",
+    "signature": "v3:b2e2eea683f6d0aa",
     "written": "2026-12-10"
   },
   "chuns-reef": {
@@ -4869,11 +4883,11 @@
     "written": "2026-12-10"
   },
   "county-line": {
-    "description": "County Line is a beach break in California. Facing south-southwest, it is open to swell from southeast to west-northwest.\n\nThe best swell here comes from the south-southwest; the offshore wind is from the north-northeast. The nearest buoy is the Santa Monica Basin buoy.\n\nNearby spots: Leo Carrillo State Beach (2 km), Zuma Beach (14 km) and Point Dume (15 km).",
+    "description": "County Line is a reef break in California. Facing south-southwest, it is open to swell from southeast to west-northwest.\n\nThe best swell here comes from the south-southwest; the offshore wind is from the north-northeast. The nearest buoy is the Santa Monica Basin buoy.\n\nNearby spots: Leo Carrillo State Beach (2 km), Zuma Beach (14 km) and Point Dume (15 km).",
     "facts": {
       "name": "County Line",
       "state": "California",
-      "break_type": "beach",
+      "break_type": "reef",
       "buoy": [
         "46025",
         "Santa Monica Basin",
@@ -4910,7 +4924,7 @@
       "best_swell": "south-southwest",
       "offshore_wind": "north-northeast"
     },
-    "signature": "v3:85a2a6ce7526c9a3",
+    "signature": "v3:10c4491076cdc2d0",
     "written": "2026-12-10"
   },
   "cowell-s-beach-children-s-surfing-area": {
@@ -5515,10 +5529,11 @@
     "written": "2026-12-10"
   },
   "daytona-beach": {
-    "description": "Daytona Beach sits in Florida. Facing east-northeast, it is open to swell from north to southeast.\n\nIt wants an east-northeast swell and a west-southwest wind, which blows offshore. There's a live cam from Volusia Beaches, and wave readings come from the Ponce de Leon Inlet buoy.\n\nNearby spots: Wilbur by the Sea (5 km), Ponce Inlet (7 km) and New Smyrna Beach Inlet (13 km).",
+    "description": "Daytona Beach sits in Florida. Its bottom is sand. Facing east-northeast, it is open to swell from north to southeast.\n\nIt wants an east-northeast swell and a west-southwest wind, which blows offshore. There's a live cam from Volusia Beaches, and wave readings come from the Ponce de Leon Inlet buoy.\n\nNearby spots: Wilbur by the Sea (5 km), Ponce Inlet (7 km) and New Smyrna Beach Inlet (13 km).",
     "facts": {
       "name": "Daytona Beach",
       "state": "Florida",
+      "bottom": "sand",
       "buoy": [
         "41070",
         "Ponce de Leon Inlet",
@@ -5556,7 +5571,7 @@
       "best_swell": "east-northeast",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:cc6b45f89ed58109",
+    "signature": "v3:dd672fc5ffe5e043",
     "written": "2026-12-10"
   },
   "deal": {
@@ -5943,11 +5958,12 @@
     "written": "2026-12-10"
   },
   "dewees-island": {
-    "description": "Dewees Island is a beach break on the South Carolina coast. Facing southeast, it is open to swell from east-northeast to south-southwest.\n\nA southeast swell is the one to wait for, and a northwest wind is offshore. The nearest buoy is the Capers Nearshore buoy.\n\nNearby spots: Wild Dunes (5 km), Isle of Palms (8 km) and Windjammer (9 km).",
+    "description": "Dewees Island is a beach break over a sandy bottom on the South Carolina coast. The shore faces southeast, and swell reaches it from east-northeast round to south-southwest.\n\nIt works best on a southeast swell, with an offshore wind from the northwest. The nearest buoy is the Capers Nearshore buoy.\n\nNearby spots: Wild Dunes (5 km), Isle of Palms (8 km) and Windjammer (9 km).",
     "facts": {
       "name": "Dewees Island",
       "state": "South Carolina",
       "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41065",
         "Capers Nearshore",
@@ -5984,14 +6000,16 @@
       "best_swell": "southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:3547acd79ca5276d",
+    "signature": "v3:f5d739d441c9aaa2",
     "written": "2026-12-10"
   },
   "dewey-beach": {
-    "description": "Dewey Beach, in Delaware, faces east and takes swell from north round to south-southeast.\n\nLook for an east swell; the offshore wind is from the west. There's a live cam from Surf Club Oceanfront Hotel, and wave readings come from the Bethany Beach buoy.\n\nNearby spots: Rehoboth Beach (2 km), Gordon Pond (6 km) and Indian River Inlet (10 km).",
+    "description": "Dewey Beach, in Delaware, is a beach break on a sand bottom. The shore faces east, and swell reaches it from north round to south-southeast.\n\nLook for an east swell; the offshore wind is from the west. There's a live cam from Surf Club Oceanfront Hotel, and the nearest buoy is the Bethany Beach buoy.\n\nNearby spots: Rehoboth Beach (2 km), Gordon Pond (6 km) and Indian River Inlet (10 km).",
     "facts": {
       "name": "Dewey Beach",
       "state": "Delaware",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "44084",
         "Bethany Beach",
@@ -6029,7 +6047,7 @@
       "best_swell": "east",
       "offshore_wind": "west"
     },
-    "signature": "v3:fae9648e77f8c846",
+    "signature": "v3:84d42c44ac814b2c",
     "written": "2026-12-10"
   },
   "diamond-beach": {
@@ -7388,10 +7406,13 @@
     "written": "2026-12-10"
   },
   "flagler-beach-pier": {
-    "description": "Flagler Beach Pier, on the Florida coast, faces east-northeast and takes swell from north round to south-southeast.\n\nAn east-northeast swell is the one to wait for, and a west-southwest wind is offshore. There's a live cam from IPCamLive, and the nearest buoy is the Ponce de Leon Inlet buoy.\n\nNearby spots: Marineland (23 km).",
+    "description": "Flagler Beach Pier is an exposed beach break over a sandy bottom on the Florida coast. The shore faces east-northeast, and swell reaches it from north round to south-southeast.\n\nAn east-northeast swell is the one to wait for, and a west-southwest wind is offshore. There's a live cam from IPCamLive, and wave readings come from the Ponce de Leon Inlet buoy.\n\nNearby spots: Marineland (23 km).",
     "facts": {
       "name": "Flagler Beach Pier",
       "state": "Florida",
+      "break_type": "beach",
+      "exposure": "exposed",
+      "bottom": "sand",
       "buoy": [
         "41070",
         "Ponce de Leon Inlet",
@@ -7421,7 +7442,7 @@
       "best_swell": "east-northeast",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:d7820639640bbc91",
+    "signature": "v3:eb369b4ac0b7d3db",
     "written": "2026-12-10"
   },
   "flemings-beach": {
@@ -7550,10 +7571,13 @@
     "written": "2026-12-10"
   },
   "folly-beach-pier": {
-    "description": "Folly Beach Pier sits on the South Carolina coast. It faces south-southeast, with a swell window from east-northeast round to southwest.\n\nIt wants a southeast swell and a north-northwest wind, which blows offshore. There's a live cam from SurfChex, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Folly Beach Washout (3 km), Berts Bar (15 km) and Kiawah Island Beach (18 km).",
+    "description": "Folly Beach Pier, on the South Carolina coast, is a beach break over a sandy bottom that has both a left and a right. It faces south-southeast, with a swell window from east-northeast to southwest.\n\nIt wants a southeast swell and a north-northwest wind, which blows offshore. There's a live cam from SurfChex, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Folly Beach Washout (3 km), Berts Bar (15 km) and Kiawah Island Beach (18 km).",
     "facts": {
       "name": "Folly Beach Pier",
       "state": "South Carolina",
+      "break_type": "beach",
+      "hand": "both",
+      "bottom": "sand",
       "buoy": [
         "41076",
         null,
@@ -7591,14 +7615,16 @@
       "best_swell": "southeast",
       "offshore_wind": "north-northwest"
     },
-    "signature": "v3:13f62568bb329794",
+    "signature": "v3:df6827f64fcf2242",
     "written": "2026-12-10"
   },
   "folly-beach-washout": {
-    "description": "Folly Beach Washout sits on the South Carolina coast. The shore faces southeast, and swell reaches it from east-northeast round to southwest.\n\nLook for a southeast swell; the offshore wind is from the northwest. There's a live cam from SurfChex, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Folly Beach Pier (3 km), Berts Bar (12 km) and Windjammer (17 km).",
+    "description": "Folly Beach Washout, on the South Carolina coast, is a beach break on a sand bottom. It faces southeast, with a swell window from east-northeast round to southwest.\n\nSwell from the southeast lines it up best; wind from the northwest blows offshore. There's a live cam from SurfChex, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Folly Beach Pier (3 km), Berts Bar (12 km) and Windjammer (17 km).",
     "facts": {
       "name": "Folly Beach Washout",
       "state": "South Carolina",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41076",
         null,
@@ -7636,7 +7662,7 @@
       "best_swell": "southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:5327eec4ad5b7807",
+    "signature": "v3:53d99a3e13e23ebb",
     "written": "2026-12-10"
   },
   "fort-clinch": {
@@ -7727,10 +7753,13 @@
     "written": "2026-12-10"
   },
   "fort-lauderdale-beach": {
-    "description": "Fort Lauderdale Beach is in Florida. It faces east, with a swell window from north-northeast round to east and from southeast to south. Swell from between those does not get in.\n\nAn east swell is the one to wait for, and a west wind is offshore. There's a live cam from PTZtv, and the nearest buoy is the Hollywood Beach buoy.\n\nNearby spots: Commercial Pier (5 km), Spoils (6 km) and Pompano Beach Pier (10 km).",
+    "description": "Fort Lauderdale Beach is a sheltered beach break over a mixed bottom in Florida. It faces east, with a swell window from north-northeast round to east and from southeast to south. Swell from between those does not get in.\n\nAn east swell is the one to wait for, and a west wind is offshore. There's a live cam from PTZtv, and the nearest buoy is the Hollywood Beach buoy.\n\nNearby spots: Commercial Pier (5 km), Spoils (6 km) and Pompano Beach Pier (10 km).",
     "facts": {
       "name": "Fort Lauderdale Beach",
       "state": "Florida",
+      "break_type": "beach",
+      "exposure": "sheltered",
+      "bottom": "mixed",
       "buoy": [
         "41122",
         "Hollywood Beach",
@@ -7772,7 +7801,7 @@
       "best_swell": "east",
       "offshore_wind": "west"
     },
-    "signature": "v3:ab7e33fa33faad46",
+    "signature": "v3:26e49e319f00507b",
     "written": "2026-12-10"
   },
   "fort-pierce-inlet": {
@@ -8128,10 +8157,11 @@
     "written": "2026-12-10"
   },
   "garden-city-pier": {
-    "description": "Garden City Pier, on the South Carolina coast, faces southeast and takes swell from east-northeast round to south-southwest.\n\nThe swell it wants comes from the southeast, and the offshore wind is from the northwest. There's a live cam from Water's Edge Resort, and wave readings come from the Wilmington Harbor buoy, 92 km away.\n\nNearby spots: Surfside Beach SC (4 km), Myrtle Beach State Park (10 km) and Pawleys Island (21 km).",
+    "description": "Garden City Pier, on the South Carolina coast, faces southeast and takes swell from east-northeast round to south-southwest. Its bottom is sand.\n\nThe swell it wants comes from the southeast, and the offshore wind is from the northwest. There's a live cam from Water's Edge Resort, and wave readings come from the Wilmington Harbor buoy, 92 km away.\n\nNearby spots: Surfside Beach SC (4 km), Myrtle Beach State Park (10 km) and Pawleys Island (21 km).",
     "facts": {
       "name": "Garden City Pier",
       "state": "South Carolina",
+      "bottom": "sand",
       "buoy": [
         "41108",
         "Wilmington Harbor",
@@ -8169,7 +8199,7 @@
       "best_swell": "southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:01fd38eadb7c98de",
+    "signature": "v3:91f731cb36a8b287",
     "written": "2026-12-10"
   },
   "gas-chambers-aguadilla": {
@@ -8476,11 +8506,13 @@
     "written": "2026-12-10"
   },
   "gordon-pond": {
-    "description": "Gordon Pond, near Rehoboth Beach in Delaware, faces east and takes swell from northeast round to south-southeast.\n\nIt works best on an east-southeast swell, with an offshore wind from the west. The nearest buoy is the Bethany Beach buoy.\n\nNearby spots: Rehoboth Beach (4 km), Dewey Beach (6 km) and Indian River Inlet (16 km).",
+    "description": "Gordon Pond, near Rehoboth Beach, Delaware, is a beach break over sand. The shore faces east, and swell reaches it from northeast round to south-southeast.\n\nThe swell it wants comes from the east-southeast, and the offshore wind is from the west. The nearest buoy is the Bethany Beach buoy.\n\nNearby spots: Rehoboth Beach (4 km), Dewey Beach (6 km) and Indian River Inlet (16 km).",
     "facts": {
       "name": "Gordon Pond",
       "state": "Delaware",
       "town": "Rehoboth Beach",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "44084",
         "Bethany Beach",
@@ -8517,7 +8549,7 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west"
     },
-    "signature": "v3:40cd5d8d6ca01727",
+    "signature": "v3:4587a1241fd269b0",
     "written": "2026-12-10"
   },
   "grant-street": {
@@ -8790,11 +8822,12 @@
     "written": "2026-12-10"
   },
   "half-moon-bay-jetty": {
-    "description": "Half Moon Bay Jetty, on the California coast, is a jetty break. Facing south-southwest, it is open to swell from south round to west-southwest.\n\nIt wants a south-southwest swell and a north-northeast wind, which blows offshore. There's a live cam from Sam's Chowder House, and wave readings come from the Half Moon Bay station.\n\nNearby spots: Half Moon Bay (3 km), Mavericks (3 km) and Montara State Beach (7 km).",
+    "description": "Half Moon Bay Jetty is a jetty break on a mixed bottom on the California coast. It faces south-southwest, with a swell window from south to west-southwest.\n\nIt wants a south-southwest swell and a north-northeast wind, which blows offshore. There's a live cam from Sam's Chowder House, and wave readings come from the Half Moon Bay station.\n\nNearby spots: Half Moon Bay (3 km), Mavericks (3 km) and Montara State Beach (7 km).",
     "facts": {
       "name": "Half Moon Bay Jetty",
       "state": "California",
       "break_type": "jetty",
+      "bottom": "mixed",
       "buoy": [
         "46012",
         "Half Moon Bay",
@@ -8832,7 +8865,7 @@
       "best_swell": "south-southwest",
       "offshore_wind": "north-northeast"
     },
-    "signature": "v3:2a83c1001c68bd58",
+    "signature": "v3:a0f49019cc025cd4",
     "written": "2026-12-10"
   },
   "hammonds": {
@@ -9445,10 +9478,12 @@
     "written": "2026-12-10"
   },
   "hilton-head-island": {
-    "description": "Hilton Head Island, in South Carolina, faces southeast and takes swell from east-northeast round to south-southwest.\n\nA southeast swell is the one to wait for, and a northwest wind is offshore. Wave readings come from the nearest offshore buoy.\n\nNearby spots: Tybee Island (19 km).",
+    "description": "Hilton Head Island, on the South Carolina coast, is a beach break on a sand bottom. The shore faces southeast, and swell reaches it from east-northeast to south-southwest.\n\nLook for a southeast swell; the offshore wind is from the northwest. Wave readings come from the nearest offshore buoy.\n\nNearby spots: Tybee Island (19 km).",
     "facts": {
       "name": "Hilton Head Island",
       "state": "South Carolina",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41067",
         null,
@@ -9477,7 +9512,7 @@
       "best_swell": "southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:a562df8437f433ff",
+    "signature": "v3:a7f0f08c02f775a9",
     "written": "2026-12-10"
   },
   "hither-hills": {
@@ -9647,10 +9682,12 @@
     "written": "2026-12-10"
   },
   "holden-beach": {
-    "description": "Holden Beach sits in North Carolina. The shore faces south, and swell reaches it from east-southeast to southwest.\n\nThe swell it wants comes from the south-southeast, and the offshore wind is from the north. There's a live cam from The Surfers View, and wave readings come from the Wilmington Harbor buoy.\n\nNearby spots: Ocean Isle Beach (11 km), Sunset Beach NC (18 km) and Oak Island Pier (22 km).",
+    "description": "Holden Beach is a beach break on a sand bottom in North Carolina. It faces south, with a swell window from east-southeast round to southwest.\n\nIt wants a south-southeast swell and a north wind, which blows offshore. There's a live cam from The Surfers View, and the nearest buoy is the Wilmington Harbor buoy.\n\nNearby spots: Ocean Isle Beach (11 km), Sunset Beach NC (18 km) and Oak Island Pier (22 km).",
     "facts": {
       "name": "Holden Beach",
       "state": "North Carolina",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41108",
         "Wilmington Harbor",
@@ -9688,7 +9725,7 @@
       "best_swell": "south-southeast",
       "offshore_wind": "north"
     },
-    "signature": "v3:9a4a6f514c9d3b50",
+    "signature": "v3:7b27fb9e3a334ac9",
     "written": "2026-12-10"
   },
   "holyoke": {
@@ -9956,12 +9993,13 @@
     "written": "2026-12-10"
   },
   "humboldt-bay-jetty": {
-    "description": "Humboldt Bay Jetty, near Bayview, California, is a jetty break. The shore faces northwest, and swell reaches it from south-southwest to north.\n\nLook for a west-northwest swell; the offshore wind is from the southeast. The nearest buoy is the Humboldt Bay North Spit buoy.",
+    "description": "Humboldt Bay Jetty, near Bayview, California, is a jetty break on a sand bottom. The shore faces northwest, and swell reaches it from south-southwest to north.\n\nLook for a west-northwest swell; the offshore wind is from the southeast. The nearest buoy is the Humboldt Bay North Spit buoy.",
     "facts": {
       "name": "Humboldt Bay Jetty",
       "state": "California",
       "town": "Bayview",
       "break_type": "jetty",
+      "bottom": "sand",
       "buoy": [
         "46244",
         "Humboldt Bay North Spit",
@@ -9984,7 +10022,7 @@
       "best_swell": "west-northwest",
       "offshore_wind": "southeast"
     },
-    "signature": "v3:029a56fa00b5ba95",
+    "signature": "v3:9970cfad0cfc9628",
     "written": "2026-12-10"
   },
   "hunting-island": {
@@ -10279,10 +10317,12 @@
     "written": "2026-12-10"
   },
   "indialantic": {
-    "description": "Indialantic sits on the Florida coast. Facing east-northeast, it is open to swell from north-northeast to south-southeast.\n\nThe swell it wants comes from the east, and the offshore wind is from the west-southwest. Wave readings come from the Cape Canaveral Nearshore buoy.\n\nNearby spots: Ocean Ave (3 km), Spessard (5 km) and Canova Beach Park (5 km).",
+    "description": "Indialantic is a beach break on a sand bottom on the Florida coast. The shore faces east-northeast, and swell reaches it from north-northeast to south-southeast.\n\nThe best swell here comes from the east; the offshore wind is from the west-southwest. The nearest buoy is the Cape Canaveral Nearshore buoy.\n\nNearby spots: Ocean Ave (3 km), Spessard (5 km) and Canova Beach Park (5 km).",
     "facts": {
       "name": "Indialantic",
       "state": "Florida",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41113",
         "Cape Canaveral Nearshore",
@@ -10319,7 +10359,7 @@
       "best_swell": "east",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:77e006b3f6236478",
+    "signature": "v3:8849f5f608cd3f60",
     "written": "2026-12-10"
   },
   "indian-beach-ecola": {
@@ -10593,10 +10633,11 @@
     "written": "2026-12-10"
   },
   "isle-of-palms": {
-    "description": "Isle of Palms is in South Carolina. It faces south-southeast, with a swell window from east-northeast round to southwest.\n\nThe swell it wants comes from the southeast, and the offshore wind is from the north-northwest. The nearest buoy is the Capers Nearshore buoy.\n\nNearby spots: Windjammer (1 km), Wild Dunes (3 km) and Berts Bar (6 km).",
+    "description": "Isle of Palms is in South Carolina. Its bottom is sand. It faces south-southeast, with a swell window from east-northeast round to southwest.\n\nThe swell it wants comes from the southeast, and the offshore wind is from the north-northwest. The nearest buoy is the Capers Nearshore buoy.\n\nNearby spots: Windjammer (1 km), Wild Dunes (3 km) and Berts Bar (6 km).",
     "facts": {
       "name": "Isle of Palms",
       "state": "South Carolina",
+      "bottom": "sand",
       "buoy": [
         "41065",
         "Capers Nearshore",
@@ -10633,14 +10674,15 @@
       "best_swell": "southeast",
       "offshore_wind": "north-northwest"
     },
-    "signature": "v3:ed21faa57e1bfec6",
+    "signature": "v3:cecf056f0f356791",
     "written": "2026-12-10"
   },
   "jacksonville-beach-pier": {
-    "description": "Jacksonville Beach Pier, on the Florida coast, faces east and takes swell from north round to south-southeast.\n\nThe swell it wants comes from the east, and the offshore wind is from the west. There's a live cam from 911 Surf Report, and the nearest buoy is the St. Augustine buoy.\n\nNearby spots: Atlantic Blvd (2 km), Atlantic Beach (5 km) and Ponte Vedra Beach (7 km).",
+    "description": "Jacksonville Beach Pier, on the Florida coast, faces east and takes swell from north round to south-southeast. Its bottom is sand.\n\nThe swell it wants comes from the east, and the offshore wind is from the west. There's a live cam from 911 Surf Report, and the nearest buoy is the St. Augustine buoy.\n\nNearby spots: Atlantic Blvd (2 km), Atlantic Beach (5 km) and Ponte Vedra Beach (7 km).",
     "facts": {
       "name": "Jacksonville Beach Pier",
       "state": "Florida",
+      "bottom": "sand",
       "buoy": [
         "41117",
         "St. Augustine",
@@ -10678,7 +10720,7 @@
       "best_swell": "east",
       "offshore_wind": "west"
     },
-    "signature": "v3:b9986fe0dcfbd755",
+    "signature": "v3:9355e9fbdc766f34",
     "written": "2026-12-10"
   },
   "jalama-beach": {
@@ -10765,10 +10807,12 @@
     "written": "2026-12-10"
   },
   "jenner-beach": {
-    "description": "Jenner Beach, on the California coast, faces west-southwest and takes swell from south round to west-northwest.\n\nThe best swell here comes from the southwest; the offshore wind is from the east-northeast. The nearest buoy is the Bodega Bay buoy.\n\nNearby spots: Salmon Creek Beach (13 km) and Doran Beach (17 km).",
+    "description": "Jenner Beach is a rivermouth break on a sand bottom in California. Facing west-southwest, it is open to swell from south to west-northwest.\n\nSwell from the southwest lines it up best; wind from the east-northeast blows offshore. The nearest buoy is the Bodega Bay buoy.\n\nNearby spots: Salmon Creek Beach (13 km) and Doran Beach (17 km).",
     "facts": {
       "name": "Jenner Beach",
       "state": "California",
+      "break_type": "rivermouth",
+      "bottom": "sand",
       "buoy": [
         "46013",
         "Bodega Bay",
@@ -10801,7 +10845,7 @@
       "best_swell": "southwest",
       "offshore_wind": "east-northeast"
     },
-    "signature": "v3:ef7d9f58a5b7e4f0",
+    "signature": "v3:d226dbb83da41e14",
     "written": "2026-12-10"
   },
   "jenness-beach": {
@@ -11580,10 +11624,12 @@
     "written": "2026-12-10"
   },
   "kiawah-island-beach": {
-    "description": "Kiawah Island Beach, on the South Carolina coast, faces south-southeast and takes swell from east round to southwest.\n\nThe swell it wants comes from the south-southeast, and the offshore wind is from the north-northwest. There's a live cam from EarthCam, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Folly Beach Pier (18 km), Edisto Beach (20 km) and Folly Beach Washout (22 km).",
+    "description": "Kiawah Island Beach, on the South Carolina coast, is a beach break over sand. The shore faces south-southeast, and swell reaches it from east to southwest.\n\nIt wants a south-southeast swell and a north-northwest wind, which blows offshore. There's a live cam from EarthCam, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Folly Beach Pier (18 km), Edisto Beach (20 km) and Folly Beach Washout (22 km).",
     "facts": {
       "name": "Kiawah Island Beach",
       "state": "South Carolina",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41076",
         null,
@@ -11621,7 +11667,7 @@
       "best_swell": "south-southeast",
       "offshore_wind": "north-northwest"
     },
-    "signature": "v3:aef6c1eb86621345",
+    "signature": "v3:8a7f2546e9af1df5",
     "written": "2026-12-10"
   },
   "kill-devil-hills": {
@@ -11760,11 +11806,12 @@
     "written": "2026-12-10"
   },
   "kure-beach": {
-    "description": "Kure Beach, in North Carolina, is a beach break. The shore faces east-southeast, and swell reaches it from northeast to south.\n\nIt works best on an east-southeast swell, with an offshore wind from the west-northwest. There's a live cam from SurfChex, and the nearest buoy is the Masonboro Inlet buoy.\n\nNearby spots: Fort Fisher (2 km), Carolina Beach (6 km) and Carolina Beach Pier (8 km).",
+    "description": "Kure Beach, in North Carolina, is a beach break over sand. The shore faces east-southeast, and swell reaches it from northeast round to south.\n\nThe best swell here comes from the east-southeast; the offshore wind is from the west-northwest. There's a live cam from SurfChex, and the nearest buoy is the Masonboro Inlet buoy.\n\nNearby spots: Fort Fisher (2 km), Carolina Beach (6 km) and Carolina Beach Pier (8 km).",
     "facts": {
       "name": "Kure Beach",
       "state": "North Carolina",
       "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41110",
         "Masonboro Inlet",
@@ -11802,7 +11849,7 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:6750756cdf381d64",
+    "signature": "v3:4779dd3afa31454d",
     "written": "2026-12-10"
   },
   "la-jolla-shores": {
@@ -11853,10 +11900,11 @@
     "written": "2026-12-10"
   },
   "la-pared-luquillo": {
-    "description": "La Pared Luquillo is in Puerto Rico. Its bottom is sand. Facing northeast, it is open to swell from northwest round to east-northeast.\n\nLook for a north-northeast swell; the offshore wind is from the southwest.",
+    "description": "La Pared Luquillo is a beach break over a sandy bottom in Puerto Rico. Facing northeast, it is open to swell from northwest round to east-northeast.\n\nLook for a north-northeast swell; the offshore wind is from the southwest.",
     "facts": {
       "name": "La Pared Luquillo",
       "state": "Puerto Rico",
+      "break_type": "beach",
       "bottom": "sand",
       "tide_station": [
         "9753766",
@@ -11874,7 +11922,7 @@
       "best_swell": "north-northeast",
       "offshore_wind": "southwest"
     },
-    "signature": "v3:03be44f198ad3d46",
+    "signature": "v3:2534bc08dd70727b",
     "written": "2026-12-10"
   },
   "la-push-first-beach": {
@@ -12869,11 +12917,13 @@
     "written": "2026-12-10"
   },
   "lori-wilson-park": {
-    "description": "Lori Wilson Park, near Cocoa Beach, Florida, faces east and takes swell from northeast round to south-southeast.\n\nThe swell it wants comes from the east, and the offshore wind is from the west. There's a live cam from TwoPalms, and wave readings come from the Cape Canaveral Nearshore buoy.\n\nNearby spots: Cocoa Beach Pier (4 km), 16th Street South (4 km) and Jetty Park Cocoa Beach (8 km).",
+    "description": "Lori Wilson Park, near Cocoa Beach, Florida, is a beach break on a sand bottom. Facing east, it is open to swell from northeast to south-southeast.\n\nIt works best on an east swell, with an offshore wind from the west. There's a live cam from TwoPalms, and the nearest buoy is the Cape Canaveral Nearshore buoy.\n\nNearby spots: Cocoa Beach Pier (4 km), 16th Street South (4 km) and Jetty Park Cocoa Beach (8 km).",
     "facts": {
       "name": "Lori Wilson Park",
       "state": "Florida",
       "town": "Cocoa Beach",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41113",
         "Cape Canaveral Nearshore",
@@ -12911,7 +12961,7 @@
       "best_swell": "east",
       "offshore_wind": "west"
     },
-    "signature": "v3:090d45d9427a98e6",
+    "signature": "v3:bbd72a0d3c8b9921",
     "written": "2026-12-10"
   },
   "lovers-point": {
@@ -14393,12 +14443,13 @@
     "written": "2026-12-10"
   },
   "mesa-lane": {
-    "description": "Mesa Lane, near Santa Barbara in California, is a beach break. It faces south, with a swell window from southeast to south-southeast and from south-southwest round to west. Between those, the swell window is closed.\n\nWait for swell from the west-southwest and wind from the north, which is offshore here. Wave readings come from the East Santa Barbara buoy.\n\nNearby spots: Leadbetter Beach (3 km), Sandspit (4 km) and Hammonds (8 km).",
+    "description": "Mesa Lane is an exposed reef break near Santa Barbara in California. The shore faces south, and swell reaches it from southeast round to south-southeast and from south-southwest to west. Between those, the swell window is closed.\n\nWait for swell from the west-southwest and wind from the north, which is offshore here. Wave readings come from the East Santa Barbara buoy.\n\nNearby spots: Leadbetter Beach (3 km), Sandspit (4 km) and Hammonds (8 km).",
     "facts": {
       "name": "Mesa Lane",
       "state": "California",
       "town": "Santa Barbara",
-      "break_type": "beach",
+      "break_type": "reef",
+      "exposure": "exposed",
       "buoy": [
         "46053",
         "East Santa Barbara",
@@ -14439,7 +14490,7 @@
       "best_swell": "west-southwest",
       "offshore_wind": "north"
     },
-    "signature": "v3:beb58ec41ffb91b1",
+    "signature": "v3:830dab18bc745f3f",
     "written": "2026-12-10"
   },
   "mexico-beach": {
@@ -15005,11 +15056,12 @@
     "written": "2026-12-10"
   },
   "monster-hole": {
-    "description": "Monster Hole, in Florida, is a reef break. The shore faces east-northeast, and swell reaches it from north round to south-southeast.\n\nWait for swell from the east-northeast and wind from the west-southwest, which is offshore here. Low tide suits it best. The nearest buoy is the Fort Pierce buoy.\n\nNearby spots: Sebastian Inlet (1 km), North Jetty (1 km) and Spessard (22 km).",
+    "description": "Monster Hole, in Florida, is a reef break on a mixed bottom. Facing east-northeast, it is open to swell from north round to south-southeast.\n\nWait for swell from the east-northeast and wind from the west-southwest, which is offshore here. Low tide suits it best. The nearest buoy is the Fort Pierce buoy.\n\nNearby spots: Sebastian Inlet (1 km), North Jetty (1 km) and Spessard (22 km).",
     "facts": {
       "name": "Monster Hole",
       "state": "Florida",
       "break_type": "reef",
+      "bottom": "mixed",
       "tide_preference": "low",
       "buoy": [
         "41114",
@@ -15047,7 +15099,7 @@
       "best_swell": "east-northeast",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:a0df49ab469c3fc4",
+    "signature": "v3:d98747cd73b43727",
     "written": "2026-12-10"
   },
   "montara-state-beach": {
@@ -15143,10 +15195,12 @@
     "written": "2026-12-10"
   },
   "monterey-beach": {
-    "description": "Monterey Beach, in California, faces north and takes swell from west round to north.\n\nWait for swell from the northwest and wind from the south, which is offshore here. There's a live cam from Monterey Bay Kayaks, and wave readings come from the Monterey Canyon Outer buoy.\n\nNearby spots: Lovers Point (4 km), Asilomar State Beach (6 km) and Boneyard (6 km).",
+    "description": "Monterey Beach is an exposed beach break in California. It faces north, with a swell window from west to north.\n\nIt works best on a northwest swell, with an offshore wind from the south. There's a live cam from Monterey Bay Kayaks, and wave readings come from the Monterey Canyon Outer buoy.\n\nNearby spots: Lovers Point (4 km), Asilomar State Beach (6 km) and Boneyard (6 km).",
     "facts": {
       "name": "Monterey Beach",
       "state": "California",
+      "break_type": "beach",
+      "exposure": "exposed",
       "buoy": [
         "46236",
         "Monterey Canyon Outer",
@@ -15184,7 +15238,7 @@
       "best_swell": "northwest",
       "offshore_wind": "south"
     },
-    "signature": "v3:95fa1bd88ac53b10",
+    "signature": "v3:89cac3c2f7f921c1",
     "written": "2026-12-10"
   },
   "moody-point": {
@@ -15563,10 +15617,11 @@
     "written": "2026-12-10"
   },
   "myrtle-beach-state-park": {
-    "description": "Myrtle Beach State Park, on the South Carolina coast, faces southeast and takes swell from east round to south-southwest.\n\nIt wants a southeast swell and a northwest wind, which blows offshore. There's a live cam from Captain's Quarters Resort, and the nearest buoy is the Wilmington Harbor buoy, 85 km away.\n\nNearby spots: Surfside Beach SC (6 km) and Garden City Pier (10 km).",
+    "description": "Myrtle Beach State Park, on the South Carolina coast, faces southeast and takes swell from east round to south-southwest. Its bottom is sand.\n\nIt wants a southeast swell and a northwest wind, which blows offshore. There's a live cam from Captain's Quarters Resort, and the nearest buoy is the Wilmington Harbor buoy, 85 km away.\n\nNearby spots: Surfside Beach SC (6 km) and Garden City Pier (10 km).",
     "facts": {
       "name": "Myrtle Beach State Park",
       "state": "South Carolina",
+      "bottom": "sand",
       "buoy": [
         "41108",
         "Wilmington Harbor",
@@ -15600,7 +15655,7 @@
       "best_swell": "southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:aa73af2ba3f013c3",
+    "signature": "v3:6dd7fd0eb5aefdea",
     "written": "2026-12-10"
   },
   "nags-head-pier": {
@@ -16144,11 +16199,12 @@
     "written": "2026-12-10"
   },
   "new-smyrna-beach-inlet": {
-    "description": "New Smyrna Beach Inlet, in Florida, is a jetty break. It faces east-northeast, with a swell window from north-northwest to southeast.\n\nLook for an east-northeast swell; the offshore wind is from the west-southwest. There's a live cam from Volusia County Beach Safety, and the nearest buoy is the Ponce de Leon Inlet buoy.\n\nNearby spots: Flagler Ave (4 km), Ponce Inlet (7 km) and Wilbur by the Sea (9 km).",
+    "description": "New Smyrna Beach Inlet, in Florida, is a jetty break over sand. It faces east-northeast, with a swell window from north-northwest round to southeast.\n\nAn east-northeast swell is the one to wait for, and a west-southwest wind is offshore. There's a live cam from Volusia County Beach Safety, and wave readings come from the Ponce de Leon Inlet buoy.\n\nNearby spots: Flagler Ave (4 km), Ponce Inlet (7 km) and Wilbur by the Sea (9 km).",
     "facts": {
       "name": "New Smyrna Beach Inlet",
       "state": "Florida",
       "break_type": "jetty",
+      "bottom": "sand",
       "buoy": [
         "41070",
         "Ponce de Leon Inlet",
@@ -16186,7 +16242,7 @@
       "best_swell": "east-northeast",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:9c62a0927f509a79",
+    "signature": "v3:07cea5ab1b7f65f2",
     "written": "2026-12-10"
   },
   "newport-beach-california": {
@@ -16758,10 +16814,12 @@
     "written": "2026-12-10"
   },
   "oak-island-pier": {
-    "description": "Oak Island Pier, in North Carolina, faces south-southwest and takes swell from southeast round to west-southwest.\n\nSwell from the south lines it up best; wind from the north-northeast blows offshore. There's a live cam from SurfChex, and wave readings come from the Wilmington Harbor buoy.\n\nNearby spots: Fort Fisher (17 km), Kure Beach (18 km) and Holden Beach (22 km).",
+    "description": "Oak Island Pier, on the North Carolina coast, is a beach break on a sand bottom. It faces south-southwest, with a swell window from southeast round to west-southwest.\n\nSwell from the south lines it up best; wind from the north-northeast blows offshore. There's a live cam from SurfChex, and wave readings come from the Wilmington Harbor buoy.\n\nNearby spots: Fort Fisher (17 km), Kure Beach (18 km) and Holden Beach (22 km).",
     "facts": {
       "name": "Oak Island Pier",
       "state": "North Carolina",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41108",
         "Wilmington Harbor",
@@ -16799,15 +16857,17 @@
       "best_swell": "south",
       "offshore_wind": "north-northeast"
     },
-    "signature": "v3:d2cbf88aabc395e5",
+    "signature": "v3:08d9710b4e6e2567",
     "written": "2026-12-10"
   },
   "ocean-ave": {
-    "description": "Ocean Ave sits near Melbourne Beach, Florida. It faces east-northeast, with a swell window from north-northeast to south-southeast.\n\nThe swell it wants comes from the east, and the offshore wind is from the west-southwest. The nearest buoy is the Cape Canaveral Nearshore buoy.\n\nNearby spots: Indialantic (3 km), Spessard (3 km) and Canova Beach Park (8 km).",
+    "description": "Ocean Ave is a beach break on a sand bottom near Melbourne Beach, Florida. The shore faces east-northeast, and swell reaches it from north-northeast to south-southeast.\n\nSwell from the east lines it up best; wind from the west-southwest blows offshore. Wave readings come from the Cape Canaveral Nearshore buoy.\n\nNearby spots: Indialantic (3 km), Spessard (3 km) and Canova Beach Park (8 km).",
     "facts": {
       "name": "Ocean Ave",
       "state": "Florida",
       "town": "Melbourne Beach",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41113",
         "Cape Canaveral Nearshore",
@@ -16844,7 +16904,7 @@
       "best_swell": "east",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:19cf03823d50d81f",
+    "signature": "v3:fa5f2f05cc06fae6",
     "written": "2026-12-10"
   },
   "ocean-bay-park": {
@@ -16985,10 +17045,12 @@
     "written": "2026-12-10"
   },
   "ocean-city-md-28th-street": {
-    "description": "Ocean City MD 28th Street sits on the Maryland coast. Facing east-southeast, it is open to swell from north-northeast to south-southwest.\n\nAn east-southeast swell is the one to wait for, and a west-northwest wind is offshore. There's a live cam from Ocean City Live.\n\nNearby spots: Ocean City MD Inlet (1 km), Fenwick Island (14 km) and Assateague Island MD (15 km).",
+    "description": "Ocean City MD 28th Street is a beach break on a sand bottom on the Maryland coast. The shore faces east-southeast, and swell reaches it from north-northeast to south-southwest.\n\nThe swell it wants comes from the east-southeast, and the offshore wind is from the west-northwest. There's a live cam from Ocean City Live.\n\nNearby spots: Ocean City MD Inlet (1 km), Fenwick Island (14 km) and Assateague Island MD (15 km).",
     "facts": {
       "name": "Ocean City MD 28th Street",
       "state": "Maryland",
+      "break_type": "beach",
+      "bottom": "sand",
       "tide_station": [
         "8570282",
         "Ocean City (Isle of Wight Bay)",
@@ -17020,7 +17082,7 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:f1ae1e8e9766eea0",
+    "signature": "v3:8850e42d29e76679",
     "written": "2026-12-10"
   },
   "ocean-city-md-inlet": {
@@ -17160,10 +17222,12 @@
     "written": "2026-12-10"
   },
   "ocean-isle-beach": {
-    "description": "Ocean Isle Beach, in North Carolina, faces south and takes swell from east round to southwest.\n\nLook for a south-southeast swell; the offshore wind is from the north. There's a live cam from SurfChex, and wave readings come from the Wilmington Harbor buoy.\n\nNearby spots: Sunset Beach NC (7 km), Holden Beach (11 km) and Cherry Grove Pier (19 km).",
+    "description": "Ocean Isle Beach is a beach break on a sand bottom in North Carolina. Facing south, it is open to swell from east to southwest.\n\nLook for a south-southeast swell; the offshore wind is from the north. There's a live cam from SurfChex, and wave readings come from the Wilmington Harbor buoy.\n\nNearby spots: Sunset Beach NC (7 km), Holden Beach (11 km) and Cherry Grove Pier (19 km).",
     "facts": {
       "name": "Ocean Isle Beach",
       "state": "North Carolina",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41108",
         "Wilmington Harbor",
@@ -17201,7 +17265,7 @@
       "best_swell": "south-southeast",
       "offshore_wind": "north"
     },
-    "signature": "v3:a3a7041dc33ecd69",
+    "signature": "v3:83c53f244eebde1c",
     "written": "2026-12-10"
   },
   "ocean-reef-park": {
@@ -18110,11 +18174,13 @@
     "written": "2026-12-10"
   },
   "palmetto-pavilion": {
-    "description": "Palmetto Pavilion is near Boca Raton in Florida. The shore faces east, and swell reaches it from north-northeast to east and from south-southeast to south. Between those, the swell window is closed.\n\nWait for swell from the east and wind from the west, which is offshore here. The nearest buoy is the Hollywood Beach buoy.\n\nNearby spots: Boca Raton Inlet (2 km), Deerfield Beach Pier (4 km) and Hillsboro Beach (5 km).",
+    "description": "Palmetto Pavilion, near Boca Raton in Florida, is a beach break over a sandy bottom. It faces east, with a swell window from north-northeast round to east and from south-southeast to south. Between those, the swell window is closed.\n\nIt works best on an east swell, with an offshore wind from the west. Wave readings come from the Hollywood Beach buoy.\n\nNearby spots: Boca Raton Inlet (2 km), Deerfield Beach Pier (4 km) and Hillsboro Beach (5 km).",
     "facts": {
       "name": "Palmetto Pavilion",
       "state": "Florida",
       "town": "Boca Raton",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41122",
         "Hollywood Beach",
@@ -18155,7 +18221,7 @@
       "best_swell": "east",
       "offshore_wind": "west"
     },
-    "signature": "v3:b4a3a044856cb683",
+    "signature": "v3:17e8e31abf7442e0",
     "written": "2026-12-10"
   },
   "palos-verdes-cove": {
@@ -18584,10 +18650,11 @@
     "written": "2026-12-10"
   },
   "piedras-blancas": {
-    "description": "Piedras Blancas, in California, faces west-southwest and takes swell from south-southeast round to northwest.\n\nIt works best on a southwest swell, with an offshore wind from the east-northeast. The nearest buoy is the Cape San Martin buoy, 56 km away.\n\nNearby spots: San Simeon (14 km).",
+    "description": "Piedras Blancas, in California, faces west-southwest and takes swell from south-southeast round to northwest. Its bottom is mixed.\n\nIt works best on a southwest swell, with an offshore wind from the east-northeast. The nearest buoy is the Cape San Martin buoy, 56 km away.\n\nNearby spots: San Simeon (14 km).",
     "facts": {
       "name": "Piedras Blancas",
       "state": "California",
+      "bottom": "mixed",
       "buoy": [
         "46028",
         "Cape San Martin",
@@ -18616,7 +18683,7 @@
       "best_swell": "southwest",
       "offshore_wind": "east-northeast"
     },
-    "signature": "v3:01880a6da413773e",
+    "signature": "v3:b06bb2effbbca65b",
     "written": "2026-12-10"
   },
   "pier-village": {
@@ -19224,11 +19291,12 @@
     "written": "2026-12-10"
   },
   "pleasure-point": {
-    "description": "Pleasure Point, in California, faces south and takes swell from south round to northwest. Its bottom is rock.\n\nWait for swell from the southwest and wind from the north, which is offshore here. Wave readings come from the Monterey Canyon Outer buoy.\n\nNearby spots: First Peak (1 km), Sewer Peak (1 km) and Second Peak (1 km).",
+    "description": "Pleasure Point, in California, is a point break on a mixed bottom. Facing south, it is open to swell from south to northwest.\n\nLook for a southwest swell; the offshore wind is from the north. The nearest buoy is the Monterey Canyon Outer buoy.\n\nNearby spots: First Peak (1 km), Sewer Peak (1 km) and Second Peak (1 km).",
     "facts": {
       "name": "Pleasure Point",
       "state": "California",
-      "bottom": "rock",
+      "break_type": "point",
+      "bottom": "mixed",
       "buoy": [
         "46236",
         "Monterey Canyon Outer",
@@ -19265,7 +19333,7 @@
       "best_swell": "southwest",
       "offshore_wind": "north"
     },
-    "signature": "v3:c9d780004a44d4d0",
+    "signature": "v3:f2b5cde853a6be16",
     "written": "2026-12-10"
   },
   "plum-island": {
@@ -20033,10 +20101,12 @@
     "written": "2026-12-10"
   },
   "popham-beach": {
-    "description": "Popham Beach sits on the Maine coast. The shore faces south-southeast, and swell reaches it from east-northeast to southwest.\n\nThe best swell here comes from the southeast; the offshore wind is from the north-northwest. The nearest buoy is the Jeffrey's Ledge buoy, 109 km away.\n\nNearby spots: Reid State Park (6 km).",
+    "description": "Popham Beach is an exposed beach break on the Maine coast. Facing south-southeast, it is open to swell from east-northeast to southwest.\n\nIt wants a southeast swell and a north-northwest wind, which blows offshore. The nearest buoy is the Jeffrey's Ledge buoy, 109 km away.\n\nNearby spots: Reid State Park (6 km).",
     "facts": {
       "name": "Popham Beach",
       "state": "Maine",
+      "break_type": "beach",
+      "exposure": "exposed",
       "buoy": [
         "44098",
         "Jeffrey's Ledge",
@@ -20065,7 +20135,7 @@
       "best_swell": "southeast",
       "offshore_wind": "north-northwest"
     },
-    "signature": "v3:52996cf32ce840d3",
+    "signature": "v3:705b5d66257f31ae",
     "written": "2026-12-10"
   },
   "port-a-beach": {
@@ -20399,10 +20469,11 @@
     "written": "2026-12-10"
   },
   "queens-waikiki": {
-    "description": "Queens Waikiki, in Hawaii, faces southwest and takes swell from south-southeast round to west. Its bottom is mixed.\n\nThe swell it wants comes from the south-southwest, and the offshore wind is from the northeast. There's a live cam from Waikiki Beach Marriott, and the nearest buoy is the Pearl Harbor Entrance buoy.\n\nNearby spots: Canoes Waikiki (1 km), Publics Waikiki (1 km) and Kaisers (2 km).",
+    "description": "Queens Waikiki, in Hawaii, is a reef break over a mixed bottom. The shore faces southwest, and swell reaches it from south-southeast to west.\n\nIt works best on a south-southwest swell, with an offshore wind from the northeast. There's a live cam from Waikiki Beach Marriott, and the nearest buoy is the Pearl Harbor Entrance buoy.\n\nNearby spots: Canoes Waikiki (1 km), Publics Waikiki (1 km) and Kaisers (2 km).",
     "facts": {
       "name": "Queens Waikiki",
       "state": "Hawaii",
+      "break_type": "reef",
       "bottom": "mixed",
       "buoy": [
         "51211",
@@ -20441,7 +20512,7 @@
       "best_swell": "south-southwest",
       "offshore_wind": "northeast"
     },
-    "signature": "v3:d28916e688aa9d86",
+    "signature": "v3:fc84507e292506cc",
     "written": "2026-12-10"
   },
   "quincy-ave": {
@@ -20778,10 +20849,12 @@
     "written": "2026-12-10"
   },
   "rehoboth-beach": {
-    "description": "Rehoboth Beach sits in Delaware. The shore faces east, and swell reaches it from northeast to south-southeast.\n\nWait for swell from the east-southeast and wind from the west, which is offshore here. There's a live cam from Visit Delaware Beaches, and wave readings come from the Bethany Beach buoy.\n\nNearby spots: Dewey Beach (2 km), Gordon Pond (4 km) and Indian River Inlet (12 km).",
+    "description": "Rehoboth Beach is an exposed beach break in Delaware. Facing east, it is open to swell from northeast to south-southeast.\n\nWait for swell from the east-southeast and wind from the west, which is offshore here. There's a live cam from Visit Delaware Beaches, and the nearest buoy is the Bethany Beach buoy.\n\nNearby spots: Dewey Beach (2 km), Gordon Pond (4 km) and Indian River Inlet (12 km).",
     "facts": {
       "name": "Rehoboth Beach",
       "state": "Delaware",
+      "break_type": "beach",
+      "exposure": "exposed",
       "buoy": [
         "44084",
         "Bethany Beach",
@@ -20819,7 +20892,7 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west"
     },
-    "signature": "v3:321e296a244e0199",
+    "signature": "v3:6715d02eed11d5ca",
     "written": "2026-12-10"
   },
   "reid-state-park": {
@@ -20999,11 +21072,13 @@
     "written": "2026-12-10"
   },
   "rincon": {
-    "description": "Rincon is near Carpinteria, California. Facing south-southwest, it is open to swell from southeast to south-southwest and from southwest round to northwest. Between those, the swell window is closed.\n\nWait for swell from the west and wind from the north-northeast, which is offshore here. Wave readings come from the East Santa Barbara buoy.\n\nNearby spots: Tarpits (2 km), Mussel Shoals (4 km) and Carpinteria State Beach (5 km).",
+    "description": "Rincon is a point break over a mixed bottom near Carpinteria, California. It faces south-southwest, with a swell window from southeast round to south-southwest and from southwest to northwest. Between those, the swell window is closed.\n\nThe swell it wants comes from the west, and the offshore wind is from the north-northeast. The nearest buoy is the East Santa Barbara buoy.\n\nNearby spots: Tarpits (2 km), Mussel Shoals (4 km) and Carpinteria State Beach (5 km).",
     "facts": {
       "name": "Rincon",
       "state": "California",
       "town": "Carpinteria",
+      "break_type": "point",
+      "bottom": "mixed",
       "buoy": [
         "46053",
         "East Santa Barbara",
@@ -21044,7 +21119,7 @@
       "best_swell": "west",
       "offshore_wind": "north-northeast"
     },
-    "signature": "v3:ebeb26b9cd53485c",
+    "signature": "v3:d32345d778e416c2",
     "written": "2026-12-10"
   },
   "rincon-domes": {
@@ -21480,11 +21555,12 @@
     "written": "2026-12-10"
   },
   "rockpile-laguna": {
-    "description": "Rockpile (Laguna), near Laguna Beach in California, faces southwest and takes swell from south-southeast round to west-northwest. Its bottom is rock.\n\nLook for a southwest swell; the offshore wind is from the northeast. The nearest buoy is the Green Beach Offshore buoy.\n\nNearby spots: Thalia Street (1 km), Brooks Street (2 km) and Crystal Cove (3 km).",
+    "description": "Rockpile (Laguna), near Laguna Beach in California, is a reef break on a rock bottom. Facing southwest, it is open to swell from south-southeast round to west-northwest.\n\nSwell from the southwest lines it up best; wind from the northeast blows offshore. The nearest buoy is the Green Beach Offshore buoy.\n\nNearby spots: Thalia Street (1 km), Brooks Street (2 km) and Crystal Cove (3 km).",
     "facts": {
       "name": "Rockpile (Laguna)",
       "state": "California",
       "town": "Laguna Beach",
+      "break_type": "reef",
       "bottom": "rock",
       "buoy": [
         "46277",
@@ -21522,7 +21598,7 @@
       "best_swell": "southwest",
       "offshore_wind": "northeast"
     },
-    "signature": "v3:2b56c2393b672d1c",
+    "signature": "v3:b20aef46bd178a8d",
     "written": "2026-12-10"
   },
   "rocky-point": {
@@ -22194,10 +22270,11 @@
     "written": "2026-12-10"
   },
   "san-simeon": {
-    "description": "San Simeon, in California, faces southwest and takes swell from south-southeast round to west-northwest.\n\nIt wants a southwest swell and a northeast wind, which blows offshore. Wave readings come from the Cape San Martin buoy, 70 km away.\n\nNearby spots: Piedras Blancas (14 km).",
+    "description": "San Simeon, in California, faces southwest and takes swell from south-southeast round to west-northwest. Its bottom is mixed.\n\nIt wants a southwest swell and a northeast wind, which blows offshore. Wave readings come from the Cape San Martin buoy, 70 km away.\n\nNearby spots: Piedras Blancas (14 km).",
     "facts": {
       "name": "San Simeon",
       "state": "California",
+      "bottom": "mixed",
       "buoy": [
         "46028",
         "Cape San Martin",
@@ -22226,7 +22303,7 @@
       "best_swell": "southwest",
       "offshore_wind": "northeast"
     },
-    "signature": "v3:604cf229b06bf8bb",
+    "signature": "v3:7f5db24d5909a2a3",
     "written": "2026-12-10"
   },
   "sand-dollar-beach": {
@@ -22262,10 +22339,12 @@
     "written": "2026-12-10"
   },
   "sandbridge-beach": {
-    "description": "Sandbridge Beach sits on the Virginia coast. The shore faces east-northeast, and swell reaches it from north to south-southeast and from north round to north. Swell from between those does not get in.\n\nThe swell it wants comes from the east-northeast, and the offshore wind is from the west-southwest. There's a live cam from SurfChex, and the nearest buoy is the Cape Henry buoy.\n\nNearby spots: Croatan Beach (9 km), First Street Jetty VB (10 km) and Virginia Beach Oceanfront (11 km).",
+    "description": "Sandbridge Beach is a beach break on a sand bottom on the Virginia coast. The shore faces east-northeast, and swell reaches it from north round to south-southeast and from north round to north. Swell from between those does not get in.\n\nSwell from the east-northeast lines it up best; wind from the west-southwest blows offshore. There's a live cam from SurfChex, and the nearest buoy is the Cape Henry buoy.\n\nNearby spots: Croatan Beach (9 km), First Street Jetty VB (10 km) and Virginia Beach Oceanfront (11 km).",
     "facts": {
       "name": "Sandbridge Beach",
       "state": "Virginia",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "44099",
         "Cape Henry",
@@ -22307,7 +22386,7 @@
       "best_swell": "east-northeast",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:d58f65acc2582b28",
+    "signature": "v3:5b60bd45b360543c",
     "written": "2026-12-10"
   },
   "sandspit": {
@@ -22596,10 +22675,12 @@
     "written": "2026-12-10"
   },
   "satellite-beach": {
-    "description": "Satellite Beach, in Florida, faces east and takes swell from north-northeast round to south-southeast.\n\nThe swell it wants comes from the east, and the offshore wind is from the west. The nearest buoy is the Cape Canaveral Nearshore buoy.\n\nNearby spots: Pelican Beach (1 km), Canova Beach Park (4 km) and Indialantic (10 km).",
+    "description": "Satellite Beach is a reef break over a mixed bottom on the Florida coast. The shore faces east, and swell reaches it from north-northeast to south-southeast.\n\nThe swell it wants comes from the east, and the offshore wind is from the west. Wave readings come from the Cape Canaveral Nearshore buoy.\n\nNearby spots: Pelican Beach (1 km), Canova Beach Park (4 km) and Indialantic (10 km).",
     "facts": {
       "name": "Satellite Beach",
       "state": "Florida",
+      "break_type": "reef",
+      "bottom": "mixed",
       "buoy": [
         "41113",
         "Cape Canaveral Nearshore",
@@ -22636,7 +22717,7 @@
       "best_swell": "east",
       "offshore_wind": "west"
     },
-    "signature": "v3:301144f3515edb2e",
+    "signature": "v3:21c579062a23cd05",
     "written": "2026-12-10"
   },
   "scarborough": {
@@ -23658,11 +23739,13 @@
     "written": "2026-12-10"
   },
   "sharp-park": {
-    "description": "Sharp Park, near Pacifica in California, faces west and takes swell from southwest round to west-northwest.\n\nA west swell is the one to wait for, and an east wind is offshore. There's a live cam from Webcam Taxi, and the nearest buoy is the San Francisco Bar buoy.\n\nNearby spots: Rockaway Beach Pacifica (3 km), Pacifica Linda Mar (4 km) and Pedro Point (4 km).",
+    "description": "Sharp Park is a beach break over a mixed bottom near Pacifica, California. It faces west, with a swell window from southwest round to west-northwest.\n\nIt works best on a west swell, with an offshore wind from the east. There's a live cam from Webcam Taxi, and the nearest buoy is the San Francisco Bar buoy.\n\nNearby spots: Rockaway Beach Pacifica (3 km), Pacifica Linda Mar (4 km) and Pedro Point (4 km).",
     "facts": {
       "name": "Sharp Park",
       "state": "California",
       "town": "Pacifica",
+      "break_type": "beach",
+      "bottom": "mixed",
       "buoy": [
         "46237",
         "San Francisco Bar",
@@ -23700,7 +23783,7 @@
       "best_swell": "west",
       "offshore_wind": "east"
     },
-    "signature": "v3:186fc7c865543c30",
+    "signature": "v3:b093c13c6b42bd25",
     "written": "2026-12-10"
   },
   "shell-beach": {
@@ -24330,10 +24413,12 @@
     "written": "2026-12-10"
   },
   "south-beach-newport": {
-    "description": "South Beach Newport is in Oregon. It faces west, with a swell window from south-southwest to north-northwest.\n\nThe best swell here comes from the west; the offshore wind is from the east. Wave readings come from the OOI Newport Shelf buoy.\n\nNearby spots: Nye Beach (5 km), Agate Beach Newport (8 km) and Otter Rock (22 km).",
+    "description": "South Beach Newport, in Oregon, is a beach break over a sandy bottom. Facing west, it is open to swell from south-southwest round to north-northwest.\n\nThe best swell here comes from the west; the offshore wind is from the east. Wave readings come from the OOI Newport Shelf buoy.\n\nNearby spots: Nye Beach (5 km), Agate Beach Newport (8 km) and Otter Rock (22 km).",
     "facts": {
       "name": "South Beach Newport",
       "state": "Oregon",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "46097",
         "OOI Newport Shelf",
@@ -24370,7 +24455,7 @@
       "best_swell": "west",
       "offshore_wind": "east"
     },
-    "signature": "v3:2c47cc36e71cf7c4",
+    "signature": "v3:a981e315c77b147a",
     "written": "2026-12-10"
   },
   "south-beach-state-park": {
@@ -24465,10 +24550,12 @@
     "written": "2026-12-10"
   },
   "south-island": {
-    "description": "South Island, in South Carolina, faces southeast and takes swell from east-northeast round to southwest.\n\nIt wants a southeast swell and a northwest wind, which blows offshore. The nearest buoy is the Edisto buoy, 73 km away.",
+    "description": "South Island, in South Carolina, is a beach break on a sand bottom. Facing southeast, it is open to swell from east-northeast round to southwest.\n\nIt works best on a southeast swell, with an offshore wind from the northwest. The nearest buoy is the Edisto buoy, 73 km away.",
     "facts": {
       "name": "South Island",
       "state": "South Carolina",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41004",
         "Edisto",
@@ -24491,7 +24578,7 @@
       "best_swell": "southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:7177967537c81bbf",
+    "signature": "v3:c289b431eff0c518",
     "written": "2026-12-10"
   },
   "south-ocean-beach": {
@@ -24847,10 +24934,12 @@
     "written": "2026-12-10"
   },
   "st-augustine-beach-pier": {
-    "description": "St. Augustine Beach Pier, on the Florida coast, faces east and takes swell from north round to south-southeast.\n\nThe best swell here comes from the east-northeast; the offshore wind is from the west. There's a live cam from Surf Station, and wave readings come from the St. Augustine buoy.\n\nNearby spots: A Street (1 km), Vilano Beach (7 km) and Matanzas Inlet (17 km).",
+    "description": "St. Augustine Beach Pier, in Florida, is a beach break over sand. Facing east, it is open to swell from north round to south-southeast.\n\nIt wants an east-northeast swell and a west wind, which blows offshore. There's a live cam from Surf Station, and wave readings come from the St. Augustine buoy.\n\nNearby spots: A Street (1 km), Vilano Beach (7 km) and Matanzas Inlet (17 km).",
     "facts": {
       "name": "St. Augustine Beach Pier",
       "state": "Florida",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41117",
         "St. Augustine",
@@ -24888,14 +24977,16 @@
       "best_swell": "east-northeast",
       "offshore_wind": "west"
     },
-    "signature": "v3:abea8b70ed901097",
+    "signature": "v3:12b3ba4131303042",
     "written": "2026-12-10"
   },
   "st-catherines-island": {
-    "description": "St. Catherines Island sits in Georgia. Facing east-southeast, it is open to swell from northeast round to south.\n\nSwell from the east-southeast lines it up best; wind from the west-northwest blows offshore. The nearest buoy is the Grays Reef buoy.\n\nNearby spots: Blackbeard Island (14 km).",
+    "description": "St. Catherines Island is a beach break over a sandy bottom in Georgia. Facing east-southeast, it is open to swell from northeast round to south.\n\nSwell from the east-southeast lines it up best; wind from the west-northwest blows offshore. The nearest buoy is the Grays Reef buoy.\n\nNearby spots: Blackbeard Island (14 km).",
     "facts": {
       "name": "St. Catherines Island",
       "state": "Georgia",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41008",
         "Grays Reef",
@@ -24918,7 +25009,7 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:f6d15f91bdb6c249",
+    "signature": "v3:9f22d9e8edb5a85c",
     "written": "2026-12-10"
   },
   "st-pete-beach": {
@@ -25610,10 +25701,12 @@
     "written": "2026-12-10"
   },
   "sunset-point": {
-    "description": "Sunset Point is in California. Facing south-southwest, it is open to swell from south-southeast round to west-southwest.\n\nWait for swell from the south-southwest and wind from the north-northeast, which is offshore here. Wave readings come from the Topanga Nearshore buoy, just 3 km away.\n\nNearby spots: Will Rogers (1 km), Chart House (2 km) and Topanga Beach (3 km).",
+    "description": "Sunset Point, in California, is a point break over a rocky bottom. Facing south-southwest, it is open to swell from south-southeast to west-southwest.\n\nWait for swell from the south-southwest and wind from the north-northeast, which is offshore here. Wave readings come from the Topanga Nearshore buoy, just 3 km away.\n\nNearby spots: Will Rogers (1 km), Chart House (2 km) and Topanga Beach (3 km).",
     "facts": {
       "name": "Sunset Point",
       "state": "California",
+      "break_type": "point",
+      "bottom": "rock",
       "buoy": [
         "46268",
         "Topanga Nearshore",
@@ -25650,15 +25743,16 @@
       "best_swell": "south-southwest",
       "offshore_wind": "north-northeast"
     },
-    "signature": "v3:3e2b45733e1b1018",
+    "signature": "v3:74a11019113185d9",
     "written": "2026-12-10"
   },
   "surf-beach-vandenberg": {
-    "description": "Surf Beach Vandenberg, in California, is a beach break. It faces west-northwest, with a swell window from south-southwest to north-northwest.\n\nIt wants a west swell and an east-southeast wind, which blows offshore. Wave readings come from the Harvest buoy.\n\nNearby spots: Jalama Beach (22 km).",
+    "description": "Surf Beach Vandenberg is a beach break on a sand bottom in California. It faces west-northwest, with a swell window from south-southwest to north-northwest.\n\nThe swell it wants comes from the west, and the offshore wind is from the east-southeast. Wave readings come from the Harvest buoy.\n\nNearby spots: Jalama Beach (22 km).",
     "facts": {
       "name": "Surf Beach Vandenberg",
       "state": "California",
       "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "46218",
         "Harvest",
@@ -25687,7 +25781,7 @@
       "best_swell": "west",
       "offshore_wind": "east-southeast"
     },
-    "signature": "v3:4d8c72dac41a0199",
+    "signature": "v3:f44ab8937600038c",
     "written": "2026-12-10"
   },
   "surf-city-nc": {
@@ -25957,12 +26051,13 @@
     "written": "2026-12-10"
   },
   "surfside-jetty": {
-    "description": "Surfside Jetty is a jetty break near Seal Beach, California. The shore faces south-southwest, and swell reaches it from southeast round to south-southwest and from west-southwest to west-southwest. Between those, the swell window is closed.\n\nThe swell it wants comes from the south-southwest, and the offshore wind is from the north-northeast. The nearest buoy is the Long Beach Channel buoy.\n\nNearby spots: Surfside (1 km), Seal Beach Pier (2 km) and Seal Beach Jetty (3 km).",
+    "description": "Surfside Jetty is a jetty break over a sandy bottom near Seal Beach, California. It faces south-southwest, with a swell window from southeast round to south-southwest and from west-southwest to west-southwest. Swell from between those does not get in.\n\nA south-southwest swell is the one to wait for, and a north-northeast wind is offshore. The nearest buoy is the Long Beach Channel buoy.\n\nNearby spots: Surfside (1 km), Seal Beach Pier (2 km) and Seal Beach Jetty (3 km).",
     "facts": {
       "name": "Surfside Jetty",
       "state": "California",
       "town": "Seal Beach",
       "break_type": "jetty",
+      "bottom": "sand",
       "buoy": [
         "46256",
         "Long Beach Channel",
@@ -26003,7 +26098,7 @@
       "best_swell": "south-southwest",
       "offshore_wind": "north-northeast"
     },
-    "signature": "v3:04dd799af6430320",
+    "signature": "v3:61000d67b45aa142",
     "written": "2026-12-10"
   },
   "swamis": {
@@ -26529,11 +26624,13 @@
     "written": "2026-12-10"
   },
   "the-pier-beach": {
-    "description": "The Pier Beach, near San Clemente, California, faces west-southwest and takes swell from south-southeast round to west-northwest.\n\nIt works best on a southwest swell, with an offshore wind from the east-northeast. There's a live cam from City of San Clemente, and wave readings come from the Capistrano Beach Nearshore buoy.\n\nNearby spots: T Street Beach (1 km), San Clemente Beach (2 km) and Cottons (4 km).",
+    "description": "The Pier Beach is a beach break over sand near San Clemente, California. The shore faces west-southwest, and swell reaches it from south-southeast round to west-northwest.\n\nSwell from the southwest lines it up best; wind from the east-northeast blows offshore. There's a live cam from City of San Clemente, and wave readings come from the Capistrano Beach Nearshore buoy.\n\nNearby spots: T Street Beach (1 km), San Clemente Beach (2 km) and Cottons (4 km).",
     "facts": {
       "name": "The Pier Beach",
       "state": "California",
       "town": "San Clemente",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "46285",
         "Capistrano Beach Nearshore",
@@ -26571,7 +26668,7 @@
       "best_swell": "southwest",
       "offshore_wind": "east-northeast"
     },
-    "signature": "v3:d58655a9ecd20b30",
+    "signature": "v3:5469942cf37a9e85",
     "written": "2026-12-10"
   },
   "the-point-buxton": {
@@ -27118,11 +27215,12 @@
     "written": "2026-12-10"
   },
   "torrey-pines-state-beach": {
-    "description": "Torrey Pines State Beach is near Del Mar, California. Its bottom is mixed. Facing west, it is open to swell from south-southwest round to northwest.\n\nThe swell it wants comes from the west, and the offshore wind is from the east. The nearest buoy is the Del Mar Nearshore buoy, just 3 km away.\n\nNearby spots: 15th Street Del Mar (3 km), Del Mar Beach (5 km) and San Diego Blacks Beach (6 km).",
+    "description": "Torrey Pines State Beach, near Del Mar, California, is a reef break over a mixed bottom. The shore faces west, and swell reaches it from south-southwest to northwest.\n\nSwell from the west lines it up best; wind from the east blows offshore. Wave readings come from the Del Mar Nearshore buoy, just 3 km away.\n\nNearby spots: 15th Street Del Mar (3 km), Del Mar Beach (5 km) and San Diego Blacks Beach (6 km).",
     "facts": {
       "name": "Torrey Pines State Beach",
       "state": "California",
       "town": "Del Mar",
+      "break_type": "reef",
       "bottom": "mixed",
       "buoy": [
         "46266",
@@ -27160,7 +27258,7 @@
       "best_swell": "west",
       "offshore_wind": "east"
     },
-    "signature": "v3:b1f6711178a6ff5f",
+    "signature": "v3:bb6b4eea5f583456",
     "written": "2026-12-10"
   },
   "tourmaline": {
@@ -27607,11 +27705,12 @@
     "written": "2026-12-10"
   },
   "tybee-island": {
-    "description": "Tybee Island is a beach break on the Georgia coast. It faces east, with a swell window from east-northeast round to south.\n\nThe best swell here comes from the east-southeast; the offshore wind is from the west. There's a live cam from Hotel Tybee, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Hilton Head Island (19 km).",
+    "description": "Tybee Island, on the Georgia coast, is a beach break on a sand bottom. It faces east, with a swell window from east-northeast round to south.\n\nIt works best on an east-southeast swell, with an offshore wind from the west. There's a live cam from Hotel Tybee, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Hilton Head Island (19 km).",
     "facts": {
       "name": "Tybee Island",
       "state": "Georgia",
       "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41067",
         null,
@@ -27641,15 +27740,16 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west"
     },
-    "signature": "v3:8e95676c61ca560f",
+    "signature": "v3:567beba888ce59cb",
     "written": "2026-12-10"
   },
   "upper-trestles": {
-    "description": "Upper Trestles is near San Clemente in California. Its bottom is cobble. It faces southwest, with a swell window from south-southeast to west-northwest.\n\nA southwest swell is the one to wait for, and a northeast wind is offshore. The nearest buoy is the Green Beach Offshore buoy.\n\nNearby spots: Trestles (1 km), Cottons (1 km) and Lower Trestles (1 km).",
+    "description": "Upper Trestles is a reef break over cobbles near San Clemente in California. It faces southwest, with a swell window from south-southeast round to west-northwest.\n\nA southwest swell is the one to wait for, and a northeast wind is offshore. Wave readings come from the Green Beach Offshore buoy.\n\nNearby spots: Trestles (1 km), Cottons (1 km) and Lower Trestles (1 km).",
     "facts": {
       "name": "Upper Trestles",
       "state": "California",
       "town": "San Clemente",
+      "break_type": "reef",
       "bottom": "cobble",
       "buoy": [
         "46277",
@@ -27687,7 +27787,7 @@
       "best_swell": "southwest",
       "offshore_wind": "northeast"
     },
-    "signature": "v3:505f16621212c77c",
+    "signature": "v3:3a4018d2b08df3d8",
     "written": "2026-12-10"
   },
   "velzyland": {
@@ -28126,10 +28226,12 @@
     "written": "2026-12-10"
   },
   "virginia-beach-oceanfront": {
-    "description": "Virginia Beach Oceanfront is a surf spot. The shore faces east-northeast, and swell reaches it from north-northeast to south-southeast.\n\nAn east swell is the one to wait for, and a west-southwest wind is offshore. There's a live cam from Hampton Inn Virginia Beach Oceanfront North, and the nearest buoy is the Cape Henry buoy.\n\nNearby spots: First Street Jetty VB (1 km), Croatan Beach (2 km) and North End Virginia Beach (7 km).",
+    "description": "Virginia Beach Oceanfront is a beach break over a sandy bottom. The shore faces east-northeast, and swell reaches it from north-northeast to south-southeast.\n\nAn east swell is the one to wait for, and a west-southwest wind is offshore. There's a live cam from Hampton Inn Virginia Beach Oceanfront North, and the nearest buoy is the Cape Henry buoy.\n\nNearby spots: First Street Jetty VB (1 km), Croatan Beach (2 km) and North End Virginia Beach (7 km).",
     "facts": {
       "name": "Virginia Beach Oceanfront",
       "state": "Virginia",
+      "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "44099",
         "Cape Henry",
@@ -28167,7 +28269,7 @@
       "best_swell": "east",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:edee785f6b86d567",
+    "signature": "v3:84808eac3aff931b",
     "written": "2026-12-10"
   },
   "waddell-creek": {
@@ -28411,10 +28513,12 @@
     "written": "2026-12-10"
   },
   "westport": {
-    "description": "Westport sits in California. It faces west, with a swell window from south-southwest to northwest.\n\nThe best swell here comes from the west-southwest; the offshore wind is from the east. The nearest buoy is the Point Arena buoy.\n\nNearby spots: Ten Mile Beach (11 km) and Mackerricher (17 km).",
+    "description": "Westport is a beach break on a mixed bottom in California. It faces west, with a swell window from south-southwest round to northwest.\n\nSwell from the west-southwest lines it up best; wind from the east blows offshore. The nearest buoy is the Point Arena buoy.\n\nNearby spots: Ten Mile Beach (11 km) and Mackerricher (17 km).",
     "facts": {
       "name": "Westport",
       "state": "California",
+      "break_type": "beach",
+      "bottom": "mixed",
       "buoy": [
         "46014",
         "Point Arena",
@@ -28447,7 +28551,7 @@
       "best_swell": "west-southwest",
       "offshore_wind": "east"
     },
-    "signature": "v3:1d1e8beb21d1f9f2",
+    "signature": "v3:55d7427e4fad446c",
     "written": "2026-12-10"
   },
   "westport-jetty": {
@@ -28779,12 +28883,13 @@
     "written": "2026-12-10"
   },
   "wild-dunes": {
-    "description": "Wild Dunes, near Isle of Palms, South Carolina, is a beach break. Facing south-southeast, it is open to swell from east-northeast round to southwest.\n\nWait for swell from the southeast and wind from the north-northwest, which is offshore here. The nearest buoy is the Capers Nearshore buoy.\n\nNearby spots: Isle of Palms (3 km), Windjammer (4 km) and Dewees Island (5 km).",
+    "description": "Wild Dunes is a beach break on a sand bottom near Isle of Palms, South Carolina. Facing south-southeast, it is open to swell from east-northeast to southwest.\n\nWait for swell from the southeast and wind from the north-northwest, which is offshore here. The nearest buoy is the Capers Nearshore buoy.\n\nNearby spots: Isle of Palms (3 km), Windjammer (4 km) and Dewees Island (5 km).",
     "facts": {
       "name": "Wild Dunes",
       "state": "South Carolina",
       "town": "Isle of Palms",
       "break_type": "beach",
+      "bottom": "sand",
       "buoy": [
         "41065",
         "Capers Nearshore",
@@ -28821,7 +28926,7 @@
       "best_swell": "southeast",
       "offshore_wind": "north-northwest"
     },
-    "signature": "v3:95e36c8edd86245b",
+    "signature": "v3:267235939d57b2fe",
     "written": "2026-12-10"
   },
   "wilderness": {

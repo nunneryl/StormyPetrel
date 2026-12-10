@@ -62,17 +62,34 @@ def test_the_committed_roster_holds_every_recorded_value():
 
 def test_the_record_holds_the_reviewed_pass():
     spots = RECORD["spots"]
-    assert len(spots) == 41
-    assert sum("break_type" in e for e in spots.values()) == 28
-    assert sum("bottom" in e for e in spots.values()) == 37
+    one = [e for e in spots.values() if e["pass"] == 1]
+    two = [e for e in spots.values() if e["pass"] == 2]
+    assert (len(one), sum("break_type" in e for e in one), sum("bottom" in e for e in one)) == (41, 28, 37)
+    assert (len(two), sum("break_type" in e for e in two), sum("bottom" in e for e in two)) == (65, 50, 58)
+    assert len(spots) == 106
     # the three calls Lukas approved
     assert spots["georgica-beach"]["break_type"]["url"].endswith("/georgia-east-hampton")
     assert spots["captiva"]["break_type"]["url"].endswith("/tween-waters")
     assert spots["sandy-hook"]["break_type"]["value"] == "point"
     # held back: farther than 5 km, about another place, or pages that disagree
     for slug in ("fire-island", "island-beach-state-park", "ocracoke-beach", "panama-city-beach-pier",
-                 "port-aransas-jetty"):
+                 "port-aransas-jetty",
+                 # pass 2: pinned over 5 km, about another place, pages that disagree or contradict
+                 # themselves, and pages under another name pinned over 1 km away (Lukas)
+                 "cocoa-beach-pier", "topsail-beach", "black-rock-point", "east-matunuck-state-beach",
+                 "la-push-first-beach", "la-push-second-beach", "la-push-third-beach", "rialto-beach",
+                 "fiji", "bruce-s-beach", "carolina-beach"):
         assert slug not in spots, slug
+    for slug, field in (("monster-hole", "break_type"), ("upper-trestles", "bottom"),
+                        ("boca-raton-inlet", "bottom"),
+                        # a person's review says jetty; the page's "beach" is not kept against it
+                        ("boca-raton-inlet", "break_type"), ("new-smyrna-beach-inlet", "break_type"),
+                        ("surfside-jetty", "break_type"), ("pawleys-island", "bottom"),
+                        ("monterey-beach", "bottom"), ("myrtle-beach-state-park", "break_type")):
+        assert field not in spots.get(slug, {}), (slug, field)
+    # the bottom mappings: a stated mix is mixed, boulders alone are rock
+    assert spots["sharp-park"]["bottom"]["value"] == "mixed" and "boulders and sand" in spots["sharp-park"]["bottom"]["quote"]
+    assert spots["chart-house"]["bottom"]["value"] == "rock" and "boulders" in spots["chart-house"]["bottom"]["quote"]
     assert "break_type" not in spots["matagorda-beach"] and "bottom" not in spots["ponquogue-beach"]
     # surf sites only, never wannasurf (its pages could not be loaded to confirm the quotes)
     for e in spots.values():
