@@ -11,7 +11,8 @@ join, the same pre-correction face and the same provenance rule), and for two wi
     autumn  2026-09-08 .. 2026-10-06   (the window the live factors were fitted on)
     winter  2026-11-13 .. 2026-12-11   (run 100's window)
 
-every joined hour's ratio of our face to MOP's (ft / ft), keyed by OUR OWN forecast's swell
+and the stretch between them (2026-10-06 .. 11-13, so the series is continuous), every joined
+hour's ratio of our face to MOP's (ft / ft), keyed by OUR OWN forecast's swell
 direction and period on that hour (forecasts.swell_dp and swell_tp, else dp and tp): the inputs a
 correction in production would have. MOP's own direction and period are kept beside them as a
 diagnostic only; they never enter a face (the measurement discards them for that reason).
@@ -31,6 +32,12 @@ one band the ratio is about the same in both seasons. Reported per spot:
                                      MIN_BAND_HOURS); the rest cannot be predicted from autumn
     within_band[key]                 per band with at least STABLE_BAND_HOURS in both seasons: the
                                      two medians and their ratio (winter / autumn)
+
+    segments                         the continuous series split at #249 (2026-10-15) and NWPS
+                                     v1.5 (read from 2026-11-10 14Z), two changes on OUR side between the
+                                     windows: the median ratio in each, overall and per direction
+                                     band, so a step can be put on one of them, or on neither
+    daily                            (the seven FOCUS spots) the daily median ratio
 
 Bands: direction in 16 compass sectors of 22.5 degrees; period <10, 10-13, 13-16 and 16+ s.
 
@@ -57,8 +64,19 @@ import mop_face_validation as MFV  # noqa: E402
 
 WINDOWS = {
     "autumn": ("2026-09-08T00:00:00+00:00", "2026-10-06T00:00:00+00:00"),
+    "between": ("2026-10-06T00:00:00+00:00", "2026-11-13T14:44:18+00:00"),
     "winter": ("2026-11-13T14:44:18+00:00", "2026-12-11T14:44:18+00:00"),
 }
+# Two changes on OUR side, between the windows, could move the face itself. Our face is the
+# NWPS node's swh times period_factor(period), and the period is the WW3 partition the swell
+# window chose: #249 (merged 2026-10-15 13:11Z) recomputed swell windows, which can change that
+# choice; NWPS v1.5 (NWS SCN 26-91) is a new SWAN model from the 2026-11-09 12Z cycle, read by
+# the pipeline once #306 merged (2026-11-10 14:04Z). (#260, 2026-10-19, changed only the
+# star gain, not the face.) SEGMENTS splits the continuous series at both, so a step in the
+# ratio inside one direction band can be put on one of them, or on neither.
+SEGMENTS = (("before #249", "2026-09-08T00:00:00+00:00", "2026-10-15T13:11:04+00:00"),
+            ("#249 to NWPS v1.5", "2026-10-15T13:11:04+00:00", "2026-11-10T14:04:36+00:00"),
+            ("after NWPS v1.5", "2026-11-10T14:04:36+00:00", "2026-12-11T14:44:18+00:00"))
 DIR_BAND_DEG = 22.5
 PERIOD_BANDS = ((0.0, 10.0, "<10 s"), (10.0, 13.0, "10-13 s"), (13.0, 16.0, "13-16 s"),
                 (16.0, 99.0, "16+ s"))
@@ -152,6 +170,45 @@ def season_test(autumn, winter):
                            "hours": [na[b], nw[b]]}
         out["within_band"][key] = rows
     return out
+
+
+def _segment(valid_time):
+    t = datetime.datetime.fromisoformat(str(valid_time).replace("Z", "+00:00"))
+    for label, t0, t1 in SEGMENTS:
+        if datetime.datetime.fromisoformat(t0) <= t < datetime.datetime.fromisoformat(t1):
+            return label
+    return None
+
+
+def segment_test(pairs):
+    """The median ratio in each segment, overall and inside each direction band with at least
+    STABLE_BAND_HOURS in that segment: where along the series the ratio stepped."""
+    out = {"overall": {}, "by_direction": {}}
+    groups = defaultdict(list)
+    for p in pairs:
+        if p.get("ratio") is not None:
+            groups[_segment(p["valid_time"])].append(p)
+    for label, _t0, _t1 in SEGMENTS:
+        ps = groups.get(label, [])
+        out["overall"][label] = ({"median": round(statistics.median([p["ratio"] for p in ps]), 3),
+                                  "hours": len(ps)} if ps else None)
+        by = defaultdict(list)
+        for p in ps:
+            by[band(p, "direction")].append(p["ratio"])
+        for b, rs in by.items():
+            if b and len(rs) >= STABLE_BAND_HOURS:
+                out["by_direction"].setdefault(b, {})[label] = {
+                    "median": round(statistics.median(rs), 3), "hours": len(rs)}
+    return out
+
+
+def daily_medians(pairs):
+    """{YYYY-MM-DD: median ratio} over a spot's pairs."""
+    by = defaultdict(list)
+    for p in pairs:
+        if p.get("ratio") is not None:
+            by[str(p["valid_time"])[:10]].append(p["ratio"])
+    return {d: round(statistics.median(v), 3) for d, v in sorted(by.items())}
 
 
 def pair_hours(mop_rows, forecast_rows):
@@ -259,8 +316,12 @@ def run(spots=None, out_path="face_ratio_by_swell.json", pairs_path="face_ratio_
             for p in seasons[season]:
                 all_pairs.append({"slug": rec["slug"], "season": season, **p})
         test = season_test(seasons["autumn"], seasons["winter"])
+        series = seasons["autumn"] + seasons["between"] + seasons["winter"]
         report["spots"][rec["slug"]] = {"mop_point": rec["mop_point"],
-                                        "orientation_deg": rec["orientation_deg"], **test}
+                                        "orientation_deg": rec["orientation_deg"], **test,
+                                        "segments": segment_test(series)}
+        if rec["slug"] in FOCUS:
+            report["spots"][rec["slug"]]["daily"] = daily_medians(series)
         print(f"[{i:3d}/{len(matched)}] {rec['slug']:28} autumn {test['median_autumn']} winter "
               f"{test['median_winter']} explained {test['explained']}", flush=True)
     report["mop_variables"] = {}
@@ -296,6 +357,17 @@ def run_selftest():
     assert t["within_band"]["direction"]["S"]["winter_over_autumn"] == 1.0
     # The period is the same in both: it explains nothing (prediction = autumn's median).
     assert t["explained"]["period"] == 0.0
+    # Segments: the series split at #249 and NWPS v1.5; a NW band with 24+ hours in each.
+    seg = segment_test([{"valid_time": "2026-10-01T00:00:00+00:00", "our_dir": 315, "ratio": 3.0}] * 24
+                       + [{"valid_time": "2026-11-20T00:00:00+00:00", "our_dir": 315, "ratio": 1.0}] * 24)
+    assert seg["overall"]["before #249"] == {"median": 3.0, "hours": 24}
+    assert seg["overall"]["#249 to NWPS v1.5"] is None
+    assert seg["by_direction"]["NW"]["after NWPS v1.5"] == {"median": 1.0, "hours": 24}
+    assert _segment("2026-11-10T14:00:00+00:00") == "#249 to NWPS v1.5"
+    assert _segment("2026-11-10T15:00:00+00:00") == "after NWPS v1.5"
+    assert _segment("2026-10-15T13:00:00+00:00") == "before #249"
+    assert daily_medians([{"valid_time": "2026-10-01T03:00:00+00:00", "ratio": 1.0},
+                          {"valid_time": "2026-10-01T04:00:00+00:00", "ratio": 3.0}]) == {"2026-10-01": 2.0}
     # A winter band autumn never saw (W) is not covered.
     t2 = season_test(mk(180, 2.0, 30), mk(180, 2.0, 10) + mk(270, 1.0, 10))
     assert t2["coverage"]["direction"] == 0.5

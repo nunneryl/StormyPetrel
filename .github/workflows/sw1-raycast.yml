@@ -145,7 +145,8 @@ name: sw1-raycast
 #   mode = face-swell: READ-ONLY (scripts/face_ratio_by_swell.py). Analysis only: every joined hour's
 #       face ratio against MOP in the autumn (2026-09-08..10-06) and winter (2026-11-13..12-11)
 #       windows, keyed by our own swell direction and period, and whether re-weighting autumn to
-#       winter's mix explains the factors' move. Same population, matching, join and provenance as
+#       winter's mix explains the factors' move; and the stretch between them, so the series is
+#       continuous and split at #249 and NWPS v1.5 to date any step. Same population, matching, join and provenance as
 #       face-validation; SELECT only; `spots` narrows it. Uploads the report and the pairs.
 #   mode = face-validation: READ-ONLY (scripts/mop_face_validation.py). The face-factor measurement:
 #       every California NWPS spot's published face against CDIP MOP's 10 m Hs over the last
