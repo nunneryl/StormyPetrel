@@ -922,6 +922,34 @@ def fetch_forecasts(client, spot_ids, t0_iso, t1_iso,
 # Orchestration                                                                #
 # --------------------------------------------------------------------------- #
 
+def match_population(pop, cache):
+    """([(spot, rec)], [rejected rec]): each population spot matched to its nearest MOP point
+    and judged by match_verdict. Shared with scripts/face_ratio_by_swell.py, so the two match
+    spots the same way."""
+    matched, rejected = [], []
+    for n_done, s in enumerate(pop, 1):
+        if n_done % 25 == 0:
+            print(f"    …matched {n_done}/{len(pop)}", flush=True)
+        pid, meta, dist = _match(cache, s["lat"], s["lng"])
+        sn = meta.get("shore_normal")
+        delta = shore_normal_delta(s.get("orientation_deg"), sn)
+        ok, why = match_verdict(dist, delta)
+        rec = {"name": s.get("name"), "slug": _slug(s.get("name")), "wfo": s.get("nwps_wfo"),
+               "zone": ca_zone(s["lat"], s["lng"]), "mop_point": pid,
+               "match_distance_m": round(dist, 1),
+               "shore_normal": sn, "orientation_deg": s.get("orientation_deg"),
+               "shore_normal_delta": round(delta, 1) if delta is not None else None}
+        if ok:
+            rec["url"] = nowcast_url(meta.get("url"))
+            if not rec["url"]:
+                rejected.append({**rec, "reason": "no MOP url in the cache entry"})
+                continue
+            matched.append((s, rec))
+        else:
+            rejected.append({**rec, "reason": why})
+    return matched, rejected
+
+
 def run(days_back=DEFAULT_DAYS_BACK, limit=None, out_path=OUT,
         chunk_size=FORECAST_CHUNK_SPOTS):
     # Checked here rather than left to load_cache, whose miss message interpolates
@@ -955,27 +983,7 @@ def run(days_back=DEFAULT_DAYS_BACK, limit=None, out_path=OUT,
     # len(pop) x ~11.7k haversines in pure Python — tens of seconds, silent otherwise.
     print(f"matching {len(pop)} spots against {coord_pts} MOP points "
           f"(~{len(pop) * coord_pts / 1e6:.1f}M distance computations)…", flush=True)
-    matched, rejected = [], []
-    for n_done, s in enumerate(pop, 1):
-        if n_done % 25 == 0:
-            print(f"    …matched {n_done}/{len(pop)}", flush=True)
-        pid, meta, dist = _match(cache, s["lat"], s["lng"])
-        sn = meta.get("shore_normal")
-        delta = shore_normal_delta(s.get("orientation_deg"), sn)
-        ok, why = match_verdict(dist, delta)
-        rec = {"name": s.get("name"), "slug": _slug(s.get("name")), "wfo": s.get("nwps_wfo"),
-               "zone": ca_zone(s["lat"], s["lng"]), "mop_point": pid,
-               "match_distance_m": round(dist, 1),
-               "shore_normal": sn, "orientation_deg": s.get("orientation_deg"),
-               "shore_normal_delta": round(delta, 1) if delta is not None else None}
-        if ok:
-            rec["url"] = nowcast_url(meta.get("url"))
-            if not rec["url"]:
-                rejected.append({**rec, "reason": "no MOP url in the cache entry"})
-                continue
-            matched.append((s, rec))
-        else:
-            rejected.append({**rec, "reason": why})
+    matched, rejected = match_population(pop, cache)
     print(f"matched: {len(matched)} accepted, {len(rejected)} rejected "
           f"(MATCH_SANITY_M={MATCH_SANITY_M / 1000:.0f} km, "
           f"MATCH_SEPARATION_M={MATCH_SEPARATION_M:.0f} m — empirical, see its comment; "
