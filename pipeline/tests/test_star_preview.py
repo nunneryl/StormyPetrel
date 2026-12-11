@@ -1167,3 +1167,75 @@ def test_the_window_compare_s_after_side_keeps_the_baseline_wind_bearing(monkeyp
     SP.wired_rescore({}, None, wind_from={"A": {"offshore_wind_deg": 45}})(
         {}, {"name": "A", "offshore_wind_deg": 90})
     assert got == [45]
+
+
+# --------------------------------------------------------------------------- #
+# A new face-factors file against the published one (--factors-old/--factors-new) #
+# --------------------------------------------------------------------------- #
+# The rater is stood in by a rule worked by hand: stars = 2.0 x M / F (F = 1.0 where the spot
+# has no factor), so each hour's before and after can be read off the factors. Old file: A 2.0,
+# B 1.0, C 1.0 -> M_old = 1.0 (median of 1.0, 1.0, 2.0). New file: A 1.0, B 1.0, C 4.0 ->
+# M_new = 1.0. A: 2 x 1/2 = 1.0 -> 2 x 1/1 = 2.0 (+1.0). B: 2.0 -> 2.0. C: 2.0 -> 0.5 (-1.5).
+# D (no factor in either): 2.0 -> 2.0. B's second hour is published 3.0, which the old factors do
+# not give (2.0): it is not reproduced and not compared.
+FACTOR_NAMES = {1: ("A", "California"), 2: ("B", "California"), 3: ("C", "California"),
+                4: ("D", "California")}
+
+
+def _factor_rows():
+    return [{"spot_id": 1, "valid_time": "t1", "stars": 1.0},
+            {"spot_id": 2, "valid_time": "t1", "stars": 2.0},
+            {"spot_id": 2, "valid_time": "t2", "stars": 3.0},
+            {"spot_id": 3, "valid_time": "t1", "stars": 2.0},
+            {"spot_id": 4, "valid_time": "t1", "stars": 2.0}]
+
+
+def _factor_patch(monkeypatch, calls):
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: {"stars": 1.0, "why": None})
+    monkeypatch.setattr(SP, "_slug", lambda name: name.lower())
+
+    def rater(row, spot, rb, factor, m):
+        calls.append((spot["name"], factor, m))
+        return 2.0 * m / (factor or 1.0)
+    monkeypatch.setattr(SP, "wired_rater", rater)
+
+
+def test_a_new_factors_file_moves_only_the_hours_its_factors_move(monkeypatch):
+    calls = []
+    _factor_patch(monkeypatch, calls)
+    old = {"a": {"factor": 2.0}, "b": {"factor": 1.0}, "c": {"factor": 1.0}}
+    new = {"a": {"factor": 1.0}, "b": {"factor": 1.0}, "c": {"factor": 4.0}}
+    spots = {n: {"name": n} for n in "ABCD"}
+    rep = SP.factors_compare(_factor_rows(), spots, FACTOR_NAMES, old, new)
+    assert (rep["median_factor_old"], rep["median_factor_new"]) == (1.0, 1.0)
+    assert rep["replay"] == {"NOT reproduced": 1, "reproduced": 4}
+    assert (rep["compared_hours"], rep["changed_hours"], rep["up_hours"], rep["down_hours"]) == (4, 2, 1, 1)
+    assert rep["delta_hours"] == {"-1.5": 1, "0.0": 2, "1.0": 1}
+    assert (rep["spots_compared"], rep["spots_changed"], rep["spots_up"], rep["spots_down"]) == (4, 2, 1, 1)
+    c, a = rep["most_moved"]                                   # largest mean change first
+    assert (c["spot"], c["factor_old"], c["factor_new"], c["mean_change"], c["max_down"]) == (
+        "C", 1.0, 4.0, -1.5, -1.5)
+    assert (a["spot"], a["mean_change"], a["max_up"], a["changed"], a["hours"]) == ("A", 1.0, 1.0, 1, 1)
+    # before with each spot's old factor and the old M, after with the new ones
+    assert ("A", 2.0, 1.0) in calls and ("A", 1.0, 1.0) in calls and ("D", None, 1.0) in calls
+
+
+def test_the_median_factor_moves_spots_with_no_factor_too(monkeypatch):
+    _factor_patch(monkeypatch, [])
+    old = {"a": {"factor": 1.0}}                               # M_old 1.0: D published 2.0
+    new = {"a": {"factor": 2.0}}                               # M_new 2.0: D 4.0
+    rows = [{"spot_id": 4, "valid_time": "t1", "stars": 2.0}]
+    rep = SP.factors_compare(rows, {"D": {"name": "D"}}, FACTOR_NAMES, old, new)
+    assert rep["delta_hours"] == {"2.0": 1} and rep["most_moved"][0]["factor_new"] is None
+
+
+@pytest.mark.parametrize("argv, message", [
+    (["--factors-old", "a.json"], "--factors-old and --factors-new go together"),
+    (["--factors-new", "b.json"], "--factors-old and --factors-new go together"),
+    (["--factors-old", "a.json", "--factors-new", "b.json", "--arcs", "x.json"],
+     "--factors-new runs on its own"),
+])
+def test_the_factors_preview_runs_on_its_own(argv, message, capsys):
+    with pytest.raises(SystemExit):
+        SP.main(argv)
+    assert message in capsys.readouterr().err

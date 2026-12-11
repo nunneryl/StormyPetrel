@@ -819,6 +819,86 @@ def wired_rater(row, spot, rb, factor, median_factor=None):
                                            median_factor))
 
 
+def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
+    """A NEW FACE-FACTORS FILE against the factors the published window was rated with.
+
+    Every published row is replayed through the wired rater (wired_rater: the rater's own code,
+    each spot's factor and the median factor M of the file) with *old_factors*; only the hours
+    that reproduce their published stars are compared, so a difference can only come from the
+    factors. Those hours are then rated with *new_factors* and their own M. A spot's factor
+    moves its stars through the calibrated face (size x M / F) and the beach ceiling (face / F);
+    a spot with no factor in either file still moves when M moves. SELECT only."""
+    m_old, m_new = median_factor(old_factors), median_factor(new_factors)
+    replay, unreplayable = Counter(), Counter()
+    deltas, per_spot = Counter(), defaultdict(lambda: {"hours": 0, "changed": 0, "up": 0,
+                                                        "down": 0, "max_up": 0.0,
+                                                        "max_down": 0.0, "sum": 0.0})
+    for row in rows:
+        name, state = names.get(row["spot_id"], (None, None))
+        spot = spots.get(name)
+        if spot is None or row.get("stars") is None:
+            unreplayable["spot not in the spots file or no published stars"] += 1
+            continue
+        rb = rescore(row, spot)
+        if rb["stars"] is None:
+            unreplayable[rb["why"]] += 1
+            continue
+        f_old = spot_factor(spot, old_factors or {}, _slug)
+        before = wired_rater(row, spot, rb, f_old, m_old)
+        ok = before == float(row["stars"])
+        replay["reproduced" if ok else "NOT reproduced"] += 1
+        if not ok:
+            continue
+        f_new = spot_factor(spot, new_factors or {}, _slug)
+        after = wired_rater(row, spot, rb, f_new, m_new)
+        d = round(after - before, 1)
+        deltas[d] += 1
+        ps = per_spot[name]
+        ps.update(state=state, factor_old=f_old, factor_new=f_new)
+        ps["hours"] += 1
+        ps["sum"] += d
+        if d:
+            ps["changed"] += 1
+            ps["up" if d > 0 else "down"] += 1
+            ps["max_up"] = max(ps["max_up"], d)
+            ps["max_down"] = min(ps["max_down"], d)
+    spots_out = []
+    for name, ps in per_spot.items():
+        ps = dict(ps)
+        ps["mean_change"] = round(ps.pop("sum") / ps["hours"], 2) if ps["hours"] else 0.0
+        spots_out.append(dict(spot=name, **ps))
+    moved = sorted((x for x in spots_out if x["changed"]),
+                   key=lambda x: (-abs(x["mean_change"]), x["spot"]))
+    return {
+        "median_factor_old": m_old, "median_factor_new": m_new, "rows": len(rows),
+        "replay": dict(sorted(replay.items())), "unreplayable": dict(sorted(unreplayable.items())),
+        "compared_hours": sum(deltas.values()),
+        "changed_hours": sum(k for d, k in deltas.items() if d),
+        "up_hours": sum(k for d, k in deltas.items() if d > 0),
+        "down_hours": sum(k for d, k in deltas.items() if d < 0),
+        "delta_hours": {str(d): k for d, k in sorted(deltas.items())},
+        "spots_compared": len(spots_out), "spots_changed": len(moved),
+        "spots_up": sum(x["mean_change"] > 0 for x in moved),
+        "spots_down": sum(x["mean_change"] < 0 for x in moved),
+        "most_moved": moved[:n],
+    }
+
+
+def _print_factors(rep, since):
+    print(f"\n=== New face factors vs the published ones — window from {since} ===")
+    print(f"  median factor M: {rep['median_factor_old']} -> {rep['median_factor_new']}")
+    print(f"  replayed: {rep['replay']}  (only reproduced hours are compared)")
+    print(f"  compared hours: {rep['compared_hours']}; changed {rep['changed_hours']} "
+          f"(up {rep['up_hours']}, down {rep['down_hours']})")
+    print(f"  change in stars, hours: {rep['delta_hours']}")
+    print(f"  spots compared {rep['spots_compared']}; changed {rep['spots_changed']} "
+          f"(on average up {rep['spots_up']}, down {rep['spots_down']})")
+    for x in rep["most_moved"]:
+        print(f"    {x['spot']:32} {x['state'] or '':12} factor {x['factor_old']} -> {x['factor_new']}"
+              f"  mean {x['mean_change']:+.2f}  {x['changed']}/{x['hours']} h  "
+              f"max +{x['max_up']} / {x['max_down']}")
+
+
 def wired_rescore(factors, m, wind_from=None):
     """rescore with the stars the WIRED rater gives (wired_rater: the spot's calibration factor,
     the wind cap and the beach ceiling, at median factor *m*): a drop-in for compare's
@@ -2645,6 +2725,10 @@ def main(argv=None):
     p.add_argument("--explain", default="",
                    help="(with --rating or --variants) comma-separated spot slugs: print every "
                         "rating factor of each one's soonest published hour")
+    p.add_argument("--factors-old", default=None,
+                   help="face-factors file the published window was rated with (with --factors-new)")
+    p.add_argument("--factors-new", default=None,
+                   help="a new face-factors file to preview against --factors-old; runs on its own")
     p.add_argument("--since", default=None, help="ISO start of the window (default: now)")
     p.add_argument("--out", default=None, help="write the report as JSON here")
     args = p.parse_args(argv)
@@ -2672,8 +2756,13 @@ def main(argv=None):
     for v in variants:
         if v not in VARIANTS:
             p.error(f"unknown variant {v!r}: {', '.join(VARIANTS)}")
+    if bool(args.factors_old) != bool(args.factors_new):
+        p.error("--factors-old and --factors-new go together")
+    if args.factors_new and (args.arcs is not None or args.tide is not None or args.nwps_shelter
+                             or rules or variants or winds or onshores):
+        p.error("--factors-new runs on its own, with --baseline")
     if (args.arcs is None and args.tide is None and not args.nwps_shelter and not rules
-            and not variants and not winds and not onshores):
+            and not variants and not winds and not onshores and not args.factors_new):
         p.error("give --arcs (a swell-window preview), --tide (a tide preview), or both; "
                 "or --nwps-shelter, --rating, --variants, --wind or --onshore")
     specs = [m.strip() for m in args.tide.split(",")] if args.tide else []
@@ -2685,7 +2774,13 @@ def main(argv=None):
     before = _by_name(args.baseline)
     after = _by_name(args.arcs) if args.arcs else before
     out = {"since": since}
-    if onshores:
+    if args.factors_new:
+        from pathlib import Path
+        old = load_face_factors(Path(args.factors_old))
+        new = load_face_factors(Path(args.factors_new))
+        out["factors"] = factors_compare(rows, before, names, old, new)
+        _print_factors(out["factors"], since)
+    elif onshores:
         factors = load_face_factors()
         m = median_factor(factors)
         now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()

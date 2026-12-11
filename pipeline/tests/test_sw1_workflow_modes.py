@@ -332,3 +332,19 @@ def test_the_mop_point_list_the_measurement_needs_is_committed():
     ignored = [l.strip() for l in (root / ".gitignore").read_text().splitlines()
                if l.strip() and not l.lstrip().startswith("#")]
     assert "mop_points.json" not in ignored and "mop_ca_verdicts.json" in ignored
+
+
+def test_the_star_preview_also_previews_candidate_face_factors():
+    """A face-factor re-measurement on a branch, as a candidate file: the star-preview job
+    replays the published window with the baseline's factors and re-rates it with the
+    candidate's, only when the candidate exists, and uploads that report with the other."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+    job = text.split("\n  star-preview:\n", 1)[1].split("\n  tide-preview:\n", 1)[0]
+    step = job.split("- name: Preview candidate face factors against the baseline's (SELECT only)", 1)[1]
+    step = step.split("\n      - name:", 1)[0]
+    assert "if [[ ! -f pipeline/data/spot_face_factors_candidate.json ]]; then" in step
+    assert 'git show "$base:pipeline/data/spot_face_factors.json" > "$RUNNER_TEMP/factors_old.json"' in step
+    assert ("--factors-new pipeline/data/spot_face_factors_candidate.json "
+            "--out star_preview_factors.json") in step
+    assert "BASELINE_REF: ${{ inputs.baseline_ref }}" in step and "${{ inputs" not in step.split("run: |", 1)[1]
+    assert "path: |\n            star_preview.json\n            star_preview_factors.json" in job

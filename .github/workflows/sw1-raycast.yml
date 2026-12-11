@@ -476,12 +476,37 @@ jobs:
           python -m pipeline.star_preview --arcs "$RUNNER_TEMP/arcs.json" \
             --baseline "$RUNNER_TEMP/baseline.json" --out star_preview.json
 
+      - name: Preview candidate face factors against the baseline's (SELECT only)
+        # Only when the branch carries pipeline/data/spot_face_factors_candidate.json (a face-factor
+        # re-measurement, written by scripts/build_face_factors.py --out): every published hour
+        # replayed through the wired rater with the baseline's factors, and the hours that
+        # reproduce re-rated with the candidate's (pipeline/star_preview.py --factors-new). The
+        # live factors file is not touched, so the preview changes nothing the site reads.
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          BASELINE_REF: ${{ inputs.baseline_ref }}
+        run: |
+          set -euo pipefail
+          if [[ ! -f pipeline/data/spot_face_factors_candidate.json ]]; then
+            echo "no candidate face factors on this branch: no factors preview"
+            exit 0
+          fi
+          base="${BASELINE_REF:-main}"
+          git rev-parse --verify --quiet "$base^{commit}" >/dev/null || base="origin/$base"
+          git show "$base:pipeline/data/spot_face_factors.json" > "$RUNNER_TEMP/factors_old.json"
+          python -m pipeline.star_preview --baseline "$RUNNER_TEMP/baseline.json" \
+            --factors-old "$RUNNER_TEMP/factors_old.json" \
+            --factors-new pipeline/data/spot_face_factors_candidate.json --out star_preview_factors.json
+
       - name: Upload the report
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: star-preview-${{ github.run_number }}
-          path: star_preview.json
+          path: |
+            star_preview.json
+            star_preview_factors.json
           if-no-files-found: warn
 
   tide-preview:
