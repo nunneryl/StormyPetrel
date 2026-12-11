@@ -32,7 +32,7 @@ jobs:
   report:
     name: weekly accuracy report
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35          # 15 for the report, up to 15 more for the face drift step
     permissions:
       contents: read
     env:
@@ -56,8 +56,19 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r pipeline/requirements.txt
 
+      # The face drift watch (scripts/face_drift.py): the week's ratio of our face to CDIP MOP at
+      # the calibrated California spots against the 4 weeks before. READ-ONLY (SELECTs forecasts,
+      # reads CDIP). It must never fail the report: continue-on-error, and the report says
+      # "could not be computed" when the file is missing.
+      - name: Face drift watch (read-only; never fails the report)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          mkdir -p accuracy-report
+          python3 scripts/face_drift.py --out accuracy-report/face_drift.md --json accuracy-report/face_drift.json
+
       - name: Build the report (tables to the run summary)
-        run: python -m pipeline.accuracy_report --days "$DAYS" --out accuracy-report
+        run: python -m pipeline.accuracy_report --days "$DAYS" --out accuracy-report --face-drift accuracy-report/face_drift.md
 
       - name: Keep the full report and its CSVs
         uses: actions/upload-artifact@v7

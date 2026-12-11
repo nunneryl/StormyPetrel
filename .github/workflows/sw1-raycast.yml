@@ -142,6 +142,19 @@ name: sw1-raycast
 #       month, by calendar month: the days (06:00-18:59 local, 8+ hours) whose best hour was 3
 #       stars or more, and the two months with the highest share (0.2 or more). Writes
 #       spot_best_months.json as the artifact, for the spot descriptions once the hold lifts. SELECT only.
+#   mode = face-swell: READ-ONLY (scripts/face_ratio_by_swell.py). Analysis only: every joined hour's
+#       face ratio against MOP in the autumn (2026-09-08..10-06) and winter (2026-11-13..12-11)
+#       windows, keyed by our own swell direction and period, and whether re-weighting autumn to
+#       winter's mix explains the factors' move; and the stretch between them, so the series is
+#       continuous and split at #249 and NWPS v1.5 to date any step. Same population, matching, join and provenance as
+#       face-validation; SELECT only; `spots` narrows it. Uploads the report and the pairs.
+#   mode = face-validation: READ-ONLY (scripts/mop_face_validation.py). The face-factor measurement:
+#       every California NWPS spot's published face against CDIP MOP's 10 m Hs over the last
+#       FACE_DAYS_BACK (28) days ending now, matched on scripts/mop_points.json (committed since
+#       f841ad5). Needs CDIP THREDDS (open on GitHub's runners) and the Supabase service key to
+#       SELECT forecasts; writes nothing to Supabase. Uploads mop_face_validation_out.json, the
+#       input scripts/build_face_factors.py turns into pipeline/data/spot_face_factors.json.
+#       The 28 days are fixed here because the workflow is at GitHub's ten dispatch inputs.
 
 on:
   workflow_dispatch:
@@ -167,6 +180,8 @@ on:
           - buoy-assign
           - nwps-blank
           - best-months
+          - face-validation
+          - face-swell
       workers:
         description: (full only) parallel worker processes
         required: false
@@ -223,7 +238,7 @@ concurrency:
 jobs:
   raycast:
     name: sw1 raycast (${{ inputs.mode }})
-    if: ${{ inputs.mode != 'star-preview' && inputs.mode != 'tide-preview' && inputs.mode != 'nwps-shelter' && inputs.mode != 'rating-preview' && inputs.mode != 'data-quality' && inputs.mode != 'node-preview' && inputs.mode != 'surf-preview' && inputs.mode != 'period-preview' && inputs.mode != 'nwps-cells' && inputs.mode != 'tide-station' && inputs.mode != 'buoy-assign' && inputs.mode != 'nwps-blank' && inputs.mode != 'best-months' }}
+    if: ${{ inputs.mode != 'star-preview' && inputs.mode != 'tide-preview' && inputs.mode != 'nwps-shelter' && inputs.mode != 'rating-preview' && inputs.mode != 'data-quality' && inputs.mode != 'node-preview' && inputs.mode != 'surf-preview' && inputs.mode != 'period-preview' && inputs.mode != 'nwps-cells' && inputs.mode != 'tide-station' && inputs.mode != 'buoy-assign' && inputs.mode != 'nwps-blank' && inputs.mode != 'best-months' && inputs.mode != 'face-validation' && inputs.mode != 'face-swell' }}
     runs-on: ubuntu-24.04
     # Comfortably under the 6 h platform hard cap. validate is minutes; full is
     # ~30–60 min with the perf path (4° / 90 rays + prepared geoms + per-spot
@@ -468,12 +483,37 @@ jobs:
           python -m pipeline.star_preview --arcs "$RUNNER_TEMP/arcs.json" \
             --baseline "$RUNNER_TEMP/baseline.json" --out star_preview.json
 
+      - name: Preview candidate face factors against the baseline's (SELECT only)
+        # Only when the branch carries pipeline/data/spot_face_factors_candidate.json (a face-factor
+        # re-measurement, written by scripts/build_face_factors.py --out): every published hour
+        # replayed through the wired rater with the baseline's factors, and the hours that
+        # reproduce re-rated with the candidate's (pipeline/star_preview.py --factors-new). The
+        # live factors file is not touched, so the preview changes nothing the site reads.
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          BASELINE_REF: ${{ inputs.baseline_ref }}
+        run: |
+          set -euo pipefail
+          if [[ ! -f pipeline/data/spot_face_factors_candidate.json ]]; then
+            echo "no candidate face factors on this branch: no factors preview"
+            exit 0
+          fi
+          base="${BASELINE_REF:-main}"
+          git rev-parse --verify --quiet "$base^{commit}" >/dev/null || base="origin/$base"
+          git show "$base:pipeline/data/spot_face_factors.json" > "$RUNNER_TEMP/factors_old.json"
+          python -m pipeline.star_preview --baseline "$RUNNER_TEMP/baseline.json" \
+            --factors-old "$RUNNER_TEMP/factors_old.json" \
+            --factors-new pipeline/data/spot_face_factors_candidate.json --out star_preview_factors.json
+
       - name: Upload the report
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: star-preview-${{ github.run_number }}
-          path: star_preview.json
+          path: |
+            star_preview.json
+            star_preview_factors.json
           if-no-files-found: warn
 
   tide-preview:
@@ -1112,4 +1152,92 @@ jobs:
         with:
           name: best-months-${{ github.run_number }}
           path: spot_best_months.json
+          if-no-files-found: warn
+
+  face-validation:
+    name: sw1 face-factor measurement against CDIP MOP (read-only)
+    if: ${{ inputs.mode == 'face-validation' }}
+    runs-on: ubuntu-24.04
+    # One OPeNDAP pull per matched spot (about 150) over 28 days, plus the forecasts read.
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    env:
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      FACE_DAYS_BACK: '28'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Measure the published face against MOP (SELECT only)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python3 scripts/mop_face_validation.py --days-back "$FACE_DAYS_BACK" \
+            --out mop_face_validation_out.json
+
+      - name: Upload the measurement
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: face-validation-${{ github.run_number }}
+          path: mop_face_validation_out.json
+          if-no-files-found: warn
+
+  face-swell:
+    name: sw1 face ratio by swell direction and period (read-only)
+    if: ${{ inputs.mode == 'face-swell' }}
+    runs-on: ubuntu-24.04
+    # Two windows: one OPeNDAP pull per matched spot per window, plus the forecasts read.
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    env:
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Pair each hour's face ratio with our swell direction and period (SELECT only)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          # Through the environment, never interpolated into the shell command.
+          SPOTS: ${{ inputs.spots }}
+        run: |
+          set -euo pipefail
+          python3 scripts/face_ratio_by_swell.py ${SPOTS:+--spots "$SPOTS"} \
+            --out face_ratio_by_swell.json --pairs face_ratio_pairs.json.gz
+
+      - name: Upload the analysis
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: face-swell-${{ github.run_number }}
+          path: |
+            face_ratio_by_swell.json
+            face_ratio_pairs.json.gz
           if-no-files-found: warn

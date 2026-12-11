@@ -42,7 +42,7 @@ WORKFLOW = "sw1-raycast.yml"
 # and artifact (the Supabase ones SELECT only). NOT here, on purpose: full (commits a review
 # branch), and any mode not yet reviewed for this list.
 ALLOWED_MODES = ("star-preview", "node-preview", "period-preview", "tide-preview",
-                 "validate", "nwps-cells", "best-months")
+                 "validate", "nwps-cells", "best-months", "face-validation", "face-swell")
 
 # Comment key -> sw1-raycast input. The full-only inputs (workers, then_enrich, then_preview)
 # are not here, so they are refused.

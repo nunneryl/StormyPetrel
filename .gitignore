@@ -166,15 +166,17 @@ __pycache__/
 venv/
 scripts/*.grib2
 
-# CDIP MOP derived data artifacts — large / Mac-local, rebuilt via scripts/mop_*.py
-# (see scripts/MOP_README.md). Bare names (no leading slash) match at the repo root
-# AND in scripts/, so these can't be accidentally committed from either location.
-mop_points.json
+# CDIP MOP derived data artifacts, rebuilt via scripts/mop_*.py (see scripts/MOP_README.md).
+# Bare names (no leading slash) match at the repo root AND in scripts/, so these can't be
+# accidentally committed from either location. scripts/mop_points.json is NOT among them: it
+# is committed (f841ad5, 2026-11-13, 11,705 points) so the face-factor measurement can run on
+# a GitHub runner (sw1-raycast mode face-validation) and its matches can be recomputed from a
+# clone.
 mop_ca_verdicts.json
 mop_ca_buoy_recovery.json
 # mop_spread.json holds the per-spot face_ratio medians that scripts/build_face_factors.py
 # turns into the committed pipeline/data/spot_face_factors.json. It was BELIEVED to be
 # ignored and was not — only the three names above were listed, so `git add scripts/` would
-# have committed it. Same Mac-local, rebuild-on-demand status.
+# have committed it. Rebuilt on demand, like the two above.
 mop_spread.json
 

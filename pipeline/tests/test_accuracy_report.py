@@ -255,11 +255,75 @@ def test_the_weekly_workflow_keeps_the_report_it_writes():
     text = yaml_code((ROOT / ".github" / "workflows" / "accuracy-report.yml").read_text())
     ss = steps(text, "report")
     runs = [s.get("run", "") for s in ss]
-    assert 'python -m pipeline.accuracy_report --days "$DAYS" --out accuracy-report' in runs
+    assert ('python -m pipeline.accuracy_report --days "$DAYS" --out accuracy-report '
+            '--face-drift accuracy-report/face_drift.md') in runs
     assert any(s.get("uses", "").startswith("actions/upload-artifact@") for s in ss)
     assert ("        with:\n          name: accuracy-report\n          path: accuracy-report/\n"
             "          retention-days: 90\n") in text
     assert "- cron: '53 5 * * 1'" in text          # the fallback; cron-job.org dispatches 05:23
+
+
+def test_the_face_drift_step_runs_first_and_never_fails_the_report():
+    text = yaml_code((ROOT / ".github" / "workflows" / "accuracy-report.yml").read_text())
+    ss = steps(text, "report")
+    names = [s.get("name", "") for s in ss]
+    drift = names.index("Face drift watch (read-only; never fails the report)")
+    assert drift < names.index("Build the report (tables to the run summary)")
+    assert ss[drift]["continue-on-error"] == "true"
+    # its step timeout fits inside the job's, so a hung CDIP read cannot time out the whole job
+    assert int(ss[drift]["timeout-minutes"]) + 15 <= 35
+    assert "    timeout-minutes: 35" in text
+    assert ("python3 scripts/face_drift.py --out accuracy-report/face_drift.md "
+            "--json accuracy-report/face_drift.json") in text
+
+
+DRIFT_MD = ("### Face drift watch: our face against CDIP MOP\n\nCalibrated California spots, ... "
+            "No drift: coast-wide median -1.0% over 141 spots.\n")
+
+
+def test_face_drift_section_passes_the_watch_through_or_says_it_could_not_be_computed():
+    assert R.face_drift_section(DRIFT_MD + "\n\n") == DRIFT_MD
+    for missing in (None, "", "  \n"):
+        assert R.face_drift_section(missing) == (
+            "### Face drift watch: our face against CDIP MOP\n\nCould not be computed this week "
+            "(the face drift step failed; see the run's log).\n")
+
+
+def test_build_puts_the_face_drift_watch_after_the_cams_and_before_the_tables():
+    summary, _ = R.build([], Totals(), date(2026, 12, 7), date(2026, 12, 14), new_errors=[], cams=[],
+                         face_drift=DRIFT_MD)
+    assert (summary.index("### Cams down 14+ days") < summary.index("### Face drift watch")
+            < summary.index("### Coverage"))
+    summary, _ = R.build([], Totals(), date(2026, 12, 7), date(2026, 12, 14), face_drift=None)
+    assert "Could not be computed this week" in summary
+    summary, _ = R.build([], Totals(), date(2026, 12, 7), date(2026, 12, 14))
+    assert "Face drift" not in summary                                        # not passed: left out
+
+
+def test_main_reads_the_face_drift_file_and_survives_a_missing_one(tmp_path, monkeypatch):
+    class Client:
+        def table(self, name):
+            raise RuntimeError("no table here")
+    monkeypatch.setattr("pipeline.db_import.get_client", lambda: Client())
+    monkeypatch.setattr(R, "fetch_all", lambda *a, **k: [])
+    out = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(out))
+    (tmp_path / "face_drift.md").write_text(DRIFT_MD, encoding="utf-8")
+    assert R.main(["--end", "2026-11-30", "--out", str(tmp_path),
+                   "--face-drift", str(tmp_path / "face_drift.md")]) == 0
+    assert "No drift: coast-wide median -1.0% over 141 spots." in out.read_text()
+    out.write_text("")
+    assert R.main(["--end", "2026-11-30", "--out", str(tmp_path),
+                   "--face-drift", str(tmp_path / "absent.md")]) == 0
+    assert "Could not be computed this week" in out.read_text()
+
+
+def test_the_face_drift_watch_selftest():
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "face_drift.py"), "--selftest"],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0 and "self-test: ALL PASS" in r.stdout, r.stdout + r.stderr
 
 
 # --------------------------------------------------------------------------- #
