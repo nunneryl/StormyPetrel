@@ -146,17 +146,24 @@ def test_load_node_moves(tmp_path):
 # The committed files                                                          #
 # --------------------------------------------------------------------------- #
 
-def test_the_committed_files_suspend_exactly_the_three_moved_calibrated_spots():
+def test_the_committed_files_suspend_nothing():
+    """The 12-11 file was measured 2026-11-13 to 12-11. Pacifica Linda Mar and Rockaway Beach
+    Pacifica moved on 11-12, before the window, so their factors were measured at the new node
+    and apply. Avila moved on 12-01, mid-window, and is held out on spread. (The 10-06 file had
+    all three suspended.)"""
     f = FC.load_face_factors()
-    assert {s: r["factor"] for s, r in f.items() if r.get("suspended")} == {
-        "pacifica-linda-mar": 0.8799, "rockaway-beach-pacifica": 0.8335, "avila-beach": 1.2515}
-    assert len(f) == 141
-    assert FC.median_face_factor(f) == 1.5907       # M as measured, unchanged by the moves
+    assert {s: r["factor"] for s, r in f.items() if r.get("suspended")} == {}
+    assert (f["pacifica-linda-mar"]["factor"], f["rockaway-beach-pacifica"]["factor"]) == (1.4739, 1.1805)
+    assert "avila-beach" not in f
+    assert len(f) == 137
+    assert FC.median_face_factor(f) == 1.2806       # M as measured
 
 
 def test_every_moved_calibrated_spot_records_its_move_date():
     moves = FC.load_node_moves()
     factors = FC.load_face_factors()
     assert {s: moves[s] for s in moves if s in factors} == {
-        "pacifica-linda-mar": "2026-11-12", "rockaway-beach-pacifica": "2026-11-12",
-        "avila-beach": "2026-12-01"}     # moved again: to lox's cell at buoy 46286
+        "pacifica-linda-mar": "2026-11-12", "rockaway-beach-pacifica": "2026-11-12"}
+    # avila-beach moved again on 2026-12-01 (to lox's cell at buoy 46286), mid-window, and is
+    # held out of the 12-11 file on spread; re-measure it from 2026-12-29.
+    assert moves["avila-beach"] == "2026-12-01"

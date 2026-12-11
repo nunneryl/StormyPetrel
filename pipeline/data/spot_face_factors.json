@@ -1,17 +1,17 @@
 {
-  "_comment": "Per-spot multiplicative corrections for face_ft, measured against CDIP MOP. A factor is a DIVISOR: corrected_face = published_face / factor, so 2.87 means we publish 2.87x what MOP implies. Applied by pipeline/forecast/face_correction.py at the single seam in interpret.main AFTER apply_mop_overrides and apply_nwps_overrides, which is where the four face_ft producers actually converge. Only the displayed height is scaled: face_ft and its published band. effective_size_ft and stars are left as the producer computed them, so a calibrated spot is rated on the same input as every other spot.\n\nGENERATED, NOT TRANSCRIBED. Regenerate with `python3 scripts/build_face_factors.py --apply` from scripts/mop_face_validation_out.json (Mac-local, gitignored). Do not hand-edit: an edit here cannot be traced back to a measurement, and every exclusion below was applied mechanically.\n\nTHESE ARE SEASONAL AND THAT IS NOT A CAVEAT, IT IS THE MAIN LIMITATION. Every factor was measured over a single 28-day window, 2026-09-08 to 2026-10-06. California's swell climate changes in winter — the measurement itself found mtr's median period at 13.79 s against sgx's 7.98 s in the same fortnight — and a single constant that absorbs period-dependent refraction will misfit when the period regime moves. These factors are UNVALIDATED ACROSS A SEASON CHANGE. Nothing here has been tested against a winter swell.\n\nTHE FIRST WINTER RE-MEASUREMENT IS A TEST, NOT MAINTENANCE. If the winter factors come back close to these, a single constant per spot is a defensible model and this file is worth keeping. If they move materially, then a per-spot constant is the wrong shape — it was fitting a season, not a spot — and this whole approach should be reconsidered rather than re-tuned. Re-tuning a constant that failed its first out-of-sample test is how period_factor became unfalsifiable. The run summary warns past 120 days; the trigger for acting is that warning plus the user feedback labels, and there is deliberately no scheduler.\n\nWHAT A FACTOR IS NOT. It is not derived from anything — not slope, not exposure, not break type. You cannot predict an unmeasured spot's factor from its geometry, which means a factor cannot transfer and cannot be sanity-checked against physics. It is anchored to MOP, a SWAN model over real bathymetry rather than a measurement of a breaking wave, so every bias in MOP is inherited here. And after this ships, the harness that produced these values measures ~1.0 by construction — the check that would catch a bad factor is the check the factor came from. Against non-circular ground truth there are two user labels.",
+  "_comment": "Per-spot multiplicative corrections for face_ft, measured against CDIP MOP. A factor is a DIVISOR: corrected_face = published_face / factor, so 2.87 means we publish 2.87x what MOP implies. Applied by pipeline/forecast/face_correction.py at the single seam in interpret.main AFTER apply_mop_overrides and apply_nwps_overrides, which is where the four face_ft producers actually converge. Only the displayed height is scaled: face_ft. effective_size_ft and stars are left as the producer computed them, so a calibrated spot is rated on the same input as every other spot.\n\nGENERATED, NOT TRANSCRIBED. Regenerate with `python3 scripts/build_face_factors.py --apply` from scripts/mop_face_validation_out.json (Mac-local, gitignored). Do not hand-edit: an edit here cannot be traced back to a measurement, and every exclusion below was applied mechanically.\n\nONE WAVE MODEL, ONE WINDOW: THAT IS THE MAIN LIMITATION. Every factor was measured over a single 28-day window, 2026-11-13 to 2026-12-11, and holds only for the NWPS model version that window ran on. A factor divides out the ratio of OUR face to MOP's Hs, so it moves whenever our side of that ratio does: NWPS v1.5 (read from 2026-11-10) moved it at most spots overnight, and the factors measured 2026-09-08 to 2026-10-06 went on scaling heights against the old model for a month. scripts/face_drift.py, in the Monday report, now flags a step like that within a week.\n\nTHE SEASON TEST IS STILL OPEN. The 2026-12-11 re-measurement was meant to test whether a single constant per spot survives a change of season. It could not: the factors moved because NWPS changed, not because the swell did (sw1-raycast runs 101 and 102, #416). Within one model version, whether the ratio depends on swell direction or period is untested until south swells return, by re-running sw1-raycast mode face-swell on a spring window against this one. If it does, a per-spot constant is the wrong shape and the approach should be reconsidered rather than re-tuned. Re-tuning a constant that failed an out-of-sample test is how period_factor became unfalsifiable. The run summary warns past 120 days, and there is deliberately no scheduler.\n\nWHAT A FACTOR IS NOT. It is not derived from anything — not slope, not exposure, not break type. You cannot predict an unmeasured spot's factor from its geometry, which means a factor cannot transfer and cannot be sanity-checked against physics. It is anchored to MOP, a SWAN model over real bathymetry rather than a measurement of a breaking wave, so every bias in MOP is inherited here. And after this ships, the harness that produced these values measures ~1.0 by construction — the check that would catch a bad factor is the check the factor came from. Against non-circular ground truth there are two user labels.",
   "_schema_version": 1,
   "measurement": {
     "source": "scripts/mop_face_validation.py",
-    "run_on": "2026-10-06",
+    "run_on": "2026-12-11",
     "window": {
-      "t0": "2026-09-08",
-      "t1": "2026-10-06"
+      "t0": "2026-11-13",
+      "t1": "2026-12-11"
     },
     "window_from": "supplied by the caller",
     "reference": "CDIP MOP alongshore nowcast at the 10 m contour",
     "statistic": "median of face_ft / (MOP Hs * 3.281) over the joined hours",
-    "published_band": "p25/p75 of the same ratio; lo = face/p75, hi = face/p25",
+    "spread": "p25/p75 of the same ratio: the exclusion gate (p75/p25) and drift checks; not displayed (the site prints a ladder step, migration 023)",
     "regenerate": "python3 scripts/mop_face_validation.py && python3 scripts/build_face_factors.py --apply",
     "max_iqr_ratio_p75_p25": 1.7,
     "population_gates": {
@@ -20,2163 +20,2155 @@
       "is_valid_surf_spot_filter_applied": true
     },
     "population_gates_note": "Copied verbatim from the spread artifact's `constants`. null means that artifact did not record the gate, NOT that the gate was off.",
-    "spread_artifact_generated_at": "2026-10-06T18:41:46.194719+00:00",
-    "generated_at": "2026-10-07T11:45:35+00:00"
+    "spread_artifact_generated_at": "2026-12-11T14:44:18.218245+00:00",
+    "generated_at": "2026-12-11T20:53:12+00:00"
   },
   "factors": {
     "3-mile": {
-      "factor": 1.8745,
+      "factor": 1.6004,
       "hours": 671,
-      "p10": 1.5955998771540167,
-      "p25": 1.7092762393571674,
-      "p75": 2.1986377540838054,
-      "p90": 2.424025222165623,
-      "spread_p90_p10": 1.519,
-      "measured_on": "2026-10-06",
+      "p10": 1.2503639001823024,
+      "p25": 1.4310671909481405,
+      "p75": 1.8400692396362521,
+      "p90": 2.0526294935814384,
+      "spread_p90_p10": 1.642,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
-      },
-      "source": "scripts/mop_face_validation.py"
-    },
-    "38th-avenue": {
-      "factor": 1.5308,
-      "hours": 671,
-      "p10": 1.166767706423853,
-      "p25": 1.2841125973141503,
-      "p75": 1.7487716261250477,
-      "p90": 1.9333260070948157,
-      "spread_p90_p10": 1.657,
-      "measured_on": "2026-10-06",
-      "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "4-mile": {
-      "factor": 1.8137,
+      "factor": 1.4481,
       "hours": 671,
-      "p10": 1.5041279269959784,
-      "p25": 1.6067872067537423,
-      "p75": 2.1179054486710287,
-      "p90": 2.3294298489982497,
-      "spread_p90_p10": 1.549,
-      "measured_on": "2026-10-06",
+      "p10": 1.1347738622653147,
+      "p25": 1.3196202167317705,
+      "p75": 1.6584450507335033,
+      "p90": 1.8176787292315777,
+      "spread_p90_p10": 1.602,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "agate-beach": {
-      "factor": 1.1494,
+      "factor": 1.241,
       "hours": 671,
-      "p10": 0.9931416294395338,
-      "p25": 1.0477527702024199,
-      "p75": 1.269420033377823,
-      "p90": 1.3872532196945373,
-      "spread_p90_p10": 1.397,
-      "measured_on": "2026-10-06",
+      "p10": 1.0760316995953625,
+      "p25": 1.1397972608188343,
+      "p75": 1.3559585546936195,
+      "p90": 1.5775771807146926,
+      "spread_p90_p10": 1.466,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "andrew-molera-state-park": {
-      "factor": 1.6578,
+      "factor": 1.4252,
       "hours": 671,
-      "p10": 1.4398344318912517,
-      "p25": 1.5505262260280077,
-      "p75": 1.8489942690617778,
-      "p90": 2.0133686704501517,
-      "spread_p90_p10": 1.398,
-      "measured_on": "2026-10-06",
+      "p10": 1.115440346654646,
+      "p25": 1.2639590202141342,
+      "p75": 1.6219238580938051,
+      "p90": 1.8321333733354992,
+      "spread_p90_p10": 1.643,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
-      },
-      "source": "scripts/mop_face_validation.py"
-    },
-    "avila-beach": {
-      "factor": 1.2515,
-      "hours": 671,
-      "p10": 0.9683335185338543,
-      "p25": 1.0842612230636335,
-      "p75": 1.4719760765683787,
-      "p90": 1.7332476079789918,
-      "spread_p90_p10": 1.79,
-      "measured_on": "2026-10-06",
-      "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "bird-rock": {
-      "factor": 1.2203,
+      "factor": 1.0138,
       "hours": 671,
-      "p10": 1.001138251057381,
-      "p25": 1.0944849475621394,
-      "p75": 1.3326167103441542,
-      "p90": 1.4870497415442034,
-      "spread_p90_p10": 1.485,
-      "measured_on": "2026-10-06",
+      "p10": 0.8784785982437987,
+      "p25": 0.9420967302575214,
+      "p75": 1.1004253335467273,
+      "p90": 1.1707434426383223,
+      "spread_p90_p10": 1.333,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "blackies": {
-      "factor": 2.3463,
+      "factor": 2.4968,
       "hours": 671,
-      "p10": 1.890206562621456,
-      "p25": 2.0622338579217567,
-      "p75": 2.711293476127362,
-      "p90": 3.0346483062426968,
-      "spread_p90_p10": 1.605,
-      "measured_on": "2026-10-06",
+      "p10": 1.5507725981474272,
+      "p25": 1.951113320566782,
+      "p75": 2.9980669598249174,
+      "p90": 3.317745822463819,
+      "spread_p90_p10": 2.139,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "bolsa-chica-state-beach": {
-      "factor": 1.6625,
+      "factor": 1.1475,
       "hours": 671,
-      "p10": 1.3570312877114066,
-      "p25": 1.5078557580483871,
-      "p75": 1.8344246427609798,
-      "p90": 2.0056333493053087,
-      "spread_p90_p10": 1.478,
-      "measured_on": "2026-10-06",
+      "p10": 0.7762152756854964,
+      "p25": 0.9619664792585483,
+      "p75": 1.3418692214960504,
+      "p90": 1.5513346562859023,
+      "spread_p90_p10": 1.999,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "boneyard": {
-      "factor": 1.5215,
+      "factor": 1.3828,
       "hours": 671,
-      "p10": 1.2665638590603179,
-      "p25": 1.3617642219054664,
-      "p75": 1.6797197181011965,
-      "p90": 1.8716669435543194,
-      "spread_p90_p10": 1.478,
-      "measured_on": "2026-10-06",
+      "p10": 1.0126624402998217,
+      "p25": 1.2015032870450482,
+      "p75": 1.6713971322806844,
+      "p90": 1.9964717259373108,
+      "spread_p90_p10": 1.972,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "bruce-s-beach": {
-      "factor": 1.6569,
+      "factor": 1.1557,
       "hours": 671,
-      "p10": 1.4053335825641868,
-      "p25": 1.4988223681608832,
-      "p75": 1.8268287148726245,
-      "p90": 2.0043769103511844,
-      "spread_p90_p10": 1.426,
-      "measured_on": "2026-10-06",
+      "p10": 0.8881101009951173,
+      "p25": 1.0221507827915193,
+      "p75": 1.3257373179730285,
+      "p90": 1.545118798774151,
+      "spread_p90_p10": 1.74,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "c-street-ventura": {
-      "factor": 1.6698,
+      "factor": 1.4653,
       "hours": 671,
-      "p10": 1.3503208578558168,
-      "p25": 1.5029699894393416,
-      "p75": 1.8409690504408256,
-      "p90": 2.0231279552273174,
-      "spread_p90_p10": 1.498,
-      "measured_on": "2026-10-06",
+      "p10": 0.9581943639239795,
+      "p25": 1.1706680486780443,
+      "p75": 1.7644143864438293,
+      "p90": 1.9272125605940271,
+      "spread_p90_p10": 2.011,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "cable-landing": {
-      "factor": 1.2647,
+      "factor": 1.2089,
       "hours": 671,
-      "p10": 1.0581551096559936,
-      "p25": 1.1315829055686923,
-      "p75": 1.4342270277921145,
-      "p90": 1.6118002985865607,
-      "spread_p90_p10": 1.523,
-      "measured_on": "2026-10-06",
+      "p10": 0.9021379750749801,
+      "p25": 1.030781066463261,
+      "p75": 1.4079812086277963,
+      "p90": 1.6077674339689838,
+      "spread_p90_p10": 1.782,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "cabrillo-beach": {
-      "factor": 2.0301,
+      "factor": 1.6366,
       "hours": 671,
-      "p10": 1.6770789640853192,
-      "p25": 1.8081482032792016,
-      "p75": 2.2461631352982065,
-      "p90": 2.4230266145397388,
-      "spread_p90_p10": 1.445,
-      "measured_on": "2026-10-06",
+      "p10": 1.2792908120626336,
+      "p25": 1.452728631062774,
+      "p75": 1.804301312607998,
+      "p90": 1.9626243063776074,
+      "spread_p90_p10": 1.534,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "campus-point-ucsb": {
-      "factor": 2.2813,
+      "factor": 1.4104,
       "hours": 671,
-      "p10": 1.6998281131540027,
-      "p25": 1.9265585065506754,
-      "p75": 2.7390917548125144,
-      "p90": 3.6259859778409123,
-      "spread_p90_p10": 2.133,
-      "measured_on": "2026-10-06",
+      "p10": 0.8894518214020207,
+      "p25": 1.0983168461678239,
+      "p75": 1.8583952243571178,
+      "p90": 3.2692201734463233,
+      "spread_p90_p10": 3.676,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "carlsbad-state-beach": {
-      "factor": 1.3968,
+      "factor": 1.0273,
       "hours": 671,
-      "p10": 1.1749308928301816,
-      "p25": 1.2709777745780786,
-      "p75": 1.503374743384479,
-      "p90": 1.5729245731128163,
-      "spread_p90_p10": 1.339,
-      "measured_on": "2026-10-06",
+      "p10": 0.8699233646280997,
+      "p25": 0.9303373737219293,
+      "p75": 1.1350002409847153,
+      "p90": 1.2499483299383687,
+      "spread_p90_p10": 1.437,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "carmel-beach": {
-      "factor": 2.1785,
+      "factor": 1.0966,
       "hours": 671,
-      "p10": 1.6729830054423276,
-      "p25": 1.92307143791515,
-      "p75": 2.5754176679250422,
-      "p90": 2.833319308444892,
-      "spread_p90_p10": 1.694,
-      "measured_on": "2026-10-06",
+      "p10": 0.7642149892754935,
+      "p25": 0.9644659426634454,
+      "p75": 1.2387490802245262,
+      "p90": 1.4634037979075567,
+      "spread_p90_p10": 1.915,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "carpinteria-state-beach": {
-      "factor": 1.5748,
+      "factor": 1.2428,
       "hours": 671,
-      "p10": 1.2031759399544864,
-      "p25": 1.3726429701834963,
-      "p75": 1.8128340509768757,
-      "p90": 2.020613790132542,
-      "spread_p90_p10": 1.679,
-      "measured_on": "2026-10-06",
+      "p10": 0.7618782102656159,
+      "p25": 0.9704149906277135,
+      "p75": 1.47478700942408,
+      "p90": 1.6906062299919375,
+      "spread_p90_p10": 2.219,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "caspar": {
-      "factor": 3.1748,
+      "factor": 4.6367,
       "hours": 671,
-      "p10": 2.2950628363479897,
-      "p25": 2.6087255499110387,
-      "p75": 3.817155967444487,
-      "p90": 4.33011500516105,
-      "spread_p90_p10": 1.887,
-      "measured_on": "2026-10-06",
+      "p10": 3.459811457348271,
+      "p25": 3.9118290070310247,
+      "p75": 6.053025129218777,
+      "p90": 7.815954945309949,
+      "spread_p90_p10": 2.259,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "cayucos-pier": {
-      "factor": 1.7264,
+      "factor": 1.0567,
       "hours": 671,
-      "p10": 1.4159776407616598,
-      "p25": 1.539515523453249,
-      "p75": 1.9024948485515953,
-      "p90": 2.1475061155334925,
-      "spread_p90_p10": 1.517,
-      "measured_on": "2026-10-06",
+      "p10": 0.8005810468685354,
+      "p25": 0.9090099805247194,
+      "p75": 1.1863230184159805,
+      "p90": 1.3198263583347092,
+      "spread_p90_p10": 1.649,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "chart-house": {
-      "factor": 1.7381,
+      "factor": 1.3781,
       "hours": 671,
-      "p10": 1.3945868606393474,
-      "p25": 1.5493031391364662,
-      "p75": 1.9489768696911038,
-      "p90": 2.156172226822133,
-      "spread_p90_p10": 1.546,
-      "measured_on": "2026-10-06",
+      "p10": 1.0538300703183818,
+      "p25": 1.1929930685036438,
+      "p75": 1.5970590101948805,
+      "p90": 1.8747062456088341,
+      "spread_p90_p10": 1.779,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "coronado-shores": {
-      "factor": 1.2916,
+      "factor": 0.8346,
       "hours": 671,
-      "p10": 1.0671024909381284,
-      "p25": 1.155249625914296,
-      "p75": 1.4252922672883461,
-      "p90": 1.6152384496021694,
-      "spread_p90_p10": 1.514,
-      "measured_on": "2026-10-06",
+      "p10": 0.5172949686836621,
+      "p25": 0.6988436196938346,
+      "p75": 0.9769892157124758,
+      "p90": 1.0930441500372803,
+      "spread_p90_p10": 2.113,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "cottons": {
-      "factor": 1.4017,
+      "factor": 1.0214,
       "hours": 671,
-      "p10": 1.1859660544495112,
-      "p25": 1.3084361136424627,
-      "p75": 1.534006723231368,
-      "p90": 1.678221250513575,
-      "spread_p90_p10": 1.415,
-      "measured_on": "2026-10-06",
+      "p10": 0.8283239705821029,
+      "p25": 0.9267063007605824,
+      "p75": 1.1440595043360515,
+      "p90": 1.2655822352749442,
+      "spread_p90_p10": 1.528,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "county-line": {
-      "factor": 1.5951,
+      "factor": 1.4566,
       "hours": 671,
-      "p10": 1.3695924739004293,
-      "p25": 1.480118882875113,
-      "p75": 1.7406496448023239,
-      "p90": 1.882525257654263,
-      "spread_p90_p10": 1.375,
-      "measured_on": "2026-10-06",
+      "p10": 1.1523259699327197,
+      "p25": 1.2825147208718903,
+      "p75": 1.7189146019269366,
+      "p90": 1.9254020832898726,
+      "spread_p90_p10": 1.671,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "cowell-s-beach-children-s-surfing-area": {
-      "factor": 3.1094,
+      "factor": 1.1678,
       "hours": 671,
-      "p10": 2.1410715482130844,
-      "p25": 2.417825111689939,
-      "p75": 3.7751272318411053,
-      "p90": 4.368498318944425,
-      "spread_p90_p10": 2.04,
-      "measured_on": "2026-10-06",
+      "p10": 0.8398726823703494,
+      "p25": 0.9646876141984184,
+      "p75": 1.4263021811649879,
+      "p90": 1.6336342493719969,
+      "spread_p90_p10": 1.945,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "crescent-city-beach": {
-      "factor": 1.0766,
+      "factor": 1.2629,
       "hours": 671,
-      "p10": 0.7974322086369061,
-      "p25": 0.9720523309106744,
-      "p75": 1.2520290058640924,
-      "p90": 1.40122322386026,
-      "spread_p90_p10": 1.757,
-      "measured_on": "2026-10-06",
+      "p10": 1.0116624242665404,
+      "p25": 1.1505420556996997,
+      "p75": 1.3732784828887803,
+      "p90": 1.458823066915484,
+      "spread_p90_p10": 1.442,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "cronkhite": {
-      "factor": 1.4408,
+      "factor": 0.9521,
       "hours": 671,
-      "p10": 1.1703832150273594,
-      "p25": 1.2752708690471735,
-      "p75": 1.6801992688109955,
-      "p90": 1.9368349193759815,
-      "spread_p90_p10": 1.655,
-      "measured_on": "2026-10-06",
+      "p10": 0.7382721256524342,
+      "p25": 0.8382357714717585,
+      "p75": 1.0865143922392753,
+      "p90": 1.2126039050287578,
+      "spread_p90_p10": 1.642,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "dana-point-california": {
-      "factor": 1.471,
+      "factor": 1.0165,
       "hours": 671,
-      "p10": 1.27950082013373,
-      "p25": 1.3796041300064565,
-      "p75": 1.6307910425102756,
-      "p90": 1.737329818933345,
-      "spread_p90_p10": 1.358,
-      "measured_on": "2026-10-06",
+      "p10": 0.8574262866237846,
+      "p25": 0.9200537142425147,
+      "p75": 1.129218057723876,
+      "p90": 1.3113546623941847,
+      "spread_p90_p10": 1.529,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "davenport-landing": {
-      "factor": 1.7951,
+      "factor": 1.5098,
       "hours": 671,
-      "p10": 1.5597554749064868,
-      "p25": 1.6499039505401831,
-      "p75": 2.01774359203915,
-      "p90": 2.2419374772479364,
-      "spread_p90_p10": 1.437,
-      "measured_on": "2026-10-06",
+      "p10": 1.1474064625282014,
+      "p25": 1.3243665722917932,
+      "p75": 1.7481809016278769,
+      "p90": 1.944975793864082,
+      "spread_p90_p10": 1.695,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "devereux": {
-      "factor": 1.8085,
+      "factor": 1.6206,
       "hours": 671,
-      "p10": 1.2963830474337732,
-      "p25": 1.4990229418087007,
-      "p75": 2.2080565455500123,
-      "p90": 2.8679727902990626,
-      "spread_p90_p10": 2.212,
-      "measured_on": "2026-10-06",
+      "p10": 1.0559502352107548,
+      "p25": 1.3098859249126218,
+      "p75": 2.0870704771803155,
+      "p90": 3.8461417735719388,
+      "spread_p90_p10": 3.642,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "dillon-beach": {
-      "factor": 1.5907,
+      "factor": 1.5214,
       "hours": 671,
-      "p10": 1.3651955839364847,
-      "p25": 1.471339740921487,
-      "p75": 1.8254434727656221,
-      "p90": 2.02378501222429,
-      "spread_p90_p10": 1.482,
-      "measured_on": "2026-10-06",
+      "p10": 1.274658055202545,
+      "p25": 1.3879643970468083,
+      "p75": 1.7023287345845506,
+      "p90": 2.0168057235328054,
+      "spread_p90_p10": 1.582,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "dockweiler-beach": {
-      "factor": 1.6621,
+      "factor": 1.0695,
       "hours": 671,
-      "p10": 1.430962012687071,
-      "p25": 1.5226342630863048,
-      "p75": 1.840074061021539,
-      "p90": 2.028333436015362,
-      "spread_p90_p10": 1.417,
-      "measured_on": "2026-10-06",
+      "p10": 0.8428078888472735,
+      "p25": 0.9597910042859384,
+      "p75": 1.2161870242543917,
+      "p90": 1.366670194040781,
+      "spread_p90_p10": 1.622,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "doran-beach": {
-      "factor": 2.8212,
+      "factor": 0.7359,
       "hours": 671,
-      "p10": 2.301156064672613,
-      "p25": 2.5402638596244422,
-      "p75": 3.3369920051884243,
-      "p90": 3.8322295689765347,
-      "spread_p90_p10": 1.665,
-      "measured_on": "2026-10-06",
+      "p10": 0.4268967102978694,
+      "p25": 0.5858334234524988,
+      "p75": 0.8979054535438402,
+      "p90": 1.0874579168785685,
+      "spread_p90_p10": 2.547,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "el-capitan-state-beach": {
-      "factor": 1.7298,
+      "factor": 1.3272,
       "hours": 671,
-      "p10": 1.3928376227781571,
-      "p25": 1.5319171713003346,
-      "p75": 1.9437110553867962,
-      "p90": 2.163607846994386,
-      "spread_p90_p10": 1.553,
-      "measured_on": "2026-10-06",
+      "p10": 0.8773515149233776,
+      "p25": 1.029910144095081,
+      "p75": 1.5692770618922214,
+      "p90": 1.7429801422427016,
+      "spread_p90_p10": 1.987,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "el-porto": {
-      "factor": 1.6254,
+      "factor": 1.0545,
       "hours": 671,
-      "p10": 1.382684522626707,
-      "p25": 1.466192724172405,
-      "p75": 1.7741003802724336,
-      "p90": 1.9662932773087016,
-      "spread_p90_p10": 1.422,
-      "measured_on": "2026-10-06",
+      "p10": 0.7869146826829384,
+      "p25": 0.9136053110279073,
+      "p75": 1.1984250135906218,
+      "p90": 1.4199067377103485,
+      "spread_p90_p10": 1.804,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "emma-wood-state-beach": {
-      "factor": 1.5749,
+      "factor": 1.4158,
       "hours": 671,
-      "p10": 1.2949661142638056,
-      "p25": 1.4265008133006902,
-      "p75": 1.7577008909025806,
-      "p90": 1.916277527994637,
-      "spread_p90_p10": 1.48,
-      "measured_on": "2026-10-06",
+      "p10": 0.9644824708822816,
+      "p25": 1.1727201889817016,
+      "p75": 1.6872028406902801,
+      "p90": 1.841005045224972,
+      "spread_p90_p10": 1.909,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "faria-beach": {
-      "factor": 1.5436,
+      "factor": 1.3159,
       "hours": 671,
-      "p10": 1.1970194637698364,
-      "p25": 1.3231876213540041,
-      "p75": 1.7612941269829392,
-      "p90": 2.0340588742466963,
-      "spread_p90_p10": 1.699,
-      "measured_on": "2026-10-06",
+      "p10": 0.8706205078784113,
+      "p25": 1.1044669531570608,
+      "p75": 1.4993067324606821,
+      "p90": 1.71954903767009,
+      "spread_p90_p10": 1.975,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "first-peak": {
-      "factor": 2.1517,
+      "factor": 0.9554,
       "hours": 671,
-      "p10": 1.5244787161609465,
-      "p25": 1.6977949262967256,
-      "p75": 2.6208792166613355,
-      "p90": 3.068595943784123,
-      "spread_p90_p10": 2.013,
-      "measured_on": "2026-10-06",
+      "p10": 0.6079048070133204,
+      "p25": 0.7813661331861871,
+      "p75": 1.1361349105023557,
+      "p90": 1.3032146652030563,
+      "spread_p90_p10": 2.144,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "garbage-beach": {
-      "factor": 1.1462,
+      "factor": 0.883,
       "hours": 671,
-      "p10": 0.8829106159790201,
-      "p25": 0.9998711727201615,
-      "p75": 1.2477990951247566,
-      "p90": 1.335634757459786,
-      "spread_p90_p10": 1.513,
-      "measured_on": "2026-10-06",
+      "p10": 0.7451861694999444,
+      "p25": 0.8091229828521527,
+      "p75": 0.9852311230611561,
+      "p90": 1.0753668570918746,
+      "spread_p90_p10": 1.443,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "grover-beach": {
-      "factor": 1.4841,
+      "factor": 1.3093,
       "hours": 671,
-      "p10": 1.208139782858197,
-      "p25": 1.3077758086243918,
-      "p75": 1.6804103957286747,
-      "p90": 1.918563644319489,
-      "spread_p90_p10": 1.588,
-      "measured_on": "2026-10-06",
+      "p10": 1.083759374053672,
+      "p25": 1.1842665545507685,
+      "p75": 1.4935734962825846,
+      "p90": 1.616069174830785,
+      "spread_p90_p10": 1.491,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "haggarty-s": {
-      "factor": 1.7189,
+      "factor": 1.7126,
       "hours": 671,
-      "p10": 1.3790891832020509,
-      "p25": 1.5428309126455046,
-      "p75": 1.952004173315007,
-      "p90": 2.1134691491367668,
-      "spread_p90_p10": 1.533,
-      "measured_on": "2026-10-06",
+      "p10": 1.3110798290503805,
+      "p25": 1.5080283801343064,
+      "p75": 1.94593070103255,
+      "p90": 2.20316137324331,
+      "spread_p90_p10": 1.68,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "half-moon-bay": {
-      "factor": 1.7041,
+      "factor": 0.9622,
       "hours": 671,
-      "p10": 1.5164433816880314,
-      "p25": 1.5926981274111793,
-      "p75": 1.8739101407563625,
-      "p90": 2.0437233660056275,
-      "spread_p90_p10": 1.348,
-      "measured_on": "2026-10-06",
+      "p10": 0.623214370117816,
+      "p25": 0.8257794294698413,
+      "p75": 1.1041458931095989,
+      "p90": 1.204972861887634,
+      "spread_p90_p10": 1.933,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "half-moon-bay-jetty": {
-      "factor": 2.2032,
+      "factor": 1.3637,
       "hours": 671,
-      "p10": 1.8491138481166494,
-      "p25": 1.9909862450305316,
-      "p75": 2.5334399237754788,
-      "p90": 2.887521630394379,
-      "spread_p90_p10": 1.562,
-      "measured_on": "2026-10-06",
+      "p10": 1.1017925863731735,
+      "p25": 1.244669101445143,
+      "p75": 1.4934360873026258,
+      "p90": 1.6276594694085622,
+      "spread_p90_p10": 1.477,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "hammonds": {
-      "factor": 1.2102,
+      "factor": 1.2783,
       "hours": 671,
-      "p10": 0.9470433784447453,
-      "p25": 1.0682621993581642,
-      "p75": 1.391993659323453,
-      "p90": 1.605565227763966,
-      "spread_p90_p10": 1.695,
-      "measured_on": "2026-10-06",
+      "p10": 0.8454551018245351,
+      "p25": 1.0520033515311602,
+      "p75": 1.5264838417656288,
+      "p90": 1.8040851218664749,
+      "spread_p90_p10": 2.134,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "hermosa-beach-california": {
-      "factor": 1.4195,
+      "factor": 1.2229,
       "hours": 671,
-      "p10": 1.149449794779676,
-      "p25": 1.2640582967385756,
-      "p75": 1.5938125188547887,
-      "p90": 1.7288614534827786,
-      "spread_p90_p10": 1.504,
-      "measured_on": "2026-10-06",
+      "p10": 0.9188083097746961,
+      "p25": 1.0674408889861215,
+      "p75": 1.398427644749051,
+      "p90": 1.6696105052649965,
+      "spread_p90_p10": 1.817,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "hermosa-beach-pier": {
-      "factor": 1.6062,
+      "factor": 1.2226,
       "hours": 671,
-      "p10": 1.2823836337099777,
-      "p25": 1.4107389217667905,
-      "p75": 1.8097454374556183,
-      "p90": 2.007684068470897,
-      "spread_p90_p10": 1.566,
-      "measured_on": "2026-10-06",
+      "p10": 0.9428423594085334,
+      "p25": 1.0778405219257938,
+      "p75": 1.407613535266081,
+      "p90": 1.6793272957864749,
+      "spread_p90_p10": 1.781,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "huntington-beach-california": {
-      "factor": 1.5166,
+      "factor": 1.3112,
       "hours": 671,
-      "p10": 1.2839251508135374,
-      "p25": 1.4061094273729176,
-      "p75": 1.6366727399113095,
-      "p90": 1.7701459257604324,
-      "spread_p90_p10": 1.379,
-      "measured_on": "2026-10-06",
+      "p10": 0.9798093842985487,
+      "p25": 1.114488903430405,
+      "p75": 1.5331880175417112,
+      "p90": 1.766337685274754,
+      "spread_p90_p10": 1.803,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "huntington-beach-pier": {
-      "factor": 1.3652,
+      "factor": 1.2151,
       "hours": 671,
-      "p10": 1.1493905637233637,
-      "p25": 1.2603890207219173,
-      "p75": 1.4703791014208745,
-      "p90": 1.6134317807174603,
-      "spread_p90_p10": 1.404,
-      "measured_on": "2026-10-06",
+      "p10": 0.8904742180813635,
+      "p25": 1.0337068950508335,
+      "p75": 1.432944383670026,
+      "p90": 1.686691330787505,
+      "spread_p90_p10": 1.894,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "huntington-cliffs": {
-      "factor": 1.3637,
+      "factor": 1.1566,
       "hours": 671,
-      "p10": 1.1499317859298888,
-      "p25": 1.2610124421877063,
-      "p75": 1.4695716696111312,
-      "p90": 1.6170726004437286,
-      "spread_p90_p10": 1.406,
-      "measured_on": "2026-10-06",
+      "p10": 0.8259933012369343,
+      "p25": 0.9876096711487933,
+      "p75": 1.3803864312908718,
+      "p90": 1.640113180122883,
+      "spread_p90_p10": 1.986,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "imperial-beach-california": {
-      "factor": 1.2785,
+      "factor": 0.9215,
       "hours": 671,
-      "p10": 0.9712201914284793,
-      "p25": 1.0762934857839972,
-      "p75": 1.4147446370682781,
-      "p90": 1.6112073730684842,
-      "spread_p90_p10": 1.659,
-      "measured_on": "2026-10-06",
+      "p10": 0.7387801789561744,
+      "p25": 0.8200459205236263,
+      "p75": 1.0347249588280245,
+      "p90": 1.1909792300759932,
+      "spread_p90_p10": 1.612,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "imperial-beach-pier": {
-      "factor": 1.2337,
+      "factor": 1.0899,
       "hours": 671,
-      "p10": 0.9908771455901566,
-      "p25": 1.084227602823537,
-      "p75": 1.3757187630482262,
-      "p90": 1.519575666500837,
-      "spread_p90_p10": 1.534,
-      "measured_on": "2026-10-06",
+      "p10": 0.9418853488264475,
+      "p25": 1.0089068236023802,
+      "p75": 1.2241183103506812,
+      "p90": 1.3415325923197345,
+      "spread_p90_p10": 1.424,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "jalama-beach": {
-      "factor": 2.1245,
+      "factor": 1.6333,
       "hours": 671,
-      "p10": 1.6389350960403066,
-      "p25": 1.8453055602783894,
-      "p75": 2.4865265094686806,
-      "p90": 2.797691121114296,
-      "spread_p90_p10": 1.707,
-      "measured_on": "2026-10-06",
+      "p10": 1.2415394326968878,
+      "p25": 1.4564276126551887,
+      "p75": 1.8792180290974168,
+      "p90": 2.0558027728173873,
+      "spread_p90_p10": 1.656,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "jenner-beach": {
-      "factor": 1.5603,
+      "factor": 1.1951,
       "hours": 671,
-      "p10": 1.3613795610601302,
-      "p25": 1.445599685973887,
-      "p75": 1.7111827684699257,
-      "p90": 1.8828899640450096,
-      "spread_p90_p10": 1.383,
-      "measured_on": "2026-10-06",
+      "p10": 0.9630774219956874,
+      "p25": 1.0688518149201114,
+      "p75": 1.3168056596786657,
+      "p90": 1.4553997252142108,
+      "spread_p90_p10": 1.511,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "jug-handle": {
-      "factor": 1.478,
+      "factor": 1.6112,
       "hours": 671,
-      "p10": 1.1008468385736545,
-      "p25": 1.2570852578349987,
-      "p75": 1.7748651582645338,
-      "p90": 2.0675972656777546,
-      "spread_p90_p10": 1.878,
-      "measured_on": "2026-10-06",
+      "p10": 1.1716667559211762,
+      "p25": 1.3419773422649837,
+      "p75": 2.1425310153536885,
+      "p90": 2.708002280398601,
+      "spread_p90_p10": 2.311,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "law-street": {
-      "factor": 1.3188,
+      "factor": 1.0956,
       "hours": 671,
-      "p10": 1.1216533439487892,
-      "p25": 1.2134831189236372,
-      "p75": 1.4281528233417526,
-      "p90": 1.5671729588317982,
-      "spread_p90_p10": 1.397,
-      "measured_on": "2026-10-06",
+      "p10": 0.8999159373064473,
+      "p25": 0.9878684338362752,
+      "p75": 1.1975787263761848,
+      "p90": 1.2808810648849096,
+      "spread_p90_p10": 1.423,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "leadbetter-beach": {
-      "factor": 2.9053,
+      "factor": 2.5189,
       "hours": 671,
-      "p10": 2.264630325598601,
-      "p25": 2.521732394234126,
-      "p75": 3.372640072569304,
-      "p90": 3.8710014044837213,
-      "spread_p90_p10": 1.709,
-      "measured_on": "2026-10-06",
+      "p10": 1.6630136741256143,
+      "p25": 2.110585600435064,
+      "p75": 2.9448880250508718,
+      "p90": 3.343451767363167,
+      "spread_p90_p10": 2.01,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "leo-carrillo-state-beach": {
-      "factor": 1.7041,
+      "factor": 1.5705,
       "hours": 671,
-      "p10": 1.4385863697992551,
-      "p25": 1.5776522674143085,
-      "p75": 1.8676556976410745,
-      "p90": 2.0048239836647515,
-      "spread_p90_p10": 1.394,
-      "measured_on": "2026-10-06",
+      "p10": 1.2369389252638385,
+      "p25": 1.3596320544397713,
+      "p75": 1.8355384635253775,
+      "p90": 2.0559395922877535,
+      "spread_p90_p10": 1.662,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "lovers-point": {
-      "factor": 1.6732,
+      "factor": 1.9158,
       "hours": 671,
-      "p10": 1.3870639750519205,
-      "p25": 1.4756449585889155,
-      "p75": 1.8883203611119521,
-      "p90": 2.1505349493946504,
-      "spread_p90_p10": 1.55,
-      "measured_on": "2026-10-06",
+      "p10": 1.2978498542280472,
+      "p25": 1.5521614980706226,
+      "p75": 2.454514275905611,
+      "p90": 2.8975480340332123,
+      "spread_p90_p10": 2.233,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "mackerricher": {
-      "factor": 1.279,
+      "factor": 1.5254,
       "hours": 671,
-      "p10": 0.943285215899285,
-      "p25": 1.0710315210331969,
-      "p75": 1.4935612623706782,
-      "p90": 1.790688612000537,
-      "spread_p90_p10": 1.898,
-      "measured_on": "2026-10-06",
+      "p10": 1.1559207708141692,
+      "p25": 1.3138828716274893,
+      "p75": 1.881499826772681,
+      "p90": 2.375339667309764,
+      "spread_p90_p10": 2.055,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "malibu-point": {
-      "factor": 1.8657,
+      "factor": 1.6235,
       "hours": 671,
-      "p10": 1.4591838313173668,
-      "p25": 1.6277534096867197,
-      "p75": 2.097393270246888,
-      "p90": 2.3225960467364515,
-      "spread_p90_p10": 1.592,
-      "measured_on": "2026-10-06",
+      "p10": 1.2170335108728834,
+      "p25": 1.3607479031731269,
+      "p75": 1.9881711104873991,
+      "p90": 2.260412690654724,
+      "spread_p90_p10": 1.857,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "malibu-surfrider-beach": {
-      "factor": 1.5959,
+      "factor": 1.3541,
       "hours": 671,
-      "p10": 1.2781022738152577,
-      "p25": 1.412839550098285,
-      "p75": 1.808564552398397,
-      "p90": 1.9827027012772789,
-      "spread_p90_p10": 1.551,
-      "measured_on": "2026-10-06",
+      "p10": 1.0193692377378631,
+      "p25": 1.1336417148909648,
+      "p75": 1.6374587473392124,
+      "p90": 1.8853806397213597,
+      "spread_p90_p10": 1.85,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "manresa-state-beach": {
-      "factor": 1.5996,
+      "factor": 0.7938,
       "hours": 671,
-      "p10": 1.2599594075762124,
-      "p25": 1.362812939464908,
-      "p75": 1.9084235455402332,
-      "p90": 2.195194771778385,
-      "spread_p90_p10": 1.742,
-      "measured_on": "2026-10-06",
+      "p10": 0.6313563481997387,
+      "p25": 0.6922967410296472,
+      "p75": 0.9577494005927768,
+      "p90": 1.1149235269576123,
+      "spread_p90_p10": 1.766,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "marina-state-beach": {
-      "factor": 1.1998,
+      "factor": 1.1312,
       "hours": 671,
-      "p10": 0.9892265875322512,
-      "p25": 1.0769920367105266,
-      "p75": 1.3653858010921804,
-      "p90": 1.591403125841645,
-      "spread_p90_p10": 1.609,
-      "measured_on": "2026-10-06",
+      "p10": 0.8110859385642777,
+      "p25": 0.9346335294003201,
+      "p75": 1.3768826608617724,
+      "p90": 1.6819304422536452,
+      "spread_p90_p10": 2.074,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
-      },
-      "source": "scripts/mop_face_validation.py"
-    },
-    "mendocino": {
-      "factor": 0.9818,
-      "hours": 671,
-      "p10": 0.7483601539233371,
-      "p25": 0.8450280130874588,
-      "p75": 1.189701877017575,
-      "p90": 1.3997205155638555,
-      "spread_p90_p10": 1.87,
-      "measured_on": "2026-10-06",
-      "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "mesa-lane": {
-      "factor": 1.6457,
+      "factor": 1.4751,
       "hours": 671,
-      "p10": 1.2657411628415418,
-      "p25": 1.4234415706563008,
-      "p75": 1.948728012223512,
-      "p90": 2.2324018817649955,
-      "spread_p90_p10": 1.764,
-      "measured_on": "2026-10-06",
+      "p10": 0.9389020475660849,
+      "p25": 1.2328547728310355,
+      "p75": 1.6892796686784102,
+      "p90": 1.906163835628361,
+      "spread_p90_p10": 2.03,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "miramar": {
-      "factor": 1.2293,
+      "factor": 1.4175,
       "hours": 671,
-      "p10": 0.902814541993413,
-      "p25": 1.06009915293485,
-      "p75": 1.4236542168532464,
-      "p90": 1.6539851894054898,
-      "spread_p90_p10": 1.832,
-      "measured_on": "2026-10-06",
+      "p10": 0.9883913730383427,
+      "p25": 1.1857177012481612,
+      "p75": 1.7193518614233905,
+      "p90": 2.032506989614544,
+      "spread_p90_p10": 2.056,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "mission-beach": {
-      "factor": 1.2367,
+      "factor": 1.0199,
       "hours": 671,
-      "p10": 0.9751509379982184,
-      "p25": 1.1180540839547124,
-      "p75": 1.349264011498604,
-      "p90": 1.4629001182564074,
-      "spread_p90_p10": 1.5,
-      "measured_on": "2026-10-06",
+      "p10": 0.879041155192814,
+      "p25": 0.9312487771909232,
+      "p75": 1.1068165591866972,
+      "p90": 1.2059357167735834,
+      "spread_p90_p10": 1.372,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "mitchell-s-cove": {
-      "factor": 2.4048,
+      "factor": 1.0036,
       "hours": 671,
-      "p10": 1.7222559417653887,
-      "p25": 1.903493938259928,
-      "p75": 2.9601022144185585,
-      "p90": 3.4278691515046944,
-      "spread_p90_p10": 1.99,
-      "measured_on": "2026-10-06",
+      "p10": 0.6918225503333585,
+      "p25": 0.8764875766210256,
+      "p75": 1.1863188455757274,
+      "p90": 1.368011285977568,
+      "spread_p90_p10": 1.977,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "mondos": {
-      "factor": 1.5442,
+      "factor": 1.3555,
       "hours": 671,
-      "p10": 1.2336974456039111,
-      "p25": 1.370641066552806,
-      "p75": 1.758317335224907,
-      "p90": 1.931625407346133,
-      "spread_p90_p10": 1.566,
-      "measured_on": "2026-10-06",
+      "p10": 0.936317644241822,
+      "p25": 1.1544750450399768,
+      "p75": 1.5728959626252348,
+      "p90": 1.7583771174606055,
+      "spread_p90_p10": 1.878,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "monterey-beach": {
-      "factor": 2.1707,
+      "factor": 2.9245,
       "hours": 671,
-      "p10": 1.6982471060721784,
-      "p25": 1.904675731367189,
-      "p75": 2.3910484218537116,
-      "p90": 2.7075993104095883,
-      "spread_p90_p10": 1.594,
-      "measured_on": "2026-10-06",
+      "p10": 2.0276828983324533,
+      "p25": 2.389923802985939,
+      "p75": 3.5656497062095704,
+      "p90": 4.048192011407794,
+      "spread_p90_p10": 1.996,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "morro-rock": {
-      "factor": 1.3371,
+      "factor": 1.466,
       "hours": 671,
-      "p10": 1.1184889850443889,
-      "p25": 1.198178928124756,
-      "p75": 1.5081009759033577,
-      "p90": 1.666584629935776,
-      "spread_p90_p10": 1.49,
-      "measured_on": "2026-10-06",
+      "p10": 1.0538275851918675,
+      "p25": 1.2593358056390787,
+      "p75": 1.6567259436012687,
+      "p90": 1.8050685561067408,
+      "spread_p90_p10": 1.713,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "moss-landing": {
-      "factor": 1.9938,
+      "factor": 2.5543,
       "hours": 671,
-      "p10": 1.603511176199032,
-      "p25": 1.7618194409486552,
-      "p75": 2.2479794417517915,
-      "p90": 2.64702143787343,
-      "spread_p90_p10": 1.651,
-      "measured_on": "2026-10-06",
+      "p10": 1.9133757394461628,
+      "p25": 2.193187773469013,
+      "p75": 3.163801853240674,
+      "p90": 3.6640480105626927,
+      "spread_p90_p10": 1.915,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "mussel-shoals": {
-      "factor": 1.5246,
+      "factor": 1.2659,
       "hours": 671,
-      "p10": 1.1555606107829595,
-      "p25": 1.3090816541139243,
-      "p75": 1.7904464456990798,
-      "p90": 2.1206142987758487,
-      "spread_p90_p10": 1.835,
-      "measured_on": "2026-10-06",
+      "p10": 0.8346252079522604,
+      "p25": 1.054368335756009,
+      "p75": 1.4410601554569387,
+      "p90": 1.6651671836759174,
+      "spread_p90_p10": 1.995,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "natural-bridges": {
-      "factor": 2.6961,
+      "factor": 1.3046,
       "hours": 671,
-      "p10": 1.8496350308713474,
-      "p25": 2.0701255129158214,
-      "p75": 3.2687761141511067,
-      "p90": 3.7456155274158,
-      "spread_p90_p10": 2.025,
-      "measured_on": "2026-10-06",
+      "p10": 0.9967623644624509,
+      "p25": 1.1705290530934553,
+      "p75": 1.4530233857009611,
+      "p90": 1.639823611607611,
+      "spread_p90_p10": 1.645,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "newport-beach-california": {
-      "factor": 1.5991,
+      "factor": 1.6605,
       "hours": 671,
-      "p10": 1.3757930585338631,
-      "p25": 1.4895195406122124,
-      "p75": 1.757415181232583,
-      "p90": 1.9093573008373352,
-      "spread_p90_p10": 1.388,
-      "measured_on": "2026-10-06",
+      "p10": 1.2053525321584284,
+      "p25": 1.3909050685242186,
+      "p75": 1.9530102634998283,
+      "p90": 2.2898653174594656,
+      "spread_p90_p10": 1.9,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "newport-jetties": {
-      "factor": 1.3528,
+      "factor": 1.3501,
       "hours": 671,
-      "p10": 1.1740171942911861,
-      "p25": 1.2572262083934682,
-      "p75": 1.4583368401961176,
-      "p90": 1.5820638510706493,
-      "spread_p90_p10": 1.348,
-      "measured_on": "2026-10-06",
+      "p10": 0.9359916998318419,
+      "p25": 1.1148279933661522,
+      "p75": 1.5747068968086557,
+      "p90": 1.8138337050346203,
+      "spread_p90_p10": 1.938,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "newport-point": {
-      "factor": 2.5721,
+      "factor": 2.5995,
       "hours": 671,
-      "p10": 2.087642823282172,
-      "p25": 2.26089679856865,
-      "p75": 2.983420799637543,
-      "p90": 3.393779079329558,
-      "spread_p90_p10": 1.626,
-      "measured_on": "2026-10-06",
+      "p10": 1.626530138632157,
+      "p25": 2.0226678844609474,
+      "p75": 3.124996610874645,
+      "p90": 3.4554956496390856,
+      "spread_p90_p10": 2.124,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "oxnard-beach": {
-      "factor": 1.7042,
+      "factor": 1.41,
       "hours": 671,
-      "p10": 1.2914629908556658,
-      "p25": 1.5060392274048833,
-      "p75": 1.9018731805002835,
-      "p90": 2.1072103880268243,
-      "spread_p90_p10": 1.632,
-      "measured_on": "2026-10-06",
+      "p10": 0.9136453826638423,
+      "p25": 1.1011691971577855,
+      "p75": 1.705109109177757,
+      "p90": 2.0889134955166577,
+      "spread_p90_p10": 2.286,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "pacific-beach": {
-      "factor": 1.3254,
+      "factor": 1.0557,
       "hours": 671,
-      "p10": 1.1023804514008821,
-      "p25": 1.2142876674357514,
-      "p75": 1.4417376756275253,
-      "p90": 1.5865269497487646,
-      "spread_p90_p10": 1.439,
-      "measured_on": "2026-10-06",
+      "p10": 0.9042484356141657,
+      "p25": 0.9728745989997836,
+      "p75": 1.1535607537503907,
+      "p90": 1.2369775711516484,
+      "spread_p90_p10": 1.368,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "pacifica-linda-mar": {
-      "factor": 0.8799,
+      "factor": 1.4739,
       "hours": 671,
-      "p10": 0.6248308599184802,
-      "p25": 0.7298275975530883,
-      "p75": 1.1468914581567928,
-      "p90": 1.3823200761835834,
-      "spread_p90_p10": 2.212,
-      "measured_on": "2026-10-06",
+      "p10": 1.224425062503624,
+      "p25": 1.3502921554724225,
+      "p75": 1.6208837372782106,
+      "p90": 1.788074757295557,
+      "spread_p90_p10": 1.46,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "palos-verdes-cove": {
-      "factor": 1.5648,
+      "factor": 1.2589,
       "hours": 671,
-      "p10": 1.2477372327093181,
-      "p25": 1.3858239901956975,
-      "p75": 1.7294337762209924,
-      "p90": 1.9165634921175576,
-      "spread_p90_p10": 1.536,
-      "measured_on": "2026-10-06",
+      "p10": 0.9447224870182543,
+      "p25": 1.1117060489423187,
+      "p75": 1.4599801237162693,
+      "p90": 1.6967902115072158,
+      "spread_p90_p10": 1.796,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "pb-point": {
-      "factor": 1.2901,
+      "factor": 1.2836,
       "hours": 671,
-      "p10": 1.027589332077577,
-      "p25": 1.148880384077148,
-      "p75": 1.4133995514923776,
-      "p90": 1.5679633896987197,
-      "spread_p90_p10": 1.526,
-      "measured_on": "2026-10-06",
+      "p10": 1.0739521671862082,
+      "p25": 1.1625260876272328,
+      "p75": 1.4058972177122144,
+      "p90": 1.520920917670169,
+      "spread_p90_p10": 1.416,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "piedras-blancas": {
-      "factor": 1.1347,
+      "factor": 1.3384,
       "hours": 671,
-      "p10": 0.8835186211003964,
-      "p25": 0.9832372254038694,
-      "p75": 1.2994375297170424,
-      "p90": 1.4116071450056753,
-      "spread_p90_p10": 1.598,
-      "measured_on": "2026-10-06",
+      "p10": 1.0627098362715237,
+      "p25": 1.1719569155368956,
+      "p75": 1.4842728596070591,
+      "p90": 1.649642917942473,
+      "spread_p90_p10": 1.552,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "pigeon-point": {
-      "factor": 1.6907,
+      "factor": 1.5468,
       "hours": 671,
-      "p10": 1.4358414671665847,
-      "p25": 1.5696024328220428,
-      "p75": 1.903335100027262,
-      "p90": 2.1370500930546346,
-      "spread_p90_p10": 1.488,
-      "measured_on": "2026-10-06",
+      "p10": 1.1024911465836136,
+      "p25": 1.3141649227093704,
+      "p75": 1.8204266734397858,
+      "p90": 2.0120627952848125,
+      "spread_p90_p10": 1.825,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "pismo-beach-pier": {
-      "factor": 1.6897,
+      "factor": 1.348,
       "hours": 671,
-      "p10": 1.3982621154381312,
-      "p25": 1.5103396322890195,
-      "p75": 1.8739542396674012,
-      "p90": 2.137144979717821,
-      "spread_p90_p10": 1.528,
-      "measured_on": "2026-10-06",
+      "p10": 1.1444262039301007,
+      "p25": 1.2339718466025684,
+      "p75": 1.5197550618584235,
+      "p90": 1.6408199776471306,
+      "spread_p90_p10": 1.434,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "pitas-point": {
-      "factor": 1.5751,
+      "factor": 1.3849,
       "hours": 671,
-      "p10": 1.2657774422961885,
-      "p25": 1.398796991755559,
-      "p75": 1.806357559826128,
-      "p90": 2.0138421318925817,
-      "spread_p90_p10": 1.591,
-      "measured_on": "2026-10-06",
+      "p10": 0.9437328829356297,
+      "p25": 1.1777770739267548,
+      "p75": 1.619348041061601,
+      "p90": 1.812602404147055,
+      "spread_p90_p10": 1.921,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "pleasure-point": {
-      "factor": 2.1487,
+      "factor": 0.9566,
       "hours": 671,
-      "p10": 1.5244787161609465,
-      "p25": 1.7032637091435299,
-      "p75": 2.6208792166613355,
-      "p90": 3.068595943784123,
-      "spread_p90_p10": 2.013,
-      "measured_on": "2026-10-06",
+      "p10": 0.6079048070133204,
+      "p25": 0.7813661331861871,
+      "p75": 1.1361349105023557,
+      "p90": 1.305192846366465,
+      "spread_p90_p10": 2.147,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "point-arena": {
-      "factor": 0.812,
+      "factor": 1.2806,
       "hours": 671,
-      "p10": 0.5120506063839592,
-      "p25": 0.6204153093288585,
-      "p75": 0.9904455552261412,
-      "p90": 1.1439344178922501,
-      "spread_p90_p10": 2.234,
-      "measured_on": "2026-10-06",
+      "p10": 0.9719297151780099,
+      "p25": 1.134554098523864,
+      "p75": 1.4700066027578227,
+      "p90": 1.6406568413362594,
+      "spread_p90_p10": 1.688,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "point-dume": {
-      "factor": 1.6608,
+      "factor": 1.4078,
       "hours": 671,
-      "p10": 1.3796581803429977,
-      "p25": 1.5025541996256069,
-      "p75": 1.8190441286579058,
-      "p90": 1.9323583629554582,
-      "spread_p90_p10": 1.401,
-      "measured_on": "2026-10-06",
+      "p10": 1.0175019463957435,
+      "p25": 1.2198793501333902,
+      "p75": 1.5718661107991536,
+      "p90": 1.7283195705246441,
+      "spread_p90_p10": 1.699,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "point-reyes-north": {
-      "factor": 1.39,
+      "factor": 1.0729,
       "hours": 671,
-      "p10": 1.2018469915872676,
-      "p25": 1.2908137141344909,
-      "p75": 1.6001575911364145,
-      "p90": 1.7804071642245431,
-      "spread_p90_p10": 1.481,
-      "measured_on": "2026-10-06",
+      "p10": 0.8972310354418502,
+      "p25": 0.9840400857237316,
+      "p75": 1.1938406102232049,
+      "p90": 1.374047220527144,
+      "spread_p90_p10": 1.531,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "ponto-beach": {
-      "factor": 1.3216,
+      "factor": 1.0108,
       "hours": 671,
-      "p10": 1.122861234988843,
-      "p25": 1.2262450460781311,
-      "p75": 1.4034613001197467,
-      "p90": 1.5159671062543003,
-      "spread_p90_p10": 1.35,
-      "measured_on": "2026-10-06",
+      "p10": 0.866868962664183,
+      "p25": 0.9260411060989229,
+      "p75": 1.1080998524122463,
+      "p90": 1.2182029407389807,
+      "spread_p90_p10": 1.405,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "port-hueneme": {
-      "factor": 1.8678,
+      "factor": 1.7988,
       "hours": 671,
-      "p10": 1.5139629832996837,
-      "p25": 1.6754918848952198,
-      "p75": 2.053299643942651,
-      "p90": 2.337011650839038,
-      "spread_p90_p10": 1.544,
-      "measured_on": "2026-10-06",
+      "p10": 1.2767742523736707,
+      "p25": 1.4844167359518945,
+      "p75": 2.17315181806089,
+      "p90": 2.5154317247180784,
+      "spread_p90_p10": 1.97,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "rat-beach": {
-      "factor": 1.63,
+      "factor": 1.5391,
       "hours": 671,
-      "p10": 1.3048307407890523,
-      "p25": 1.4621991829490497,
-      "p75": 1.8599373135816937,
-      "p90": 2.005078387888538,
-      "spread_p90_p10": 1.537,
-      "measured_on": "2026-10-06",
+      "p10": 1.1823341831154228,
+      "p25": 1.356780118391028,
+      "p75": 1.7091308634360396,
+      "p90": 1.9497639681854604,
+      "spread_p90_p10": 1.649,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "redondo-beach-california": {
-      "factor": 2.0072,
+      "factor": 2.1875,
       "hours": 671,
-      "p10": 1.4648877919565986,
-      "p25": 1.7000464290767021,
-      "p75": 2.3670932343277946,
-      "p90": 2.7360416697583134,
-      "spread_p90_p10": 1.868,
-      "measured_on": "2026-10-06",
+      "p10": 1.5752702538261338,
+      "p25": 1.7967295239487564,
+      "p75": 2.7887813170163387,
+      "p90": 3.2177944409910144,
+      "spread_p90_p10": 2.043,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "redondo-breakwater": {
-      "factor": 1.9474,
+      "factor": 1.4973,
       "hours": 671,
-      "p10": 1.520558404799564,
-      "p25": 1.702382938335032,
-      "p75": 2.1577588195041453,
-      "p90": 2.3643549117995475,
-      "spread_p90_p10": 1.555,
-      "measured_on": "2026-10-06",
+      "p10": 1.1321692728950024,
+      "p25": 1.2749539078741732,
+      "p75": 1.7000965069663712,
+      "p90": 1.9012971513273984,
+      "spread_p90_p10": 1.679,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "refugio-state-beach": {
-      "factor": 1.9302,
+      "factor": 1.4511,
       "hours": 671,
-      "p10": 1.5122374087486463,
-      "p25": 1.7055956204910425,
-      "p75": 2.2341310115674156,
-      "p90": 2.4980166395313295,
-      "spread_p90_p10": 1.652,
-      "measured_on": "2026-10-06",
+      "p10": 0.9699150105166872,
+      "p25": 1.1492368612912685,
+      "p75": 1.720541314348563,
+      "p90": 1.9142222151795834,
+      "spread_p90_p10": 1.974,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "river-jetties": {
-      "factor": 1.4209,
+      "factor": 1.3216,
       "hours": 671,
-      "p10": 1.2177393569961354,
-      "p25": 1.3150998559326716,
-      "p75": 1.5477634924823138,
-      "p90": 1.6571015065295602,
-      "spread_p90_p10": 1.361,
-      "measured_on": "2026-10-06",
+      "p10": 0.9924299237773849,
+      "p25": 1.1270467289546204,
+      "p75": 1.5598870569143748,
+      "p90": 1.7603854331794362,
+      "spread_p90_p10": 1.774,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "rockaway-beach-pacifica": {
-      "factor": 0.8335,
+      "factor": 1.1805,
       "hours": 671,
-      "p10": 0.582546706892495,
-      "p25": 0.6761213445702445,
-      "p75": 1.0269962617654345,
-      "p90": 1.2228772673683501,
-      "spread_p90_p10": 2.099,
-      "measured_on": "2026-10-06",
+      "p10": 0.9951103929841958,
+      "p25": 1.0868624987678468,
+      "p75": 1.2794710306229158,
+      "p90": 1.382472358574817,
+      "spread_p90_p10": 1.389,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "rockpile": {
-      "factor": 1.8031,
+      "factor": 1.4226,
       "hours": 671,
-      "p10": 1.3294299879539857,
-      "p25": 1.5087730907214312,
-      "p75": 2.243793867192138,
-      "p90": 2.9305762821063643,
-      "spread_p90_p10": 2.204,
-      "measured_on": "2026-10-06",
+      "p10": 0.8878623497498807,
+      "p25": 1.1420547497217084,
+      "p75": 1.778559355802346,
+      "p90": 3.307597670757187,
+      "spread_p90_p10": 3.725,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "rockpile-laguna": {
-      "factor": 1.4418,
+      "factor": 1.1299,
       "hours": 671,
-      "p10": 1.2500327530222861,
-      "p25": 1.3223920201904582,
-      "p75": 1.5319330316319841,
-      "p90": 1.6401517997787938,
-      "spread_p90_p10": 1.312,
-      "measured_on": "2026-10-06",
+      "p10": 0.9149393946712804,
+      "p25": 1.0069126930466537,
+      "p75": 1.2526673639620003,
+      "p90": 1.3745830192259911,
+      "spread_p90_p10": 1.502,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "salmon-creek-beach": {
-      "factor": 1.263,
+      "factor": 1.1641,
       "hours": 671,
-      "p10": 1.1100276791615138,
-      "p25": 1.1718740982223366,
-      "p75": 1.4284430792206402,
-      "p90": 1.612140707351465,
-      "spread_p90_p10": 1.452,
-      "measured_on": "2026-10-06",
+      "p10": 0.8382348621807744,
+      "p25": 1.0044171518835077,
+      "p75": 1.31342638213713,
+      "p90": 1.4596333963896106,
+      "spread_p90_p10": 1.741,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "san-diego-blacks-beach": {
-      "factor": 0.9311,
+      "factor": 0.717,
       "hours": 671,
-      "p10": 0.7856674765388706,
-      "p25": 0.8503926847779828,
-      "p75": 1.0397185510132363,
-      "p90": 1.1757346202462702,
-      "spread_p90_p10": 1.496,
-      "measured_on": "2026-10-06",
+      "p10": 0.5402178084971252,
+      "p25": 0.597769155400422,
+      "p75": 0.8372992682399354,
+      "p90": 0.940229517979662,
+      "spread_p90_p10": 1.74,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "san-onofre": {
-      "factor": 1.3664,
+      "factor": 1.0464,
       "hours": 671,
-      "p10": 1.1747006005340186,
-      "p25": 1.2690002062613963,
-      "p75": 1.4678806787298002,
-      "p90": 1.558114358662023,
-      "spread_p90_p10": 1.326,
-      "measured_on": "2026-10-06",
+      "p10": 0.8958373742326187,
+      "p25": 0.9724213596904528,
+      "p75": 1.150840263964569,
+      "p90": 1.2407836572520126,
+      "spread_p90_p10": 1.385,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "san-simeon": {
-      "factor": 1.9065,
+      "factor": 1.5165,
       "hours": 671,
-      "p10": 1.6280544218190727,
-      "p25": 1.7551590764822071,
-      "p75": 2.116354992507197,
-      "p90": 2.2601707416143753,
-      "spread_p90_p10": 1.388,
-      "measured_on": "2026-10-06",
+      "p10": 1.0901253177052739,
+      "p25": 1.2836676406661474,
+      "p75": 1.658925079736334,
+      "p90": 1.7795087033315158,
+      "spread_p90_p10": 1.632,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "sand-dollar-beach": {
-      "factor": 1.3474,
+      "factor": 1.162,
       "hours": 671,
-      "p10": 1.1005378777048365,
-      "p25": 1.2007381273630446,
-      "p75": 1.5194370300273077,
-      "p90": 1.6367298322887156,
-      "spread_p90_p10": 1.487,
-      "measured_on": "2026-10-06",
+      "p10": 0.8220561528584239,
+      "p25": 0.9890382982659492,
+      "p75": 1.33204176968816,
+      "p90": 1.5378959146172542,
+      "spread_p90_p10": 1.871,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "santa-monica-beach": {
-      "factor": 1.517,
+      "factor": 1.125,
       "hours": 671,
-      "p10": 1.2475748715763033,
-      "p25": 1.374032168111312,
-      "p75": 1.699985349752085,
-      "p90": 1.8714731811514387,
-      "spread_p90_p10": 1.5,
-      "measured_on": "2026-10-06",
+      "p10": 0.8899615946007204,
+      "p25": 0.9913223613827481,
+      "p75": 1.276948689115405,
+      "p90": 1.4544469706425194,
+      "spread_p90_p10": 1.634,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "santa-monica-pier": {
-      "factor": 1.7137,
+      "factor": 1.2115,
       "hours": 671,
-      "p10": 1.407269694980482,
-      "p25": 1.5458168741032485,
-      "p75": 1.9249096355182418,
-      "p90": 2.1082522762426392,
-      "spread_p90_p10": 1.498,
-      "measured_on": "2026-10-06",
+      "p10": 0.9358868022806428,
+      "p25": 1.074675939822069,
+      "p75": 1.3572653466340885,
+      "p90": 1.5188756221977653,
+      "spread_p90_p10": 1.623,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "scotts-creek": {
-      "factor": 1.61,
+      "factor": 1.4639,
       "hours": 671,
-      "p10": 1.3925656219557538,
-      "p25": 1.476143331618011,
-      "p75": 1.7847381348504798,
-      "p90": 1.9878765498338984,
-      "spread_p90_p10": 1.427,
-      "measured_on": "2026-10-06",
+      "p10": 1.0745616958654283,
+      "p25": 1.2933988395266303,
+      "p75": 1.6621063702831822,
+      "p90": 1.848888940570087,
+      "spread_p90_p10": 1.721,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "seal-beach-jetty": {
-      "factor": 2.1155,
+      "factor": 1.6601,
       "hours": 671,
-      "p10": 1.6826380922563626,
-      "p25": 1.8691417906585228,
-      "p75": 2.31625429109317,
-      "p90": 2.5148585178855507,
-      "spread_p90_p10": 1.495,
-      "measured_on": "2026-10-06",
+      "p10": 1.1222292275860193,
+      "p25": 1.4053361298963847,
+      "p75": 1.9420532467339875,
+      "p90": 2.246975210966052,
+      "spread_p90_p10": 2.002,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "second-peak": {
-      "factor": 2.3249,
+      "factor": 1.0167,
       "hours": 671,
-      "p10": 1.6294471554978547,
-      "p25": 1.8251977694513888,
-      "p75": 2.8506957587797217,
-      "p90": 3.3320494721986016,
-      "spread_p90_p10": 2.045,
-      "measured_on": "2026-10-06",
+      "p10": 0.5852278373738907,
+      "p25": 0.8104847150074723,
+      "p75": 1.2143378788852666,
+      "p90": 1.40799256304293,
+      "spread_p90_p10": 2.406,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "sewer-peak": {
-      "factor": 2.1487,
+      "factor": 0.9566,
       "hours": 671,
-      "p10": 1.5244787161609465,
-      "p25": 1.7032637091435299,
-      "p75": 2.6208792166613355,
-      "p90": 3.068595943784123,
-      "spread_p90_p10": 2.013,
-      "measured_on": "2026-10-06",
+      "p10": 0.6079048070133204,
+      "p25": 0.7813661331861871,
+      "p75": 1.1361349105023557,
+      "p90": 1.305192846366465,
+      "spread_p90_p10": 2.147,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "sharp-park": {
-      "factor": 1.2033,
+      "factor": 0.9819,
       "hours": 671,
-      "p10": 1.0543155876113337,
-      "p25": 1.1260946678850532,
-      "p75": 1.3294821195195785,
-      "p90": 1.4445644593955536,
-      "spread_p90_p10": 1.37,
-      "measured_on": "2026-10-06",
+      "p10": 0.7912716259917529,
+      "p25": 0.8870057722267819,
+      "p75": 1.0910232770812476,
+      "p90": 1.203311902480761,
+      "spread_p90_p10": 1.521,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "shell-beach": {
-      "factor": 1.6479,
+      "factor": 1.3389,
       "hours": 671,
-      "p10": 1.3708755852272323,
-      "p25": 1.4701587645465397,
-      "p75": 1.9072786293439306,
-      "p90": 2.26153300378142,
-      "spread_p90_p10": 1.65,
-      "measured_on": "2026-10-06",
+      "p10": 1.1116806346700625,
+      "p25": 1.197941819666885,
+      "p75": 1.488425258999095,
+      "p90": 1.6382609914079644,
+      "spread_p90_p10": 1.474,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "shell-beach-north": {
-      "factor": 1.8285,
+      "factor": 1.5798,
       "hours": 671,
-      "p10": 1.4400211869877488,
-      "p25": 1.608131867546379,
-      "p75": 2.0683818190459045,
-      "p90": 2.386482309588491,
-      "spread_p90_p10": 1.657,
-      "measured_on": "2026-10-06",
+      "p10": 1.2996296616844578,
+      "p25": 1.4444098671579444,
+      "p75": 1.7414571177351743,
+      "p90": 1.9098835795858788,
+      "spread_p90_p10": 1.47,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "shelter-cove": {
-      "factor": 1.2723,
+      "factor": 1.4758,
       "hours": 671,
-      "p10": 1.0748203558777607,
-      "p25": 1.1546075897275496,
-      "p75": 1.5046130943921152,
-      "p90": 1.7847239967465607,
-      "spread_p90_p10": 1.66,
-      "measured_on": "2026-10-06",
+      "p10": 0.9465683136249594,
+      "p25": 1.1631513353896656,
+      "p75": 1.8538418659790579,
+      "p90": 2.099667867485806,
+      "spread_p90_p10": 2.218,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "shitpipe": {
-      "factor": 1.6301,
+      "factor": 1.0114,
       "hours": 671,
-      "p10": 1.3901223471480466,
-      "p25": 1.5058547757237404,
-      "p75": 1.797707310060519,
-      "p90": 1.9758338514161973,
-      "spread_p90_p10": 1.421,
-      "measured_on": "2026-10-06",
+      "p10": 0.7845517158890206,
+      "p25": 0.9031081381686105,
+      "p75": 1.1421858529566746,
+      "p90": 1.3112682866277923,
+      "spread_p90_p10": 1.671,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "silver-strand": {
-      "factor": 2.0671,
+      "factor": 1.433,
       "hours": 671,
-      "p10": 1.5593728178117887,
-      "p25": 1.794772791332237,
-      "p75": 2.337333216637895,
-      "p90": 2.582761969383484,
-      "spread_p90_p10": 1.656,
-      "measured_on": "2026-10-06",
+      "p10": 0.9111679802753442,
+      "p25": 1.128344771903919,
+      "p75": 1.7918337085799105,
+      "p90": 2.231165389929519,
+      "spread_p90_p10": 2.449,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "steamer-lane": {
-      "factor": 3.1094,
+      "factor": 1.1673,
       "hours": 671,
-      "p10": 2.1469596724279927,
-      "p25": 2.417825111689939,
-      "p75": 3.786155442069651,
-      "p90": 4.368498318944425,
-      "spread_p90_p10": 2.035,
-      "measured_on": "2026-10-06",
+      "p10": 0.8398726823703494,
+      "p25": 0.9646876141984184,
+      "p75": 1.4209255648171777,
+      "p90": 1.6336342493719969,
+      "spread_p90_p10": 1.945,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "stone-steps": {
-      "factor": 1.326,
+      "factor": 0.9967,
       "hours": 671,
-      "p10": 1.1280001792642649,
-      "p25": 1.227976457929882,
-      "p75": 1.4240120332687123,
-      "p90": 1.510080197499748,
-      "spread_p90_p10": 1.339,
-      "measured_on": "2026-10-06",
+      "p10": 0.854828722473458,
+      "p25": 0.9076860535744403,
+      "p75": 1.078434082472347,
+      "p90": 1.2082735944989855,
+      "spread_p90_p10": 1.413,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "strands-beach": {
-      "factor": 1.3851,
+      "factor": 1.0085,
       "hours": 671,
-      "p10": 1.2216780604279127,
-      "p25": 1.2983954879188186,
-      "p75": 1.536695934140446,
-      "p90": 1.613472358757149,
-      "spread_p90_p10": 1.321,
-      "measured_on": "2026-10-06",
+      "p10": 0.8541459304332353,
+      "p25": 0.9127916619720717,
+      "p75": 1.10711844909192,
+      "p90": 1.2167126925702487,
+      "spread_p90_p10": 1.424,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "sunset-point": {
-      "factor": 1.6617,
+      "factor": 1.2745,
       "hours": 671,
-      "p10": 1.3528400876730884,
-      "p25": 1.4923437817015996,
-      "p75": 1.8372584591819752,
-      "p90": 2.0649686372644234,
-      "spread_p90_p10": 1.526,
-      "measured_on": "2026-10-06",
+      "p10": 1.007432971999231,
+      "p25": 1.1228644864578845,
+      "p75": 1.4420413171682587,
+      "p90": 1.6691087828883746,
+      "spread_p90_p10": 1.657,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "surf-beach-vandenberg": {
-      "factor": 1.2591,
+      "factor": 0.9785,
       "hours": 671,
-      "p10": 1.0339420235196088,
-      "p25": 1.131648998473969,
-      "p75": 1.4004408177836425,
-      "p90": 1.5207048593873105,
-      "spread_p90_p10": 1.471,
-      "measured_on": "2026-10-06",
+      "p10": 0.8168747078114249,
+      "p25": 0.9015993622807164,
+      "p75": 1.125457571010691,
+      "p90": 1.2870184291209812,
+      "spread_p90_p10": 1.576,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "surfside-california": {
-      "factor": 1.5933,
+      "factor": 1.0573,
       "hours": 671,
-      "p10": 1.289103575252592,
-      "p25": 1.4190905862411198,
-      "p75": 1.7672467286400981,
-      "p90": 1.9571370090231082,
-      "spread_p90_p10": 1.518,
-      "measured_on": "2026-10-06",
+      "p10": 0.7299192495619216,
+      "p25": 0.8972080021169504,
+      "p75": 1.2323152957444385,
+      "p90": 1.436774343593798,
+      "spread_p90_p10": 1.968,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "tamarack": {
-      "factor": 1.3656,
+      "factor": 1.0255,
       "hours": 671,
-      "p10": 1.1681754227477388,
-      "p25": 1.2616988420244604,
-      "p75": 1.4720359271213033,
-      "p90": 1.5444826556336644,
-      "spread_p90_p10": 1.322,
-      "measured_on": "2026-10-06",
+      "p10": 0.8610904636490258,
+      "p25": 0.929143273585306,
+      "p75": 1.1315014992407608,
+      "p90": 1.2329159143489477,
+      "spread_p90_p10": 1.432,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
+      },
+      "source": "scripts/mop_face_validation.py"
+    },
+    "tarpits": {
+      "factor": 1.304,
+      "hours": 671,
+      "p10": 0.8240235067200008,
+      "p25": 1.0580088387535793,
+      "p75": 1.5295872233166352,
+      "p90": 1.7552596584562663,
+      "spread_p90_p10": 2.13,
+      "measured_on": "2026-12-11",
+      "window": {
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "ten-mile-beach": {
-      "factor": 1.3973,
+      "factor": 1.6031,
       "hours": 671,
-      "p10": 1.0252235486351746,
-      "p25": 1.1786935548215594,
-      "p75": 1.6485510687191807,
-      "p90": 1.9487596754997256,
-      "spread_p90_p10": 1.901,
-      "measured_on": "2026-10-06",
+      "p10": 1.2166926708065133,
+      "p25": 1.3805691479097082,
+      "p75": 2.1329271406478285,
+      "p90": 2.741128994655874,
+      "spread_p90_p10": 2.253,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
-      },
-      "source": "scripts/mop_face_validation.py"
-    },
-    "the-hook": {
-      "factor": 1.5183,
-      "hours": 671,
-      "p10": 1.1273427058298007,
-      "p25": 1.2621254065107168,
-      "p75": 1.7628371527325764,
-      "p90": 1.948468215141066,
-      "spread_p90_p10": 1.728,
-      "measured_on": "2026-10-06",
-      "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "tijuana-slough": {
-      "factor": 1.3787,
+      "factor": 1.2223,
       "hours": 671,
-      "p10": 1.124247168366438,
-      "p25": 1.2165305238851518,
-      "p75": 1.5413617146463097,
-      "p90": 1.6636326690225625,
-      "spread_p90_p10": 1.48,
-      "measured_on": "2026-10-06",
+      "p10": 1.0338404342655614,
+      "p25": 1.121417688586118,
+      "p75": 1.3733113502127536,
+      "p90": 1.5072416610180477,
+      "spread_p90_p10": 1.458,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
-      },
-      "source": "scripts/mop_face_validation.py"
-    },
-    "toes-over": {
-      "factor": 1.7277,
-      "hours": 671,
-      "p10": 1.3329661948483842,
-      "p25": 1.4634817991530487,
-      "p75": 1.9678506844602477,
-      "p90": 2.22170054581482,
-      "spread_p90_p10": 1.667,
-      "measured_on": "2026-10-06",
-      "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "topanga-beach": {
-      "factor": 1.7671,
+      "factor": 1.4069,
       "hours": 671,
-      "p10": 1.4246116437052223,
-      "p25": 1.5730592657783664,
-      "p75": 1.9843482231105516,
-      "p90": 2.198091417643493,
-      "spread_p90_p10": 1.543,
-      "measured_on": "2026-10-06",
+      "p10": 1.0786812102946697,
+      "p25": 1.2219448781764126,
+      "p75": 1.6321165637690378,
+      "p90": 1.9002918726015894,
+      "spread_p90_p10": 1.762,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "tourmaline": {
-      "factor": 1.3267,
+      "factor": 1.2502,
       "hours": 671,
-      "p10": 1.098425352752541,
-      "p25": 1.2107216245018064,
-      "p75": 1.4291107247207955,
-      "p90": 1.5855944885287525,
-      "spread_p90_p10": 1.444,
-      "measured_on": "2026-10-06",
+      "p10": 1.0848781184067484,
+      "p25": 1.1560368062848605,
+      "p75": 1.3356447943348548,
+      "p90": 1.417429714066781,
+      "spread_p90_p10": 1.307,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "venice-beach-breakwater": {
-      "factor": 1.5544,
+      "factor": 1.0688,
       "hours": 671,
-      "p10": 1.2850282632252388,
-      "p25": 1.3964321977630318,
-      "p75": 1.7352840783962047,
-      "p90": 1.8926705483853337,
-      "spread_p90_p10": 1.473,
-      "measured_on": "2026-10-06",
+      "p10": 0.8170764636729168,
+      "p25": 0.9439277643086538,
+      "p75": 1.1973494552329436,
+      "p90": 1.3669701689368694,
+      "spread_p90_p10": 1.673,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "venice-beach-pier": {
-      "factor": 1.4898,
+      "factor": 1.0299,
       "hours": 671,
-      "p10": 1.2173048965198394,
-      "p25": 1.3192291735572763,
-      "p75": 1.6537718766261909,
-      "p90": 1.7979922552699754,
-      "spread_p90_p10": 1.477,
-      "measured_on": "2026-10-06",
+      "p10": 0.7855698541398918,
+      "p25": 0.9124732576727939,
+      "p75": 1.1615817549836038,
+      "p90": 1.3389718623814288,
+      "spread_p90_p10": 1.704,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "ventura-harbor": {
-      "factor": 2.2008,
+      "factor": 1.6044,
       "hours": 671,
-      "p10": 1.5154168398728847,
-      "p25": 1.7919905150192486,
-      "p75": 2.6983420371679605,
-      "p90": 3.328105518749582,
-      "spread_p90_p10": 2.196,
-      "measured_on": "2026-10-06",
+      "p10": 1.0252937774507405,
+      "p25": 1.2677867172140354,
+      "p75": 1.9626182586623493,
+      "p90": 2.3170152110081017,
+      "spread_p90_p10": 2.26,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "ventura-point": {
-      "factor": 1.5749,
+      "factor": 1.3287,
       "hours": 671,
-      "p10": 1.272117440949683,
-      "p25": 1.4344724733479683,
-      "p75": 1.7529784346429544,
-      "p90": 1.9278166809377526,
-      "spread_p90_p10": 1.515,
-      "measured_on": "2026-10-06",
+      "p10": 0.8392331034567351,
+      "p25": 1.049671397491069,
+      "p75": 1.6050225106633025,
+      "p90": 1.7685746173694703,
+      "spread_p90_p10": 2.107,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "waddell-creek": {
-      "factor": 2.1375,
+      "factor": 1.4572,
       "hours": 671,
-      "p10": 1.7951764142972373,
-      "p25": 1.9215376086015055,
-      "p75": 2.4769242219172334,
-      "p90": 2.7022166273543173,
-      "spread_p90_p10": 1.505,
-      "measured_on": "2026-10-06",
+      "p10": 1.0295742756054425,
+      "p25": 1.276494658104807,
+      "p75": 1.6264443196363123,
+      "p90": 1.7783665132922237,
+      "spread_p90_p10": 1.727,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "westport": {
-      "factor": 1.3258,
+      "factor": 1.1756,
       "hours": 671,
-      "p10": 0.9929146000144818,
-      "p25": 1.1245521098391118,
-      "p75": 1.5239573641005817,
-      "p90": 1.797193138018853,
-      "spread_p90_p10": 1.81,
-      "measured_on": "2026-10-06",
+      "p10": 0.9853116665691947,
+      "p25": 1.0649146758720631,
+      "p75": 1.2553077709377256,
+      "p90": 1.3576157687423225,
+      "spread_p90_p10": 1.378,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "white-point": {
-      "factor": 1.8088,
+      "factor": 1.4524,
       "hours": 671,
-      "p10": 1.4769333200009311,
-      "p25": 1.6083229929532372,
-      "p75": 1.9819299502542502,
-      "p90": 2.1405722777509997,
-      "spread_p90_p10": 1.449,
-      "measured_on": "2026-10-06",
+      "p10": 1.1488499300440207,
+      "p25": 1.3031601826388752,
+      "p75": 1.616408505226765,
+      "p90": 1.7657650827239917,
+      "spread_p90_p10": 1.537,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "will-rogers": {
-      "factor": 1.5904,
+      "factor": 1.2298,
       "hours": 671,
-      "p10": 1.2923788146107906,
-      "p25": 1.4290684549836785,
-      "p75": 1.7689090433455694,
-      "p90": 1.9909273341900124,
-      "spread_p90_p10": 1.541,
-      "measured_on": "2026-10-06",
+      "p10": 0.9747451556355957,
+      "p25": 1.085597316539654,
+      "p75": 1.4107556459174593,
+      "p90": 1.6310897254423018,
+      "spread_p90_p10": 1.673,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "wind-and-sea": {
-      "factor": 2.0261,
+      "factor": 0.8171,
       "hours": 671,
-      "p10": 1.4393184648474786,
-      "p25": 1.6013497078613836,
-      "p75": 2.478599021687338,
-      "p90": 2.9012783501639685,
-      "spread_p90_p10": 2.016,
-      "measured_on": "2026-10-06",
+      "p10": 0.5439207452044037,
+      "p25": 0.6684964118457835,
+      "p75": 0.9821917233224072,
+      "p90": 1.1398337620275707,
+      "spread_p90_p10": 2.096,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "windansea-beach": {
-      "factor": 1.3535,
+      "factor": 0.9278,
       "hours": 671,
-      "p10": 1.0368777840647616,
-      "p25": 1.1576254302830806,
-      "p75": 1.5015471031249674,
-      "p90": 1.5828571923854637,
-      "spread_p90_p10": 1.527,
-      "measured_on": "2026-10-06",
+      "p10": 0.7394976166217211,
+      "p25": 0.8175093703440639,
+      "p75": 1.1040375739377821,
+      "p90": 1.2123497024374943,
+      "spread_p90_p10": 1.639,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "zuma-beach": {
-      "factor": 1.4192,
+      "factor": 1.0833,
       "hours": 671,
-      "p10": 1.206360128810784,
-      "p25": 1.3113931879167022,
-      "p75": 1.527827786710643,
-      "p90": 1.6399806937604697,
-      "spread_p90_p10": 1.359,
-      "measured_on": "2026-10-06",
+      "p10": 0.8281915334577572,
+      "p25": 0.9391373253578298,
+      "p75": 1.2653855561065044,
+      "p90": 1.4191588376868929,
+      "spread_p90_p10": 1.714,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     }
   },
   "held_out": {
+    "38th-avenue": {
+      "reason": "within-spot p75/p25 spread 2.06 exceeds 1.7 — the median is the centre of a cloud, not a stable offset",
+      "verdict": "spread",
+      "factor": 0.4535878480442229,
+      "hours": 671,
+      "spread_p90_p10": 3.736,
+      "measured_on": "2026-12-11",
+      "window": {
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
+      },
+      "source": "scripts/mop_face_validation.py"
+    },
+    "avila-beach": {
+      "reason": "within-spot p75/p25 spread 1.80 exceeds 1.7 — the median is the centre of a cloud, not a stable offset",
+      "verdict": "spread",
+      "factor": 2.231974024222286,
+      "hours": 671,
+      "spread_p90_p10": 3.984,
+      "measured_on": "2026-12-11",
+      "window": {
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
+      },
+      "source": "scripts/mop_face_validation.py"
+    },
+    "mendocino": {
+      "reason": "within-spot p75/p25 spread 1.78 exceeds 1.7 — the median is the centre of a cloud, not a stable offset",
+      "verdict": "spread",
+      "factor": 2.0703306847412195,
+      "hours": 671,
+      "spread_p90_p10": 2.956,
+      "measured_on": "2026-12-11",
+      "window": {
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
+      },
+      "source": "scripts/mop_face_validation.py"
+    },
     "rincon": {
       "reason": "Factor 0.62 with a 6.47x within-spot spread. The correction would make Rincon BIGGER, and at that spread the ratio is nearly uncorrelated — the median is the centre of a cloud rather than a stable offset, so dividing by it moves the typical hour about as often as it fixes one. This is the clearest example in the population of what the spread rule exists to catch.",
       "verdict": "held_out",
-      "factor": 0.5649029540161663,
-      "hours": 664,
-      "spread_p90_p10": 4.832,
-      "measured_on": "2026-10-06",
+      "factor": 0.9923475707875815,
+      "hours": 671,
+      "spread_p90_p10": 2.503,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
     "sandspit": {
       "reason": "60.7% of hours at the 1-star floor after correction — same mechanism as fort-point, and enough of the range collapses that the corrected rating stops discriminating between conditions.",
       "verdict": "held_out",
-      "factor": 3.6633835452419734,
+      "factor": 2.8607649938973227,
       "hours": 671,
-      "spread_p90_p10": 1.699,
-      "measured_on": "2026-10-06",
+      "spread_p90_p10": 2.158,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     },
-    "tarpits": {
-      "reason": "within-spot p75/p25 spread 2.32 exceeds 1.7 — the median is the centre of a cloud, not a stable offset",
+    "the-hook": {
+      "reason": "within-spot p75/p25 spread 1.93 exceeds 1.7 — the median is the centre of a cloud, not a stable offset",
       "verdict": "spread",
-      "factor": 0.6760053846371188,
-      "hours": 664,
-      "spread_p90_p10": 5.05,
-      "measured_on": "2026-10-06",
+      "factor": 0.48454962605179713,
+      "hours": 671,
+      "spread_p90_p10": 3.435,
+      "measured_on": "2026-12-11",
       "window": {
-        "t0": "2026-09-08",
-        "t1": "2026-10-06"
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
+      },
+      "source": "scripts/mop_face_validation.py"
+    },
+    "toes-over": {
+      "reason": "within-spot p75/p25 spread 2.06 exceeds 1.7 — the median is the centre of a cloud, not a stable offset",
+      "verdict": "spread",
+      "factor": 0.44172622801056005,
+      "hours": 671,
+      "spread_p90_p10": 3.752,
+      "measured_on": "2026-12-11",
+      "window": {
+        "t0": "2026-11-13",
+        "t1": "2026-12-11"
       },
       "source": "scripts/mop_face_validation.py"
     }

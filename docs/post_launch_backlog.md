@@ -8,9 +8,23 @@ changes what visitors see today; it is accuracy and housekeeping.
 Accuracy work is maintenance from here; growth is the main lane. What stays live:
 
 - **The weekly accuracy report**, reviewed each Monday.
-- **The winter face-factor re-measurement, 7–11 December** (`scripts/build_face_factors.py`),
-  which also re-measures Avila Beach, Pacifica Linda Mar and Rockaway Beach Pacifica, whose
-  factors have been off since their sample points moved on 2026-11-12.
+- **The face drift watch** in that report (`scripts/face_drift.py`, #416): it flags when the
+  ratio of our face to MOP steps at the calibrated California spots. On a flag, re-measure
+  (`/run face-validation` on a PR) and star-preview before adopting.
+- **Done 2026-12-11: the winter face-factor re-measurement.** Adopted as the live factors after
+  NWPS v1.5 moved the ratio (sw1-raycast runs 100-103, #416). Pacifica Linda Mar and Rockaway
+  Beach Pacifica came back at their new sample points; Avila Beach did not (below).
+- **Re-measure Avila Beach on or after 2026-12-29**, 28 days after its sample point moved on
+  2026-12-01: its 12-11 measurement straddled the move and was held out on spread (p75/p25
+  1.80). Run face-validation, then `python3 scripts/build_face_factors.py` (dry run first); a
+  factor for Avila alone means the whole file is rebuilt from that window, so compare the rest
+  with `scripts/diff_face_factors.py` and star-preview before adopting.
+- **Re-run face-swell in spring, late March to April 2027**, once south swells return: compare a
+  spring window with the 2026-11-13 to 12-11 window, both on NWPS v1.5, to test whether the
+  ratio depends on swell direction or period within one model version (`scripts/face_ratio_by_swell.py`;
+  set its WINDOWS to the two windows, then `/run face-swell`). If it does, a per-spot constant is
+  the wrong shape: see the #416 write-up for per-spot bins against CDIP's transfer table
+  (R_CA_coefficients).
 - **The November archive.**
 - **Fixing a page only when it is clearly misleading.**
 

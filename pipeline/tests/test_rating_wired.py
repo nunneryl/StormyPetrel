@@ -275,7 +275,8 @@ def test_median_face_factor():
     assert median_face_factor({}) is None
 
 
-def test_the_committed_factor_file_gives_m_1_5907():
-    # The value rating-preview run 32 printed for the file measured 2026-09-08 to 2026-10-06.
+def test_the_committed_factor_file_gives_m_1_2806():
+    # The value star-preview run 103 printed for the file measured 2026-11-13 to 2026-12-11
+    # (1.5907 for the 2026-09-08 to 2026-10-06 file it replaced).
     from pipeline.forecast.face_correction import load_face_factors, median_face_factor
-    assert median_face_factor(load_face_factors()) == 1.5907
+    assert median_face_factor(load_face_factors()) == 1.2806

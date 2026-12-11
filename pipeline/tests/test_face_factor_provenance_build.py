@@ -246,16 +246,22 @@ def test_the_prose_says_only_the_displayed_height_is_scaled():
     assert "Both face_ft and effective_size_ft are scaled" not in comment
 
 
-def test_the_prose_does_not_claim_the_period_contrast_for_whatever_window_it_was_built_from():
-    """mtr 13.79 s against sgx 7.98 s was found by the first, two-week measurement. The prose
-    said "the measurement itself found" it "in the same fortnight", which every regeneration over
-    another window — the 28-day one, say — turns false. The finding stays, attributed to the
-    measurement that made it, without the old dates the tests above rightly refuse."""
+def test_the_prose_names_the_model_limit_and_the_open_season_test():
+    """The prose used to call the factors SEASONAL and the first winter re-measurement the test
+    of a per-spot constant. That re-measurement (2026-12-11) found the factors moved because
+    NWPS v1.5 changed our face, not because the season did (sw1-raycast runs 101 and 102), so
+    the prose now says the factors hold for one model version, points at the drift watch, and
+    keeps the season test open. It still claims no period contrast for whatever window it was
+    built from (the mtr/sgx figures belonged to the first, two-week measurement)."""
     comment = _written(_artifact())[0]["_comment"]
-    assert ("an earlier two-week measurement found mtr's median period at 13.79 s against "
-            "sgx's 7.98 s over the same two weeks") in comment
-    assert "the measurement itself found" not in comment
-    assert "fortnight" not in comment
+    assert "ONE WAVE MODEL, ONE WINDOW: THAT IS THE MAIN LIMITATION." in comment
+    assert "NWPS v1.5 (read from 2026-11-10) moved it at most spots overnight" in comment
+    assert "scripts/face_drift.py, in the Monday report" in comment
+    assert "THE SEASON TEST IS STILL OPEN." in comment
+    assert "re-running sw1-raycast mode face-swell on a spring window" in comment
+    for gone in ("THESE ARE SEASONAL", "THE FIRST WINTER RE-MEASUREMENT IS A TEST", "13.79",
+                 "the measurement itself found", "fortnight"):
+        assert gone not in comment, gone
 
 
 def test_the_prose_points_at_the_real_input_name():
@@ -923,23 +929,25 @@ def test_the_artifacts_own_timestamp_is_carried_through():
 # The committed baseline must not move.                                        #
 # --------------------------------------------------------------------------- #
 
-def test_the_committed_10_06_file_is_untouched():
+def test_the_committed_12_11_file_is_untouched():
     """It is the next regeneration's comparison baseline, so nothing but a deliberate
     regeneration may change it.
 
     Pinned on the fields that identify the measurement rather than on a byte hash, so the
-    test says what it is protecting. It replaced the 09-01 file, which predated the provenance
-    fields; this one was built by the generator that writes them, so it carries all three.
+    test says what it is protecting. It replaced the 10-06 file after NWPS v1.5 (sw1-raycast
+    run 100, the first window wholly on the new model); built by the generator that writes the
+    provenance fields, so it carries all three.
     """
     d = json.load(open(os.path.join(ROOT, "pipeline", "data", "spot_face_factors.json")))
-    assert len(d["factors"]) == 141
-    assert sorted(d["held_out"]) == ["rincon", "sandspit", "tarpits"]
+    assert len(d["factors"]) == 137
+    assert sorted(d["held_out"]) == ["38th-avenue", "avila-beach", "mendocino", "rincon",
+                                     "sandspit", "the-hook", "toes-over"]
     m = d["measurement"]
-    assert m["run_on"] == "2026-10-06"
-    assert m["window"] == {"t0": "2026-09-08", "t1": "2026-10-06"}
-    assert m["generated_at"] == "2026-10-07T11:45:35+00:00"
+    assert m["run_on"] == "2026-12-11"
+    assert m["window"] == {"t0": "2026-11-13", "t1": "2026-12-11"}
+    assert m["generated_at"] == "2026-12-11T20:53:12+00:00"
     assert m["window_from"] == "supplied by the caller"
     assert m["population_gates"] == {"FACE_SHORE_NORMAL_MAX_DELTA": 90.0,
                                      "MATCH_SEPARATION_M": 2200.0,
                                      "is_valid_surf_spot_filter_applied": True}
-    assert m["spread_artifact_generated_at"] == "2026-10-06T18:41:46.194719+00:00"
+    assert m["spread_artifact_generated_at"] == "2026-12-11T14:44:18.218245+00:00"

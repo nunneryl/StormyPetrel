@@ -670,7 +670,7 @@ def test_the_three_sections_are_disjoint_by_construction():
 
 
 # --------------------------------------------------------------------------- #
-# The real baseline: the committed 10-06 file, which replaced the 09-01 one.   #
+# The real baseline: the committed 12-11 file (NWPS v1.5), which replaced 10-06 #
 # --------------------------------------------------------------------------- #
 
 # The brief's expected 09-19 diff against the 09-01 file: one spot leaving and nine arriving.
@@ -682,10 +682,12 @@ ARRIVING_0919 = ["agate-beach", "carmel-beach", "crescent-city-beach", "cronkhit
 
 
 def test_the_committed_baseline_loads_and_has_the_expected_shape():
-    """141 factors; rincon and sandspit held out by name, tarpits on spread."""
+    """137 factors; rincon and sandspit held out by name, five on spread. (The 10-06 file it
+    replaced had 141, with tarpits the only one held out on spread.)"""
     side = D.load(BASELINE)
-    assert len(side["kept"]) == 141
-    assert side["held"] == {"rincon", "sandspit", "tarpits"}
+    assert len(side["kept"]) == 137
+    assert side["held"] == {"rincon", "sandspit", "38th-avenue", "avila-beach", "mendocino",
+                            "the-hook", "toes-over"}
     assert side["kept"] & side["held"] == set()
 
 
@@ -733,10 +735,10 @@ def test_the_tool_keeps_a_membership_change_out_of_the_drift_on_the_real_file():
     and two spots arrive, while no factor moves. The tool must put each change in the right
     section and keep all three out of the drift statistics entirely.
 
-    tarpits is held out on spread in the 10-06 file; bolinas and trinidad-state-beach are in
+    toes-over is held out on spread in the 12-11 file; bolinas and trinidad-state-beach are in
     today's population but in neither section of it.
     """
-    leaving = "tarpits"
+    leaving = "toes-over"
     arriving = ["bolinas", "trinidad-state-beach"]
     base = json.load(open(BASELINE))
     new = json.loads(json.dumps(base))          # deep copy, no mutation of the original
@@ -756,7 +758,7 @@ def test_the_tool_keeps_a_membership_change_out_of_the_drift_on_the_real_file():
     assert sorted(x["slug"] for x in r["membership"]["entered"]) == sorted(arriving)
 
     drift_slugs = {x["slug"] for x in r["drift"]["rows"]}
-    assert r["drift"]["n"] == 141
+    assert r["drift"]["n"] == 137
     assert leaving not in drift_slugs
     assert not (set(arriving) & drift_slugs)
     # Nothing drifted in this fixture, so it must read as perfectly stable despite three
