@@ -5,7 +5,8 @@ name: pr-run-command
 #
 #   - only a comment whose author_association is OWNER is obeyed; anyone else is ignored silently;
 #   - only the read-only modes in run_command.ALLOWED_MODES (star-preview, node-preview,
-#     period-preview, tide-preview, validate, nwps-cells, best-months). full, the forecast
+#     period-preview, tide-preview, validate, nwps-cells, best-months, face-validation,
+#     face-swell). full, the forecast
 #     pipeline, retention and anything that writes stay manual;
 #   - it replies to the owner with the run's number and link, or a thumbs-down and the reason.
 #

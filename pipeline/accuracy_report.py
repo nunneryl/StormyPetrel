@@ -25,7 +25,10 @@ partition-archive buoys, which the archive has kept since August, so it fills fr
 Above the tables, one line: the site's error fingerprints first seen this week, by source
 (site_errors, migration 033); then "Cams down 14+ days": every cam down (two or more hard
 failures since its last ok check, migration 037) whose failures began 14 days or more before the
-week's end, for a person to look at. Nothing removes them.
+week's end, for a person to look at. Nothing removes them. Then the face drift watch, when the
+workflow's step before this one wrote it (scripts/face_drift.py, --face-drift): whether the ratio
+of our face to CDIP MOP at the calibrated California spots stepped this week, which would mean
+the face factors no longer fit the wave model.
 Figures: bias (forecast minus observed), MAE, RMSE, scatter index (RMSE over the mean observed),
 correlation, and n. A cell with fewer than MIN_N pairs shows only its n; a buoy needs MIN_N_BUOY.
 
@@ -422,15 +425,27 @@ def cams_down_section(cams: list[dict] | None, as_of: datetime) -> str:
             + md_table(["Spot", "Cam", "Owner", "Down since", "Last seen working", "Last check", "Page"], body))
 
 
+def face_drift_section(md: str | None) -> str:
+    """The drift watch's section as scripts/face_drift.py wrote it, or a line saying it could not
+    be computed (its step failed or timed out; the run's log says why)."""
+    if md is None or not md.strip():
+        return ("### Face drift watch: our face against CDIP MOP\n\nCould not be computed this week "
+                "(the face drift step failed; see the run's log).\n")
+    return md.rstrip("\n") + "\n"
+
+
 def build(rows: list[dict], pa: Totals, start: date, end: date,
           roster: dict | None = None, moves: dict | None = None,
           new_errors: list[dict] | None | bool = False,
-          cams: list[dict] | None | bool = False) -> tuple[str, str]:
+          cams: list[dict] | None | bool = False,
+          face_drift: str | None | bool = False) -> tuple[str, str]:
     """(summary markdown, full report markdown). *roster*: spot_roster(), for the gap table's
     buoys and sample points; *moves*: load_moves(), the spots whose sample point moved;
     *new_errors*: the site_errors rows first seen this week for site_error_line (None: could
     not be read; False, the default: leave the line out); *cams*: the down cams for
-    cams_down_section, as of the end of the week (None: could not be read; False: leave it out)."""
+    cams_down_section, as of the end of the week (None: could not be read; False: leave it out);
+    *face_drift*: the drift watch's markdown section (None: it could not be computed; False:
+    leave it out)."""
     head = (f"## Accuracy scoreboard: {start.isoformat()} to {(end - timedelta(days=1)).isoformat()}"
             f" (UTC)\n\nCells: bias / MAE (n), forecast minus observed. Cells with fewer than "
             f"{MIN_N} pairs show only n.\n")
@@ -440,6 +455,8 @@ def build(rows: list[dict], pa: Totals, start: date, end: date,
     if cams is not False:
         as_of = datetime(end.year, end.month, end.day, tzinfo=timezone.utc)
         parts.append(cams_down_section(cams, as_of))  # type: ignore[arg-type]
+    if face_drift is not False:
+        parts.append(face_drift_section(face_drift))  # type: ignore[arg-type]
     parts += ["### Coverage (largest daily count / pairs, wave height)\n", coverage_table(rows)]
     for kind, src, label in SOURCES:
         parts += [f"\n### Wave height (m): {label}\n", region_lead_table(rows, kind, src)]
@@ -522,6 +539,9 @@ def main(argv=None) -> int:
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--end", type=date.fromisoformat, default=None)
     ap.add_argument("--out", default="accuracy-report")
+    ap.add_argument("--face-drift", default=None,
+                    help="scripts/face_drift.py's markdown section; a missing file is reported as "
+                         "not computed")
     a = ap.parse_args(argv)
     from .db_import import get_client
     client = get_client()
@@ -554,7 +574,14 @@ def main(argv=None) -> int:
     except Exception as err:  # noqa: BLE001 - the report must not fail on the cams table
         log.warning("cams could not be read: %s", err)
         cams = None
-    summary, full = build(rows, pa, start, end, roster, load_moves(), new_errors, cams)
+    face_drift: str | None | bool = False
+    if a.face_drift:
+        try:
+            face_drift = Path(a.face_drift).read_text(encoding="utf-8")
+        except OSError as err:
+            log.warning("face drift section could not be read: %s", err)
+            face_drift = None
+    summary, full = build(rows, pa, start, end, roster, load_moves(), new_errors, cams, face_drift)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text(full, encoding="utf-8")

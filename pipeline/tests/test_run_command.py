@@ -101,7 +101,8 @@ def test_owner_check_is_exact():
 
 def test_whitelist_is_exactly_the_agreed_read_only_modes_and_all_exist_in_sw1_raycast():
     assert set(rc.ALLOWED_MODES) == {"star-preview", "node-preview", "period-preview",
-                                     "tide-preview", "validate", "nwps-cells", "best-months"}
+                                     "tide-preview", "validate", "nwps-cells", "best-months",
+                                     "face-validation", "face-swell"}
     text = RAYCAST.read_text()
     options = re.search(r"options:\n((?:\s+- [\w-]+\n)+)", text).group(1)
     declared = set(re.findall(r"- ([\w-]+)", options))
