@@ -1,14 +1,13 @@
-"""The CI check: every roster spot's cached description is current with what the roster states.
+"""The CI check: every roster spot's stored description was written from the facts it has now.
 
-A description's v2 signature hashes what it states: since template t4 its break type, bottom and
-tide (from a stated source), what research says of the wave, its best months, buoy, tide station,
-cam and nearby spots. db_import blanks a description whose signature no longer matches the roster,
-so a PR that changes any of those (a break type, a buoy, a spot's position, which moves its
-neighbours' lists too) must regenerate the affected descriptions in the same PR, with
+A description is written once from its facts and stored with them (pipeline/descriptions.py). Any
+change to a fact it was written from (a break type, a buoy, a spot's position, which moves its
+neighbours' lists too, a new cam) makes the stored text stale, and this test fails until the PR that
+made the change rewrites it with
 
-    python -m pipeline.generate_descriptions --no-db
+    python -m pipeline.generate_descriptions
 
-and this test fails until it does. Expected slugs are written by hand.
+Expected slugs are written by hand.
 """
 from __future__ import annotations
 
@@ -20,16 +19,16 @@ from pipeline import generate_descriptions as G
 
 ROOT = Path(__file__).resolve().parents[2]
 ROSTER = json.loads((ROOT / "pipeline" / "spots_enriched.json").read_text(encoding="utf-8"))
-CACHE = json.loads((ROOT / "pipeline" / "data" / "spot_descriptions.json").read_text(encoding="utf-8"))
+STORE = json.loads((ROOT / "pipeline" / "data" / "spot_descriptions.json").read_text(encoding="utf-8"))
 
 
-def test_every_committed_description_is_current_with_the_committed_roster():
-    stale = G.stale(ROSTER, CACHE)
+def test_every_stored_description_is_current_with_the_committed_roster():
+    stale = G.stale(ROSTER, STORE)
     assert stale == [], (
-        f"{len(stale)} description(s) no longer match what the roster states, and db_import will "
-        f"blank them on the live site: {stale}. Regenerate them in this PR with "
-        f"`python -m pipeline.generate_descriptions --no-db` and commit "
+        f"{len(stale)} description(s) were written from facts that have since changed: {stale}. "
+        f"Rewrite them in this PR with `python -m pipeline.generate_descriptions` and commit "
         f"pipeline/data/spot_descriptions.json.")
+    assert G.failing(ROSTER, STORE) == []
 
 
 def _with(name, **changes):
@@ -40,37 +39,33 @@ def _with(name, **changes):
 
 
 def test_a_changed_break_type_is_caught():
-    # the research import corrects a break type the description states
     spot = next(s for s in ROSTER if s.get("name") == "Hillsboro Inlet")
     new = "reef" if spot.get("break_type") != "reef" else "beach"
     roster = _with("Hillsboro Inlet", break_type=new, break_type_source="researched")
-    assert G.stale(roster, CACHE) == [("hillsboro-inlet", "something it states has changed")]
+    assert G.stale(roster, STORE) == [("hillsboro-inlet", "a fact it was written from has changed")]
+
+
+def test_a_changed_offshore_wind_is_caught():
+    # 45 degrees is 'northeast'; La Push First Beach's is not
+    roster = _with("La Push First Beach", offshore_wind_deg=45)
+    assert G.stale(roster, STORE) == [("la-push-first-beach", "a fact it was written from has changed")]
+
+
+def test_a_change_too_small_to_change_a_word_is_not_caught():
+    # the facts hold compass words, so a degree that rounds to the same point changes nothing
+    spot = next(s for s in ROSTER if s.get("name") == "La Push First Beach")
+    roster = _with("La Push First Beach", orientation_deg=spot["orientation_deg"] + 0.01)
+    assert G.stale(roster, STORE) == []
 
 
 def test_a_moved_spot_changes_its_neighbours_descriptions_too():
-    # Topanga Beach moved 30 km out to sea: it is no longer anyone's neighbour, and its own
-    # neighbours change, so every description that named it, and its own, is stale.
     spot = next(s for s in ROSTER if s.get("name") == "Topanga Beach")
     roster = _with("Topanga Beach", lat=spot["lat"] - 0.3)
-    stale = dict(G.stale(roster, CACHE))
-    assert stale.get("topanga-beach") == "something it states has changed"
+    stale = dict(G.stale(roster, STORE))
+    assert stale.get("topanga-beach") == "a fact it was written from has changed"
     assert len(stale) > 1, stale
 
 
-def test_a_change_the_description_does_not_state_is_not_caught():
-    # Since t4 the facing, the optimal swell and the swell window are the Optimal conditions card's,
-    # not the description's: changing them regenerates nothing.
-    roster = _with("La Push First Beach", swell_window_arcs=[{"min": 200, "max": 280, "span": 84}],
-                   orientation_deg=134.0, optimal_swell_dir=230)
-    assert G.stale(roster, CACHE) == []
-
-
 def test_a_spot_with_no_description_is_caught():
-    cache = {k: v for k, v in CACHE.items() if k != "la-push-first-beach"}
-    assert G.stale(ROSTER, cache) == [("la-push-first-beach", "no description yet")]
-
-
-def test_an_entry_waiting_for_supabase_counts_as_current():
-    cache = copy.deepcopy(CACHE)
-    cache["hillsboro-inlet"]["pushed"] = False
-    assert G.stale(ROSTER, cache) == []
+    store = {k: v for k, v in STORE.items() if k != "la-push-first-beach"}
+    assert G.stale(ROSTER, store) == [("la-push-first-beach", "no description yet")]

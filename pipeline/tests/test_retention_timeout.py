@@ -10,10 +10,11 @@ those rows takes tens of milliseconds (16 ms for 432k measured while writing thi
 count about half a millisecond.
 
   1. THE FIXTURE BITES: the old whole-month exact count times out with 57014.
-  2. The tool's counts do not: the month's exact count as the sum of per-spot counts is
-     1,000 x 500 x 2 = 1,000,000; `status` (the planner's estimate) and the earliest-time walk
-     finish too.
-  3. End to end on real SQL (a small table, the same 10 ms limit): a dry run, an archive with
+  2. The tool's counts do not: each per-spot count reads only its spot's index entries (from
+     the plan, so not by timing), and the month's exact count as their sum is 1,000 x 500 x 2 =
+     1,000,000; `status` (the planner's estimate) and the earliest-time walk finish too, under
+     COUNT_TIMEOUT_MS.
+  3. End to end on real SQL (a small table, a 5 s limit: E2E_TIMEOUT_MS): a dry run, an archive with
      its per-spot before/after counts, and a restore into an empty table and again into the
      full one, through INSERT ... SELECT FROM json_populate_recordset ... ON CONFLICT DO
      NOTHING, which is how PostgREST inserts: text values cast to each column's type.
@@ -40,6 +41,17 @@ from pipeline import retention as R
 DB_URL = os.environ.get("TEST_DATABASE_URL")
 ON_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 TIMEOUT_MS = 10
+# The end-to-end test's limit. Its table has 2,400 rows, where every statement takes well under a
+# millisecond warm, so the 10 ms limit tested nothing there and only made it fail when Postgres
+# was cold or the machine busy (a statement cancelled at 10 ms; seen on the first run after
+# Postgres started, 2026-12-10). The counts that must beat 10 ms are the big table's, above.
+E2E_TIMEOUT_MS = 5000
+# The limit for the counts that must NOT time out (tests 2 and 3). Their claim, that each count
+# reads only its own spot's rows, is checked from the query plan, which does not depend on
+# timing; at 10 ms, 1 of 1,001 per-spot counts was cancelled on a cold Postgres (2026-12-10).
+# 1 s still fails a count that reads the whole month on a slow machine. Test 1 keeps the 10 ms
+# limit, under which the whole-month count must time out.
+COUNT_TIMEOUT_MS = 1000
 NOW = datetime(2026, 11, 19, 16, 0, tzinfo=timezone.utc)
 SPEC = R.TABLES["forecasts"]
 
@@ -226,6 +238,7 @@ def conn():
 
 def _schema(conn, rows_sql):
     name = "rt_" + uuid.uuid4().hex[:10]
+    conn.rollback()                    # autocommit cannot change inside a transaction
     old = conn.autocommit
     conn.autocommit = True
     with conn.cursor() as cur:
@@ -234,11 +247,16 @@ def _schema(conn, rows_sql):
         if rows_sql:
             cur.execute(rows_sql.format(s=name))
         cur.execute(f"VACUUM ANALYZE {name}.forecasts")
+        # Read the table and its indexes once, with no time limit, so the timed statements meet
+        # a warm cache: a cold one (just after Postgres starts) is what timed out by chance.
+        cur.execute(f"SELECT count(*), min(valid_time), max(spot_id) FROM {name}.forecasts")
+        cur.execute(f"SELECT count(*) FROM {name}.forecasts WHERE spot_id = 1")
     conn.autocommit = old
     return name
 
 
 def _drop(conn, name):
+    conn.rollback()                    # a failed test may leave its transaction open
     old = conn.autocommit
     conn.autocommit = True
     with conn.cursor() as cur:
@@ -267,9 +285,41 @@ def test_the_fixture_reproduces_run_1_a_whole_month_exact_count_times_out(conn, 
     assert e.value.code == "57014"
 
 
+def _plan(conn, sql_text):
+    with conn.cursor() as cur:
+        # One process, so a scan's row estimate is the whole table's, not one worker's share.
+        cur.execute("SET LOCAL max_parallel_workers_per_gather = 0")
+        cur.execute("EXPLAIN (FORMAT JSON) " + sql_text)
+        plan = cur.fetchone()[0]
+    conn.rollback()
+    plan = json.loads(plan) if isinstance(plan, str) else plan
+    return plan[0]["Plan"]
+
+
+def _scans(node):
+    yield node
+    for child in node.get("Plans", []):
+        yield from _scans(child)
+
+
+@needs_db
+def test_a_spots_count_reads_only_that_spots_rows(conn, big):
+    """Why the per-spot counts cannot time out, without timing anything: each reads its spot's
+    1,000 index entries, where the whole-month count reads 1,000,000 rows."""
+    month = "valid_time >= '2026-09-01T00:00:00Z' AND valid_time < '2026-10-01T00:00:00Z'"
+    one = _plan(conn, f"SELECT count(*) FROM {big}.forecasts WHERE spot_id = 419 AND {month}")
+    scans = [n for n in _scans(one) if "Scan" in n["Node Type"]]
+    assert [n["Node Type"] for n in scans] in (["Index Only Scan"], ["Index Scan"]), scans
+    # The estimate comes from ANALYZE's sample, so it is not exact (1,000 rows; CI estimated
+    # 1,600 once): the bound is the order of magnitude, one spot's rows against the month's.
+    assert scans[0]["Index Name"].endswith("spot_id_valid_time_idx") and scans[0]["Plan Rows"] <= 20_000
+    whole = _plan(conn, f"SELECT count(*) FROM {big}.forecasts WHERE {month}")
+    assert max(n["Plan Rows"] for n in _scans(whole) if "Scan" in n["Node Type"]) >= 500_000
+
+
 @needs_db
 def test_the_exact_count_per_spot_summed_does_not_time_out(conn, big):
-    db = PgClient(conn, big)
+    db = PgClient(conn, big, timeout_ms=COUNT_TIMEOUT_MS)
     unit_list = R.units(db, SPEC)
     assert unit_list == list(range(1, 1001))
     start, end = R.month_bounds("2026-09")
@@ -282,7 +332,7 @@ def test_the_exact_count_per_spot_summed_does_not_time_out(conn, big):
 
 @needs_db
 def test_status_and_the_earliest_time_do_not_time_out(conn, big):
-    db = PgClient(conn, big)
+    db = PgClient(conn, big, timeout_ms=COUNT_TIMEOUT_MS)
     unit_list = R.units(db, SPEC)
     assert R.earliest(db, SPEC, unit_list) == datetime(2026, 9, 1, tzinfo=timezone.utc)
     got = R.status(db, FakeStorage(), SPEC, NOW)
@@ -311,7 +361,7 @@ def small(conn):
 def test_archive_and_restore_end_to_end_on_real_sql(conn, small, tmp_path, monkeypatch):
     monkeypatch.setattr(R, "PAGE", 50)            # 80 rows a spot: one split per spot
     monkeypatch.setattr(R, "PART_ROWS", 1000)     # 2,400 rows: parts of 1,000, 1,000 and 400
-    db, st = PgClient(conn, small), FakeStorage()
+    db, st = PgClient(conn, small, timeout_ms=E2E_TIMEOUT_MS), FakeStorage()
     dry = R.archive(db, st, SPEC, "2026-08", apply=False, now=NOW, workdir=tmp_path)
     assert (dry["rows"], dry["parts"]) == (2400, 3) and st.files == {}
     got = R.archive(db, st, SPEC, "2026-08", apply=True, now=NOW, workdir=tmp_path)
@@ -325,7 +375,7 @@ def test_archive_and_restore_end_to_end_on_real_sql(conn, small, tmp_path, monke
     # Restore into an empty table: all 2,400 inserted, cast back to their types.
     empty = _schema(conn, None)
     try:
-        db2 = PgClient(conn, empty)
+        db2 = PgClient(conn, empty, timeout_ms=E2E_TIMEOUT_MS)
         r1 = R.restore(db2, st, SPEC, "2026-08", apply=True)
         assert (r1["inserted"], r1["skipped"], r1["in_db_before"], r1["in_db_after"]) == (2400, 0, 0, 2400)
         with conn.cursor() as cur:

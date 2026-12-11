@@ -1,0 +1,115 @@
+name: cams-check
+
+# The daily cam check (pipeline/check_cam_links.py): load every active cam's page once and record
+# ok / unknown / failed in the cams table's check columns (migration 037). A cam is down after 2
+# hard failures (404/410, DNS, a refused connection, a YouTube stream that has ended) with no ok
+# between; a bot block, rate limit or reset connection is "unknown" and never makes a cam down.
+# The spot page's "Offline right now", /cams's "Y live now" and the Monday report's "cams down
+# 14+ days" read what this writes.
+#
+# WHEN. Every day at 18:00 UTC: daylight on every US coast, Hawaii included. GitHub may start a
+# scheduled run late; one that starts after 21:00 UTC checks nothing (--daylight-only), so no
+# coast is checked at night. A cam checked in the last 20 hours is skipped, so a second run the
+# same day changes nothing. A manual run (Actions -> cams-check -> Run workflow) checks at any
+# hour; tick "dry run" to check and report without writing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check and report, write nothing
+        required: false
+        default: false
+        type: boolean
+      force:
+        description: Check every cam, even one checked in the last 20 hours
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: '0 18 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cams-check
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  check:
+    name: cams-check${{ inputs.dry_run && ' (dry run)' || '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      # YouTube cams through the YouTube Data API (videos.list); unset: oEmbed and the watch
+      # page, which YouTube blocks from GitHub's runners (those cams then read "unknown").
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      CAMS_DRY_RUN: ${{ inputs.dry_run }}
+      CAMS_FORCE: ${{ inputs.force }}
+      SCHEDULED: ${{ github.event_name == 'schedule' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install the dependencies it uses
+        run: pip install $(grep -E '^(supabase|requests)[<>=]' pipeline/requirements.txt)
+
+      - name: Check every cam's page
+        run: |
+          set -- --out cam-check/results.json
+          if [ "$SCHEDULED" = "true" ]; then set -- "$@" --daylight-only; fi
+          if [ "$CAMS_DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
+          if [ "$CAMS_FORCE" = "true" ]; then set -- "$@" --force; fi
+          python -m pipeline.check_cam_links "$@"
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cam-check
+          path: cam-check/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  failure-issue:
+    # This workflow's one failure issue, kept by .github/actions/failure-issue. It runs after
+    # every other job whatever their result, so a timeout is reported too.
+    needs: [check]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read               # the failing step's name, from the run's job list
+      contents: read              # checkout of the shared action
+      issues: write               # open, comment on and close the failure issue
+    concurrency:
+      group: failure-issue-${{ github.workflow }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout the shared action
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/actions/failure-issue
+          persist-credentials: false
+
+      - name: Report to the failure issue
+        uses: ./.github/actions/failure-issue
+        with:
+          needs: ${{ toJSON(needs) }}

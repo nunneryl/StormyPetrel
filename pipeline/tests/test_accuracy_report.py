@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import csv
 import math
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -403,3 +403,77 @@ def test_main_reads_site_errors_and_survives_a_missing_table(tmp_path, monkeypat
     monkeypatch.setattr(R, "fetch_all", broken)
     assert R.main(["--end", "2026-11-30", "--out", str(tmp_path)]) == 0
     assert "could not be read (has migration 033 been run?)" in (tmp_path / "report.md").read_text()
+
+
+# --------------------------------------------------------------------------- #
+# Cams down 14+ days (migration 037, pipeline/check_cam_links.py)               #
+# --------------------------------------------------------------------------- #
+AS_OF = datetime(2026, 12, 14, tzinfo=timezone.utc)          # a Monday report's week end
+
+
+def _cam(slug, since, down=True, last_ok=None, detail="404"):
+    return {"spot_slug": slug, "cam_name": f"{slug} cam", "attribution": "Owner",
+            "attribution_url": f"https://{slug}.example/", "check_detail": detail,
+            "failing_since": since, "last_ok_at": last_ok, "is_down": down}
+
+
+def test_cams_down_14_days_lists_only_down_cams_failing_since_14_days_or_more():
+    cams = [_cam("old", "2026-11-20T18:01:00+00:00", last_ok="2026-11-19T18:00:00+00:00"),  # 23 d 5 h 59 m
+            _cam("edge", "2026-11-30T00:00:00Z"),                                        # exactly 14 d
+            _cam("recent", "2026-11-30T18:00:00+00:00"),                                 # 13 d 6 h
+            _cam("notdown", "2026-11-01T18:00:00+00:00", down=False)]                    # one failure
+    text = R.cams_down_section(cams, AS_OF)
+    assert text.startswith("### Cams down 14+ days\n\n2 cams, still shown on their spot pages")
+    assert "| old | old cam | Owner | 2026-11-20 (23 days) | 2026-11-19 | 404 | https://old.example/ |" in text
+    assert "| edge | edge cam | Owner | 2026-11-30 (14 days) | not since checks began | 404 | https://edge.example/ |" in text
+    assert text.index("| old |") < text.index("| edge |")                       # longest down first
+    assert "recent" not in text and "notdown" not in text
+
+
+def test_cams_down_section_with_none_down_or_an_unreadable_table():
+    assert R.cams_down_section([], AS_OF) == \
+        "### Cams down 14+ days\n\nNone: no cam has been down for 14 days or more.\n"
+    assert "has migration 037 been run?" in R.cams_down_section(None, AS_OF)
+
+
+def test_build_puts_the_cams_down_section_under_the_site_error_line():
+    cams = [_cam("old", "2026-11-01T18:00:00+00:00")]
+    summary, _ = R.build([], Totals(), date(2026, 12, 7), date(2026, 12, 14), new_errors=[], cams=cams)
+    head = summary.split("### Coverage", 1)[0]
+    assert head.index("**Site errors:**") < head.index("### Cams down 14+ days") < head.index("| old |")
+    assert "2026-11-01 (42 days)" in head                                      # as of 2026-12-14 00:00
+    summary, _ = R.build([], Totals(), date(2026, 12, 7), date(2026, 12, 14))
+    assert "Cams down" not in summary                                         # not passed: left out
+
+
+def test_main_reads_the_down_cams(tmp_path, monkeypatch):
+    calls = []
+
+    class Q:
+        def select(self, cols):
+            calls.append(("select", cols))
+            return self
+
+        def eq(self, col, v):
+            calls.append(("eq", col, v))
+            return self
+
+        def order(self, col):
+            calls.append(("order", col))
+            return self
+
+        def execute(self):
+            return type("R", (), {"data": [_cam("gone", "2026-11-01T18:00:00+00:00")]})()
+
+    class Client:
+        def table(self, name):
+            calls.append(("table", name))
+            return Q()
+    monkeypatch.setattr("pipeline.db_import.get_client", lambda: Client())
+    monkeypatch.setattr(R, "fetch_all", lambda *a, **k: [])
+    out = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(out))
+    assert R.main(["--end", "2026-11-30", "--out", str(tmp_path)]) == 0
+    assert calls == [("table", "cams"), ("select", R.CAM_DOWN_COLUMNS), ("eq", "is_down", True),
+                     ("order", "failing_since")]
+    assert "| gone | gone cam | Owner | 2026-11-01 (28 days) |" in out.read_text()

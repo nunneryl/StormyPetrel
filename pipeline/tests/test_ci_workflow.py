@@ -1100,8 +1100,8 @@ def test_the_wiring_check_catches_each_way_a_real_workflow_can_drift():
          "needs: [full-pipeline, buoy-update, nwps-stale-issue]",
          "forecast-pipeline.yml: failure-issue needs ['full-pipeline', 'buoy-update', "
          "'nwps-stale-issue']"),
-        ("resolve-cams.yml", "    if: always()\n", "    if: failure()\n",
-         "resolve-cams.yml: failure-issue runs if 'failure()'"),
+        ("noaa-notices.yml", "    if: always()\n", "    if: failure()\n",
+         "noaa-notices.yml: failure-issue runs if 'failure()'"),
         ("ecmwf-wam.yml",
          "      issues: write               # open, comment on and close the failure issue\n",
          "", "ecmwf-wam.yml: failure-issue permissions"),

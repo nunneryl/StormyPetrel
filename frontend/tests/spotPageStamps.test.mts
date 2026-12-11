@@ -35,7 +35,7 @@
  *      Banzai Pipeline (Hawaii) carries a Hawaiian-scale note.
  *  24. The phone fixes, served. A spot named "Stamp Test Sea Cliff, California" in California is
  *      shown as "Stamp Test Sea Cliff" in its heading, title and region list, at its unchanged
- *      slug; its YouTube cam is in the cam block, which a phone places after the forecast block;
+ *      slug; its YouTube cam is in the cam block as a link (nothing embedded), which a phone places after the forecast block;
  *      the forecast table is the phone's scroll box; /map's container is dvh tall; and the
  *      not-found page says "Page not found" with a spot search.
  *  26. Pre-launch: this non-production build renders no analytics tag, and /map's Leaflet and
@@ -183,6 +183,15 @@
  *      item with no picture left out), a feed that fails logged to site_errors under
  *      /feeds/news without breaking the page, /region/california's warning list beside its
  *      outlook with the NWS text linked, and no list in Florida, where none is active.
+ *  31. The daily cam check's results (migration 037), served. Stamp Test Sea Cliff's cam last
+ *      checked ok; Stamp Test Point's cam is down (two hard failures since it was last ok on
+ *      30 November). Stamp Test Point's cam block is headed "Stamp Test Point surf cam" and says
+ *      "Offline right now · Last seen working Nov 30", still links the owner's page in a new tab,
+ *      and lists the one spot with a working cam, "Stamp Test Sea Cliff (10 km)" (36.95 N
+ *      122.02 W to 36.97 N 121.91 W on the 6371 km sphere: 10.02 km). Sea Cliff's block is
+ *      headed "Stamp Test Sea Cliff surf cam" and has no offline line. /cams has the title and
+ *      H1 "Live surf cams across the US", "2 cams, 1 live now", a California section with the
+ *      two spots A–Z, and "Offline" on Stamp Test Point's card only.
  *
  * NO EXPECTED VALUE COMES FROM THE CODE UNDER TEST. The expected hour is this file's own
  * arithmetic (the render time floored to the hour), the expected height is looked up in this
@@ -248,7 +257,8 @@ const SPOT_FIELDS = {
 // 28: its description names two nearby spots: one inside the box the page asks the spots table
 // for (Stamp Test Gap, same point), one far outside it (Stamp Test Tide Times, 39.36 N).
 const WITH_ROW = { ...SPOT_FIELDS, id: 990001, slug: 'stamp-test-point', name: 'Stamp Test Point',
-  description: 'Stamp Test Point is a reef break in California. Nearby spots: Stamp Test Gap (1 km) and Stamp Test Tide Times (268 km).' };
+  description: 'Stamp Test Point is a reef break in California. It faces south.\n\nWind from the north blows '
+    + 'offshore here.\n\nNearby spots: Stamp Test Gap (1 km) and Stamp Test Tide Times (268 km).' };
 // Rows only from 3 hours ahead, so no row covers the hour the page renders in.
 const NO_ROW = { ...SPOT_FIELDS, id: 990002, slug: 'stamp-test-gap', name: 'Stamp Test Gap' };
 // 8: the sources. Fields from the committed roster; coordinates rounded.
@@ -450,9 +460,22 @@ const SEA_CLIFF = { ...SPOT_FIELDS, id: 990027, slug: 'stamp-test-sea-cliff-cali
 const SEA_CLIFF_CAM = {
   id: 9901, spot_slug: SEA_CLIFF.slug, cam_name: 'Sea Cliff Test Cam', provider: 'youtube', channel_id: 'UCtest',
   iframe_url: null, resolved_video_id: 'stampvid01', embed_url: 'https://www.youtube-nocookie.com/embed/stampvid01',
-  attribution: 'Test Cams', attribution_url: 'https://example.com/cam', display_mode: 'embed', status: 'active',
-  last_resolved_at: null, last_checked_at: null,
+  attribution: 'Test Cams', attribution_url: 'https://example.com/cam', display_mode: 'link', status: 'active',
+  last_resolved_at: null, last_checked_at: '2026-12-09T18:00:00Z',
+  // 31: checked ok.
+  check_state: 'ok', check_detail: '200', fail_streak: 0, failing_since: null,
+  last_ok_at: '2026-12-09T18:00:00Z', is_down: false,
 };
+// 31: a cam that is down: two hard failures since it was last ok on 30 November.
+const POINT_CAM = {
+  id: 9902, spot_slug: 'stamp-test-point', cam_name: 'Point Test Cam', provider: 'webcam', channel_id: null,
+  iframe_url: null, resolved_video_id: null, embed_url: null,
+  attribution: 'Point Owner', attribution_url: 'https://example.com/point-cam', display_mode: 'link', status: 'active',
+  last_resolved_at: null, last_checked_at: '2026-12-09T18:00:00Z',
+  check_state: 'failed', check_detail: '404', fail_streak: 2, failing_since: '2026-12-08T18:00:00Z',
+  last_ok_at: '2026-11-30T18:00:00Z', is_down: true,
+};
+const CAMS = [SEA_CLIFF_CAM, POINT_CAM];
 // 25: a spot added to the roster after the build: the build's list never names it, so it has no
 // page until someone asks for it; a lookup by its slug finds it.
 const LATE_ARRIVAL = { ...SPOT_FIELDS, id: 990028, slug: 'stamp-test-late-arrival',
@@ -587,8 +610,12 @@ function answer(table: string, q: URLSearchParams): unknown[] {
   if (table === 'site_errors') return SITE_ERRORS;
   // 24: the one cam, for its spot (fetchCamsForSpot) and in the cam lists (fetchCamSlugSet).
   if (table === 'cams') {
+    // 31: by spot (fetchCamsForSpot), every active cam (/cams), or those last checked ok
+    // (fetchWorkingCamSpots).
     const slug = q.get('spot_slug');
-    return slug === null || slug === `eq.${SEA_CLIFF.slug}` ? [SEA_CLIFF_CAM] : [];
+    const state = q.get('check_state');
+    return CAMS.filter((c) => (slug === null || slug === 'not.is.null' || slug === `eq.${c.spot_slug}`)
+      && (state === null || state === `eq.${c.check_state}`));
   }
   if (table === 'buoy_observations') {
     let rows = [...(OBS[(q.get('buoy_id') ?? '').replace(/^eq\./, '')] ?? [])];
@@ -606,6 +633,9 @@ function answer(table: string, q: URLSearchParams): unknown[] {
   }
   if (table === 'spots') {
     const slug = q.get('slug');
+    // 31: slug=in.(a,b), as fetchWorkingCamSpots asks.
+    const inList = /^in\.\((.*)\)$/.exec(slug ?? '')?.[1]?.split(',').map((v) => v.replace(/^"|"$/g, ''));
+    if (inList) return SPOTS.filter((s) => inList.includes(s.slug));
     if (slug !== null) return [...SPOTS, LATE_ARRIVAL].filter((s) => slug === `eq.${s.slug}`);
     // 28: the page's box around a spot (lib/spotDescription nearbyBox), as PostgREST filters it.
     const box: [string, string][] = [...q.getAll('lat').map((c): [string, string] => ['lat', c]),
@@ -1096,12 +1126,42 @@ async function main(): Promise<void> {
     check('...and so is the title', html.includes('<title>Stamp Test Sea Cliff Surf Report') && !html.includes('Sea Cliff, California Surf'));
     const camAt = html.indexOf('data-cam-block');
     const fcAt = html.indexOf('data-forecast-block');
-    check('the cam is in the cam block', camAt >= 0 && html.indexOf('youtube-nocookie.com/embed/stampvid01') > camAt
-      && html.indexOf('youtube-nocookie.com/embed/stampvid01') < fcAt);
+    const camLink = html.indexOf('href="https://example.com/cam"');
+    check('the cam is in the cam block, as a link to its owner\'s page', camAt >= 0 && camLink > camAt && camLink < fcAt
+      && html.slice(camLink, camLink + 200).includes('target="_blank"'));
+    check('...credited to its owner', html.slice(camAt, fcAt).includes('Live cam from Test Cams'));
+    check('...and nothing embedded: no iframe and no image in the cam block, no player anywhere',
+      !/<iframe|<img/.test(html.slice(camAt, fcAt)) && !html.includes('youtube-nocookie.com/embed'));
     check('...which a phone places after the forecast block (order-2), and lg before it',
       /class="order-2 lg:order-1 empty:hidden" data-cam-block/.test(html) && /class="order-1 lg:order-2 space-y-6" data-forecast-block/.test(html));
     check('...and the surf-report card is in the forecast block', html.indexOf('Surfed here today?') > fcAt);
     check('the forecast table is the phone\'s scroll box', /class="overflow-auto max-h-\[70vh\][^"]*" data-forecast-scroll/.test(html));
+    // 31: the daily cam check's results, served.
+    check('the cam block is headed "<Spot> surf cam"', html.slice(camAt, fcAt).includes('Stamp Test Sea Cliff surf cam'));
+    check('...a cam checked ok has no offline line', !html.slice(camAt, fcAt).includes('Offline right now'));
+    const pt = (await (await fetch(`${site}/spot/${WITH_ROW.slug}`)).text()).replace(/<!-- -->/g, '');
+    const ptCam = pt.slice(pt.indexOf('data-cam-block'), pt.indexOf('data-forecast-block'));
+    check('a cam that is down: "Stamp Test Point surf cam", "Offline right now · Last seen working Nov 30"',
+      ptCam.includes('Stamp Test Point surf cam') && ptCam.includes('data-cam-offline')
+      && ptCam.includes('Offline right now') && ptCam.includes('Last seen working Nov 30'), ptCam.slice(0, 600));
+    check('...still links the owner\'s page in a new tab, credited',
+      /href="https:\/\/example\.com\/point-cam" target="_blank" rel="noopener noreferrer"[^>]*>Live cam from Point Owner</.test(ptCam));
+    check('...and the nearest spot with a working cam, 10 km away',
+      ptCam.includes('Working cams nearby:') && /href="\/spot\/stamp-test-sea-cliff-california"[^>]*>Stamp Test Sea Cliff<\/a> \(10 km\)/.test(ptCam),
+      (ptCam.match(/Working cams nearby:.{0,300}/) ?? [''])[0]);
+    const camsPage = (await (await fetch(`${site}/cams`)).text()).replace(/<!-- -->/g, '');
+    check('/cams: title and H1 "Live surf cams across the US"',
+      camsPage.includes('<title>Live Surf Cams Across the US | Stormy Petrel</title>')
+      && /<h1[^>]*>\s*Live surf cams across the US\s*<\/h1>/.test(camsPage));
+    check('...then "2 cams, 1 live now"', /data-cam-counts[^>]*>2 cams, 1 live now</.test(camsPage),
+      (camsPage.match(/data-cam-counts[^>]*>[^<]*/) ?? [''])[0]);
+    const caSection = camsPage.slice(camsPage.indexOf('data-cam-region="California"'));
+    check('...a California section, spots A–Z',
+      caSection.indexOf('>Stamp Test Point<') > 0 && caSection.indexOf('>Stamp Test Point<') < caSection.indexOf('>Stamp Test Sea Cliff<'));
+    const offlineBadges = camsPage.match(/>Offline</g) ?? [];
+    check('..."Offline" on the down cam\'s card only', offlineBadges.length === 1
+      && caSection.indexOf('>Offline<') > caSection.indexOf('>Stamp Test Point<')
+      && caSection.indexOf('>Offline<') < caSection.indexOf('>Stamp Test Sea Cliff<'));
     const ca = (await (await fetch(`${site}/region/california`)).text()).replace(/<!-- -->/g, '');
     check('/region/california lists it under its shown name', ca.includes('>Stamp Test Sea Cliff<') && !ca.includes('Sea Cliff, California'));
     const mapHtml = await (await fetch(`${site}/map`)).text();
@@ -1159,7 +1219,11 @@ async function main(): Promise<void> {
   // 28: the description's nearby spots link to their pages (lib/spotDescription.ts).
   {
     const html = (await load(WITH_ROW.slug)).html.replace(/<!-- -->/g, '');
-    const desc = html.slice(html.indexOf('data-spot-description'), html.indexOf('</p>', html.indexOf('data-spot-description')));
+    const desc = html.slice(html.indexOf('data-spot-description'), html.indexOf('</div>', html.indexOf('data-spot-description')));
+    eq(`${WITH_ROW.slug}: the description's two paragraphs and its nearby line, one <p> each`,
+      (desc.match(/<p>/g) ?? []).length, 3);
+    check('...the paragraphs as written', desc.includes('<p>Stamp Test Point is a reef break in California. It faces south.</p>')
+      && desc.includes('<p>Wind from the north blows offshore here.</p>') && desc.includes('<p>Nearby spots: '), desc);
     check(`${WITH_ROW.slug}: a nearby spot inside the box is a link to its page`,
       /<a [^>]*href="\/spot\/stamp-test-gap"[^>]*>Stamp Test Gap<\/a> \(1 km\) and /.test(desc), desc);
     check('...one the box does not hold stays plain text', desc.includes(' and Stamp Test Tide Times (268 km).')

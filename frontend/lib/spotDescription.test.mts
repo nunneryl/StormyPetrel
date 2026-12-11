@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { descriptionParts, nearbyBox, nearbyItems } from './spotDescription.ts';
+import { descriptionParagraphs, descriptionParts, nearbyBox, nearbyItems } from './spotDescription.ts';
 import { displaySpotName } from './spotName.ts';
 
 const FRONTEND = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,6 +65,21 @@ for (const [label, text] of [
   eq(`left whole: ${label}`, descriptionParts(text, [{ slug: 'b', name: 'B' }]), [{ text }]);
 }
 
+// A stored (v3) description: two paragraphs and the nearby line, each its own paragraph.
+const V3 = 'Banzai Pipeline is a reef break over rock near Pupukea, Hawaii. It faces north-northwest.'
+  + '\n\nSwell from the northwest lines it up best.\n\nNearby spots: Backdoor Pipeline (1 km) and Off The Wall (1 km).';
+eq('the nearby line after a blank line parses', nearbyItems(V3)?.items,
+  [{ name: 'Backdoor Pipeline', km: '1 km', sep: ' and ' }, { name: 'Off The Wall', km: '1 km', sep: '.' }]);
+eq('three paragraphs, the names in the last linked', descriptionParagraphs(V3, NEAR, 'banzai-pipeline'), [
+  [{ text: 'Banzai Pipeline is a reef break over rock near Pupukea, Hawaii. It faces north-northwest.' }],
+  [{ text: 'Swell from the northwest lines it up best.' }],
+  [{ text: 'Nearby spots: ' }, { text: 'Backdoor Pipeline', slug: 'backdoor-pipeline' }, { text: ' (1 km) and ' },
+    { text: 'Off The Wall', slug: 'off-the-wall' }, { text: ' (1 km).' }],
+]);
+eq('a template-era description is one paragraph, linked as before',
+  descriptionParagraphs(PIPE, NEAR, 'banzai-pipeline'), [descriptionParts(PIPE, NEAR, 'banzai-pipeline')]);
+eq('a single line break is not a paragraph', descriptionParagraphs('A.\nB.', []), [[{ text: 'A.\nB.' }]]);
+
 // The box holds 25 km in every direction, at the equator and at 48 N.
 for (const lat of [18, 48]) {
   const b = nearbyBox(lat, -120);
@@ -91,8 +106,10 @@ let withNearby = 0;
 let links = 0;
 const unlinked: string[] = [];
 const farOff: string[] = [];
+let threeParts = 0;
 for (const [slug, { description }] of Object.entries(cache)) {
   const parsed = nearbyItems(description);
+  if (descriptionParagraphs(description, []).length === (parsed ? 3 : 2)) threeParts += 1;
   if (description.includes('Nearby spots: ') && !parsed) unlinked.push(`${slug}: does not parse`);
   if (!parsed) continue;
   withNearby += 1;
@@ -114,6 +131,8 @@ for (const [slug, { description }] of Object.entries(cache)) {
   }
 }
 check('most descriptions have nearby spots', withNearby > 500, String(withNearby));
+eq('every committed description is two paragraphs and, when it has neighbours, the nearby line',
+  threeParts, Object.keys(cache).length);
 eq('every nearby name in every committed description links to one roster spot', unlinked, []);
 eq('each link goes to the spot at the distance the text gives', farOff, []);
 console.log(`  (${withNearby} descriptions with nearby spots, ${links} links)`);

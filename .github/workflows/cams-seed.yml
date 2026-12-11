@@ -1,0 +1,66 @@
+name: cams-seed
+
+# Make the cams table match pipeline/data/cam_seed.json (pipeline/seed_cams.py --replace).
+# MANUAL START ONLY, and a DRY RUN unless "apply" is ticked: the dry run prints the plan (spots
+# unchanged, rewritten and cleared; rows deleted and inserted) and writes nothing.
+#
+# The seed is built from Lukas's cam review by pipeline/apply_cam_decisions.py. --replace deletes
+# a cam the seed no longer lists and, for a spot whose cams changed, deletes and re-inserts its
+# rows in the seed's order, because the spot page shows a spot's cams in id order (main first,
+# backups last). Spots whose rows already match are left alone. Writes only the cams table,
+# through the REST API with the service key, as the pipeline does.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply (delete and insert). Unticked is a dry run
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cams-seed
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  seed:
+    name: cams-seed (${{ inputs.apply && 'apply' || 'dry run' }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      CAMS_APPLY: ${{ inputs.apply }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install the dependencies it uses
+        run: pip install $(grep -E '^(supabase|requests)[<>=]' pipeline/requirements.txt)
+
+      - name: The seed is the one the review builds
+        run: python -m pipeline.apply_cam_decisions --check
+
+      - name: Replace the cams table with the seed
+        run: |
+          set -- --replace
+          if [ "$CAMS_APPLY" = "true" ]; then set -- "$@" --apply; fi
+          python -m pipeline.seed_cams "$@"
