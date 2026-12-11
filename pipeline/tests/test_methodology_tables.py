@@ -593,13 +593,13 @@ def test_calibrated_spots_are_rated_on_the_calibrated_height_times_the_median_ra
               rf"{_N}, the median of those spots' ratios between our model height and MOP's",
               "that calibrated spots are sized on the calibrated height times the median")
     published_m = float(m.group(1))
-    # "1.59" is the factor file's median to the post's two decimals.
+    # "1.28" is the factor file's median to the post's two decimals.
     assert abs(_median_factor() - published_m) <= 0.005, (_median_factor(), published_m)
-    ex = _says(rf"one that runs higher, like Steamer Lane at {_N}, rates lower, and one that runs "
-               rf"lower, like Pacifica Linda Mar at {_N}, rates higher\.", "the two examples")
+    ex = _says(rf"one that runs higher, like Pacifica Linda Mar at {_N}, rates lower, and one that runs "
+               rf"lower, like Steamer Lane at {_N}, rates higher\.", "the two examples")
     factors = _factors()["factors"]
-    assert round(factors["steamer-lane"]["factor"], 2) == float(ex.group(1))
-    assert round(factors["pacifica-linda-mar"]["factor"], 2) == float(ex.group(2))
+    assert round(factors["pacifica-linda-mar"]["factor"], 2) == float(ex.group(1))
+    assert round(factors["steamer-lane"]["factor"], 2) == float(ex.group(2))
     assert float(ex.group(1)) > published_m > float(ex.group(2))
     _says(r"At every other spot the size score reads the model's height with the boost for longer-period "
           r"swell \(see What the number is\): there's nothing to calibrate it against\.",
@@ -628,8 +628,8 @@ def test_calibrated_spots_are_rated_on_the_calibrated_height_times_the_median_ra
     # height x M; with F = M that is the model height, so it "rates exactly as" on the model's.
     reef = {"break_type": "reef", "bottom": "rock"}
     assert I.rule_keywords(reef, None, None, None, 4.0, published_m, published_m)["size_scale"] == 1.0
-    assert I.rule_keywords(reef, None, None, None, 4.0, 3.11, published_m)["size_scale"] < 1.0
-    assert I.rule_keywords(reef, None, None, None, 4.0, 0.88, published_m)["size_scale"] > 1.0
+    assert I.rule_keywords(reef, None, None, None, 4.0, 1.47, published_m)["size_scale"] < 1.0
+    assert I.rule_keywords(reef, None, None, None, 4.0, 1.17, published_m)["size_scale"] > 1.0
     assert I.rule_keywords(reef, None, None, None, 4.0, None, published_m)["size_scale"] == 1.0
     # And the seam stays display-only: it divides the height shown and leaves the producer's
     # effective size and stars alone. Expected values are read off the post's size table.
