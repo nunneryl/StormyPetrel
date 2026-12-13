@@ -1,28 +1,30 @@
 /**
- * The accuracy page (/accuracy, lib/accuracy.ts): its figures from accuracy_daily's sums, the
- * numbers its text states held to the pipeline's, and that it stays unlisted.
+ * The accuracy page (/accuracy, lib/accuracy.ts): its figures from accuracy_daily's per-buoy sums,
+ * the numbers its text states held to the pipeline's, and that it is listed.
  *
- * 1. FIGURES. bias = sum_e / n and typical error = sum_abs_e / n over the summed days, in feet;
- *    a cell under MIN_PAIRS pairs shows only its count; every cell has its first and last day.
- *    Only the models at the buoys (NWPS, then WAVEWATCH III) are shown: the spots against their
- *    nearest buoy mix shelter with forecast error, and stay in the weekly report.
- * 2. PINNED. The page says pairs are within 30 minutes and a cell needs 50 pairs. Each is held
+ * 1. FIGURES. bias = sum_e / n, typical miss = sum_abs_e / n and typical height = sum_o / n over
+ *    the summed days and buoys, in feet, and the share = miss / height; a cell under MIN_PAIRS
+ *    forecast hours shows no figures. Each buoy counts under every state whose spots use it
+ *    (nearest or fallback) and ONCE in 'All regions'. Only the models at the buoys (NWPS, then
+ *    WAVEWATCH III) are shown: the spots against their nearest buoy mix shelter with forecast
+ *    error, and stay in the weekly report.
+ * 2. PINNED. The page says hours are checked within 30 minutes and a cell needs 50. Each is held
  *    here to a number typed by hand AND to the pipeline's own (accuracy_score.py OBS_WINDOW,
  *    accuracy_report.py MIN_N), and the page's text must print the constant, not a typed copy of
- *    it. The lead-day definition the page gives is held to migration 030's, and its opening to
- *    the wording agreed for it.
- * 3. UNLISTED. noindex, not in the sitemap, linked from no other page or component.
+ *    it. The lead-day definition the page gives is held to migration 030's, and its title, summary
+ *    and the facts it states about the models to the wording agreed for them.
+ * 3. LISTED. Indexed (no robots block), in the sitemap and the footer; robots.txt does not block it.
  *
  * NO EXPECTED VALUE COMES FROM THE CODE UNDER TEST: every figure below is worked by hand.
  *
  *     node --experimental-strip-types frontend/lib/accuracy.test.mts
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  ALL, MIN_PAIRS, PAIR_WINDOW_MINUTES, WINDOW_DAYS, buildTable, fmtBias, fmtCount, fmtFt,
-  fmtRange, windowStart, type AccuracyRow,
+  ALL, MIN_PAIRS, PAIR_WINDOW_MINUTES, WINDOW_DAYS, buildTable, buoyStates, fmtBias, fmtCount,
+  fmtFt, fmtRange, fmtShare, windowStart, type AccuracyRow,
 } from './accuracy.ts';
 
 let failures = 0;
@@ -44,75 +46,118 @@ const readRepo = (rel: string) => readFileSync(join(REPO, rel), 'utf8');
 // --------------------------------------------------------------------------- //
 // 1. Figures                                                                  //
 // --------------------------------------------------------------------------- //
-const row = (day: string, kind: string, source: string, region: string, lead_day: number,
-  n: number, sum_e: number, sum_abs_e: number): AccuracyRow =>
-  ({ day, kind, source, region, lead_day, n, sum_e, sum_abs_e });
+const row = (day: string, source: string, point: string, lead_day: number, n: number,
+  sum_e: number, sum_abs_e: number, sum_o: number): AccuracyRow =>
+  ({ day, source, point, lead_day, n, sum_e, sum_abs_e, sum_o });
+
+// Buoy A is Florida's; buoy B is used by a New York spot as its nearest and a New Jersey spot as
+// a fallback; buoy C by a California spot; buoy D by Maine and Hawaii (out of order); buoy Z by no
+// spot at all. A spot with no state is ignored.
+const STATES = buoyStates([
+  { state: 'Florida', nearest_buoy_id: 'A', fallback_buoy_ids: null },
+  { state: 'New York', nearest_buoy_id: 'B' },
+  { state: 'New Jersey', nearest_buoy_id: 'X', fallback_buoy_ids: ['B'] },
+  { state: 'California', nearest_buoy_id: 'C', fallback_buoy_ids: [] },
+  { state: 'Maine', nearest_buoy_id: 'D' },
+  { state: 'Hawaii', nearest_buoy_id: 'D' },
+  { state: null, nearest_buoy_id: 'A' },
+]);
+check('buoyStates: B is New Jersey and New York, sorted; Z is no state\'s',
+  JSON.stringify(STATES.get('B')) === JSON.stringify(['New Jersey', 'New York']) &&
+  JSON.stringify(STATES.get('A')) === JSON.stringify(['Florida']) && !STATES.has('Z'),
+  JSON.stringify([...STATES]));
 
 const ROWS: AccuracyRow[] = [
-  // NWPS at the Florida buoys, under 24 h: two days of 30 pairs.
-  row('2026-11-15', 'buoy', 'nwps', 'Florida', 0, 30, 3.0, 9.0),
-  row('2026-11-16', 'buoy', 'nwps', 'Florida', 0, 30, -1.2, 6.0),
-  // California, under 24 h: 49 pairs, one short.
-  row('2026-11-16', 'buoy', 'nwps', 'California', 0, 49, -4.9, 9.8),
-  // Exactly 50 pairs: shown.
-  row('2026-11-16', 'buoy', 'nwps', 'Maine', 2, 50, 5.0, 10.0),
-  // A spot against its buoy: in neither table.
-  row('2026-11-16', 'spot', 'spot', 'Oregon', 0, 200, -487.7, 493.8),
-  // WAVEWATCH III at a Florida buoy, 1 day ahead: in the ww3 table only.
-  row('2026-11-16', 'buoy', 'ww3', 'Florida', 1, 100, 10.0, 20.0),
-  // NWPS, three regions out of order, one not in REGION_ORDER.
-  row('2026-11-16', 'buoy', 'nwps', 'Zanzibar', 3, 60, 0, 6.0),
-  row('2026-11-16', 'buoy', 'nwps', 'Hawaii', 3, 60, 0, 6.0),
-  row('2026-11-16', 'buoy', 'nwps', 'Maine', 3, 60, 0, 6.0),
+  // NWPS at A (Florida), under 24 h: two days of 30 hours.
+  row('2026-11-15', 'nwps', 'A', 0, 30, 3.0, 9.0, 37.5),
+  row('2026-11-16', 'nwps', 'A', 0, 30, -1.2, 6.0, 37.5),
+  // B (New York and New Jersey), under 24 h: 50 hours.
+  row('2026-11-16', 'nwps', 'B', 0, 50, -2.5, 10.0, 50.0),
+  // C (California), under 24 h: 49 hours, one short.
+  row('2026-11-16', 'nwps', 'C', 0, 49, -4.9, 9.8, 49.0),
+  // Z (no state), under 24 h: in 'All regions' only.
+  row('2026-11-16', 'nwps', 'Z', 0, 10, 1.0, 1.0, 10.0),
+  // D (Maine and Hawaii), 3 days ahead: exactly 50 hours, shown.
+  row('2026-11-16', 'nwps', 'D', 3, 50, 5.0, 10.0, 100.0),
+  // WAVEWATCH III at A, 1 day ahead: in the ww3 table only.
+  row('2026-11-16', 'ww3', 'A', 1, 100, 10.0, 20.0, 200.0),
+  // A row with no hours is ignored.
+  row('2026-11-17', 'nwps', 'A', 0, 0, 0, 0, 0),
 ];
 
-const nwps = buildTable(ROWS, 'nwps');
-// Florida, under 24 h: n 30 + 30 = 60; sum_e 3.0 - 1.2 = 1.8 m; sum_abs_e 9.0 + 6.0 = 15.0 m.
+const nwps = buildTable(ROWS, 'nwps', STATES);
+// Florida, under 24 h: n 30 + 30 = 60; sum_e 3.0 - 1.2 = 1.8 m; sum_abs_e 15.0 m; sum_o 75.0 m.
 //   bias 1.8 / 60 = 0.03 m = 0.03 x 3.28084 = 0.0984252 ft -> '+0.1 ft'
-//   typical error 15.0 / 60 = 0.25 m = 0.82021 ft -> '0.8 ft'
+//   typical miss 15.0 / 60 = 0.25 m = 0.82021 ft -> '0.8 ft'
+//   typical height 75.0 / 60 = 1.25 m = 4.101050 ft; share 0.25 / 1.25 = 0.2 -> '20%'
 const fl = nwps.cells.Florida?.[0];
-check('Florida day 0: 60 pairs over 15-16 Nov', fl?.n === 60 && fl.first === '2026-11-15' &&
-  fl.last === '2026-11-16', JSON.stringify(fl));
+check('Florida day 0: 60 hours from 1 buoy', fl?.n === 60 && fl.buoys === 1, JSON.stringify(fl));
 check('Florida day 0: bias 0.0984252 ft', near(fl?.biasFt, 0.0984252), String(fl?.biasFt));
-check('Florida day 0: typical error 0.82021 ft', near(fl?.maeFt, 0.82021), String(fl?.maeFt));
-check("Florida day 0 prints '+0.1 ft' / '0.8 ft'",
-  fmtBias(fl!.biasFt!) === '+0.1 ft' && fmtFt(fl!.maeFt!) === '0.8 ft');
-// California: 49 pairs, under 50: count only.
+check('Florida day 0: typical miss 0.82021 ft', near(fl?.maeFt, 0.82021), String(fl?.maeFt));
+check('Florida day 0: typical height 4.10105 ft, share 0.2',
+  near(fl?.heightFt, 4.10105) && near(fl?.share, 0.2), JSON.stringify(fl));
+check("Florida day 0 prints '+0.1 ft' / '0.8 ft', '20%' of '4.1 ft'",
+  fmtBias(fl!.biasFt!) === '+0.1 ft' && fmtFt(fl!.maeFt!) === '0.8 ft' &&
+  fmtShare(fl!.share!) === '20%' && fmtFt(fl!.heightFt!) === '4.1 ft');
+// B under both of its states: 50 hours; -2.5 / 50 = -0.05 m = -0.164042 ft; 10.0 / 50 = 0.2 m =
+// 0.656168 ft; 50.0 / 50 = 1.0 m; share 0.2.
+for (const st of ['New York', 'New Jersey']) {
+  const c = nwps.cells[st]?.[0];
+  check(`${st} day 0: buoy B's 50 hours, -0.164042 / 0.656168 ft, share 0.2`, c?.n === 50 &&
+    near(c.biasFt, -0.164042) && near(c.maeFt, 0.656168) && near(c.share, 0.2), JSON.stringify(c));
+}
+// California: 49 hours, under 50: no figures.
 const ca = nwps.cells.California?.[0];
-check('California day 0: 49 pairs, no figures', ca?.n === 49 && ca.biasFt === null &&
-  ca.maeFt === null, JSON.stringify(ca));
-// Maine, 2 days ahead: 50 pairs, shown. 5.0 / 50 = 0.1 m = 0.328084 ft; 10.0 / 50 = 0.2 m = 0.656168 ft.
-const me = nwps.cells.Maine?.[2];
-check('Maine day 2: exactly 50 pairs is shown', near(me?.biasFt, 0.328084) &&
-  near(me?.maeFt, 0.656168), JSON.stringify(me));
-// All regions, under 24 h: Florida and California. n 60 + 49 = 109; sum_e 1.8 - 4.9 = -3.1;
-// sum_abs_e 15.0 + 9.8 = 24.8.
-//   bias -3.1 / 109 = -0.0284404 m = -0.0933083 ft -> '−0.1 ft'
-//   typical error 24.8 / 109 = 0.2275229 m = 0.7464665 ft -> '0.7 ft'
+check('California day 0: 49 hours, no figures', ca?.n === 49 && ca.biasFt === null &&
+  ca.maeFt === null && ca.share === null, JSON.stringify(ca));
+// D, 3 days ahead, under Maine and Hawaii: 5.0 / 50 = 0.1 m = 0.328084 ft; 10.0 / 50 = 0.2 m =
+// 0.656168 ft; 100 / 50 = 2.0 m; share 0.1.
+for (const st of ['Maine', 'Hawaii']) {
+  const c = nwps.cells[st]?.[3];
+  check(`${st} day 3: exactly 50 hours is shown, share 0.1`, near(c?.biasFt, 0.328084) &&
+    near(c?.maeFt, 0.656168) && near(c?.share, 0.1), JSON.stringify(c));
+}
+// All regions, under 24 h: A, B, C and Z, each ONCE (B is not counted twice).
+//   n 60 + 50 + 49 + 10 = 169; sum_e 1.8 - 2.5 - 4.9 + 1.0 = -4.6; sum_abs_e 15.0 + 10.0 + 9.8
+//   + 1.0 = 35.8; sum_o 75 + 50 + 49 + 10 = 184.
+//   bias -4.6 / 169 = -0.0272189 m = -0.0893009 ft -> '−0.1 ft'
+//   typical miss 35.8 / 169 = 0.2118343 m = 0.6949945 ft -> '0.7 ft'
+//   share 35.8 / 184 = 0.1945652 -> '19%'
 const all0 = nwps.cells[ALL]?.[0];
-check('All regions day 0: 109 pairs, 15-16 Nov', all0?.n === 109 && all0.first === '2026-11-15' &&
-  all0.last === '2026-11-16', JSON.stringify(all0));
-check('All regions day 0: bias -0.0933083 ft', near(all0?.biasFt, -0.0933083), String(all0?.biasFt));
-check('All regions day 0: typical error 0.7464665 ft', near(all0?.maeFt, 0.7464665), String(all0?.maeFt));
+check('All regions day 0: 169 hours from 4 buoys, B once', all0?.n === 169 && all0.buoys === 4,
+  JSON.stringify(all0));
+check('All regions day 0: bias -0.0893009 ft', Math.abs((all0?.biasFt ?? 0) + 0.0893009) < 1e-6, String(all0?.biasFt));
+check('All regions day 0: typical miss 0.6949945 ft', Math.abs((all0?.maeFt ?? 0) - 0.6949945) < 1e-6, String(all0?.maeFt));
+check('All regions day 0: share 0.1945652, printed 19%', Math.abs((all0?.share ?? 0) - 0.1945652) < 1e-6 &&
+  fmtShare(all0!.share!) === '19%', String(all0?.share));
 check("All regions day 0 prints '−0.1 ft' / '0.7 ft'",
   fmtBias(all0!.biasFt!) === '−0.1 ft' && fmtFt(all0!.maeFt!) === '0.7 ft');
+// What the table covers: buoys A, B, C, D, Z = 5; the shown state cells (not All) hold 60, 50,
+// 50, 50, 50 hours (California's 49 is not shown): 50 to 60; days 15-16 Nov (the 17 Nov row has
+// no hours).
+check('the NWPS table: 5 buoys, 50 to 60 hours, 15-16 Nov', nwps.buoys === 5 && nwps.minN === 50 &&
+  nwps.maxN === 60 && nwps.first === '2026-11-15' && nwps.last === '2026-11-16',
+  JSON.stringify({ b: nwps.buoys, minN: nwps.minN, maxN: nwps.maxN, f: nwps.first, l: nwps.last }));
 check('the NWPS table has no WAVEWATCH III rows', nwps.cells.Florida?.[1] === undefined);
-check('no table has the spots against their buoy', nwps.cells.Oregon === undefined &&
-  buildTable(ROWS, 'ww3').cells.Oregon === undefined);
-
-// WAVEWATCH III: 10.0 / 100 = 0.1 m = 0.328084 ft; 20.0 / 100 = 0.2 m = 0.656168 ft.
-const ww3 = buildTable(ROWS, 'ww3');
-check('WAVEWATCH III Florida day 1: 100 pairs, +0.328084 / 0.656168 ft',
-  ww3.cells.Florida?.[1]?.n === 100 && near(ww3.cells.Florida[1].biasFt, 0.328084) &&
-  near(ww3.cells.Florida[1].maeFt, 0.656168), JSON.stringify(ww3.cells.Florida));
-check('WAVEWATCH III has no NWPS rows', ww3.cells.Florida?.[0] === undefined &&
-  ww3.cells.California === undefined);
-check('NWPS regions: Maine, Florida, California, Hawaii, then one not listed, then All regions',
+check('states in coast order (Maine, New York, New Jersey, Florida, California, Hawaii), then All regions',
   JSON.stringify(nwps.regions) ===
-    JSON.stringify(['Maine', 'Florida', 'California', 'Hawaii', 'Zanzibar', ALL]),
+    JSON.stringify(['Maine', 'New York', 'New Jersey', 'Florida', 'California', 'Hawaii', ALL]),
   JSON.stringify(nwps.regions));
-check('NWPS zero bias prints 0.0 ft', fmtBias(nwps.cells.Maine[3].biasFt!) === '0.0 ft');
-check('an empty table has no regions', buildTable([], 'nwps').regions.length === 0);
+
+// WAVEWATCH III: 10.0 / 100 = 0.1 m = 0.328084 ft; 20.0 / 100 = 0.2 m = 0.656168 ft; 200 / 100 =
+// 2.0 m = 6.56168 ft; share 0.1.
+const ww3 = buildTable(ROWS, 'ww3', STATES);
+check('WAVEWATCH III Florida day 1: 100 hours, +0.328084 / 0.656168 ft, 10% of 6.6 ft',
+  ww3.cells.Florida?.[1]?.n === 100 && near(ww3.cells.Florida[1].biasFt, 0.328084) &&
+  near(ww3.cells.Florida[1].maeFt, 0.656168) && fmtShare(ww3.cells.Florida[1].share!) === '10%' &&
+  fmtFt(ww3.cells.Florida[1].heightFt!) === '6.6 ft', JSON.stringify(ww3.cells.Florida));
+check('WAVEWATCH III has no NWPS rows', ww3.cells.Florida?.[0] === undefined &&
+  ww3.cells.California === undefined && ww3.buoys === 1);
+check('NWPS zero... a bias that rounds to zero prints 0.0 ft', fmtBias(0.04) === '0.0 ft');
+check('an empty table has no regions and covers nothing', (() => {
+  const t = buildTable([], 'nwps', STATES);
+  return t.regions.length === 0 && t.buoys === 0 && t.minN === null && t.first === null;
+})());
 
 check("fmtBias(0.25) is '+0.3 ft'", fmtBias(0.25) === '+0.3 ft');
 check("fmtBias(-0.04) is '0.0 ft', no sign", fmtBias(-0.04) === '0.0 ft');
@@ -144,19 +189,28 @@ check('the bias and MAE are the report\'s: sum_e / n and sum_abs_e / n',
 const page = read('app/accuracy/page.tsx');
 check('the page prints the pairing window from the constant',
   page.includes('{PAIR_WINDOW_MINUTES} minutes') && !/\b30 minutes\b/.test(page));
-check('the page prints the minimum pairs from the constant',
-  page.includes('{MIN_PAIRS} pairs') && !/\b50 pairs\b/.test(page));
+check('the page prints the minimum hours from the constant',
+  page.includes('{MIN_PAIRS} forecast hours') && !/\b50 (pairs|forecast hours)\b/.test(page));
+check('the page says "forecast hours", never "pairs"', !/\bpairs?\b/i.test(page.replace(/^\s*\/\/.*$/gm, '')));
 const flat = page.replace(/\s+/g, ' ');
-check('the title is "How accurate are our forecasts?", in <title> and the heading',
-  page.includes("title: { absolute: 'How accurate are our forecasts? | Stormy Petrel' }") &&
-  page.includes('How accurate are our forecasts?\n        </h1>'));
-check('the page opens with the agreed paragraph', flat.includes(
-  '<p> The buoy box on each spot page shows what a buoy is measuring right now. A forecast is ' +
-  'different: it predicts the waves hours or days ahead. Every night we go back and check each ' +
-  'forecast hour: what we predicted, and what the buoy actually measured when that hour ' +
-  'arrived. </p>') && flat.indexOf('<p> The buoy box') < flat.indexOf('<p>'.concat(' Our forecasts')));
+check('the title is "How close are the wave models behind our forecast?", in <title> and the heading',
+  page.includes("const TITLE = 'How close are the wave models behind our forecast?';") &&
+  page.includes('title: { absolute: `${TITLE} | Stormy Petrel` }') && page.includes('{TITLE}\n          </h1>'));
+check('the summary comes before the tables, and says what it is: NWPS, all buoys, a day and three days ahead',
+  flat.indexOf('<Summary table={tables[0].table} />') < flat.indexOf('tables.map((t) =>') &&
+  flat.includes('NWPS, the model behind most of our wave heights, was on average within') &&
+  page.includes('table.cells[ALL]?.[1]') && page.includes('table.cells[ALL]?.[3]'));
+check('the opening says this scores the models offshore, not our surf heights or stars',
+  flat.includes('This scores the wave models at the buoys, offshore: not the surf heights or star ratings on our spot pages.'));
 const caveat = flat.indexOf('Buoys measure waves offshore, not surf at the beach.');
-check('the offshore-not-beach caveat follows the opening', caveat > flat.indexOf('<p> The buoy box'));
+check('the offshore-not-beach caveat is on the page', caveat > 0);
+check("the page says what WAVEWATCH III does, and that MOP's 48 California spots aren't scored",
+  flat.includes("It gives each swell's direction and period, and the wave height \" + \"wherever NWPS doesn't cover a spot or an hour.") &&
+  flat.includes('At 48 California spots, the hours already past come from CDIP&rsquo;s MOP model'));
+check('the page says a model upgrade mixes old and new in the window',
+  flat.includes('the{\' \'} {WINDOW_DAYS}-day window mixes forecasts from the old and new versions for a few weeks.'));
+check('cells carry no repeated counts or dates; the table says them once',
+  !/fmtRange\(c\./.test(page) && !/fmtCount\(c\./.test(page) && page.includes('fmtRange(table.first, table.last)'));
 check('the tables are NWPS, then WAVEWATCH III, and no spot table',
   page.indexOf("key: 'nwps'") > page.indexOf('const TABLES') &&
   page.indexOf("key: 'ww3'") > page.indexOf("key: 'nwps'") && !page.includes("key: 'spot'") &&
@@ -166,12 +220,14 @@ check('the page prints the window from the constant',
 check("the page's lead labels say 24 to 48 hours for 1 day ahead",
   page.includes('&ldquo;1 day ahead&rdquo; was made 24 to 48 hours before'));
 const lib = read('lib/accuracy.ts');
-check('the read is the models at the buoys, region totals of wave height only',
-  lib.includes(".eq('kind', 'buoy')") && lib.includes(".eq('point', '')") &&
-  lib.includes(".eq('measure', 'hs')"));
-check('the read is the uncached client, by that name, and nothing else from lib/supabase',
-  lib.includes("const { supabaseUncached } = await import('./supabase');") &&
-  (lib.match(/['"]\.\/supabase['"]|@\/lib\/supabase/g) ?? []).length === 1);
+check('the read is the models at the buoys, per buoy, wave height only, with the observed sum',
+  lib.includes(".eq('kind', 'buoy')") && lib.includes(".neq('point', '')") &&
+  lib.includes(".eq('measure', 'hs')") && lib.includes("'day,source,point,lead_day,n,sum_e,sum_abs_e,sum_o'"));
+check("the pipeline's buoy rule is nearest or fallback, as buoyStates reads it",
+  score.includes('ids = [s.get("nearest_buoy_id")] + list(s.get("fallback_buoy_ids") or [])'));
+check('both reads are the uncached client, by that name, and nothing else from lib/supabase',
+  (lib.match(/const \{ supabaseUncached \} = await import\('\.\/supabase'\);/g) ?? []).length === 2 &&
+  (lib.match(/['"]\.\/supabase['"]|@\/lib\/supabase/g) ?? []).length === 2);
 check("migration 031: source 'spot' is kind 'spot', and ww3 and nwps are kind 'buoy'",
   readRepo('pipeline/migrations/031_accuracy_daily.sql').includes(
     "kind 'buoy', source 'ww3' or 'nwps'") &&
@@ -180,41 +236,22 @@ check("migration 031: source 'spot' is kind 'spot', and ww3 and nwps are kind 'b
 check('the read pages past 1,000 rows', lib.includes('.limit(PAGE)') && lib.includes('q.or(keysetAfter(after))'));
 
 // --------------------------------------------------------------------------- //
-// 3. Unlisted                                                                 //
+// 3. Listed                                                                   //
 // --------------------------------------------------------------------------- //
-check('the page is noindex, nofollow, for Googlebot too',
-  /robots:\s*\{\s*index:\s*false,\s*follow:\s*false,\s*googleBot:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/
-    .test(page));
-check('the page is not in the sitemap', !read('app/sitemap.ts').includes('accuracy'));
-check('robots.txt does not block it (a blocked page cannot be seen to be noindex)',
-  !read('app/robots.ts').includes('accuracy'));
-function walk(dir: string): string[] {
-  return readdirSync(dir).flatMap((n) => {
-    const p = join(dir, n);
-    return statSync(p).isDirectory() ? walk(p) : [p];
-  });
-}
-// A link or route string: "/accuracy", '/accuracy', `/accuracy`, or a Markdown (/accuracy).
-const LINK = /["'`(]\/accuracy\b/;
-const linking = ['app', 'components', 'lib', 'content']
-  .flatMap((d) => walk(join(FRONTEND, d)))
-  .map((p) => relative(FRONTEND, p))
-  .filter((p) => !p.startsWith('app/accuracy/') && !p.startsWith('lib/accuracy.'))
-  .filter((p) => /\.(tsx?|mts|mdx?)$/.test(p))
-  .filter((p) => LINK.test(read(p)));
-// Three Learn articles link to it, decided 2026-11-29 (PR L): the page stays noindex and out of
-// the sitemap and nav, but a reader of the forecasts, wind and buoys guides is pointed at the
-// scores. Nothing else may: a new link is a decision, made by adding it here.
-const ALLOWED_LINKS = ['app/learn/buoys/page.tsx', 'app/learn/forecasts/page.tsx', 'app/learn/wind/page.tsx',
-  'lib/learnArticles.test.mts'];
-const unlisted = linking.filter((p) => !ALLOWED_LINKS.includes(p));
-check('no other page, component, Learn article or blog post links to /accuracy',
-  unlisted.length === 0, unlisted.join(', '));
-check('the three Learn articles allowed to link to it do', ALLOWED_LINKS.every((p) => linking.includes(p)),
-  ALLOWED_LINKS.filter((p) => !linking.includes(p)).join(', '));
-check('the link check finds a link written as the nav writes one',
-  LINK.test("{ href: '/accuracy', label: 'Accuracy' }") && LINK.test('[scores](/accuracy)') &&
-  !LINK.test('lib/accuracy.ts'));
+check('the page carries no robots block (indexed and followed)', !/\brobots\s*:/.test(page) &&
+  !/noindex/.test(page));
+check('the page is in the sitemap',
+  read('app/sitemap.ts').includes("{ url: `${SITE_URL}/accuracy`, lastModified: now, changeFrequency: 'daily', priority: 0.5 },"));
+check('robots.txt does not block it', !read('app/robots.ts').includes('accuracy'));
+check('the footer links it as "Forecast accuracy"',
+  read('components/SiteFooter.tsx').includes("{ href: '/accuracy', label: 'Forecast accuracy' },"));
+check('the forecasts, wind and buoys guides still link to it', ['app/learn/buoys/page.tsx',
+  'app/learn/forecasts/page.tsx', 'app/learn/wind/page.tsx'].every((p) => read(p).includes('href="/accuracy"')));
+const wind = read('app/learn/wind/page.tsx').replace(/\s+/g, ' ');
+check("the wind guide says the page scores the wave models, not wind",
+  wind.includes("We don&rsquo;t score wind forecasts yet; our{' '} <Link href=\"/accuracy\"") &&
+  wind.includes('scores the wave models against what the buoys measured.') &&
+  !wind.includes('how our forecasts compare with what the buoys measured on our'));
 
 if (failures) {
   console.log(`\n${failures} check(s) failed`);
