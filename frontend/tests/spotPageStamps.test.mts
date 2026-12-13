@@ -153,16 +153,19 @@
  *      in spot_face_factors.json; none of them on the MOP tier) beside its "Calibrated to CDIP's
  *      nearshore model" label, and on a MOP-tier spot's page (swell_window_source 'cdip_mop') whose
  *      rows are model estimates. Stamp Test Point (model rows, not the MOP tier) has neither.
- *  15. The unlisted accuracy page (/accuracy, lib/accuracy.ts) on the served HTML: noindex and
- *      nofollow in <head>, not in /sitemap.xml, and its figures from the stand-in's accuracy_daily
- *      rows, worked by hand below. Two tables, NWPS then WAVEWATCH III at the buoys; the spots
- *      against their buoy are not on the page (a spot row in the fixture must not show). NWPS at
- *      the Florida buoys, under 24 h ahead, 60 pairs yesterday, sum_e 1.8 m and sum_abs_e 15.0 m:
- *      "+0.1 ft / 0.8 ft" (0.03 m and 0.25 m), "60 pairs";
- *      California's 49 pairs: "Too few pairs". Between the two builds California gains 11 pairs
- *      the day before (sum_e -0.6, sum_abs_e 2.2): 60 pairs, sum_e -5.5 m, sum_abs_e 12.0 m, so
- *      after the second build, .next/cache kept, "−0.3 ft / 0.7 ft" (-0.0917 m = -0.30 ft,
- *      0.2 m = 0.66 ft) and "60 pairs". A cached read would keep "Too few pairs".
+ *  15. The accuracy page (/accuracy, lib/accuracy.ts), listed, on the served HTML: no noindex,
+ *      in /sitemap.xml and the footer, and its figures from the stand-in's per-buoy accuracy_daily
+ *      rows, worked by hand below, each buoy under the state of the spots that use it (42012
+ *      Florida, 46221 California). Two tables, NWPS then WAVEWATCH III; the spots against their
+ *      buoy are not on the page (a spot row in the fixture must not show). NWPS at 42012, under
+ *      24 h ahead, 60 hours yesterday, sum_e 1.8 m, sum_abs_e 15.0 m, sum_o 75.0 m: "+0.1 ft /
+ *      0.8 ft" (0.03 m and 0.25 m) and "20% of 4.1 ft" (0.25 / 1.25 m; 1.25 m = 4.10 ft).
+ *      California's 49 hours: "Too few hours". The summary: 2 NWPS buoys; a day ahead 18.0 / 90.0
+ *      = 0.2 m of 1.5 m, 20%; three days ahead 24.0 / 90.0 = 0.267 m of 1.5 m, 27%. Between the
+ *      two builds California gains 11 hours the day before (sum_e -0.6, sum_abs_e 2.2, sum_o
+ *      11.0): 60 hours, sum_e -5.5 m, sum_abs_e 12.0 m, sum_o 60.0 m, so after the second build,
+ *      .next/cache kept, "−0.3 ft / 0.7 ft" (-0.0917 m = -0.30 ft, 0.2 m = 0.66 ft) and "20% of
+ *      3.3 ft". A cached read would keep "Too few hours".
  *  28. "My spots" (lib/mySpots.ts), served. The saved list lives only in the browser, so the
  *      HTML is the same for everyone: the spot page's heart is a button, unpressed, reading
  *      "Save"; a /region card's heart is unpressed, named for its spot, and outside the card's
@@ -569,8 +572,9 @@ const ADMIN_PASSWORD = 'stamp-admin-password';
 // Every request the stand-in answers, as "table?query", so a check can see what a build asked.
 const asked: string[] = [];
 
-// Item 15: accuracy_daily region totals of wave height (lib/accuracy.ts reads point '' and
-// measure 'hs' for the 28 days before today).
+// Item 15: accuracy_daily's per-buoy wave-height rows (lib/accuracy.ts reads point <> '' and
+// measure 'hs' for the 28 days before today), filed by the page under every state whose spots use
+// the buoy: 42012 is Stamp Test Pensacola's (Florida), 46221 a California spot's.
 const isoDay = (offsetDays: number) => new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
 // 29: the swell bulletins (lib/swellBulletin.ts), as pipeline/swell_bulletin.py writes them: days
 // from tomorrow, UTC, so every one is still ahead whenever the build runs.
@@ -590,13 +594,16 @@ const BULLETINS = [
     strip_days: 6,
     spot_days: { 'stamp-test-point': [0, 1, 2, 3, 4, 5].map((n) => [isoDay(n), n === 3 ? 4 : 2, n === 3 ? 5.5 : 2.4, 'model']) } } },
 ];
-const acc = (day: string, kind: string, source: string, region: string, lead_day: number,
-  n: number, sum_e: number, sum_abs_e: number) => ({ day, kind, source, region, lead_day, n, sum_e, sum_abs_e });
+const acc = (day: string, kind: string, source: string, point: string, lead_day: number,
+  n: number, sum_e: number, sum_abs_e: number, sum_o: number) =>
+  ({ day, kind, source, region: 'Ignored', point, lead_day, n, sum_e, sum_abs_e, sum_o });
 const ACCURACY = [
-  acc(isoDay(-1), 'buoy', 'nwps', 'Florida', 0, 60, 1.8, 15.0),
-  acc(isoDay(-1), 'buoy', 'nwps', 'California', 0, 49, -4.9, 9.8),
-  acc(isoDay(-1), 'buoy', 'ww3', 'Florida', 1, 100, 10.0, 20.0),
-  acc(isoDay(-1), 'spot', 'spot', 'Oregon', 0, 200, -487.7, 493.8),
+  acc(isoDay(-1), 'buoy', 'nwps', '42012', 0, 60, 1.8, 15.0, 75.0),
+  acc(isoDay(-1), 'buoy', 'nwps', '42012', 1, 60, 0, 18.0, 90.0),
+  acc(isoDay(-1), 'buoy', 'nwps', '42012', 3, 60, 0, 24.0, 90.0),
+  acc(isoDay(-1), 'buoy', 'nwps', '46221', 0, 49, -4.9, 9.8, 49.0),
+  acc(isoDay(-1), 'buoy', 'ww3', '42012', 1, 100, 10.0, 20.0, 200.0),
+  acc(isoDay(-1), 'spot', 'spot', 'stamp-test-oregon', 0, 200, -487.7, 493.8, 400.0),
 ];
 
 // Enough of PostgREST for this site: the spots, their rows, the one buoy reading, and an empty
@@ -664,7 +671,7 @@ function answer(table: string, q: URLSearchParams): unknown[] {
       || scope === `eq.${b.scope}`);
   }
   if (table === 'accuracy_daily') {
-    const wanted = q.get('point') === 'eq.' && q.get('measure') === 'eq.hs';
+    const wanted = q.get('point') === 'neq.' && q.get('measure') === 'eq.hs';
     const kind = q.get('kind');
     const rows = ACCURACY.filter((r) => kind === null || kind === `eq.${r.kind}`);
     return wanted && q.get('or') === null ? rows : [];
@@ -1738,25 +1745,38 @@ async function main(): Promise<void> {
   // 15: the accuracy page, first build.
   const acc1 = await accuracyPage();
   eq('/accuracy answers 200', acc1.status, 200);
-  check('/accuracy is noindex, nofollow in <head>',
-    /<head>.*<meta name="robots" content="noindex, nofollow"\/>.*<\/head>/s.test(acc1.html),
+  check('/accuracy carries no noindex',
+    !/<meta name="robots"[^>]*noindex/.test(acc1.html),
     (/<meta name="robots"[^>]*>/.exec(acc1.html) ?? ['no robots tag'])[0]);
-  check('/accuracy is not in /sitemap.xml', !(await (await fetch(`${site}/sitemap.xml`)).text())
-    .includes('/accuracy'));
+  check('/accuracy is in /sitemap.xml', (await (await fetch(`${site}/sitemap.xml`)).text())
+    .includes('/accuracy</loc>'));
+  check('the footer links /accuracy as "Forecast accuracy"',
+    /href="\/accuracy"[^>]*>Forecast accuracy</.test(acc1.html));
   const yd = new Date(Date.now() - 86_400_000);
   const ydText = `${yd.getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
     'Oct', 'Nov', 'Dec'][yd.getUTCMonth()]}`;
-  eq('/accuracy has two tables, NWPS then WAVEWATCH III',
+  eq('/accuracy has two tables, NWPS then WAVEWATCH III, then how to read them and what is measured',
     JSON.stringify(acc1.sections.map((x) => x.slice(x.indexOf('>') + 1, x.indexOf('</h2>')))),
-    JSON.stringify(['NWPS at the buoys', 'WAVEWATCH III at the buoys']));
+    JSON.stringify(['NWPS', 'WAVEWATCH III', 'How to read the tables', 'What is measured']));
   eq('/accuracy title', /<title>([^<]*)<\/title>/.exec(acc1.html)?.[1],
-    'How accurate are our forecasts? | Stormy Petrel');
+    'How close are the wave models behind our forecast? | Stormy Petrel');
+  const accText = acc1.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  check('/accuracy opens with the summary: 2 buoys, 20% a day ahead, 27% three days ahead',
+    accText.includes('Across 2 buoys over the last 28 days, NWPS, the model behind most of our wave '
+      + 'heights, was on average within 20% of the wave height the buoys measured a day ahead, and '
+      + 'within 27% three days ahead.'), (accText.match(/Across .{0,220}/) ?? [''])[0]);
+  check('...before the first table', accText.indexOf('Across 2 buoys') < accText.indexOf(' NWPS NOAA'));
   eq('/accuracy NWPS table, Florida, under 24 h', acc1.cell(0, 'Florida', 0),
-    `+0.1 ft / 0.8 ft 60 pairs · ${ydText}`);
-  eq('/accuracy NWPS table, California, under 24 h: 49 pairs', acc1.cell(0, 'California', 0),
-    `Too few pairs 49 · ${ydText}`);
-  eq('/accuracy WAVEWATCH III table, Florida, 1 day ahead (0.1 m / 0.2 m)', acc1.cell(1, 'Florida', 1),
-    `+0.3 ft / 0.7 ft 100 pairs · ${ydText}`);
+    '+0.1 ft / 0.8 ft 20% of 4.1 ft');
+  eq('/accuracy NWPS table, California, under 24 h: 49 hours', acc1.cell(0, 'California', 0),
+    'Too few hours');
+  check('/accuracy NWPS table says once what its figures cover: 2 buoys, 60 hours, yesterday',
+    accText.includes(`2 buoys. Each figure comes from 60 forecast hours, ${ydText}.`));
+  eq('/accuracy WAVEWATCH III table, Florida, 1 day ahead (0.1 m / 0.2 m of 2.0 m)', acc1.cell(1, 'Florida', 1),
+    '+0.3 ft / 0.7 ft 10% of 6.6 ft');
+  check('/accuracy region column is pinned on a phone, with a scroll hint',
+    /<th class="sticky left-0 z-10 bg-white[^"]*">Florida<\/th>/.test(acc1.html)
+    && acc1.html.includes('Swipe the table sideways for 1 to 3 days ahead'));
   eq('/accuracy WAVEWATCH III table has no NWPS rows', acc1.cell(1, 'California', 0), null);
   check('/accuracy shows no spot-against-buoy figures (the fixture has Oregon at -8.0 ft)',
     !acc1.html.includes('Oregon') && !acc1.html.includes('8.0 ft'));
@@ -1774,7 +1794,7 @@ async function main(): Promise<void> {
   // turns researched, so the region list must drop its "(unverified)".
   PENSACOLA.break_type_source = 'researched';
   // Item 15: California gains 11 pairs the day before yesterday.
-  ACCURACY.push(acc(isoDay(-2), 'buoy', 'nwps', 'California', 0, 11, -0.6, 2.2));
+  ACCURACY.push(acc(isoDay(-2), 'buoy', 'nwps', '46221', 0, 11, -0.6, 2.2, 11.0));
   const askedBefore = asked.length;
   await buildSite('second build, Jacksonville Beach Pier now has its time_zone, .next/cache kept');
   const rowRead = `spots?select=*&slug=eq.${JACKSONVILLE.slug}`;
@@ -1801,9 +1821,8 @@ async function main(): Promise<void> {
 
   // 15, after the second build: California's 60 pairs, read past the Data Cache.
   const acc2 = await accuracyPage();
-  check('/accuracy after the second build: NWPS California shows -0.3 ft / 0.7 ft over 60 pairs',
-    (acc2.cell(0, 'California', 0) ?? '').startsWith('\u22120.3 ft / 0.7 ft 60 pairs · '),
-    String(acc2.cell(0, 'California', 0)));
+  eq('/accuracy after the second build: NWPS California shows -0.3 ft / 0.7 ft over 60 hours',
+    acc2.cell(0, 'California', 0), '\u22120.3 ft / 0.7 ft 20% of 3.3 ft');
 
   /** The text of a page, tags removed. */
 function cpText(html: string): string {

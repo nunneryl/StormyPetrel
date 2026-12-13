@@ -371,12 +371,12 @@ export default function WindArticle() {
           {FORECAST_UPDATES}. Any model is less reliable at the spot level in
           complex terrain: trust it for the <em>timing and direction</em> of
           wind changes, and check the <em>strength</em> against the nearest
-          buoy or wind station before you commit to the drive. You can see
-          how our forecasts compare with what the buoys measured on our{' '}
+          buoy or wind station before you commit to the drive. We don&rsquo;t
+          score wind forecasts yet; our{' '}
           <Link href="/accuracy" className="text-cyan-600 hover:underline">
             accuracy page
-          </Link>
-          .
+          </Link>{' '}
+          scores the wave models against what the buoys measured.
         </p>
       </div>
 
