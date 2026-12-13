@@ -121,12 +121,13 @@ def test_the_real_roster_after_run_65():
     # pipeline/data/buoy_overrides.json) gives 11 more a buoy and clears three (Palm Beach, Caspar,
     # Jug Handle): 57 - 11 + 3 = 49. Table Tops Aguadilla's pin moved to the north coast at Ramey
     # (2026-11-30), where, as at Surfers Beach Aguadilla next door, no buoy is in reach: 50.
+    # Maryland's three spots pinned to 44084 (2026-12-13, pipeline/data/buoy_overrides.json): 47.
     import json
     from pipeline import config
     from pipeline.enrichment.geodata import load_buoy_snapshot
     roster = json.loads(config.DEFAULT_ENRICHED_OUTPUT.read_text())
     groups = [g for _s, g in A.scope(roster, load_buoy_snapshot())]
-    assert (groups.count("dropped"), groups.count("none")) == (0, 50)
+    assert (groups.count("dropped"), groups.count("none")) == (0, 47)
 
 
 # --------------------------------------------------------------------------- #

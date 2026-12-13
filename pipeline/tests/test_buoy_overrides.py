@@ -30,6 +30,10 @@ PINS = {    # group D, decided 2026-11-13: slug -> the buoy kept
     "breachway": "44085", "dana-point-california": "46285", "doran-beach": "46214",
     "the-k-s": "44085", "weekapaug": "44085", "salty-brine": "44085", "dunes-park": "44085",
     "squibnocket": "44085", "lucy-vincent": "44085",
+    # decided 2026-12-13: Maryland's three spots, whose line to 44084 runs inside the barrier
+    # beach behind Fenwick Island's bulge (10.5 to 14.9 km of land, over the 10 km limit).
+    "assateague-island-md": "44084", "ocean-city-md-28th-street": "44084",
+    "ocean-city-md-inlet": "44084",
 }
 EXCLUDES = {"kiahuna-beach": ["51212"], "poipu-beach": ["51212"]}
 
@@ -42,11 +46,11 @@ def _file():
     return json.loads(config.BUOY_OVERRIDES_FILE.read_text(encoding="utf-8"))["overrides"]
 
 
-def test_the_file_holds_the_fifteen_pins_and_two_exclusions():
+def test_the_file_holds_the_eighteen_pins_and_two_exclusions():
     ov = _file()
     assert {s: o["pin"] for s, o in ov.items() if "pin" in o} == PINS
     assert {s: o["exclude"] for s, o in ov.items() if "exclude" in o} == EXCLUDES
-    assert len(ov) == 17
+    assert len(ov) == 20
 
 
 def test_every_exception_says_why_and_on_what_evidence():
@@ -227,6 +231,9 @@ def test_the_committed_roster_is_run_75s_rule_plus_the_exceptions():
     ("Upper Trestles", "46277", 7.87),
     # the 250 m standoff kept their buoys
     ("Richardson Beach", "51206", 6.68), ("Fenwick Island", "44084", 8.85),
+    # pinned 2026-12-13: Maryland, 44084 at the distances run 75 measured from the rule's point
+    ("Ocean City MD Inlet", "44084", 24.0), ("Ocean City MD 28th Street", "44084", 23.25),
+    ("Assateague Island MD", "44084", 37.94),
 ])
 def test_named_spots_by_hand(name, buoy, km):
     s = _roster()[name]
@@ -237,6 +244,7 @@ def test_db_import_keeps_every_pairing():
     recs = [{k: s.get(k) for k in ("name", "lat", "lng", "nearest_buoy_id",
                                    "nearest_buoy_dist_km", "fallback_buoy_ids")}
             for s in _roster().values() if s.get("nearest_buoy_id")]
-    # 599 until Table Tops Aguadilla's pin moved (2026-11-30); 599 again with Popham Beach (2026-12-01)
-    assert len(recs) == 599
+    # 599 until Table Tops Aguadilla's pin moved (2026-11-30); 599 again with Popham Beach (2026-12-01);
+    # 602 with Maryland's three pins (2026-12-13)
+    assert len(recs) == 602
     assert _validate_coord_derived(recs) == 0
