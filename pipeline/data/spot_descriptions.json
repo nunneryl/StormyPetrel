@@ -890,13 +890,19 @@
     "written": "2026-12-10"
   },
   "assateague-island-md": {
-    "description": "Assateague Island MD is a beach break on a sand bottom that has both a left and a right in Maryland. The shore faces east-southeast, and swell reaches it from north-northeast round to south.\n\nAn east-southeast swell is the one to wait for, and a west-northwest wind is offshore.\n\nNearby spots: Ocean City MD Inlet (14 km) and Ocean City MD 28th Street (15 km).",
+    "description": "Assateague Island MD is a beach break on a sand bottom that has both a left and a right in Maryland. The shore faces east-southeast, and swell reaches it from north-northeast round to south.\n\nAn east-southeast swell is the one to wait for, and a west-northwest wind is offshore. The nearest buoy is the Bethany Beach buoy.\n\nNearby spots: Ocean City MD Inlet (14 km) and Ocean City MD 28th Street (15 km).",
     "facts": {
       "name": "Assateague Island MD",
       "state": "Maryland",
       "break_type": "beach",
       "hand": "both",
       "bottom": "sand",
+      "buoy": [
+        "44084",
+        "Bethany Beach",
+        38,
+        "buoy"
+      ],
       "tide_station": [
         "8570280",
         "Ocean City (fishing Pier)",
@@ -923,8 +929,8 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:f4841ec24bd8b975",
-    "written": "2026-12-10"
+    "signature": "v3:97e7d85482d35258",
+    "written": "2026-12-13"
   },
   "atlantic-beach": {
     "description": "Atlantic Beach is a beach break over a sandy bottom in Florida. It faces east, with a swell window from north round to south-southeast.\n\nIt wants an east swell and a west wind, which blows offshore. The nearest buoy is the Offshore Fernandina Beach buoy.\n\nNearby spots: Atlantic Blvd (3 km), Jacksonville Beach Pier (5 km) and Mayport Poles (5 km).",
@@ -17045,12 +17051,18 @@
     "written": "2026-12-10"
   },
   "ocean-city-md-28th-street": {
-    "description": "Ocean City MD 28th Street is a beach break on a sand bottom on the Maryland coast. The shore faces east-southeast, and swell reaches it from north-northeast to south-southwest.\n\nThe swell it wants comes from the east-southeast, and the offshore wind is from the west-northwest. There's a live cam from Ocean City Live.\n\nNearby spots: Ocean City MD Inlet (1 km), Fenwick Island (14 km) and Assateague Island MD (15 km).",
+    "description": "Ocean City MD 28th Street is a beach break on a sand bottom on the Maryland coast. The shore faces east-southeast, and swell reaches it from north-northeast to south-southwest.\n\nThe swell it wants comes from the east-southeast, and the offshore wind is from the west-northwest. There's a live cam from Ocean City Live, and wave readings come from the Bethany Beach buoy.\n\nNearby spots: Ocean City MD Inlet (1 km), Fenwick Island (14 km) and Assateague Island MD (15 km).",
     "facts": {
       "name": "Ocean City MD 28th Street",
       "state": "Maryland",
       "break_type": "beach",
       "bottom": "sand",
+      "buoy": [
+        "44084",
+        "Bethany Beach",
+        23,
+        "buoy"
+      ],
       "tide_station": [
         "8570282",
         "Ocean City (Isle of Wight Bay)",
@@ -17082,17 +17094,23 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:8850e42d29e76679",
-    "written": "2026-12-10"
+    "signature": "v3:49610cd0b2a30ec8",
+    "written": "2026-12-13"
   },
   "ocean-city-md-inlet": {
-    "description": "Ocean City MD Inlet is an exposed beach break over a rocky bottom on the Maryland coast. The shore faces east-southeast, and swell reaches it from north-northeast round to south-southwest.\n\nWait for swell from the east-southeast and wind from the west-northwest, which is offshore here. There's a live cam from The Wedge Bar.\n\nNearby spots: Ocean City MD 28th Street (1 km), Assateague Island MD (14 km) and Fenwick Island (15 km).",
+    "description": "Ocean City MD Inlet is an exposed beach break over a rocky bottom on the Maryland coast. The shore faces east-southeast, and swell reaches it from north-northeast round to south-southwest.\n\nWait for swell from the east-southeast and wind from the west-northwest, which is offshore here. There's a live cam from The Wedge Bar, and wave readings come from the Bethany Beach buoy.\n\nNearby spots: Ocean City MD 28th Street (1 km), Assateague Island MD (14 km) and Fenwick Island (15 km).",
     "facts": {
       "name": "Ocean City MD Inlet",
       "state": "Maryland",
       "break_type": "beach",
       "exposure": "exposed",
       "bottom": "rock",
+      "buoy": [
+        "44084",
+        "Bethany Beach",
+        24,
+        "buoy"
+      ],
       "tide_station": [
         "8570282",
         "Ocean City (Isle of Wight Bay)",
@@ -17124,8 +17142,8 @@
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:f6462c9fbe12a282",
-    "written": "2026-12-10"
+    "signature": "v3:3614c8eff2d91ee3",
+    "written": "2026-12-13"
   },
   "ocean-city-nj": {
     "description": "Ocean City NJ is a jetty break over a sandy bottom in New Jersey. The shore faces southeast, and swell reaches it from east-northeast to south-southwest.\n\nIt wants a southeast swell and a northwest wind, which blows offshore. There's a live cam from Jim Ginn, and wave readings come from the Bethany Beach buoy, 92 km away.\n\nNearby spots: 32nd Street (5 km), Quincy Ave (6 km) and Margate (7 km).",

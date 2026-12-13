@@ -19072,7 +19072,7 @@
     "enrichment_confidence": {
       "orientation": 1.0,
       "swell_window": 0.0,
-      "nearest_buoy": 0.0,
+      "nearest_buoy": 1.0,
       "nearest_tide_station": 1.0
     },
     "surf_forecast_url": "https://www.surf-forecast.com/breaks/Assateague",
@@ -19106,8 +19106,8 @@
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
     "time_zone": "America/New_York",
-    "nearest_buoy_id": null,
-    "nearest_buoy_dist_km": null,
+    "nearest_buoy_id": "44084",
+    "nearest_buoy_dist_km": 37.94,
     "fallback_buoy_ids": []
   },
   {
@@ -19138,7 +19138,7 @@
     "enrichment_confidence": {
       "orientation": 1.0,
       "swell_window": 0.0,
-      "nearest_buoy": 0.0,
+      "nearest_buoy": 1.0,
       "nearest_tide_station": 1.0
     },
     "surf_forecast_url": "https://www.surf-forecast.com/breaks/Ocean-City",
@@ -19172,8 +19172,8 @@
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
     "time_zone": "America/New_York",
-    "nearest_buoy_id": null,
-    "nearest_buoy_dist_km": null,
+    "nearest_buoy_id": "44084",
+    "nearest_buoy_dist_km": 23.25,
     "fallback_buoy_ids": []
   },
   {
@@ -19204,7 +19204,7 @@
     "enrichment_confidence": {
       "orientation": 1.0,
       "swell_window": 0.0,
-      "nearest_buoy": 0.0,
+      "nearest_buoy": 1.0,
       "nearest_tide_station": 1.0
     },
     "surf_forecast_url": "https://www.surf-forecast.com/breaks/Ocean-City",
@@ -19238,8 +19238,8 @@
     "tide_preference_source_url": null,
     "tide_preference_evidence": null,
     "time_zone": "America/New_York",
-    "nearest_buoy_id": null,
-    "nearest_buoy_dist_km": null,
+    "nearest_buoy_id": "44084",
+    "nearest_buoy_dist_km": 24.0,
     "fallback_buoy_ids": []
   },
   {

@@ -1,6 +1,12 @@
 {
   "_comment": "Buoy rule exceptions, keyed by spot slug, honoured by enrichment/buoys.compute_nearest_buoy (enrich) and by pipeline/buoy_assign.py (sw1-raycast buoy-assign), so a full run reproduces the committed roster. 'pin': the spot keeps this buoy whether or not the rule's line of sight passes (its distance is measured from the rule's point as usual, its fallbacks are the rule's passing buoys other than it); a pin to a station that is not a wave station on the list is ignored with a warning, so a pin never holds a silent buoy. 'exclude': these stations are never the spot's buoy or fallbacks. Every entry carries its reason and evidence. Decided 2026-11-13 after run 75.",
   "overrides": {
+    "assateague-island-md": {
+      "name": "Assateague Island MD",
+      "pin": "44084",
+      "reason": "Its line to 44084 (37.94 km) crosses 14.89 km of land, over the 10 km limit, but the land is the barrier beach the line runs along: the coast bulges east at Fenwick Island, so a straight line from the spot to the buoy runs just inside the beach, not across a headland or a bay. 44084 is the nearest working wave buoy on the same open coast (44009 reports no wave height), and Fenwick Island, on that coast between them, sees it clearly; the rule finds no buoy in sight within the cap.",
+      "evidence": "sw1-raycast run 75 (docs/face_validation/run-75) candidates; line traced over GSHHG v2.3.7 full resolution from the rule's 250 m standoff (still 9.5 to 12.8 km of land from 2 km offshore); NDBC realtime2 on 2026-12-13: 44084 reporting WVHT, 44009 not; decided 2026-12-13 so Maryland has a buoy and a row on /accuracy"
+    },
     "baileys-beach": {
       "name": "Baileys Beach",
       "pin": "44085",
@@ -68,6 +74,18 @@
       "pin": "44085",
       "reason": "Its line to 44085 (34.71 km) crosses 0.15 km of land: under 2 km, a point or bar of the same coast, so the nearer working buoy measures the water the spot faces; the rule's choice in sight is 44097 at 59.11 km.",
       "evidence": "sw1-raycast run 75 (docs/face_validation/run-75), line traced over GSHHG v2.3.7 full resolution; decided 2026-11-13 (group D)"
+    },
+    "ocean-city-md-28th-street": {
+      "name": "Ocean City MD 28th Street",
+      "pin": "44084",
+      "reason": "Its line to 44084 (23.25 km) crosses 12.88 km of land, over the 10 km limit, but the land is the barrier beach the line runs along: the coast bulges east at Fenwick Island, so a straight line from the spot to the buoy runs just inside the beach, not across a headland or a bay. 44084 is the nearest working wave buoy on the same open coast (44009 reports no wave height), and Fenwick Island, on that coast between them, sees it clearly; the rule finds no buoy in sight within the cap.",
+      "evidence": "sw1-raycast run 75 (docs/face_validation/run-75) candidates; line traced over GSHHG v2.3.7 full resolution from the rule's 250 m standoff (still 9.5 to 12.8 km of land from 2 km offshore); NDBC realtime2 on 2026-12-13: 44084 reporting WVHT, 44009 not; decided 2026-12-13 so Maryland has a buoy and a row on /accuracy"
+    },
+    "ocean-city-md-inlet": {
+      "name": "Ocean City MD Inlet",
+      "pin": "44084",
+      "reason": "Its line to 44084 (24.00 km) crosses 10.49 km of land, over the 10 km limit, but the land is the barrier beach the line runs along: the coast bulges east at Fenwick Island, so a straight line from the spot to the buoy runs just inside the beach, not across a headland or a bay. 44084 is the nearest working wave buoy on the same open coast (44009 reports no wave height), and Fenwick Island, on that coast between them, sees it clearly; the rule finds no buoy in sight within the cap.",
+      "evidence": "sw1-raycast run 75 (docs/face_validation/run-75) candidates; line traced over GSHHG v2.3.7 full resolution from the rule's 250 m standoff (still 9.5 to 12.8 km of land from 2 km offshore); NDBC realtime2 on 2026-12-13: 44084 reporting WVHT, 44009 not; decided 2026-12-13 so Maryland has a buoy and a row on /accuracy"
     },
     "poipu-beach": {
       "name": "Poipu Beach",
