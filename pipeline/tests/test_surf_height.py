@@ -160,14 +160,29 @@ def test_no_mark_without_a_stamp_to_append_to():
     assert ratings["Rockaway"][0]["face_correction_version"] == MARK
 
 
-def test_no_factors_file_no_step():
-    """With no factors every spot reads uncalibrated, Steamer Lane included: nothing is written."""
+def test_no_factors_file_no_step_while_the_factors_are_applied(monkeypatch):
+    """With face_correction.FACTORS_APPLIED and no factors, every spot reads uncalibrated,
+    Steamer Lane included: nothing is written."""
+    from pipeline.forecast import face_correction as FC
+    monkeypatch.setattr(FC, "FACTORS_APPLIED", True)
     spots, _, ratings = _setup()
     before = copy.deepcopy(ratings)
     for factors in ({}, None):
         stats = S.apply_surf_height(ratings, spots, factors, _slug)
         assert ratings == before
         assert stats["factors_missing"] is True and stats["hours_rewritten"] == 0
+
+
+def test_with_the_factors_not_applied_every_spot_gets_the_step():
+    """Since the California yardstick (#432) FACTORS_APPLIED is False and interpret.main hands
+    this step applied_face_factors(), {}: no spot is calibrated, so Steamer Lane's NWPS hour gets
+    the surf height like every other spot's, and the step is not reported as missing factors."""
+    from pipeline.forecast import face_correction as FC
+    assert FC.FACTORS_APPLIED is False and FC.applied_face_factors() == {}
+    spots, _, ratings = _setup()
+    stats = S.apply_surf_height(ratings, spots, {}, _slug)
+    assert stats["factors_missing"] is False and stats["spots_calibrated"] == 0
+    assert S.is_surf_row(ratings["Steamer Lane"][0]["face_correction_version"])
 
 
 def test_a_failure_leaves_every_row_as_it_was(monkeypatch):

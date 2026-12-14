@@ -19,6 +19,7 @@ import {
   type SourceKey,
   type Table,
 } from '@/lib/accuracy';
+import { CDIP_HOMEPAGE } from '@/lib/cdipCredit';
 
 // Listed: in the sitemap and the footer, indexed (lib/accuracy.test.mts).
 // The scores are written nightly (accuracy-score, 04:47 UTC), so a daily rebuild is enough.
@@ -237,7 +238,16 @@ export default async function AccuracyPage() {
         </p>
         <p>
           At 48 California spots, the hours already past come from CDIP&rsquo;s MOP model instead
-          of NWPS. MOP has no forecast hours on our pages, so it isn&rsquo;t scored here.
+          of NWPS. MOP has no forecast hours on our pages, so it isn&rsquo;t scored here. We also
+          check our heights at 137 California spots against MOP every week, to find spots whose
+          setup needs fixing.
+        </p>
+        <p className="text-sm text-text-secondary">
+          CDIP MOP data courtesy of{' '}
+          <a href={CDIP_HOMEPAGE} target="_blank" rel="noreferrer" className="text-link hover:underline">
+            CDIP, Scripps Institution of Oceanography
+          </a>
+          .
         </p>
         <p>
           When NOAA upgrades one of these models, as it did NWPS on 9 November 2026, the{' '}

@@ -248,6 +248,10 @@ check('the footer links it as "Forecast accuracy"',
 check('the forecasts, wind and buoys guides still link to it', ['app/learn/buoys/page.tsx',
   'app/learn/forecasts/page.tsx', 'app/learn/wind/page.tsx'].every((p) => read(p).includes('href="/accuracy"')));
 const wind = read('app/learn/wind/page.tsx').replace(/\s+/g, ' ');
+check('the page credits CDIP, linked to its homepage, for the MOP data the weekly check reads',
+  page.includes("import { CDIP_HOMEPAGE } from '@/lib/cdipCredit';") &&
+  page.replace(/\s+/g, ' ').includes("CDIP MOP data courtesy of{' '} <a href={CDIP_HOMEPAGE}") &&
+  page.includes('CDIP, Scripps Institution of Oceanography'));
 check("the wind guide says the page scores the wave models, not wind",
   wind.includes("We don&rsquo;t score wind forecasts yet; our{' '} <Link href=\"/accuracy\"") &&
   wind.includes('scores the wave models against what the buoys measured.') &&

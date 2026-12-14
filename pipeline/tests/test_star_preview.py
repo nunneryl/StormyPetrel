@@ -1229,6 +1229,67 @@ def test_the_median_factor_moves_spots_with_no_factor_too(monkeypatch):
     assert rep["delta_hours"] == {"2.0": 1} and rep["most_moved"][0]["factor_new"] is None
 
 
+def test_the_shown_height_under_a_factor_and_with_none():
+    """shown_face, worked by hand (the Steamer Lane fixture of test_face_correction): raw 7.71.
+    A factor 3.0 shows 7.71 / 3.0 = 2.57. With none: an NWPS-override hour shows the surf height,
+    Hs 7.71 / (period_factor(13.0, 'ww3') 1.175 x 3.281) = 1.99991 m at 13.0 s, broken at
+    0.78 x depth from 10 m: Hb 8.33851 ft x 0.70 = 5.84; any other hour shows the raw face."""
+    spot = {"swell_window_arcs": [{"min": 180, "max": 260, "span": 84}], "orientation_deg": 220.0}
+    row = {"face_ft": 2.57, "face_ft_raw": 7.71, "swell_tp": 13.0, "swell_dp": 220.0,
+           "swell_source": "nwps"}
+    assert SP.shown_face(row, spot, 3.0) == 2.57
+    assert SP.shown_face(row, spot, None) == 5.84
+    assert SP.shown_face(dict(row, swell_source="ww3"), spot, None) == 7.71
+    assert SP.shown_face({"face_ft": None}, spot, None) is None
+
+
+def test_the_switch_to_no_factors_moves_heights_and_stars_only_where_there_was_a_factor(monkeypatch):
+    """--factors-new none: the old file against no factors. A stand-in rater, stars = 2.0 x M / F
+    with a missing M or F read as 1.0, and the shown height as raw / F (raw with no factor).
+    M_old = median(2.0, 1.0) = 1.5; with no factors M is None.
+      A (F 2.0, raw 4.0): stars 2.0 x 1.5 / 2.0 = 1.5 -> 2.0 x 1 / 1 = 2.0; height 2.0 -> 4.0.
+      B (F 1.0, raw 3.0): stars 3.0 -> 2.0; height 3.0 -> 3.0.
+      D (no factor, Oregon): stars 3.0 -> 2.0, because this stand-in's M reaches every spot (the
+        real rater applies M only where F is set); height 5.0 -> 5.0."""
+    monkeypatch.setattr(SP, "rescore", lambda row, spot: {"stars": 1.0, "why": None})
+    monkeypatch.setattr(SP, "_slug", lambda name: name.lower())
+    monkeypatch.setattr(SP, "wired_rater", lambda row, spot, rb, f, m: 2.0 * (m or 1.0) / (f or 1.0))
+    monkeypatch.setattr(SP, "shown_face", lambda row, spot, f: round(row["face_ft_raw"] / (f or 1.0), 2))
+    names = {1: ("A", "California"), 2: ("B", "California"), 4: ("D", "Oregon")}
+    rows = [{"spot_id": 1, "valid_time": "t1", "stars": 1.5, "face_ft": 2.0, "face_ft_raw": 4.0},
+            {"spot_id": 2, "valid_time": "t1", "stars": 3.0, "face_ft": 3.0, "face_ft_raw": 3.0},
+            {"spot_id": 4, "valid_time": "t1", "stars": 3.0, "face_ft": 5.0, "face_ft_raw": 5.0}]
+    spots = {n: {"name": n} for n in "ABD"}
+    rep = SP.factors_compare(rows, spots, names, {"a": {"factor": 2.0}, "b": {"factor": 1.0}}, {})
+    h = rep["height"]
+    assert (h["reproduced"], h["not_reproduced"], h["changed_hours"]) == (3, 0, 1), h
+    assert h["changed_by_state"] == {"California": 1}
+    # after / before: A 4.0 / 2.0 = 2.0, B 1.0, D 1.0 -> sorted [1, 1, 2]: p25 1.0, median 1.0
+    assert h["ratio_after_over_before"] == {"n": 3, "p25": 1.0, "median": 1.0, "p75": 2.0}
+    assert h["spots_changed"] == 1 and h["most_raised"][0]["spot"] == "A"
+    assert (h["most_raised"][0]["height_before"], h["most_raised"][0]["height_after"]) == (2.0, 4.0)
+    assert rep["star_changes_by_state"] == {"California": 2, "Oregon": 1}
+
+
+def test_factors_new_none_means_no_factors(monkeypatch, capsys):
+    """--factors-new none loads nothing for the new side."""
+    seen = {}
+    monkeypatch.setattr(SP, "_fetch", lambda client, since: ({}, []))
+    monkeypatch.setattr(SP, "_by_name", lambda path: {})
+    monkeypatch.setattr(SP, "load_face_factors", lambda path=None: {"x": {"factor": 2.0}})
+    monkeypatch.setattr(SP, "factors_compare",
+                        lambda rows, before, names, old, new: seen.update(old=old, new=new) or
+                        {"median_factor_old": 2.0, "median_factor_new": None})
+    monkeypatch.setattr(SP, "_print_factors", lambda rep, since: None)
+    monkeypatch.setenv("SUPABASE_URL", "http://x")
+    monkeypatch.setenv("SUPABASE_SERVICE_KEY", "k")
+    import supabase
+    monkeypatch.setattr(supabase, "create_client", lambda url, key: object())
+    SP.main(["--baseline", "b.json", "--factors-old", "a.json", "--factors-new", "none",
+             "--out", "/dev/null"])
+    assert seen == {"old": {"x": {"factor": 2.0}}, "new": {}}
+
+
 @pytest.mark.parametrize("argv, message", [
     (["--factors-old", "a.json"], "--factors-old and --factors-new go together"),
     (["--factors-new", "b.json"], "--factors-old and --factors-new go together"),

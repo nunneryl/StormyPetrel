@@ -24,7 +24,10 @@ spot-hours, rating-preview run 31, dated in the post), the replay on the calibra
 (8,673 of 85,470 spot-hours, rating-preview run 32, dated in the post), and the replay of the
 forecast published on 21 October 2026 under the 20 kt changes (2,612 of 95,107 spot-hours,
 2,256 and 356 by change, rating-preview run 34, dated in the post). None is a number the
-code owns. What the code does own about these — that a calibrated spot's stars read its calibrated height times the
+code owns, and neither are the NWS Surf Zone Forecast shares the post quotes for the end of the
+calibration (47% inside and 50% below, then 64% and 31%, 10 November to 13 December 2026: sw1-raycast
+run 104, #432), nor the replay of the forecast published on 14 December 2026 without the factors
+(8,612 of 84,655 spot-hours, sw1-raycast run 105, dated in the post). What the code does own about these — that a calibrated spot's stars read its calibrated height times the
 median ratio while every other spot's read the model height, that item 6 describes a calibration older than the current file, and that MOP is
 read from its nowcast — is pinned below.
 
@@ -416,37 +419,34 @@ def test_the_mop_spot_count_is_the_tagged_roster():
     assert len(nwps) > len(_rated_spots()) / 2      # "Most spots: NWPS"
 
 
-def test_the_calibration_count_and_window_are_the_factor_files():
-    n = int(_says(r"\*\*Calibration at (\d+) California spots\.\*\*", "the calibrated spot count").group(1))
-    assert _post().count(f"{n} California spots") >= 3      # the table, this section, and "still working on"
-    data = _factors()
-    assert len(data["factors"]) == n
-    offices = {s["name"]: s.get("nwps_wfo") for s in _rated_spots()}
-    slug = lambda name: re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")  # noqa: E731
-    by_slug = {slug(name): wfo for name, wfo in offices.items()}
-    assert {by_slug.get(k) for k in data["factors"]} <= _CALIFORNIA_OFFICES
-    m = _says(r"over (\w+) weeks, (\d+) (\w+) to (\d+) (\w+) (\d{4})", "the calibration window")
-    t0 = datetime.datetime.strptime(f"{m.group(2)} {m.group(3)} {m.group(6)}", "%d %B %Y").date()
-    t1 = datetime.datetime.strptime(f"{m.group(4)} {m.group(5)} {m.group(6)}", "%d %B %Y").date()
-    window = data["measurement"]["window"]
-    assert (t0.isoformat(), t1.isoformat()) == (window["t0"], window["t1"]), window
-    # Every length the post gives the current window — the table's, this section's and the one in
-    # "what we're still working on" — is the file's. (Item 4's "earlier two-week windows" is plural
-    # and describes older files, so the singular pattern leaves it alone.)
-    weeks = {_WORDS[w] for w in _every(r"over (\w+) weeks", "how long the calibration was measured")}
-    weeks |= {_WORDS[w] for w in _every(r"single (\w+)-week window\b", "the window each factor comes from")}
-    assert {(t1 - t0).days} == {7 * w for w in weeks}, weeks
+def test_mop_is_a_check_on_the_factor_files_spots_and_nothing_divides():
+    """The post: MOP is a weekly check on 137 California spots, not a correction. The count is the
+    factor file's (the spots face-validation measures and the drift watch reads); the code divides
+    by none of them (face_correction.FACTORS_APPLIED False, applied_face_factors() empty)."""
+    from pipeline.forecast import face_correction as F
+    n = len(_factors()["factors"])
+    table = _says(r"\| Height check \| CDIP MOP \| (\d+) California spots: a weekly check on each spot's "
+                  r"setup, not a correction\. \|", "the data table's MOP row")
+    before = _says(r"Until December 2026 we divided the height at (\d+) California spots by each one's "
+                   r"typical ratio to MOP's\.", "what the calibration was")
+    _says(r"We still compare every one of those California spots with MOP each week\.", "the check")
+    item = _says(r"We check the (\d+) California spots against MOP every week", "item 4's check")
+    assert {int(m.group(1)) for m in (table, before, item)} == {n}, n
+    assert F.FACTORS_APPLIED is False and F.applied_face_factors() == {}
+    # The weekly check still reads MOP, so the post credits CDIP, linked as the site does.
+    _says(r"CDIP MOP data courtesy of \[CDIP, Scripps Institution of Oceanography\]\(https://cdip\.ucsd\.edu\)\.",
+          "the CDIP credit")
+    assert len(F.load_face_factors()) == n                       # the file the checks read
+    with open(os.path.join(ROOT, "scripts", "face_drift.py"), encoding="utf-8") as f:
+        drift = f.read()
+    assert 'FACTORS = os.path.join(ROOT, "pipeline", "data", "spot_face_factors.json")' in drift
 
-
-# --------------------------------------------------------------------------- #
-# The height scale: MOP's hours, the calibrated spots, and everywhere else      #
-# --------------------------------------------------------------------------- #
-def test_every_mop_and_calibrated_count_in_the_post_is_the_datas():
+def test_every_mop_count_in_the_post_is_the_datas_and_no_spot_is_called_calibrated_now():
     mop = sum(s.get("swell_window_source") == "cdip_mop" for s in _rated_spots())
     assert {int(n) for n in _every(r"(\d+) MOP spots", "the MOP spot count")} == {mop}
-    calibrated = len(_factors()["factors"])
-    assert {int(n) for n in _every(r"(\d+) calibrated California spots", "the calibrated spot count")} == {calibrated}
-
+    # "calibrated" survives only as history (item 6, and the replay dated 20 October 2026).
+    assert "calibrated California spots it reads" not in _post()
+    assert "At the 137 calibrated" not in _post() and "Calibration at" not in _post()
 
 def test_only_mops_own_hours_skip_the_period_boost():
     _says(r"MOP's own height, which carries no boost, never reaches the page\.", "that MOP's own height carries no boost")
@@ -465,31 +465,25 @@ def test_only_mops_own_hours_skip_the_period_boost():
         assert I.period_factor(16.0, source) > I.period_factor(6.0, source), source
 
 
-def test_calibrated_spots_are_divided_and_everything_else_is_left_as_the_model_made_it():
-    # The calibrated count is held to the factor file by
-    # test_every_mop_and_calibrated_count_in_the_post_is_the_datas.
-    _says(r"Outside the \d+ calibrated California spots, heights aren't calibrated against measurements, and "
-          r"that includes all the hours you can see at the 48 MOP spots", "which heights aren't corrected")
+def test_no_spot_is_divided_and_mop_keeps_its_own_height():
+    _says(r"No spot's height is calibrated against measurements, and that includes all the hours you can "
+          r"see at the 48 MOP spots", "that no height is corrected")
     from pipeline.forecast import face_correction as F
-    spots = [{"name": "Calibrated", "swell_window_source": "nwps"},
-             {"name": "Uncalibrated", "swell_window_source": "nwps"},
+    spots = [{"name": "Steamer Lane", "swell_window_source": "nwps"},
              {"name": "Mop", "swell_window_source": "cdip_mop"}]
     hour = {"face_ft": 4.0, "effective_size_ft": 4.0, "stars": 3.0,
             "wind_mult": 1.0, "tide_mult": 1.0, "chop_mult": 1.0, "period_quality": 1.0}
     ratings = {s["name"]: [dict(hour)] for s in spots}
-    # The MOP spot is given a factor on purpose: its height is MOP's own, so even a factor must not touch it.
-    F.apply_face_corrections(ratings, spots, factors={"calibrated": {"factor": 2.0}, "mop": {"factor": 3.0}},
-                             slug_for=lambda name: name.lower(), now=datetime.date(2026, 9, 25))
-    assert ratings["Calibrated"][0]["face_ft"] == 4.0 / 2.0      # "divide our height by each spot's typical ratio"
-    assert ratings["Uncalibrated"][0]["face_ft"] == 4.0          # "aren't corrected"
-    assert ratings["Mop"][0]["face_ft"] == 4.0                   # MOP's own height, never divided
-
+    st = F.apply_face_corrections(ratings, spots, factors=F.applied_face_factors(),
+                                  slug_for=lambda name: name.lower(), now=datetime.date(2026, 12, 14))
+    assert st["corrected_spots"] == 0 and st["stamp"] == "2:none:none"
+    assert ratings["Steamer Lane"][0]["face_ft"] == ratings["Mop"][0]["face_ft"] == 4.0
 
 def test_the_surf_height_paragraph_is_the_codes():
     """"What the number is" states the surf height's constants and where it applies; they are
     pipeline/forecast/surf_height.py's, and the step leaves the stars alone."""
     from pipeline.forecast import surf_height as S
-    _says(r"\*\*At every other spot, on the hours NWPS feeds\*\*, we take NWPS's height at its point off the "
+    _says(r"\*\*On the hours NWPS feeds\*\*, at every spot, we take NWPS's height at its point off the "
           r"spot as the height in 10 m of water, carry it in to where the waves break, and take 70% of that\.",
           "the surf height's recipe")
     _says(r"it breaks once it is about 0\.78 times as high as the water is deep", "the breaking ratio")
@@ -584,29 +578,14 @@ def _median_factor():
     return ratios[mid] if len(ratios) % 2 else (ratios[mid - 1] + ratios[mid]) / 2.0
 
 
-def test_calibrated_spots_are_rated_on_the_calibrated_height_times_the_median_ratio():
-    """The post says it under Size, under calibration, and in item 6, so all three are read,
-    and the code is held to them: a calibrated spot is sized at its calibrated height x M, i.e.
-    model height x M / F (interpret.rule_keywords' size_scale), every other spot on the model's
-    height, and the seam itself still divides only the height shown."""
-    m = _says(r"At the \d+ calibrated California spots it reads the calibrated height times "
-              rf"{_N}, the median of those spots' ratios between our model height and MOP's",
-              "that calibrated spots are sized on the calibrated height times the median")
-    published_m = float(m.group(1))
-    # "1.28" is the factor file's median to the post's two decimals.
-    assert abs(_median_factor() - published_m) <= 0.005, (_median_factor(), published_m)
-    ex = _says(rf"one that runs higher, like Pacifica Linda Mar at {_N}, rates lower, and one that runs "
-               rf"lower, like Steamer Lane at {_N}, rates higher\.", "the two examples")
-    factors = _factors()["factors"]
-    assert round(factors["pacifica-linda-mar"]["factor"], 2) == float(ex.group(1))
-    assert round(factors["steamer-lane"]["factor"], 2) == float(ex.group(2))
-    assert float(ex.group(1)) > published_m > float(ex.group(2))
-    _says(r"At every other spot the size score reads the model's height with the boost for longer-period "
-          r"swell \(see What the number is\): there's nothing to calibrate it against\.",
-          "that uncalibrated spots keep the model's height")
-    _says(rf"The star rating reads the calibrated height too, times {_N}, so these spots are rated "
-          r"on the same scale as everywhere else", "the calibration paragraph")
-    then = _says(r"We used to work out stars at the calibrated spots from the calibrated height\. The "
+def test_every_spot_is_sized_on_the_model_height_and_item_6_is_history():
+    """Size: every spot reads the model's height, the same way. Item 6 tells how the calibrated
+    spots were rated before, dated, and that they are now rated like every other spot. The
+    code: with no applied factor, rule_keywords' size scale is 1.0 at every spot."""
+    _says(r"The size score comes from the wave height after the swell-direction adjustment \(see the swell "
+          r"window, below\): the model's height with the boost for longer-period swell \(see What the number "
+          r"is\), at every spot, the same way\.", "that every spot is sized the same way")
+    then = _says(r"We used to work out stars at the calibrated California spots from the calibrated height\. The "
                  r"calibration in use then covered \d+ California spots, measured from (\d+) (\w+) to (\d+) (\w+) "
                  r"(\d{4}), and at all but \w+ of them that height was smaller than the uncalibrated one",
                  "why calibrated spots used to rate lower, dated to the calibration of the time")
@@ -614,39 +593,22 @@ def test_calibrated_spots_are_rated_on_the_calibrated_height_times_the_median_ra
                    r"hours rated 3 stars or more, against " + _N + r"% at uncalibrated spots; rated on the "
                    r"model's height instead, they came to " + _N + r"%\.",
                    "the 3-star shares, dated to the forecast they were measured on")
-    _says(rf"Now the rating reads their calibrated height times {_N} \(see Size\)\.", "what we changed")
-    # Item 6's earlier numbers describe an EARLIER factor file, so they must read as history: its
-    # window ended before the current file's began, and the forecast the shares were measured on
-    # was published before the current file was generated.
+    m = _says(rf"From 21 October 2026 the rating read their calibrated height times the median ratio between "
+              rf"our height and MOP's \(1\.59, then {_N} from 11 December\)", "the cal-median era")
+    assert abs(_median_factor() - float(m.group(1))) <= 0.005, (_median_factor(), m.group(1))
+    _says(r"Since the calibration ended they are rated on the model's height like every other spot\.",
+          "how they are rated now")
     _date = lambda d, mon, y: datetime.datetime.strptime(f"{d} {mon} {y}", "%d %B %Y").date()  # noqa: E731
     measurement = _factors()["measurement"]
     assert _date(then.group(3), then.group(4), then.group(5)) < \
         datetime.date.fromisoformat(measurement["window"]["t0"]), (then.groups(), measurement["window"])
     assert _date(*shares.group(1, 2, 3)) < \
         datetime.date.fromisoformat(measurement["generated_at"][:10]), (shares.groups(), measurement)
-    # The code. The rater sizes a calibrated spot at model height x M / F, which is calibrated
-    # height x M; with F = M that is the model height, so it "rates exactly as" on the model's.
-    reef = {"break_type": "reef", "bottom": "rock"}
-    assert I.rule_keywords(reef, None, None, None, 4.0, published_m, published_m)["size_scale"] == 1.0
-    assert I.rule_keywords(reef, None, None, None, 4.0, 1.47, published_m)["size_scale"] < 1.0
-    assert I.rule_keywords(reef, None, None, None, 4.0, 1.17, published_m)["size_scale"] > 1.0
-    assert I.rule_keywords(reef, None, None, None, 4.0, None, published_m)["size_scale"] == 1.0
-    # And the seam stays display-only: it divides the height shown and leaves the producer's
-    # effective size and stars alone. Expected values are read off the post's size table.
-    size = {x: y for x, y, _ in _curve_rows(["Height", "Size score"], "ft")}
     from pipeline.forecast import face_correction as F
-    spots = [{"name": "Calibrated", "swell_window_source": "nwps"},
-             {"name": "Uncalibrated", "swell_window_source": "nwps"}]
-    hour = {"face_ft": 4.0, "effective_size_ft": 4.0, "stars": size[4.0],
-            "wind_mult": 1.0, "tide_mult": 1.0, "chop_mult": 1.0, "period_quality": 1.0}
-    ratings = {s["name"]: [dict(hour)] for s in spots}
-    F.apply_face_corrections(ratings, spots, factors={"calibrated": {"factor": 2.0}},
-                             slug_for=lambda name: name.lower(), now=datetime.date(2026, 10, 4))
-    cal, unc = ratings["Calibrated"][0], ratings["Uncalibrated"][0]
-    assert (cal["face_ft"], unc["face_ft"]) == (4.0 / 2.0, 4.0)          # "the height we show"
-    assert cal["effective_size_ft"] == unc["effective_size_ft"] == 4.0   # the seam leaves it
-    assert cal["stars"] == unc["stars"] == size[4.0]                     # the seam leaves it
-
+    reef = {"break_type": "reef", "bottom": "rock"}
+    applied = F.applied_face_factors()
+    assert I.face_factors_by_name([{"name": "Steamer Lane", "lat": 0, "lng": 0}], applied) == {"Steamer Lane": None}
+    assert I.rule_keywords(reef, None, None, None, 4.0, None, F.median_face_factor(applied))["size_scale"] == 1.0
 
 def test_the_uncorrected_height_ratio_is_the_measured_median():
     m = _says(rf"At the California spots where we measured it, the uncorrected height was typically about "
@@ -688,13 +650,12 @@ def test_the_beach_break_table_is_the_beach_curve():
     assert I.SAND_CEILING_BREAK_TYPES == ("beach", "jetty")
 
 
-def test_closing_out_is_judged_at_the_calibrated_height():
-    _says(r"A spot whose model height is 12 ft but whose calibrated height is 6 ft doesn't close "
-          r"out; one whose calibrated height is 12 ft does", "the calibrated-height example")
+def test_closing_out_is_judged_on_the_height_the_size_score_reads():
+    assert "calibrated height is 6 ft" not in _post()
     assert I.closeout_factor(6.0) == 1.0 and I.closeout_factor(12.0) < 1.0
     spot = {"break_type": "beach", "bottom": "sand"}
-    assert I.rule_keywords(spot, None, None, None, 12.0, 2.0)["closeout_face_ft"] == 6.0
-
+    # With no applied factor the limit reads the effective height itself.
+    assert I.rule_keywords(spot, None, None, None, 12.0, None)["closeout_face_ft"] == 12.0
 
 def _cap_cell(cell):
     if cell == "no cap":

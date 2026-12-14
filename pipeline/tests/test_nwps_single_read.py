@@ -328,7 +328,9 @@ def test_interpret_overrides_from_the_artifact_it_rated_from():
     assert rc == 0, rc
     e = out["T"][0]
     assert e["swell_source"] == "nwps", e
-    assert e["face_ft"] == 7.71, e["face_ft"]      # 2.0 from --nwps, not 9.0 from the decoy
+    # 2.0 from --nwps, not 9.0 from the decoy: the producer's face, before the surf height
+    # (which every NWPS-override hour gets since the factors stopped being applied, #432)
+    assert e["face_ft_raw"] == 7.71, e["face_ft_raw"]
     assert e["hs"] == 2.0, e["hs"]                 # ...and the published hs is that same 2.0
     # The redirect is restored, so no later test inherits an absent factors file.
     assert fc.SPOT_FACE_FACTORS_FILE == saved_factors

@@ -815,9 +815,10 @@ def fetch_first(client, sid, since):
 def run(client, baseline, roster, since, *, factors=None, list_cycles=None, open_cycle=None,
         apply=apply_nwps_overrides, references=(), buoys=None, now=None, buoy_obs=None,
         stat_cycle=None, logger_versions=None, ndbc_obs=None, node_depths=None):
-    from .forecast.face_correction import load_face_factors, median_face_factor
+    from .forecast.face_correction import applied_face_factors, median_face_factor
     from .interpret import face_factors_by_name
-    factors = load_face_factors() if factors is None else factors
+    # Re-rated as interpret.main rates: the applied factors (none since the California yardstick).
+    factors = applied_face_factors() if factors is None else factors
     ceiling_factors = face_factors_by_name(roster, factors)
     m = median_face_factor(factors)
     list_cycles = list_cycles or (lambda w: {(d, c): u for d, c, u in

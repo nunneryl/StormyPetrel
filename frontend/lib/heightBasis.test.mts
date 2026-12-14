@@ -183,13 +183,13 @@ check('the map marker is the mark, with the label as its tooltip',
 check('no basis, no marker', heightBasisMarkHtml(null) === '');
 
 const post = read('content/blog/methodology.md');
-const quoted = /each spot's current height is marked with which it is: "([^"]+)" or "([^"]+)"\./.exec(post);
-check('the methodology post still names the labels', quoted !== null);
+// Since the California yardstick (#432) no spot is calibrated, so the post names the one label
+// every current height carries; the 'calibrated' label stays for rows written before.
+const quoted = /each spot's current height is marked "([^"]+)"\./.exec(post);
+check('the methodology post still names the label', quoted !== null);
 if (quoted) {
-  check(`the post's first label is the site's calibrated label: ${JSON.stringify(quoted[1])}`,
-    quoted[1] === HEIGHT_BASIS_LABEL.calibrated, HEIGHT_BASIS_LABEL.calibrated);
-  check(`the post's second label is the site's model label: ${JSON.stringify(quoted[2])}`,
-    quoted[2] === HEIGHT_BASIS_LABEL.model, HEIGHT_BASIS_LABEL.model);
+  check(`the post's label is the site's model label: ${JSON.stringify(quoted[1])}`,
+    quoted[1] === HEIGHT_BASIS_LABEL.model, HEIGHT_BASIS_LABEL.model);
 }
 
 // --------------------------------------------------------------------------- //

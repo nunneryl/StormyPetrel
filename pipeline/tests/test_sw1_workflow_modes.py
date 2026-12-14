@@ -28,7 +28,8 @@ def test_nwps_shelter_is_a_mode():
     assert re.findall(r"- ([a-z-]+)", options) == [
         "validate", "full", "star-preview", "tide-preview", "nwps-shelter", "rating-preview",
         "data-quality", "node-preview", "surf-preview", "period-preview", "nwps-cells",
-        "tide-station", "buoy-assign", "nwps-blank", "best-months", "face-validation", "face-swell"]
+        "tide-station", "buoy-assign", "nwps-blank", "best-months", "face-validation", "face-swell",
+        "yardstick"]
 
 
 def test_only_the_measurement_job_runs_for_nwps_shelter():
@@ -36,7 +37,7 @@ def test_only_the_measurement_job_runs_for_nwps_shelter():
     assert set(jobs) == {"raycast", "star-preview", "tide-preview", "nwps-shelter",
                          "rating-preview", "data-quality", "node-preview", "surf-preview",
                          "period-preview", "nwps-cells", "tide-station", "buoy-assign",
-                         "nwps-blank", "best-months", "face-validation", "face-swell"}
+                         "nwps-blank", "best-months", "face-validation", "face-swell", "yardstick"}
     assert _if(jobs["nwps-shelter"]) == "${{ inputs.mode == 'nwps-shelter' }}"
     assert _if(jobs["raycast"]) == (
         "${{ inputs.mode != 'star-preview' && inputs.mode != 'tide-preview' "
@@ -46,7 +47,7 @@ def test_only_the_measurement_job_runs_for_nwps_shelter():
         "&& inputs.mode != 'nwps-cells' && inputs.mode != 'tide-station' "
         "&& inputs.mode != 'buoy-assign' && inputs.mode != 'nwps-blank' "
         "&& inputs.mode != 'best-months' && inputs.mode != 'face-validation' "
-        "&& inputs.mode != 'face-swell' }}")
+        "&& inputs.mode != 'face-swell' && inputs.mode != 'yardstick' }}")
     assert _if(jobs["star-preview"]) == "${{ inputs.mode == 'star-preview' }}"
     assert _if(jobs["tide-preview"]) == "${{ inputs.mode == 'tide-preview' }}"
     assert _if(jobs["rating-preview"]) == "${{ inputs.mode == 'rating-preview' }}"
@@ -343,10 +344,14 @@ def test_the_star_preview_also_previews_candidate_face_factors():
     job = text.split("\n  star-preview:\n", 1)[1].split("\n  tide-preview:\n", 1)[0]
     step = job.split("- name: Preview candidate face factors against the baseline's (SELECT only)", 1)[1]
     step = step.split("\n      - name:", 1)[0]
-    assert "if [[ ! -f pipeline/data/spot_face_factors_candidate.json ]]; then" in step
+    assert "if [[ -f pipeline/data/spot_face_factors_candidate.json ]]; then" in step
+    assert "new=pipeline/data/spot_face_factors_candidate.json" in step
+    # ...and when the branch stops applying the factors while the baseline still applies them
+    assert ("elif grep -q '^FACTORS_APPLIED = False' pipeline/forecast/face_correction.py \\\n"
+            "              && ! git show \"$base:pipeline/forecast/face_correction.py\" | grep -q "
+            "'^FACTORS_APPLIED = False'; then\n            new=none") in step
     assert 'git show "$base:pipeline/data/spot_face_factors.json" > "$RUNNER_TEMP/factors_old.json"' in step
-    assert ("--factors-new pipeline/data/spot_face_factors_candidate.json "
-            "--out star_preview_factors.json") in step
+    assert '--factors-new "$new" --out star_preview_factors.json' in step
     assert "BASELINE_REF: ${{ inputs.baseline_ref }}" in step and "${{ inputs" not in step.split("run: |", 1)[1]
     assert "path: |\n            star_preview.json\n            star_preview_factors.json" in job
 
@@ -367,5 +372,29 @@ def test_the_face_swell_job_only_reads():
 def test_face_ratio_by_swell_selftest():
     import subprocess, sys
     done = subprocess.run([sys.executable, "scripts/face_ratio_by_swell.py", "--selftest"],
+                          cwd=WORKFLOW.parents[2], capture_output=True, text=True)
+    assert done.returncode == 0 and "ALL PASS" in done.stdout, done.stdout + done.stderr
+
+
+def test_the_yardstick_job_only_reads():
+    """The California yardstick's candidates (scripts/yardstick.py): forecasts, spots and
+    buoy_observations SELECTs, IEM, api.weather.gov and CDIP reads; no input reaches the shell and
+    nothing is written anywhere but the uploaded report."""
+    job = _jobs()["yardstick"]
+    assert _if(job) == "${{ inputs.mode == 'yardstick' }}"
+    assert "permissions:\n      contents: read\n" in job
+    assert "${{ inputs" not in job.split("run: |", 1)[1]
+    assert "python3 scripts/yardstick.py --out yardstick.json --pairs yardstick_pairs.json.gz" in job
+    assert "name: yardstick-${{ github.run_number }}" in job
+    assert "git push" not in job and "upsert" not in job and "contents: write" not in job
+    src = (WORKFLOW.parents[2] / "scripts" / "yardstick.py").read_text(encoding="utf-8")
+    # Every database call is a SELECT: each client.table(...) is followed by .select(.
+    calls = re.findall(r"\.table\(\"[a-z_]+\"\)\s*\.(\w+)\(", src)
+    assert calls and set(calls) == {"select"}, calls
+
+
+def test_yardstick_selftest():
+    import subprocess, sys
+    done = subprocess.run([sys.executable, "scripts/yardstick.py", "--selftest"],
                           cwd=WORKFLOW.parents[2], capture_output=True, text=True)
     assert done.returncode == 0 and "ALL PASS" in done.stdout, done.stdout + done.stderr

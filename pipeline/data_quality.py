@@ -1072,8 +1072,9 @@ def main(argv=None):
         from .star_preview import _fetch, _slug
         client = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
         names, rows = _fetch(client, since)
-    from .forecast.face_correction import load_face_factors, median_face_factor
-    factors = load_face_factors()
+    from .forecast.face_correction import applied_face_factors, factors_for_rows, median_face_factor
+    # The factors the published rows were rated with (version 3 on: none), else the live regime's.
+    factors = factors_for_rows(rows) if rows else applied_face_factors()
     m = median_face_factor(factors)
     focus = []
     if args.explain:
