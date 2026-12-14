@@ -6382,7 +6382,7 @@
     "written": "2026-12-10"
   },
   "doran-beach": {
-    "description": "Doran Beach is a sheltered beach break over a sandy bottom near Bodega Bay, California. Facing south-southeast, it is open to swell from south-southwest to southwest.\n\nA south-southwest swell is the one to wait for, and a north-northwest wind is offshore. There's a live cam from UC Davis Bodega Marine Laboratory, and the nearest buoy is the Point Reyes buoy, 55 km away.\n\nNearby spots: Salmon Creek Beach (4 km), Dillon Beach (10 km) and Jenner Beach (17 km).",
+    "description": "Doran Beach is a sheltered beach break over a sandy bottom near Bodega Bay, California. Facing south, it is open to swell from south to northwest.\n\nA southwest swell is the one to wait for, and a north wind is offshore. There's a live cam from UC Davis Bodega Marine Laboratory, and the nearest buoy is the Point Reyes buoy, 55 km away.\n\nNearby spots: Salmon Creek Beach (4 km), Dillon Beach (10 km) and Jenner Beach (17 km).",
     "facts": {
       "name": "Doran Beach",
       "state": "California",
@@ -6417,18 +6417,18 @@
           17
         ]
       ],
-      "facing": "south-southeast",
+      "facing": "south",
       "window": [
         [
-          "south-southwest",
-          "southwest"
+          "south",
+          "northwest"
         ]
       ],
-      "best_swell": "south-southwest",
-      "offshore_wind": "north-northwest"
+      "best_swell": "southwest",
+      "offshore_wind": "north"
     },
-    "signature": "v3:5e3877181705c14a",
-    "written": "2026-12-10"
+    "signature": "v3:d1549b85e61c6624",
+    "written": "2026-12-14"
   },
   "drakes-island": {
     "description": "Drakes Island sits in Maine. Facing southeast, it is open to swell from northeast to south-southwest.\n\nIt works best on a southeast swell, with an offshore wind from the northwest. Wave readings come from the Western Maine Shelf buoy.\n\nNearby spots: Wells Beach (1 km), Crescent Beach (3 km) and Moody Point (5 km).",

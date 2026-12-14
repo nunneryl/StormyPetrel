@@ -705,8 +705,8 @@
       "name": "Doheny State Beach"
     },
     "doran-beach": {
-      "orientation_deg": 152.0,
-      "cardinal": "SSE",
+      "orientation_deg": 180.0,
+      "cardinal": "S",
       "name": "Doran Beach"
     },
     "drakes-island": {

@@ -2485,17 +2485,17 @@
     "is_valid_surf_spot": true,
     "coord_fix_applied": true,
     "coord_fix_note": "Position refinement from orientation_apply_manifest (2026-06-16).",
-    "orientation_deg": 152.0,
-    "offshore_wind_deg": 332.0,
+    "orientation_deg": 180.0,
+    "offshore_wind_deg": 0.0,
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
-        "min": 201,
-        "max": 215,
-        "span": 18
+        "min": 176,
+        "max": 315,
+        "span": 139
       }
     ],
-    "optimal_swell_dir": 208,
+    "optimal_swell_dir": 225,
     "swell_window_source": "nwps",
     "nearest_tide_station_id": "9415625",
     "nearest_tide_station_dist_km": 2.74,
