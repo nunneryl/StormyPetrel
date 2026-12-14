@@ -499,18 +499,26 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           BASELINE_REF: ${{ inputs.baseline_ref }}
+        # Also when this branch stops applying the factors (face_correction.FACTORS_APPLIED False)
+        # and the baseline still applies them: every published hour re-rated and re-shown with no
+        # factor (--factors-new none), the California yardstick's switch.
         run: |
           set -euo pipefail
-          if [[ ! -f pipeline/data/spot_face_factors_candidate.json ]]; then
-            echo "no candidate face factors on this branch: no factors preview"
-            exit 0
-          fi
           base="${BASELINE_REF:-main}"
           git rev-parse --verify --quiet "$base^{commit}" >/dev/null || base="origin/$base"
+          if [[ -f pipeline/data/spot_face_factors_candidate.json ]]; then
+            new=pipeline/data/spot_face_factors_candidate.json
+          elif grep -q '^FACTORS_APPLIED = False' pipeline/forecast/face_correction.py \
+              && ! git show "$base:pipeline/forecast/face_correction.py" | grep -q '^FACTORS_APPLIED = False'; then
+            new=none
+          else
+            echo "no candidate face factors and no switch in applying them: no factors preview"
+            exit 0
+          fi
           git show "$base:pipeline/data/spot_face_factors.json" > "$RUNNER_TEMP/factors_old.json"
           python -m pipeline.star_preview --baseline "$RUNNER_TEMP/baseline.json" \
             --factors-old "$RUNNER_TEMP/factors_old.json" \
-            --factors-new pipeline/data/spot_face_factors_candidate.json --out star_preview_factors.json
+            --factors-new "$new" --out star_preview_factors.json
 
       - name: Upload the report
         if: ${{ always() }}

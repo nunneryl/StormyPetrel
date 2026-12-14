@@ -344,10 +344,14 @@ def test_the_star_preview_also_previews_candidate_face_factors():
     job = text.split("\n  star-preview:\n", 1)[1].split("\n  tide-preview:\n", 1)[0]
     step = job.split("- name: Preview candidate face factors against the baseline's (SELECT only)", 1)[1]
     step = step.split("\n      - name:", 1)[0]
-    assert "if [[ ! -f pipeline/data/spot_face_factors_candidate.json ]]; then" in step
+    assert "if [[ -f pipeline/data/spot_face_factors_candidate.json ]]; then" in step
+    assert "new=pipeline/data/spot_face_factors_candidate.json" in step
+    # ...and when the branch stops applying the factors while the baseline still applies them
+    assert ("elif grep -q '^FACTORS_APPLIED = False' pipeline/forecast/face_correction.py \\\n"
+            "              && ! git show \"$base:pipeline/forecast/face_correction.py\" | grep -q "
+            "'^FACTORS_APPLIED = False'; then\n            new=none") in step
     assert 'git show "$base:pipeline/data/spot_face_factors.json" > "$RUNNER_TEMP/factors_old.json"' in step
-    assert ("--factors-new pipeline/data/spot_face_factors_candidate.json "
-            "--out star_preview_factors.json") in step
+    assert '--factors-new "$new" --out star_preview_factors.json' in step
     assert "BASELINE_REF: ${{ inputs.baseline_ref }}" in step and "${{ inputs" not in step.split("run: |", 1)[1]
     assert "path: |\n            star_preview.json\n            star_preview_factors.json" in job
 

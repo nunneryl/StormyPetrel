@@ -1,5 +1,22 @@
 """Per-spot multiplicative correction of the DISPLAYED face_ft against CDIP MOP. Display only.
 
+NOT APPLIED SINCE THE CALIFORNIA YARDSTICK (#432, sw1-raycast run 104): FACTORS_APPLIED is False.
+Dividing by the factor put the calibrated California spots on MOP's significant height before
+breaking while every other spot shows a breaking-face estimate, so California read lower than
+everywhere else on the same swell (47% of daytime hours inside the NWS Surf Zone Forecast range
+against 64% on the uncalibrated formula). Every spot now shows the same formula: the surf height
+on NWPS-override hours (forecast/surf_height.py), the producer's face elsewhere; the raters size
+every spot on the model's face with no factor. The factors file is kept and still measured, as a
+CHECK against MOP: face-validation (scripts/mop_face_validation.py, build_face_factors.py), the
+Monday drift watch (scripts/face_drift.py) and the setup list (scripts/yardstick.py) all read it.
+applied_face_factors() is what the pipeline divides and sizes by: {} while FACTORS_APPLIED is
+False, so every row's stamp reads "2:none:none" (no divisor applied). A replay of published hours
+reads the factors their run applied off that stamp (factors_for_rows). FACE_CORRECTION_VERSION
+stays 2: face_ft_raw means exactly what it meant (the producer's face, before anything changes
+it), so a MOP measurement spanning the switch is still one measurement and the harness's
+seam-code check stays quiet.
+Everything below describes the seam as it runs when the factors ARE applied.
+
 THE MEASUREMENT. For each California spot on the NWPS tier, the MOP validation harness
 measured face_ft / (MOP Hs x 3.281) over ~334 joined hours. The median of that ratio is the
 spot's FACTOR, and it is a DIVISOR: corrected_face = published_face / factor. A factor of
@@ -114,11 +131,18 @@ log = logging.getLogger("pipeline.forecast.face_correction")
 #   1  divided face_ft AND effective_size_ft, and re-rated stars from the divided size
 #   2  divides face_ft only; effective_size_ft and stars are the producer's
 #
+# FACTORS_APPLIED False (the California yardstick, #432) is NOT a new version: the seam's
+# arithmetic is unchanged, it is handed no factors, and its stamp says so ("2:none:none").
+#
 # face_ft_raw means the same under both: the face before anything divided it. Version 2 also
 # wrote the p25/p75 band until 2026-10-21. Dropping it did NOT bump the version: face_ft and
 # face_ft_raw are unchanged, and migration 017 defines <code> as the face ARITHMETIC, so a MOP
 # measurement spanning that date is still one measurement.
 FACE_CORRECTION_VERSION = 2
+
+# THE FACTORS ARE A CHECK, NOT A DIVISOR (the module docstring). True puts back the division
+# and the factor sizing.
+FACTORS_APPLIED = False
 
 # The two provenance keys the seam writes on every rated hour. Named once so the tests, the
 # db_import record and the "which fields did the seam leave alone" checks all agree on the
@@ -235,6 +259,35 @@ def load_face_factors(path=None, overrides_path=None):
             log.warning("face factor for %r (%s) not applied: %s. Re-measure it at the new node: %s",
                         slug, rec["factor"], rec["suspended"], REGEN_COMMAND)
     return out
+
+
+def applied_face_factors(path=None, overrides_path=None):
+    """The factors the pipeline divides by and the raters size with: load_face_factors() while
+    FACTORS_APPLIED, else {}. The MOP checks read load_face_factors() itself."""
+    return load_face_factors(path, overrides_path) if FACTORS_APPLIED else {}
+
+
+def stamped_without_factors(version):
+    """True when a row's stamp says its run applied no factors: "<code>:none:none", with or
+    without the surf height's mark after it. False for a stamp with a fingerprint, and for an
+    unstamped row (written before migration 017, when the factors were applied)."""
+    parts = str(version).split("+", 1)[0].split(":") if version else []
+    return len(parts) == 3 and parts[1:] == ["none", "none"]
+
+
+def factors_for_rows(rows, factors=None):
+    """The factors the run that wrote *rows* applied, for a replay of them: {} when every row's
+    stamp says none were applied (stamped_without_factors), else the factors file (*factors*, or
+    load_face_factors()). A window holding both regimes takes the file and logs it: its
+    factor-free hours will not reproduce, and a replay counts what does not reproduce rather
+    than comparing it."""
+    flags = {stamped_without_factors(r.get("face_correction_version")) for r in rows}
+    if flags == {True}:
+        return {}
+    if True in flags:
+        log.warning("factors_for_rows: the rows span the switch to applying no factors; "
+                    "replaying them with the factors file, so the factor-free hours will not reproduce")
+    return load_face_factors() if factors is None else factors
 
 
 def face_correction_stamp(factors):

@@ -2183,15 +2183,19 @@ def main(argv: list[str] | None = None) -> int:
             n_hours_overwritten, n_hours_kept,
         )
 
-    # ONE READ OF THE FACE FACTORS for the run: the beach-break ceiling in all three raters
-    # reads them (the calibrated face), and the correction seam below divides by the same
+    # ONE READ OF THE APPLIED FACE FACTORS for the run: the beach-break ceiling in all three
+    # raters reads them (the calibrated face), and the correction seam below divides by the same
     # dict, so the height shown and the face the ceiling reads cannot come from two files.
-    from .forecast.face_correction import load_face_factors, median_face_factor
-    face_factors = load_face_factors()
+    # applied_face_factors() is {} while face_correction.FACTORS_APPLIED is False (the
+    # California yardstick, #432): no spot is divided or sized by a factor, and the surf height
+    # reaches every NWPS-override hour. The factors file stays a check against MOP.
+    from .forecast.face_correction import applied_face_factors, median_face_factor
+    face_factors = applied_face_factors()
     ceiling_factors = face_factors_by_name(spots, face_factors)
     median_factor = median_face_factor(face_factors)
-    log.info("interpret: rating on the calibrated face — %d spot(s) with a MOP factor, median "
-             "factor M = %s", sum(f is not None for f in ceiling_factors.values()), median_factor)
+    log.info("interpret: face factors applied at %d spot(s) (median factor M = %s); with none, "
+             "every spot is rated and shown on the same formula",
+             sum(f is not None for f in ceiling_factors.values()), median_factor)
     ratings = compute_ratings(spots, nwps, tides, buoys, ww3, ceiling_factors=ceiling_factors,
                               median_factor=median_factor)
 

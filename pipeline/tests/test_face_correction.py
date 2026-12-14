@@ -26,6 +26,8 @@ import datetime
 import json
 import logging
 
+import pytest
+
 from pipeline.config import FACE_FACTOR_MAX_AGE_DAYS
 from pipeline.forecast import face_correction as FC
 
@@ -675,7 +677,14 @@ def test_the_loader_preserves_the_provenance_fields():
 # 9 — the seam is wired into interpret.main, AFTER both overrides              #
 # --------------------------------------------------------------------------- #
 
-def test_the_seam_runs_after_both_overrides_in_interpret_main():
+@pytest.fixture()
+def applied(monkeypatch):
+    """The factors applied, as they were until the California yardstick (#432): the three
+    interpret.main tests below pin the division path, which FACTORS_APPLIED = True restores."""
+    monkeypatch.setattr(FC, "FACTORS_APPLIED", True)
+
+
+def test_the_seam_runs_after_both_overrides_in_interpret_main(applied):
     """THE PLACEMENT, pinned end to end. interpret.main is ordered
 
         compute_ratings        -> rate_spot writes face_ft   (producers 2 + 3)
@@ -732,7 +741,7 @@ def test_the_seam_runs_after_both_overrides_in_interpret_main():
     assert e["face_ft"] == 2.57, ("the seam did not run, or ran before an override", e["face_ft"])
 
 
-def test_through_interpret_main_a_calibrated_spot_is_sized_on_its_calibrated_face():
+def test_through_interpret_main_a_calibrated_spot_is_sized_on_its_calibrated_face(applied):
     """THE DECISION, end to end: rate_spot, both overrides and the seam, on fixture files.
 
     Two spots with IDENTICAL geometry and an identical NWPS hour; only Steamer Lane has a
@@ -811,6 +820,77 @@ def test_through_interpret_main_a_calibrated_spot_is_sized_on_its_calibrated_fac
     assert {k: v for k, v in cal.items() if k not in skip} == \
         {k: v for k, v in twin.items() if k not in skip}, (cal, twin)
 
+
+
+def test_with_the_factors_not_applied_a_calibrated_spot_rates_and_shows_like_its_twin():
+    """THE CALIFORNIA YARDSTICK (#432), end to end: the fixture of the test above, with
+    FACTORS_APPLIED as committed (False). Steamer Lane still has a factor in the file, but
+    nothing divides by it and no rater sizes on it: it rates and shows exactly like its twin.
+
+    Hand-computed, from the test above: both sized on 7.71035 ft -> 4.5 stars; both shown the
+    surf height, 5.84. The stamp says no factors were applied: "2:none:none", then the surf
+    height's mark. face_ft_raw is the producer's face, 7.71, as before."""
+    import contextlib, io, tempfile
+    from pathlib import Path as _P
+    from pipeline import interpret
+
+    assert FC.FACTORS_APPLIED is False
+    tmp = _P(tempfile.mkdtemp())
+    geometry = {"lat": 36.9515, "lng": -122.0256, "swell_window_source": "nwps",
+                "orientation_deg": 220.0, "optimal_swell_dir": 220, "nwps_wfo": "mtr",
+                "swell_window_arcs": [{"min": 180, "max": 260, "span": 84}]}
+    hour = {"valid_time": "2026-09-01T00:00:00Z", "hs": 2.0, "tp": 13.0, "dp": 220.0,
+            "swell_hs": 2.0}
+    (tmp / "spots.json").write_text(json.dumps([
+        dict(geometry, name="Steamer Lane", slug="steamer-lane"),
+        dict(geometry, name="Steamer Twin", slug="steamer-twin"),
+        dict(geometry, name="Other Spot", slug="other-spot")]))
+    (tmp / "nwps.json").write_text(json.dumps({"Steamer Lane": [dict(hour)],
+                                               "Steamer Twin": [dict(hour)]}))
+    (tmp / "tides.json").write_text(json.dumps({}))
+    rec = {"hours": 334, "measured_on": "2026-09-01", "source": "scripts/mop_face_validation.py"}
+    (tmp / "factors.json").write_text(json.dumps({"factors": {
+        "steamer-lane": dict(rec, factor=3.0), "other-spot": dict(rec, factor=1.0)}}))
+    saved = FC.SPOT_FACE_FACTORS_FILE
+    try:
+        FC.SPOT_FACE_FACTORS_FILE = tmp / "factors.json"
+        logging.disable(logging.CRITICAL)
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = interpret.main(["--spots", str(tmp / "spots.json"),
+                                 "--nwps", str(tmp / "nwps.json"),
+                                 "--tides", str(tmp / "tides.json"),
+                                 "--output", str(tmp / "out.json")])
+        out = json.loads((tmp / "out.json").read_text())
+    finally:
+        logging.disable(logging.NOTSET)
+        FC.SPOT_FACE_FACTORS_FILE = saved
+        for f in tmp.iterdir():
+            f.unlink()
+        tmp.rmdir()
+
+    assert rc == 0, rc
+    cal, twin = out["Steamer Lane"][0], out["Steamer Twin"][0]
+    assert cal == twin, (cal, twin)
+    assert (cal["face_ft"], cal["face_ft_raw"], cal["stars"]) == (5.84, 7.71, 4.5), cal
+    assert cal["face_correction_version"] == "2:none:none+surf:k0.70:d10:g0.78"
+    # The file is still there to check against MOP: only the applied set is empty.
+    assert FC.applied_face_factors() == {} and FC.load_face_factors() != {}
+
+
+def test_stamped_without_factors_and_factors_for_rows():
+    """Which factors a replay uses, read off the rows' stamps."""
+    assert FC.stamped_without_factors("2:none:none")
+    assert FC.stamped_without_factors("2:none:none+surf:k0.70:d10:g0.78:windsea")
+    assert not FC.stamped_without_factors("2:2026-12-11:e8f56ae1")
+    assert not FC.stamped_without_factors("2:2026-12-11:e8f56ae1+surf:k0.70:d10:g0.78")
+    assert not FC.stamped_without_factors(None) and not FC.stamped_without_factors("")
+    f = {"x": {"factor": 2.0}}
+    none = [{"face_correction_version": "2:none:none"}]
+    some = [{"face_correction_version": "2:2026-12-11:e8f56ae1"}]
+    assert FC.factors_for_rows(none, f) == {}
+    assert FC.factors_for_rows(some, f) is f
+    assert FC.factors_for_rows(none + some, f) is f          # both regimes: the file, logged
+    assert FC.factors_for_rows([{"face_correction_version": None}], f) is f   # pre-017
 
 
 def test_the_generator_excludes_the_mop_tier_from_the_committed_file():
@@ -975,7 +1055,7 @@ if __name__ == "__main__":
     _run_all()
 
 
-def test_interpret_main_hands_the_median_factor_to_every_rater():
+def test_interpret_main_hands_the_median_factor_to_every_rater(applied):
     """main reads the factor file once and passes M to compute_ratings (rate_spot) and to both
     overrides. A spot off the NWPS tier is rated by rate_spot itself, so its stars show whether
     compute_ratings got M; the MOP override is replaced by a recorder, since its real fetch

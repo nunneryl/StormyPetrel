@@ -187,17 +187,19 @@ def apply_surf_height(ratings, spots, factors, slug_for=None):
     hours kept because another rater fed them, and NWPS-override hours with no face or no
     rated period (they keep their face and get no mark).
 
-    NO FACTORS, NO STEP. With no factors file every spot reads as uncalibrated, and the
-    California spots the factors exist for would get this height in place of the one they are
-    calibrated to; a run with no file rewrites nothing and says so (factors_missing)."""
-    from .face_correction import spot_factor
+    NO FACTORS, NO STEP, WHILE THE FACTORS ARE APPLIED. With face_correction.FACTORS_APPLIED and
+    no factors file every spot reads as uncalibrated, and the California spots the factors exist
+    for would get this height in place of the one they are calibrated to; such a run rewrites
+    nothing and says so (factors_missing). With FACTORS_APPLIED False (since the California
+    yardstick, #432) *factors* is applied_face_factors(), {}, and every spot gets the step."""
+    from .face_correction import FACTORS_APPLIED, spot_factor
     if slug_for is None:
         from ..enrich import _slug_for as slug_for      # noqa: PLC0415 - avoids a cycle
     by_name = {s.get("name"): s for s in spots if s.get("name")}
     todo, stats = [], {"spots_calibrated": 0, "spots_rewritten": 0, "hours_rewritten": 0,
                        "hours_wind_sea": 0, "hours_kept_by_source": 0, "hours_without_inputs": 0,
-                       "factors_missing": not factors}
-    if not factors:
+                       "factors_missing": FACTORS_APPLIED and not factors}
+    if stats["factors_missing"]:
         return stats
     for name, entries in ratings.items():
         spot = by_name.get(name)

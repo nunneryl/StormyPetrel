@@ -192,7 +192,7 @@ from datetime import datetime, timezone
 from statistics import median
 
 from .config import TIDE_RATED_SOURCES
-from .forecast.face_correction import load_face_factors, spot_factor
+from .forecast.face_correction import factors_for_rows, load_face_factors, spot_factor
 from .forecast.mop import mop_optimal
 from .forecast.nwps_nearshore import _bearing, _haversine_km, nwps_stars
 from .interpret import (
@@ -237,7 +237,7 @@ FORECAST_COLS = ("spot_id, valid_time, hs, tp, dp, swell_hs, swell_tp, swell_dp,
                  + ", ".join(PARTITION_COLS)
                  + ", swell_source, face_ft, face_ft_raw, dir_gain, wind_mult, tide_mult, "
                    "chop_mult, period_quality, effective_size_ft, stars, tide_norm, "
-                   "wind_speed, wind_dir, chop_ratio")
+                   "wind_speed, wind_dir, chop_ratio, face_correction_version")
 
 
 def group_of(kind):
@@ -819,6 +819,27 @@ def wired_rater(row, spot, rb, factor, median_factor=None):
                                            median_factor))
 
 
+def shown_face(row, spot, factor):
+    """The height the site shows for a published row under *factor*: raw / factor at a spot with
+    a factor (the seam); else the surf height on an NWPS-override hour (forecast/surf_height.py,
+    as apply_surf_height computes it) and the producer's face (face_ft_raw) on any other. None
+    when the row has no face."""
+    from .forecast.surf_height import NWPS_OVERRIDE_SOURCES, sized_hs, surf_face_ft, surf_period
+    raw = _num(row.get("face_ft_raw"))
+    if raw is None:
+        raw = _num(row.get("face_ft"))
+    if raw is None:
+        return None
+    if factor:
+        return round(raw / factor, 2)
+    if row.get("swell_source") in NWPS_OVERRIDE_SOURCES:
+        hs = sized_hs(row)
+        tp, _ws = surf_period(row, spot.get("swell_window_arcs"), spot.get("orientation_deg"))
+        if hs is not None and tp:
+            return round(float(surf_face_ft([hs], [tp])[0]), 2)
+    return raw
+
+
 def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
     """A NEW FACE-FACTORS FILE against the factors the published window was rated with.
 
@@ -830,6 +851,8 @@ def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
     a spot with no factor in either file still moves when M moves. SELECT only."""
     m_old, m_new = median_factor(old_factors), median_factor(new_factors)
     replay, unreplayable = Counter(), Counter()
+    height = {"reproduced": 0, "not reproduced": 0, "changed": 0, "ratios": [],
+              "by_state": Counter(), "stars_by_state": Counter()}
     deltas, per_spot = Counter(), defaultdict(lambda: {"hours": 0, "changed": 0, "up": 0,
                                                         "down": 0, "max_up": 0.0,
                                                         "max_down": 0.0, "sum": 0.0})
@@ -853,7 +876,23 @@ def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
         after = wired_rater(row, spot, rb, f_new, m_new)
         d = round(after - before, 1)
         deltas[d] += 1
+        if d:
+            height["stars_by_state"][state or "none"] += 1
+        # THE HEIGHT SHOWN, before and after: before must reproduce the published face_ft.
+        h0, h1 = _num(row.get("face_ft")), None
         ps = per_spot[name]
+        if h0 is not None and shown_face(row, spot, f_old) == round(h0, 2):
+            height["reproduced"] += 1
+            h1 = shown_face(row, spot, f_new)
+            if h1 is not None and h1 != round(h0, 2):
+                height["changed"] += 1
+                height["by_state"][state or "none"] += 1
+            if h1 is not None and h0 > 0:
+                height["ratios"].append(h1 / h0)
+                ps.setdefault("h_before", []).append(h0)
+                ps.setdefault("h_after", []).append(h1)
+        elif h0 is not None:
+            height["not reproduced"] += 1
         ps.update(state=state, factor_old=f_old, factor_new=f_new)
         ps["hours"] += 1
         ps["sum"] += d
@@ -866,6 +905,9 @@ def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
     for name, ps in per_spot.items():
         ps = dict(ps)
         ps["mean_change"] = round(ps.pop("sum") / ps["hours"], 2) if ps["hours"] else 0.0
+        hb, ha = ps.pop("h_before", []), ps.pop("h_after", [])
+        ps["height_before"] = round(median(hb), 2) if hb else None
+        ps["height_after"] = round(median(ha), 2) if ha else None
         spots_out.append(dict(spot=name, **ps))
     moved = sorted((x for x in spots_out if x["changed"]),
                    key=lambda x: (-abs(x["mean_change"]), x["spot"]))
@@ -881,7 +923,30 @@ def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
         "spots_up": sum(x["mean_change"] > 0 for x in moved),
         "spots_down": sum(x["mean_change"] < 0 for x in moved),
         "most_moved": moved[:n],
+        "star_changes_by_state": dict(sorted(height["stars_by_state"].items())),
+        "height": {
+            "reproduced": height["reproduced"], "not_reproduced": height["not reproduced"],
+            "changed_hours": height["changed"],
+            "changed_by_state": dict(sorted(height["by_state"].items())),
+            "ratio_after_over_before": _quartiles(height["ratios"]),
+            "spots_changed": sum(1 for x in spots_out
+                                 if x["height_before"] is not None and x["height_after"] is not None
+                                 and x["height_before"] != x["height_after"]),
+            "most_raised": sorted((x for x in spots_out if x["height_before"]),
+                                  key=lambda x: -(x["height_after"] / x["height_before"]))[:n],
+            "most_lowered": sorted((x for x in spots_out if x["height_before"]),
+                                   key=lambda x: x["height_after"] / x["height_before"])[:n],
+        },
     }
+
+
+def _quartiles(v):
+    """{n, p25, median, p75} of *v*, rounded to 3 places; {n: 0} when empty."""
+    if not v:
+        return {"n": 0}
+    v = sorted(v)
+    return {"n": len(v), "p25": round(v[len(v) // 4], 3), "median": round(median(v), 3),
+            "p75": round(v[(3 * len(v)) // 4], 3)}
 
 
 def _print_factors(rep, since):
@@ -897,6 +962,15 @@ def _print_factors(rep, since):
         print(f"    {x['spot']:32} {x['state'] or '':12} factor {x['factor_old']} -> {x['factor_new']}"
               f"  mean {x['mean_change']:+.2f}  {x['changed']}/{x['hours']} h  "
               f"max +{x['max_up']} / {x['max_down']}")
+    h = rep["height"]
+    print(f"  star changes by state: {rep['star_changes_by_state']}")
+    print(f"  height shown: before reproduced on {h['reproduced']} hours (not on {h['not_reproduced']});"
+          f" changed on {h['changed_hours']}, by state {h['changed_by_state']}; after / before "
+          f"{h['ratio_after_over_before']}; {h['spots_changed']} spots' median height moved")
+    for label, key in (("raised most", "most_raised"), ("lowered most", "most_lowered")):
+        print(f"  {label}:")
+        for x in h[key][:10]:
+            print(f"    {x['spot']:32} {x['state'] or '':12} {x['height_before']} -> {x['height_after']} ft")
 
 
 def wired_rescore(factors, m, wind_from=None):
@@ -2777,11 +2851,13 @@ def main(argv=None):
     if args.factors_new:
         from pathlib import Path
         old = load_face_factors(Path(args.factors_old))
-        new = load_face_factors(Path(args.factors_new))
+        # "none": the factors applied nowhere (face_correction.FACTORS_APPLIED False), the
+        # California yardstick's switch, previewed against the baseline's applied factors.
+        new = {} if args.factors_new == "none" else load_face_factors(Path(args.factors_new))
         out["factors"] = factors_compare(rows, before, names, old, new)
         _print_factors(out["factors"], since)
     elif onshores:
-        factors = load_face_factors()
+        factors = factors_for_rows(rows, load_face_factors())
         m = median_factor(factors)
         now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         slugs = [x.strip() for x in args.explain.split(",") if x.strip()]
@@ -2807,7 +2883,7 @@ def main(argv=None):
                                                        if sl in by_slug])
             _print_onshore(out["onshore"][o], since)
     elif rules or variants or winds:
-        factors = load_face_factors()
+        factors = factors_for_rows(rows, load_face_factors())
         m = median_factor(factors)
         out["explain"] = {}
         slugs = [x.strip() for x in args.explain.split(",") if x.strip()]
@@ -2889,7 +2965,7 @@ def main(argv=None):
         # ceiling), the rater the facing gate below shows reproduces every published hour. The
         # bare rescore left a calibrated spot's hours out wherever its factor moved the stars:
         # run 85 compared 0 of Leadbetter Beach's 117 hours and a third of Campus Point's.
-        factors = load_face_factors()
+        factors = factors_for_rows(rows, load_face_factors())
         m = median_factor(factors)
         rep = compare(rows, before, after, names, rescore_before=wired_rescore(factors, m),
                       rescore_after=wired_rescore(factors, m, wind_from=before))
