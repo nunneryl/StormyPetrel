@@ -85,6 +85,16 @@ ACCEPTED_FACING_OUTSIDE = {
                   "northeast through southeast, with an east swell the best match', north offshore "
                   "wind, which fits the facing of 166."),
 }
+# Notes shown with a spot on the page (any group): what was decided about it and why.
+SPOT_NOTES = {
+    "green-harbor": ("Facing set 2026-12-14 from the beach's own geometry, not the guide's text: the "
+                     "east-facing ocean beach just north of the Green Harbor River inlet faces 87 "
+                     "(GSHHG coastline, 85-87 at 50-200 m), offshore wind 267. surf-forecast's pin "
+                     "sits on the inlet and it gives 'offshore wind direction from the Northeast', "
+                     "which contradicts its own northeast best swell (a northeast wind blows onshore "
+                     "over northeast swell), so its offshore text was not used. Window 9-83 and best "
+                     "44 (surf-forecast's northeast) kept: Cape Cod closes the south and east."),
+}
 GROUP_ORDER = ("run_19", "headland", "hi_pr_regression", "facing_outside", "accepted")
 # The roster fields the page draws: the page is stale when any of them changes.
 DRAWN_FIELDS = ("name", "lat", "lng", "region_hint", "is_valid_surf_spot", "orientation_deg",
@@ -146,6 +156,7 @@ def spot_record(spot, groups, lost=None):
         "slug": _slugify(spot["name"]), "name": spot["name"], "state": spot.get("region_hint"),
         "lat": spot["lat"], "lng": spot["lng"], "groups": groups, "lost_deg": lost,
         "accepted_why": ACCEPTED_FACING_OUTSIDE.get(_slugify(spot["name"])),
+        "note": SPOT_NOTES.get(_slugify(spot["name"])),
         "orientation": ori, "optimal": opt, "arcs": arcs,
         "padded": [[round(a, 3), round(b, 3)] for a, b in padded],
         "geometric": [[round(a, 3), round(b, 3)] for a, b in geometric],
@@ -405,7 +416,8 @@ function render() {
     + ` · arcs ${s.arcs.map(a => a.min + "–" + a.max).join(", ") || "none"}`;
   document.getElementById("groups").innerHTML = s.groups.map(g => `<span class="pill">${g.replace(/_/g, " ")}</span>`).join("")
     + (s.lost_deg != null ? `<span class="sub">lost ${s.lost_deg}° in the recompute</span>` : "")
-    + (s.accepted_why ? `<div class="sub">${s.accepted_why.replace(/</g, "&lt;")}</div>` : "");
+    + (s.accepted_why ? `<div class="sub">${s.accepted_why.replace(/</g, "&lt;")}</div>` : "")
+    + (s.note ? `<div class="sub">${s.note.replace(/</g, "&lt;")}</div>` : "");
   document.getElementById("fns").innerHTML = FN_NAMES.map((n, k) =>
     `<button class="btn ${k === fn ? "on" : ""}" onclick="fn=${k};render()">${n}</button>`).join(" ");
   drawRose(); drawTable(); drawMap();

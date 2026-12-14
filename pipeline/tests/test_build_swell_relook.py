@@ -73,6 +73,11 @@ def test_the_flagged_spots():
     assert groups["carmel-beach"] == groups["dillon-beach"] == ["run_19"]
     # cast for the first time on the repaired GSHHG polygon (2026-12-14), facing outside the cast
     assert groups["green-harbor"] == ["facing_outside"]
+    # its facing, 87 (the ocean beach north of the inlet), is just outside 9-83 padded to 7-85,
+    # and the page carries the note on why the guide's offshore text was not used
+    assert set(B.SPOT_NOTES) == {"green-harbor"}
+    rec = next(r for r in B.build_data(_roster()) if r["slug"] == "green-harbor")
+    assert rec["orientation"] == 87.0 and "self" not in rec["note"] and "contradicts" in rec["note"]
     # reviewed 2026-12-14 and accepted: a south-facing reef fed by east swell (ACCEPTED_FACING_OUTSIDE)
     assert groups["devereaux"] == ["accepted"]
     assert set(B.ACCEPTED_FACING_OUTSIDE) == {"devereaux"}

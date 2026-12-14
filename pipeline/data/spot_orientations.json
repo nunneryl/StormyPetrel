@@ -938,8 +938,8 @@
       "name": "Grant Street"
     },
     "green-harbor": {
-      "orientation_deg": 213.0,
-      "cardinal": "SSW",
+      "orientation_deg": 87.0,
+      "cardinal": "E",
       "name": "Green Harbor"
     },
     "grover-beach": {

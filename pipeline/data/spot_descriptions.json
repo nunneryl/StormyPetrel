@@ -8603,7 +8603,7 @@
     "written": "2026-12-10"
   },
   "green-harbor": {
-    "description": "Green Harbor is a sheltered beach break over a sandy bottom in Massachusetts. Facing south-southwest, it is open to swell from north round to east.\n\nA northeast swell is the one to wait for, and a north-northeast wind is offshore. Aim for the tide between mid and high. The nearest buoy is the Cape Cod Bay buoy.\n\nNearby spots: Scituate (14 km).",
+    "description": "Green Harbor is a sheltered beach break over a sandy bottom in Massachusetts. Facing east, it is open to swell from north round to east.\n\nA northeast swell is the one to wait for, and a west wind is offshore. Aim for the tide between mid and high. The nearest buoy is the Cape Cod Bay buoy.\n\nNearby spots: Scituate (14 km).",
     "facts": {
       "name": "Green Harbor",
       "state": "Massachusetts",
@@ -8629,7 +8629,7 @@
           14
         ]
       ],
-      "facing": "south-southwest",
+      "facing": "east",
       "window": [
         [
           "north",
@@ -8637,9 +8637,9 @@
         ]
       ],
       "best_swell": "northeast",
-      "offshore_wind": "north-northeast"
+      "offshore_wind": "west"
     },
-    "signature": "v3:ce0f652fc475ad68",
+    "signature": "v3:b0e78838cc8f9205",
     "written": "2026-12-14"
   },
   "grover-beach": {

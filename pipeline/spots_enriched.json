@@ -41685,8 +41685,8 @@
     ],
     "coord_fix_applied": true,
     "coord_fix_note": "Addition from spot_cleanup_manifest_2 (2026-06-16).",
-    "orientation_deg": 213.0,
-    "offshore_wind_deg": 33.0,
+    "orientation_deg": 87.0,
+    "offshore_wind_deg": 267.0,
     "orientation_source": "manual",
     "swell_window_arcs": [
       {
