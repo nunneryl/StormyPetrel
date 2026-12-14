@@ -520,6 +520,28 @@ jobs:
             --factors-old "$RUNNER_TEMP/factors_old.json" \
             --factors-new "$new" --out star_preview_factors.json
 
+      - name: Preview canyon multipliers against none (SELECT only)
+        # Only when the branch's pipeline/data/canyon_multipliers.json (forecast/canyon.py) differs
+        # from the baseline's or the baseline has none: every published hour replayed with no
+        # multiplier (it must reproduce), then rated and shown with the branch's file
+        # (pipeline/star_preview.py --canyon-new).
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          BASELINE_REF: ${{ inputs.baseline_ref }}
+        run: |
+          set -euo pipefail
+          base="${BASELINE_REF:-main}"
+          git rev-parse --verify --quiet "$base^{commit}" >/dev/null || base="origin/$base"
+          if [[ ! -f pipeline/data/canyon_multipliers.json ]] \
+              || git show "$base:pipeline/data/canyon_multipliers.json" 2>/dev/null \
+                 | cmp -s - pipeline/data/canyon_multipliers.json; then
+            echo "no canyon multipliers, or the same as the baseline's: no canyon preview"
+            exit 0
+          fi
+          python -m pipeline.star_preview --baseline "$RUNNER_TEMP/baseline.json" \
+            --canyon-new pipeline/data/canyon_multipliers.json --out star_preview_canyon.json
+
       - name: Upload the report
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
@@ -528,6 +550,7 @@ jobs:
           path: |
             star_preview.json
             star_preview_factors.json
+            star_preview_canyon.json
           if-no-files-found: warn
 
   tide-preview:

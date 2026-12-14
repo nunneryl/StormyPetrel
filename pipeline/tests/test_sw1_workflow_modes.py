@@ -356,6 +356,24 @@ def test_the_star_preview_also_previews_candidate_face_factors():
     assert "path: |\n            star_preview.json\n            star_preview_factors.json" in job
 
 
+def test_the_star_preview_also_previews_canyon_multipliers():
+    """A canyon-multipliers file on a branch (forecast/canyon.py): the star-preview job replays the
+    published window with none and re-rates it with the branch's file, only when that file exists
+    and differs from the baseline's, and uploads that report with the others."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+    job = text.split("\n  star-preview:\n", 1)[1].split("\n  tide-preview:\n", 1)[0]
+    step = job.split("- name: Preview canyon multipliers against none (SELECT only)", 1)[1]
+    step = step.split("\n      - name:", 1)[0]
+    assert "if [[ ! -f pipeline/data/canyon_multipliers.json ]] \\\n" in step
+    assert ('git show "$base:pipeline/data/canyon_multipliers.json" 2>/dev/null \\\n'
+            "                 | cmp -s - pipeline/data/canyon_multipliers.json; then") in step
+    assert ("--canyon-new pipeline/data/canyon_multipliers.json --out star_preview_canyon.json"
+            in step)
+    assert "BASELINE_REF: ${{ inputs.baseline_ref }}" in step and "${{ inputs" not in step.split("run: |", 1)[1]
+    assert ("path: |\n            star_preview.json\n            star_preview_factors.json\n"
+            "            star_preview_canyon.json") in job
+
+
 def test_the_face_swell_job_only_reads():
     """The direction-and-period analysis of the face ratio (scripts/face_ratio_by_swell.py):
     CDIP and a forecasts SELECT, no write anywhere, the spots input through the environment."""
