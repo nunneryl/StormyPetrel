@@ -35,6 +35,27 @@ class LandIndex:
     coastline_tree: object   # shapely.strtree.STRtree over coastlines
 
 
+def repair_polygon(geom):
+    """*geom* itself when valid; else a new geometry repaired with buffer(0), the same land as one
+    or more valid polygons.
+
+    WHY. GSHHG 2.3.7's full-resolution L1 has one invalid polygon among 179,837: a ring that
+    crosses itself at the Kennebec mouth, Maine (-69.748512, 43.761547). Any intersection with it
+    raises shapely's GEOS TopologyException ("side location conflict"), and every spot whose
+    3,000 km ray-cast reaches that coast fails: 78 East Coast spots, from Delaware to Maine and a
+    few in Florida, the Carolinas and Virginia, kept the 160-degree window centred on their facing
+    instead of a cast one (sw1-raycast's fallback). buffer(0) returns that polygon as one valid
+    polygon of the same area (0.005039 square degrees before and after). make_valid gives the
+    same area but as a GeometryCollection, which nothing downstream expects."""
+    if geom.is_valid:
+        return geom
+    fixed = geom.buffer(0)
+    if fixed.is_empty or not fixed.is_valid or fixed.geom_type not in ("Polygon", "MultiPolygon"):
+        raise ValueError(f"GSHHG polygon at {geom.representative_point()} is invalid and "
+                         f"buffer(0) did not repair it ({fixed.geom_type})")
+    return fixed
+
+
 @lru_cache(maxsize=1)
 def load_land_index() -> LandIndex | None:
     """Load GSHHG L1 polygons and build a spatial index.
@@ -52,17 +73,20 @@ def load_land_index() -> LandIndex | None:
 
     polygons = []
     coastlines = []
+    repaired = 0
     log.info("Loading GSHHG L1 polygons from %s ...", GSHHG_L1_SHP)
     with fiona.open(GSHHG_L1_SHP) as src:
         for feature in src:
-            geom = shape(feature["geometry"])
+            raw = shape(feature["geometry"])
+            geom = repair_polygon(raw)
+            repaired += geom is not raw
             # L1 polygons are always single polygons but be defensive.
             geoms = list(geom.geoms) if geom.geom_type == "MultiPolygon" else [geom]
             for g in geoms:
                 polygons.append(g)
                 coastlines.append(LineString(list(g.exterior.coords)))
 
-    log.info("GSHHG: %d polygons / coastlines loaded", len(polygons))
+    log.info("GSHHG: %d polygons / coastlines loaded (%d invalid repaired)", len(polygons), repaired)
     return LandIndex(
         polygons=polygons,
         polygon_tree=STRtree(polygons),

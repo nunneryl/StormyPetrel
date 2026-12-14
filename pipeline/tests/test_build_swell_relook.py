@@ -1,6 +1,8 @@
 """scripts/build_swell_relook.py: the swell-window answer-key page.
 
-The flagged spots: those facing outside every arc in the committed roster (54 since the facing
+The flagged spots: those facing outside every arc in the committed roster (56 since the repaired
+GSHHG polygon of 2026-12-14 let 70 East Coast spots be cast, and devereaux (facing 166, cast 65-119)
+and green-harbor (153, cast 9-83, Cape Cod across the south) came out facing outside it; 54 since the facing
 and hand-set window of 2026-12-14 put doran-beach's facing, 180, inside its window 176-315; 55 since
 the hand-set windows of 2026-11-17 put monterey-beach's facing, 350, inside its window 270-0; 56 after the
 facing fixes of 2026-11-16 brought hillsboro-inlet, 134 -> 108 into 21-119, and topanga-beach,
@@ -8,8 +10,8 @@ facing fixes of 2026-11-16 brought hillsboro-inlet, 134 -> 108 into 21-119, and 
 68 before it), the 36 Hawaii / Puerto Rico regressions in docs/swell_window_recompute_report.md's
 table, and the six headlands named for the key. One spot is in both of the first two lists
 (honolua-bay; run 27 brought dogmans-rincon and table-tops-aguadilla inside an arc) and every
-headland is already in one of them, so 54 + 36 - 1 = 89. Run 19's five come first: Honolua and
-Flemings are already among the 89, Doran, Carmel and Dillon are not, so 92. Lovers Point
+headland is already in one of them, so 56 + 36 - 1 = 91. Run 19's five come first: Honolua and
+Flemings are already among the 91, Doran, Carmel and Dillon are not, so 94. Lovers Point
 stays flagged: its facing, 29, is outside its hand-set window 270-0.
 The bin values for Lovers Point are the hand arithmetic in test_swell_window_soft.py, on the
 run-27 window [317-319] it carried until 2026-11-17, given to it here explicitly.
@@ -50,9 +52,9 @@ def test_the_regressions_are_the_reports_table():
 def test_the_flagged_spots():
     flagged = B.flagged(_roster())
     slugs = [B._slugify(s["name"]) for s, _ in flagged]
-    assert len(slugs) == len(set(slugs)) == 92
+    assert len(slugs) == len(set(slugs)) == 94
     count = {g: sum(g in groups for _, groups in flagged) for g in B.GROUP_ORDER}
-    assert count == {"run_19": 5, "headland": 6, "hi_pr_regression": 36, "facing_outside": 54}
+    assert count == {"run_19": 5, "headland": 6, "hi_pr_regression": 36, "facing_outside": 56}
     assert "hillsboro-inlet" not in slugs and "topanga-beach" not in slugs
     assert "monterey-beach" not in slugs       # facing 350 inside its hand-set window 270-0
     assert slugs[:5] == ["doran-beach", "carmel-beach", "dillon-beach", "honolua-bay",
@@ -67,6 +69,8 @@ def test_the_flagged_spots():
     assert groups["honolua-bay"] == ["run_19", "hi_pr_regression", "facing_outside"]
     assert groups["flemings-beach"] == ["run_19", "hi_pr_regression"]
     assert groups["carmel-beach"] == groups["dillon-beach"] == ["run_19"]
+    # cast for the first time on the repaired GSHHG polygon (2026-12-14), facing outside the cast
+    assert groups["devereaux"] == groups["green-harbor"] == ["facing_outside"]
 
 
 def test_a_flagged_slug_missing_from_the_roster_stops_the_build():
