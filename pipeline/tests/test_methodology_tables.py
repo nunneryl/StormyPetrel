@@ -433,6 +433,9 @@ def test_mop_is_a_check_on_the_factor_files_spots_and_nothing_divides():
     item = _says(r"We check the (\d+) California spots against MOP every week", "item 4's check")
     assert {int(m.group(1)) for m in (table, before, item)} == {n}, n
     assert F.FACTORS_APPLIED is False and F.applied_face_factors() == {}
+    # The weekly check still reads MOP, so the post credits CDIP, linked as the site does.
+    _says(r"CDIP MOP data courtesy of \[CDIP, Scripps Institution of Oceanography\]\(https://cdip\.ucsd\.edu\)\.",
+          "the CDIP credit")
     assert len(F.load_face_factors()) == n                       # the file the checks read
     with open(os.path.join(ROOT, "scripts", "face_drift.py"), encoding="utf-8") as f:
         drift = f.read()
