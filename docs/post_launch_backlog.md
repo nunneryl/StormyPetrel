@@ -25,6 +25,14 @@ Accuracy work is maintenance from here; growth is the main lane. What stays live
   set its WINDOWS to the two windows, then `/run face-swell`). If it does, a per-spot constant is
   the wrong shape: see the #416 write-up for per-spot bins against CDIP's transfer table
   (R_CA_coefficients).
+- **Re-measure Newport Point and Blackies in summer, with south swell.** From 2026-11-10 to
+  12-11 (west and north-west swell) both read about 2x MOP against the median spot, steady by
+  period (x0.45-0.55 from 10 s, x0.67-0.69 under 10 s) and fortnight: MOP spreads the energy
+  over the head of the Newport submarine canyon at the pier. No adjustment was made, because NWS
+  agrees with our heights there (3.3 ft against a 3.0 ft midpoint, 77% of hours inside its
+  range, yardstick run 104), and the canyon is known to focus south swell towards the Wedge.
+  Re-run face-swell on a summer window (south swell) and compare before deciding on a
+  canyon adjustment like Blacks Beach's.
 - **The November archive.**
 - **Fixing a page only when it is clearly misleading.**
 
@@ -89,6 +97,15 @@ Decided 2026-11-29: after launch.
   low. Detail: the same `_comment`.
 - **Surfers Beach Aguadilla**, held from node-preview run 83: its own point already read 1.07
   of buoy 41121. Detail: `docs/face_validation/run-83/README.md`.
+- **Survey the finer NWPS nests (read-only).** The pipeline reads only each office's CG1 grid,
+  but NOMADS also publishes finer nests: mtr's CG2 (1 km, 37.3-38.4 N, 123.3-122.3 W: Half Moon
+  Bay to Point Reyes) and CG3 (0.5 km, 36.2-37.0 N, 122.2-121.7 W: Monterey Bay), seen
+  2026-12-14. List every office's nests, which spots each covers, and how much each spot's
+  height would change if read from the nest's nearest wet cell. Found on Monterey Beach (setup
+  fix 5, 2026-12-14): its CG1 point is 2.7 km out in 43 m, the nearest wet CG1 cell, while CG3
+  cells about 1 km off the beach read 0.69 to 0.79 of it on the 14 Dec 00Z cycle. Monterey Beach
+  is left as is until the survey. CG3 confirmed Manresa's and Moss Landing's CG1 points (within
+  a few per cent).
 
 ## Spot descriptions
 

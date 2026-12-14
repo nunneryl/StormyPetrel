@@ -105,7 +105,7 @@ sys.path.insert(0, ROOT)   # pipeline.*
 # REUSED, NOT REIMPLEMENTED — the match, the thresholds and the MOP pull are the ones
 # already validated by the rollout; a second copy could drift from them silently.
 from mop_blacks_slice import CACHE as MOP_CACHE_PATH            # noqa: E402
-from mop_blacks_slice import circ_offset, load_cache            # noqa: E402
+from mop_blacks_slice import circ_offset, haversine_m, load_cache  # noqa: E402
 from mop_ca_rollout import MATCH_SANITY_M, _match, _slug, ca_zone  # noqa: E402
 from mop_handful_slice import (                                 # noqa: E402
     MATCH_FALLBACK_M, SHORE_NORMAL_MAX_DELTA, pearson,
@@ -922,15 +922,49 @@ def fetch_forecasts(client, spot_ids, t0_iso, t1_iso,
 # Orchestration                                                                #
 # --------------------------------------------------------------------------- #
 
+# --------------------------------------------------------------------------- #
+# TIES. CDIP's MOP list puts several points at one coordinate, each with its   #
+# own shore normal: 641 coordinates in scripts/mop_points.json are shared by    #
+# two or more points (MA045-MA048 at Rodeo Cove face 271, 256, 240 and 224).   #
+# The nearest-point match took the first of them in file order, so Cronkhite   #
+# (facing 231) was paired with MA045 (271, 40 deg off) beside MA047 (240).      #
+# Among the points within MATCH_TIE_M of the nearest distance the check now    #
+# takes the one whose shore normal is closest to the spot's facing; a point     #
+# further away is never preferred for its facing. CHECK ONLY: the adoption      #
+# path (mop_ca_rollout._match, the spots the site rates from MOP) is unchanged. #
+# --------------------------------------------------------------------------- #
+MATCH_TIE_M = 1.0
+
+
+def match_nearest_by_facing(cache, lat, lng, orientation_deg):
+    """(pid, meta, dist_m): the nearest coord-resolved MOP point to (lat, lng); among the
+    points within MATCH_TIE_M of that distance, the one whose shore normal is closest to
+    *orientation_deg* (a point with no shore normal last, then file order). With no
+    orientation it is the nearest point in file order, as mop_ca_rollout._match picks."""
+    cand = [(haversine_m(lat, lng, m["lat"], m["lon"]), i, pid, m)
+            for i, (pid, m) in enumerate(cache.items()) if m.get("lat") is not None]
+    d0 = min(c[0] for c in cand)
+    tied = [c for c in cand if c[0] <= d0 + MATCH_TIE_M]
+
+    def key(c):
+        delta = shore_normal_delta(orientation_deg, c[3].get("shore_normal"))
+        return (delta is None, delta if delta is not None else 0.0, c[1])
+
+    best = min(tied, key=key) if orientation_deg is not None else min(tied, key=lambda c: (c[0], c[1]))
+    return best[2], best[3], best[0]
+
+
 def match_population(pop, cache):
     """([(spot, rec)], [rejected rec]): each population spot matched to its nearest MOP point
-    and judged by match_verdict. Shared with scripts/face_ratio_by_swell.py, so the two match
-    spots the same way."""
+    (match_nearest_by_facing: among tied points, the one facing most like the spot) and judged
+    by match_verdict. Shared with scripts/face_ratio_by_swell.py, face_drift.py and
+    yardstick.py, so they match spots the same way."""
     matched, rejected = [], []
     for n_done, s in enumerate(pop, 1):
         if n_done % 25 == 0:
             print(f"    …matched {n_done}/{len(pop)}", flush=True)
-        pid, meta, dist = _match(cache, s["lat"], s["lng"])
+        pid, meta, dist = match_nearest_by_facing(cache, s["lat"], s["lng"],
+                                                  s.get("orientation_deg"))
         sn = meta.get("shore_normal")
         delta = shore_normal_delta(s.get("orientation_deg"), sn)
         ok, why = match_verdict(dist, delta)
