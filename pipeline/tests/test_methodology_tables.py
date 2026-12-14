@@ -26,7 +26,8 @@ forecast published on 21 October 2026 under the 20 kt changes (2,612 of 95,107 s
 2,256 and 356 by change, rating-preview run 34, dated in the post). None is a number the
 code owns, and neither are the NWS Surf Zone Forecast shares the post quotes for the end of the
 calibration (47% inside and 50% below, then 64% and 31%, 10 November to 13 December 2026: sw1-raycast
-run 104, #432). What the code does own about these — that a calibrated spot's stars read its calibrated height times the
+run 104, #432), nor the replay of the forecast published on 14 December 2026 without the factors
+(8,612 of 84,655 spot-hours, sw1-raycast run 105, dated in the post). What the code does own about these — that a calibrated spot's stars read its calibrated height times the
 median ratio while every other spot's read the model height, that item 6 describes a calibration older than the current file, and that MOP is
 read from its nowcast — is pinned below.
 
