@@ -9,7 +9,8 @@
 //
 // AND EACH BEST DIRECTION AGREES WITH SURF GUIDES (checked 2026-11-29), because the page teaches
 // it: Pipeline NW (surfnerd "Best from NW", surf-forecast WNW), Huntington S-SW and WSW (surfnerd,
-// surf-forecast), Narragansett SE (surf-forecast; surfnerd E), Sebastian Inlet NE-ENE (surfnerd,
+// surf-forecast), Narragansett SE (surf-forecast; surfnerd E; ours 128 since its first cast window, 93-167,
+// on the repaired GSHHG polygon of 2026-12-14), Sebastian Inlet NE-ENE (surfnerd,
 // surf-forecast NE; ours 72), Malibu S-SW (surfnerd "Best from S", surf-forecast SW), Waimea Bay
 // NW (surfnerd "Best from NW", surf-forecast NW). Rincon and Cape Hatteras were taken out: guides
 // put Rincon's best swell at W-WNW (stored 192) and Hatteras's at E with NE swell outside its
@@ -43,8 +44,8 @@ export const LEARN_SPOT_PRESETS: LearnSpot[] = [
     orientationDeg: 220, optimalSwellDir: 204, offshoreWindDeg: 40,
     windowArcs: [{ min: 145, max: 224, span: 83 }, { min: 248, max: 275, span: 31 }] },
   { slug: 'narragansett-beach', label: 'Narragansett, RI', lat: 41.4345, lng: -71.4535,
-    orientationDeg: 130, optimalSwellDir: 130, offshoreWindDeg: 310,
-    windowArcs: [{ min: 50, max: 210, span: 160 }] },
+    orientationDeg: 130, optimalSwellDir: 128, offshoreWindDeg: 310,
+    windowArcs: [{ min: 93, max: 167, span: 78 }] },
   { slug: 'sebastian-inlet', label: 'Sebastian Inlet, FL', lat: 27.863, lng: -80.4465,
     orientationDeg: 80, optimalSwellDir: 72, offshoreWindDeg: 260,
     windowArcs: [{ min: 1, max: 147, span: 150 }] },
