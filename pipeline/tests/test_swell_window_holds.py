@@ -104,15 +104,19 @@ HAND_SET = {
     "morro-rock": ("Morro Rock", _arcs((199, 330, 131)), 290),   # softened from 315, 2026-11-30
     "pismo-beach-pier": ("Pismo Beach Pier", _arcs((191, 315, 124)), 232),
     "el-porto": ("El Porto", _arcs((187, 310, 123)), 265),   # softened from 290, 2026-11-30
+    # 2026-12-14 (the yardstick's setup list): the cast's open bearings 178-220 by their true
+    # edges, Bodega Rock no longer read as the spot's own coast, extended to NW where swell wraps
+    # round Bodega Head (surfnerd "S-WSW-NW"); the best SW (surf-forecast "from the southwest").
+    "doran-beach": ("Doran Beach", _arcs((176, 315, 139)), 225),
 }
 
 # What R1–R3 would give Hillsboro Beach on run 18's rays: the south-east gap open.
 OPENED = _arcs((17, 175, 162))
 
 
-def test_the_fifty_seven_held_spots_and_their_windows():
+def test_the_fifty_eight_held_spots_and_their_windows():
     holds = load_holds()
-    assert len(holds) == 57
+    assert len(holds) == 58
     assert {k: (v["name"], v["swell_window_arcs"], v["optimal_swell_dir"]) for k, v in holds.items()} \
         == {**HELD, **HAND_SET}
 
@@ -125,7 +129,7 @@ def test_every_hand_set_window_cites_its_guides():
                               "wikipedia.org", "santabarbaraca.com", "venturacountycoast.com",
                               "worldbeachguide.com", "americansurfmagazine.com", "quiversurf.app",
                               "mustangnews.net", "easyreadernews.com") if d in src]
-        assert src.startswith("Hand-set 2026-11-") and len(guides) >= 2, (key, guides)
+        assert src.startswith(("Hand-set 2026-11-", "Hand-set 2026-12-")) and len(guides) >= 2, (key, guides)
     assert "PROXY" in holds["monterey-beach"]["source"]
     assert "Del Monte Beach" in holds["monterey-beach"]["source"]
     # the SE Florida entries are copies; South Beach Miami cites the guides for its revised optimal
@@ -166,7 +170,8 @@ def test_the_note_says_why():
                            "(2026-11-29). South Beach Miami's optimal: revised to 45 from cited "
                            "guides (2026-11-29), its window unchanged. Thirteen California wrap "
                            "spots (Santa Cruz, Moss Landing, Morro Rock, Pismo) and El Porto: "
-                           "hand-set windows and optimals from cited guides (2026-11-29).")
+                           "hand-set windows and optimals from cited guides (2026-11-29). Doran Beach: "
+                           "hand-set window, optimal and facing from cited guides (2026-12-14).")
     assert "Eleven more were held on 2026-10-20 after full run 24" in doc["_comment"]
     assert "HAND-SET from cited surf guides" in doc["_comment"]
     assert "copied verbatim, not authored" in doc["_comment"]
