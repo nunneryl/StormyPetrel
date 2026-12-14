@@ -733,3 +733,19 @@ def test_the_period_allowance_example():
     # ...and 1 kt below it the allowance still applies: 19 - 8 = 11 kt, no cap.
     assert I.wind_star_cap(90.0, (top - 1.0) * I.KT_TO_MS, 0.0, 16.0) == 5.0
     assert I.wind_star_cap(90.0, 26.0 * I.KT_TO_MS, 0.0, 16.0) == 1.0
+
+
+def test_the_blacks_beach_canyon_paragraph_is_the_table():
+    """The post's canyon multipliers are pipeline/data/canyon_multipliers.json's, band for band, and
+    Blacks Beach is the only spot named."""
+    from pipeline.forecast.canyon import load_table
+    t = load_table()
+    assert list(t["spots"]) == ["san-diego-blacks-beach"]
+    b = t["spots"]["san-diego-blacks-beach"]["bands"]
+    m = _says(r"So at Blacks Beach alone we scale the height, and the size score with it, by ([\d.]+) "
+              r"for swell under (\d+) seconds, ([\d.]+) from (\d+) to (\d+) seconds and ([\d.]+) from "
+              r"(\d+) seconds\.", "the canyon multipliers, band by band")
+    assert [float(m.group(i)) for i in (1, 3, 6)] == [x["multiplier"] for x in b]
+    assert [int(m.group(i)) for i in (2, 5, 7)] == [b[0]["below_s"], b[1]["below_s"], b[1]["below_s"]]
+    assert int(m.group(4)) == b[0]["below_s"]
+    _says(r"From 10 November to 11 December 2026, compared with MOP", "the measurement window")

@@ -35,6 +35,7 @@ import anthropic
 
 from .db_import import get_client
 from .forecast.shown_period import shown_train
+from .forecast.canyon import is_canyon_row
 from .forecast.surf_height import is_surf_row
 
 log = logging.getLogger("pipeline.daily_report")
@@ -193,11 +194,13 @@ def height_basis(row: dict | None) -> str | None:
     below 1. apply_mop_overrides tags the hours it feeds 'cdip_mop'. A row with no raw value,
     or one that is not a finite number, is a model estimate: no evidence, no claim. A row
     apply_surf_height wrote (its mark on face_correction_version) is a model estimate first:
-    its two faces differ too, and nothing calibrated it.
+    its two faces differ too, and nothing calibrated it. So is a row forecast/canyon.py scaled
+    (its CANYON_MARK_TAG): the model's height, scaled for a canyon the grid cannot resolve.
     """
     if not row or row.get("face_ft") is None:
         return None
-    if is_surf_row(row.get("face_correction_version")):
+    version = row.get("face_correction_version")
+    if is_surf_row(version) or is_canyon_row(version):
         return "model"
     face, raw = row["face_ft"], row.get("face_ft_raw")
     if (raw is not None and math.isfinite(raw) and math.isfinite(face) and raw != face):

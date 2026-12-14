@@ -188,6 +188,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from statistics import median
 
@@ -830,17 +831,23 @@ def shown_face(row, spot, factor):
         raw = _num(row.get("face_ft"))
     if raw is None:
         return None
+    from .forecast.canyon import canyon_multiplier, rated_period
     if factor:
         return round(raw / factor, 2)
+    shown = raw
     if row.get("swell_source") in NWPS_OVERRIDE_SOURCES:
         hs = sized_hs(row)
         tp, _ws = surf_period(row, spot.get("swell_window_arcs"), spot.get("orientation_deg"))
         if hs is not None and tp:
-            return round(float(surf_face_ft([hs], [tp])[0]), 2)
-    return raw
+            shown = round(float(surf_face_ft([hs], [tp])[0]), 2)
+    # the canyon multiplier in force (forecast/canyon.py: the committed table, or a using() block's),
+    # at the hour's rated period, as canyon.apply_canyon writes it after the surf height
+    p = rated_period(row)
+    return round(shown * canyon_multiplier(spot, p), 2) if p is not None else shown
 
 
-def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
+def factors_compare(rows, spots, names, old_factors, new_factors, n=25, *, old_canyon=None,
+                    new_canyon=None):
     """A NEW FACE-FACTORS FILE against the factors the published window was rated with.
 
     Every published row is replayed through the wired rater (wired_rater: the rater's own code,
@@ -848,8 +855,16 @@ def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
     that reproduce their published stars are compared, so a difference can only come from the
     factors. Those hours are then rated with *new_factors* and their own M. A spot's factor
     moves its stars through the calibrated face (size x M / F) and the beach ceiling (face / F);
-    a spot with no factor in either file still moves when M moves. SELECT only."""
+    a spot with no factor in either file still moves when M moves. SELECT only.
+
+    *old_canyon* / *new_canyon*: canyon tables (forecast/canyon.py) to rate and show the before and
+    after with, in place of the committed one; canyon_compare passes no table before and the file
+    after, with the same factors on both sides."""
+    from .forecast import canyon as CY
     m_old, m_new = median_factor(old_factors), median_factor(new_factors)
+
+    def _ctx(t):
+        return CY.using(t) if t is not None else nullcontext()
     replay, unreplayable = Counter(), Counter()
     height = {"reproduced": 0, "not reproduced": 0, "changed": 0, "ratios": [],
               "by_state": Counter(), "stars_by_state": Counter()}
@@ -867,13 +882,17 @@ def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
             unreplayable[rb["why"]] += 1
             continue
         f_old = spot_factor(spot, old_factors or {}, _slug)
-        before = wired_rater(row, spot, rb, f_old, m_old)
+        with _ctx(old_canyon):
+            before = wired_rater(row, spot, rb, f_old, m_old)
+            shown_before = shown_face(row, spot, f_old)
         ok = before == float(row["stars"])
         replay["reproduced" if ok else "NOT reproduced"] += 1
         if not ok:
             continue
         f_new = spot_factor(spot, new_factors or {}, _slug)
-        after = wired_rater(row, spot, rb, f_new, m_new)
+        with _ctx(new_canyon):
+            after = wired_rater(row, spot, rb, f_new, m_new)
+            shown_after = shown_face(row, spot, f_new)
         d = round(after - before, 1)
         deltas[d] += 1
         if d:
@@ -881,9 +900,9 @@ def factors_compare(rows, spots, names, old_factors, new_factors, n=25):
         # THE HEIGHT SHOWN, before and after: before must reproduce the published face_ft.
         h0, h1 = _num(row.get("face_ft")), None
         ps = per_spot[name]
-        if h0 is not None and shown_face(row, spot, f_old) == round(h0, 2):
+        if h0 is not None and shown_before == round(h0, 2):
             height["reproduced"] += 1
-            h1 = shown_face(row, spot, f_new)
+            h1 = shown_after
             if h1 is not None and h1 != round(h0, 2):
                 height["changed"] += 1
                 height["by_state"][state or "none"] += 1
@@ -949,8 +968,20 @@ def _quartiles(v):
             "p75": round(v[(3 * len(v)) // 4], 3)}
 
 
-def _print_factors(rep, since):
-    print(f"\n=== New face factors vs the published ones — window from {since} ===")
+def canyon_compare(rows, spots, names, factors, table, n=25):
+    """A CANYON-MULTIPLIERS FILE (forecast/canyon.py) against none: every published row replayed
+    through the wired rater and shown with no multiplier (the published window was rated before
+    the file existed, so it must reproduce), then rated and shown with *table*. The factors are
+    the ones the rows were rated with (*factors*) on both sides, so only the multipliers move a
+    star or a height. factors_compare's report shape. SELECT only."""
+    rep = factors_compare(rows, spots, names, factors, factors, n=n,
+                          old_canyon={"version": 0, "spots": {}}, new_canyon=table)
+    rep["canyon_spots"] = sorted(table["spots"])
+    return rep
+
+
+def _print_factors(rep, since, title="New face factors vs the published ones"):
+    print(f"\n=== {title} — window from {since} ===")
     print(f"  median factor M: {rep['median_factor_old']} -> {rep['median_factor_new']}")
     print(f"  replayed: {rep['replay']}  (only reproduced hours are compared)")
     print(f"  compared hours: {rep['compared_hours']}; changed {rep['changed_hours']} "
@@ -2803,6 +2834,9 @@ def main(argv=None):
                    help="face-factors file the published window was rated with (with --factors-new)")
     p.add_argument("--factors-new", default=None,
                    help="a new face-factors file to preview against --factors-old; runs on its own")
+    p.add_argument("--canyon-new", default=None,
+                   help="a canyon-multipliers file (forecast/canyon.py) to preview against none; "
+                        "runs on its own, with --baseline")
     p.add_argument("--since", default=None, help="ISO start of the window (default: now)")
     p.add_argument("--out", default=None, help="write the report as JSON here")
     args = p.parse_args(argv)
@@ -2835,8 +2869,12 @@ def main(argv=None):
     if args.factors_new and (args.arcs is not None or args.tide is not None or args.nwps_shelter
                              or rules or variants or winds or onshores):
         p.error("--factors-new runs on its own, with --baseline")
+    if args.canyon_new and (args.factors_new or args.arcs is not None or args.tide is not None
+                            or args.nwps_shelter or rules or variants or winds or onshores):
+        p.error("--canyon-new runs on its own, with --baseline")
     if (args.arcs is None and args.tide is None and not args.nwps_shelter and not rules
-            and not variants and not winds and not onshores and not args.factors_new):
+            and not variants and not winds and not onshores and not args.factors_new
+            and not args.canyon_new):
         p.error("give --arcs (a swell-window preview), --tide (a tide preview), or both; "
                 "or --nwps-shelter, --rating, --variants, --wind or --onshore")
     specs = [m.strip() for m in args.tide.split(",")] if args.tide else []
@@ -2848,7 +2886,12 @@ def main(argv=None):
     before = _by_name(args.baseline)
     after = _by_name(args.arcs) if args.arcs else before
     out = {"since": since}
-    if args.factors_new:
+    if args.canyon_new:
+        from .forecast.canyon import load_table
+        factors = factors_for_rows(rows, load_face_factors())
+        out["canyon"] = canyon_compare(rows, before, names, factors, load_table(args.canyon_new))
+        _print_factors(out["canyon"], since, title="Canyon multipliers vs none")
+    elif args.factors_new:
         from pathlib import Path
         old = load_face_factors(Path(args.factors_old))
         # "none": the factors applied nowhere (face_correction.FACTORS_APPLIED False), the
