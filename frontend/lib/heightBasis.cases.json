@@ -138,6 +138,24 @@
       "row": {"face_ft": 4.4, "face_ft_raw": 4.4, "swell_source": "nwps_height_ww3_dir", "face_correction_version": null},
       "basis": "model",
       "note": "null version, equal faces: model, as before"
+    },
+    {
+      "name": "canyon-scaled, beyond the NWPS hours (san-diego-blacks-beach, x1.95 from 13 s, 2026-12-14)",
+      "row": {"face_ft": 7.8, "face_ft_raw": 4.0, "swell_source": "ww3", "face_correction_version": "2:none:none+canyon:v1"},
+      "basis": "model",
+      "note": "4.0 x 1.95 = 7.8: the two faces differ, but forecast/canyon.py scaled it and nothing calibrated it"
+    },
+    {
+      "name": "canyon-scaled NWPS hour, after the surf height (san-diego-blacks-beach)",
+      "row": {"face_ft": 5.85, "face_ft_raw": 4.3, "swell_source": "nwps_height_ww3_dir", "face_correction_version": "2:none:none+surf:k0.70:d10:g0.78+canyon:v1"},
+      "basis": "model",
+      "note": "a surf height of 3.0 x 1.95 = 5.85; both marks, a model estimate"
+    },
+    {
+      "name": "'+canyon' without its colon is not the mark",
+      "row": {"face_ft": 2.31, "face_ft_raw": 4.62, "swell_source": "nwps_height_ww3_dir", "face_correction_version": "2:2026-10-06:abcd1234+canyon"},
+      "basis": "calibrated",
+      "note": "the mark is '+canyon:' and its version; 4.62 / 2.0 = 2.31 is a calibrated row"
     }
   ]
 }

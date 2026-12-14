@@ -767,13 +767,19 @@ def rule_keywords(
     MOP's own height, the reference the factors were measured against.
 
     Decided 2026-10-21 after run 32: six of the ten homepage spots were calibrated California
-    spots shown at 1-4 ft and rated 4-4.5 stars on raw faces up to 3.2 times that."""
+    spots shown at 1-4 ft and rated 4-4.5 stars on raw faces up to 3.2 times that.
+
+    THE CANYON MULTIPLIER (forecast/canyon.py, Blacks Beach since 2026-12-14) scales both by the
+    spot's multiplier at *period_s*, the period the hour is rated on: the size credit and the face
+    the ceiling reads, as the height shown is scaled (canyon.apply_canyon). 1.0 at any other spot."""
+    from .forecast.canyon import canyon_multiplier
     cap = wind_star_cap(_float_or_none(wind_dir), _float_or_none(wind_speed_ms),
                         spot.get("offshore_wind_deg"), _float_or_none(period_s))
+    canyon = canyon_multiplier(spot, _float_or_none(period_s))
     face = None
     if is_sand_beach_break(spot):
-        face = effective_face_ft / face_factor if face_factor else effective_face_ft
-    scale = median_factor / face_factor if (median_factor and face_factor) else 1.0
+        face = (effective_face_ft / face_factor if face_factor else effective_face_ft) * canyon
+    scale = (median_factor / face_factor if (median_factor and face_factor) else 1.0) * canyon
     return {"star_cap": cap, "closeout_face_ft": face, "size_scale": scale}
 
 
@@ -2307,6 +2313,18 @@ def main(argv: list[str] | None = None) -> int:
             log.info(surf_log_line(surf_stats))
     except Exception:  # noqa: BLE001
         log.exception("interpret: surf height step failed — keeping the producer's face")
+
+    # THE CANYON MULTIPLIER on the height shown (forecast/canyon.py), after the surf height, at
+    # the spots in pipeline/data/canyon_multipliers.json: the same multiplier rule_keywords put
+    # on their stars, at each hour's rated period. NOT wrapped: the stars already carry it, so a
+    # failure here would ship a star and a height that disagree. The table was read and
+    # validated when the first hour was rated, so only a bug can fail here.
+    from .forecast.canyon import apply_canyon
+    canyon_stats = apply_canyon(ratings, spots)
+    if canyon_stats["spots"]:
+        log.info("interpret: canyon multiplier v%d on %d spot(s), %d hours (%d without a period "
+                 "kept as rated)", canyon_stats["version"], canyon_stats["spots"],
+                 canyon_stats["hours"], canyon_stats["hours_without_period"])
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(ratings, ensure_ascii=False))

@@ -84,10 +84,20 @@ export function isSurfRow(version: string | null | undefined): boolean {
   return typeof version === 'string' && version.includes(`${SURF_MARK_TAG}:`);
 }
 
+/** The mark pipeline/forecast/canyon.py appends to face_correction_version on every row whose
+ *  face_ft it scaled by a canyon multiplier ("+canyon:v1"); its CANYON_MARK_TAG. */
+export const CANYON_MARK_TAG = '+canyon';
+
+/** Did canyon.apply_canyon scale this row's height (Blacks Beach since 2026-12-14)? It is still
+ *  the model's height, scaled for a canyon the wave grid cannot resolve, so a model estimate. */
+export function isCanyonRow(version: string | null | undefined): boolean {
+  return typeof version === 'string' && version.includes(`${CANYON_MARK_TAG}:`);
+}
+
 /** What the row's height is, or null when there is no height to describe. */
 export function heightBasis(row: HeightBasisRow | null | undefined): HeightBasis | null {
   if (!row || row.face_ft === null || row.face_ft === undefined) return null;
-  if (isSurfRow(row.face_correction_version)) return 'model';
+  if (isSurfRow(row.face_correction_version) || isCanyonRow(row.face_correction_version)) return 'model';
   const face = row.face_ft;
   const raw = row.face_ft_raw;
   if (

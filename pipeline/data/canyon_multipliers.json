@@ -1,0 +1,22 @@
+{
+  "_comment": "Canyon multipliers (pipeline/forecast/canyon.py): a period-dependent scale on the height and the size credit at a spot where a submarine canyon focuses swell that the NWPS grid cannot resolve. Each band applies to hours whose rated period (swell_tp, else tp) is below below_s; the last band (below_s null) to every longer period. Approved 2026-12-14 for Blacks Beach only; Newport Point and Blackies (where MOP reads the Newport canyon spreading the energy) wait for a summer re-measurement with south swell (docs/post_launch_backlog.md).",
+  "version": 1,
+  "spots": {
+    "san-diego-blacks-beach": {
+      "name": "San Diego Blacks Beach",
+      "bands": [
+        {"below_s": 10, "multiplier": 1.45},
+        {"below_s": 13, "multiplier": 1.65},
+        {"below_s": null, "multiplier": 1.95}
+      ],
+      "measured": {
+        "window": "2026-11-10 to 2026-12-11 (NWPS v1.5)",
+        "source": "sw1-raycast run 102 (face-swell): hourly pairs of our raw face against CDIP MOP's Hs at the spot's MOP point, split by our rated period (swell_tp, else tp)",
+        "method": "the median spot's ratio in each period band divided by this spot's ratio in that band",
+        "by_band": {"under 10 s": [173, 1.44], "10-13 s": [130, 1.65], "13-16 s": [361, 1.94], "16 s and over": [95, 1.95]},
+        "by_fortnight": {"10-23 Nov": 1.74, "24-30 Nov": 2.0, "1-11 Dec": 1.89},
+        "note": "[hours, ratio] per band. Focusing grows with period and with more westerly swell (x1.55 from 180 deg, x1.98 from 270 deg). Winter swell only: re-measure in summer."
+      }
+    }
+  }
+}
