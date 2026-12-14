@@ -668,18 +668,20 @@ def test_fresnel_verdict_boundaries():
 
 
 def test_r2_a_tiny_islet_at_20_km_opens():
-    """A 1 km² islet centred 20 km due east. Its near face is 19.5 km out (19.49991 km on the
-    ground), its nearest point too, so it is not the own coast (> 5 km). Width across ray 90:
-    0.993301 km. N = 993.301² / (224.8286 × 19499.91) = 0.225049 < 1: the ray passes it.
-    It is met by ray 90 alone (ray 88 is at y = 19.5·tan 2° = 0.681 km > 0.497 at its face).
-    Before R2 it walled ray 90: [97-83], span 348. Now nothing blocks: [0-358], span 360."""
-    dr, _, hard, _ = _debug_cast([_square(1, 20, 90)])
+    """A 1.2 km² islet centred 20 km due east (1 km² until R0, 2026-12-14, which now skips anything
+    under 1 km² more than 1 km out before R2 is reached; this keeps R2 under test). Side 1.095445 km,
+    1.088107 km wide on the ground across ray 90 (the 1 km² islet's 0.993301 km scaled by the
+    side); near face 20 - 0.547723 = 19.452278 km, 19.45219 km on the ground; not the own coast
+    (> 5 km). N = 1088.107² / (224.8286 × 19452.19) = 0.270722 < 1: the ray passes it. It is met
+    by ray 90 alone (ray 88 is at y = 19.452·tan 2° = 0.679 km > 0.544 at its face). Before R2 it
+    walled ray 90: [97-83], span 348. Now nothing blocks: [0-358], span 360."""
+    dr, _, hard, _ = _debug_cast([_square(1.2, 20, 90)])
     assert not hard
     assert dr[90]["result"] == "open"
     (islet,) = dr[90]["passed"]
-    assert round(islet["fresnel_n"], 3) == 0.225 and round(islet["dist_km"], 2) == 19.50
+    assert round(islet["fresnel_n"], 3) == 0.271 and round(islet["dist_km"], 2) == 19.45
     assert [b for b in dr if dr[b].get("passed")] == [90]
-    _, r = _open([_square(1, 20, 90)])
+    _, r = _open([_square(1.2, 20, 90)])
     assert r["swell_window_arcs"] == _FULLY_OPEN, r["swell_window_arcs"]
 
 

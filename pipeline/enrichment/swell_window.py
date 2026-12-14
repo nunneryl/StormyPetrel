@@ -10,6 +10,9 @@ either:
 
   * a landmass at or above SWELL_BLOCKER_AREA_KM2 *within* SWELL_MAINLAND_SOLID_KM
     — continents and big islands in the near-to-mid field are walls; or
+  * never land under SWELL_SMALL_ISLAND_KM2 whose nearest point is more than
+    SWELL_SMALL_ISLAND_MIN_KM from the spot (R0, 2026-12-14): swell wraps round a rock or islet,
+    so it neither blocks nor shadows. Checked before R1-R3.
   * land within SWELL_LOCAL_LANDMASS_KM that is a wall by R1 or R2:
       R1 — the spot's OWN coast (the polygon's nearest point within SWELL_OWN_COAST_KM
            of the spot) or a landmass of SWELL_BLOCKER_AREA_KM2 or more. The own coast
@@ -81,6 +84,8 @@ from ..config import (
     SWELL_OWN_COAST_KM,
     SWELL_OWN_LAND_CROSSING_KM,
     SWELL_RAY_STEP_DEG,
+    SWELL_SMALL_ISLAND_KM2,
+    SWELL_SMALL_ISLAND_MIN_KM,
 )
 from .geodata import LandIndex, load_land_index
 
@@ -597,6 +602,7 @@ def _classify_bearings(lat: float, lng: float, land: LandIndex, step_deg: int, d
     solid_km = SWELL_MAINLAND_SOLID_KM if mainland_solid_km is None else mainland_solid_km
     hard_blocked: set[int] = set()
     partial_hits: dict[int, dict[int, IslandHit]] = {}
+    near_km: dict[int, float] = {}    # R0's nearest distance, once per polygon
 
     def _rec(poly, dist_km, **extra):
         return {"island": id(poly), "dist_km": dist_km, "area_km2": _poly_area_km2(poly),
@@ -610,6 +616,15 @@ def _classify_bearings(lat: float, lng: float, land: LandIndex, step_deg: int, d
         passed: list[dict] = []
         for poly, dist_km in _ray_hits(ray, land, spot_ll):
             area = _poly_area_km2(poly)
+            # R0: a small island or rock away from the spot never blocks; swell wraps round it.
+            if area < SWELL_SMALL_ISLAND_KM2:
+                key = id(poly)
+                if key not in near_km:
+                    near_km[key] = _nearest_km(poly, spot_ll)
+                if near_km[key] > SWELL_SMALL_ISLAND_MIN_KM:
+                    if debug is not None:
+                        passed.append(_rec(poly, dist_km, rule="small_island"))
+                    continue
             if dist_km <= SWELL_LOCAL_LANDMASS_KM:
                 # R1: the spot's own coast, or a big landmass, is a wall in the near field.
                 if area >= SWELL_BLOCKER_AREA_KM2 or _nearest_km(poly, spot_ll) <= SWELL_OWN_COAST_KM:
