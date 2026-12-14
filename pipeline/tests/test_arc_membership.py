@@ -111,10 +111,13 @@ def test_pad_is_derived_not_assumed_from_a_step_constant():
 
 
 def test_every_live_arc_yields_one_of_the_known_pads():
-    """Regression net over the real data: 743 arcs, no new convention, no arc without span.
+    """Regression net over the real data: 741 arcs, no new convention, no arc without span.
     A new value here is a finding about the data, not a reason to clamp.
 
-    Two conventions are live since the repaired GSHHG polygon (2026-12-14) let 70 East Coast spots
+    Two conventions are live: 679 arcs at pad 2.0 and 62 at 0.0 since the island rule (R0,
+    2026-12-14) let six held-back Maine and Massachusetts spots take their cast windows and
+    re-cast seven island-clipped ones, and Pine Point Beach's window was hand-set. Before that,
+    since the repaired GSHHG polygon (2026-12-14) let 70 East Coast spots
     be cast in place of their fallback windows (63 at pad 0.0 and all 14 at pad 0.5 became 70 cast
     arcs at pad 2.0, 750 -> 743 arcs): 675 at pad 2.0 and 68 at 0.0. Before it, three: 605 arcs at
     pad 2.0 (the 4-degree roster cast; 606 until Doran
@@ -140,8 +143,8 @@ def test_every_live_arc_yields_one_of_the_known_pads():
             seen[p] = seen.get(p, 0) + 1
             assert a.get("span") is not None, f"live arc without span: {s.get('name')} {a}"
     assert set(seen) <= {0.0, 0.5, 1.0, 2.0}, f"unexpected pad convention in live data: {seen}"
-    assert seen == {2.0: 675, 0.0: 68}, seen
-    assert n == sum(seen.values()) == 743, n
+    assert seen == {2.0: 679, 0.0: 62}, seen
+    assert n == sum(seen.values()) == 741, n
 
 
 # --------------------------------------------------------------------------- #

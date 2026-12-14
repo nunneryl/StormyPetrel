@@ -108,15 +108,18 @@ HAND_SET = {
     # edges, Bodega Rock no longer read as the spot's own coast, extended to NW where swell wraps
     # round Bodega Head (surfnerd "S-WSW-NW"); the best SW (surf-forecast "from the southwest").
     "doran-beach": ("Doran Beach", _arcs((176, 315, 139)), 225),
+    # 2026-12-14 (the island rule, R0): the cast splits it behind Prouts Neck, the mainland headland
+    # 1-2 km south-east; both guides say east to south, best south-east.
+    "pine-point-beach": ("Pine Point Beach", _arcs((90, 180, 90)), 135),
 }
 
 # What R1–R3 would give Hillsboro Beach on run 18's rays: the south-east gap open.
 OPENED = _arcs((17, 175, 162))
 
 
-def test_the_fifty_eight_held_spots_and_their_windows():
+def test_the_fifty_nine_held_spots_and_their_windows():
     holds = load_holds()
-    assert len(holds) == 58
+    assert len(holds) == 59
     assert {k: (v["name"], v["swell_window_arcs"], v["optimal_swell_dir"]) for k, v in holds.items()} \
         == {**HELD, **HAND_SET}
 
@@ -171,7 +174,8 @@ def test_the_note_says_why():
                            "guides (2026-11-29), its window unchanged. Thirteen California wrap "
                            "spots (Santa Cruz, Moss Landing, Morro Rock, Pismo) and El Porto: "
                            "hand-set windows and optimals from cited guides (2026-11-29). Doran Beach: "
-                           "hand-set window, optimal and facing from cited guides (2026-12-14).")
+                           "hand-set window, optimal and facing from cited guides (2026-12-14). Pine "
+                           "Point Beach: hand-set window and optimal from cited guides (2026-12-14).")
     assert "Eleven more were held on 2026-10-20 after full run 24" in doc["_comment"]
     assert "HAND-SET from cited surf guides" in doc["_comment"]
     assert "copied verbatim, not authored" in doc["_comment"]
