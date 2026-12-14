@@ -146,13 +146,15 @@ def test_load_node_moves(tmp_path):
 # The committed files                                                          #
 # --------------------------------------------------------------------------- #
 
-def test_the_committed_files_suspend_nothing():
+def test_the_committed_files_suspend_only_the_yardstick_moves():
     """The 12-11 file was measured 2026-11-13 to 12-11. Pacifica Linda Mar and Rockaway Beach
-    Pacifica moved on 11-12, before the window, so their factors were measured at the new node
-    and apply. Avila moved on 12-01, mid-window, and is held out on spread. (The 10-06 file had
-    all three suspended.)"""
+    Pacifica moved on 11-12, before the window, so their factors were measured at the new node.
+    Avila moved on 12-01, mid-window, and is held out on spread. Half Moon Bay, Sharp Park and
+    Coronado Shores moved on 12-14, after it, so their records are suspended until re-measured.
+    (The 10-06 file had the first three suspended.) The factors are a check since #432, not applied."""
     f = FC.load_face_factors()
-    assert {s: r["factor"] for s, r in f.items() if r.get("suspended")} == {}
+    assert {s: r["factor"] for s, r in f.items() if r.get("suspended")} == {
+        "half-moon-bay": 0.9622, "sharp-park": 0.9819, "coronado-shores": 0.8346}
     assert (f["pacifica-linda-mar"]["factor"], f["rockaway-beach-pacifica"]["factor"]) == (1.4739, 1.1805)
     assert "avila-beach" not in f
     assert len(f) == 137
@@ -163,7 +165,8 @@ def test_every_moved_calibrated_spot_records_its_move_date():
     moves = FC.load_node_moves()
     factors = FC.load_face_factors()
     assert {s: moves[s] for s in moves if s in factors} == {
-        "pacifica-linda-mar": "2026-11-12", "rockaway-beach-pacifica": "2026-11-12"}
+        "pacifica-linda-mar": "2026-11-12", "rockaway-beach-pacifica": "2026-11-12",
+        "half-moon-bay": "2026-12-14", "sharp-park": "2026-12-14", "coronado-shores": "2026-12-14"}
     # avila-beach moved again on 2026-12-01 (to lox's cell at buoy 46286), mid-window, and is
     # held out of the 12-11 file on spread; re-measure it from 2026-12-29.
     assert moves["avila-beach"] == "2026-12-01"

@@ -658,6 +658,10 @@ def test_the_live_overrides_are_the_nodes_the_roster_bakes():
                     "bath-house": (36.03045, -75.63102),
                     "long-beach-township": (39.59458, -74.17759),
                     "sea-bright": (40.35673, -73.95),
+                    # the California yardstick's setup list (2026-12-14)
+                    "half-moon-bay": (37.45948, -122.4725),
+                    "sharp-park": (37.63999, -122.5275),
+                    "coronado-shores": (32.64187, -117.20513),
                     # the two whose pins moved, 2026-11-30
                     "cape-hatteras-lighthouse": (35.24948, -75.49398),
                     "table-tops-aguadilla": (18.526, -67.13559),

@@ -742,7 +742,15 @@ _PINS = {"cape-hatteras-lighthouse": ((35.24948, -75.49398), 2.496, (35.21685, -
 # wet every hour of four lox cycles. The move changes grid, so the assignment itself names the lox
 # cell and the override replaces that same cell (it is kept as the move's record and its moved_on).
 _SLO = {"avila-beach": ((35.16182, -120.7383), 1.758, (35.16182, -120.7383))}
-_MOVES = {**_RUN50, **_RUN58, **_RUN67, **_V15, **_R82, **_R83, **_PINS, **_SLO}
+# The California yardstick's setup list (2026-12-14, sw1-raycast run 104): the same rule on four
+# cycles read 2026-12-14 (mtr and sgx 14/00Z, 13/12Z, 13/00Z, 12/12Z), with no GSHHG land on the
+# line; km to 3 decimals, the great circle from the roster spot to the cell, worked separately.
+# Point Reyes North and Manresa State Beach are held (their own point meets the rule; no cell within
+# 14 km does) and are not in this table.
+_YARD = {"half-moon-bay": ((37.45948, -122.4725), 2.682, (37.48215, -122.4725)),
+         "sharp-park": ((37.63999, -122.5275), 2.976, (37.64011, -122.5)),
+         "coronado-shores": ((32.64187, -117.20513), 4.762, (32.67812, -117.18376))}
+_MOVES = {**_RUN50, **_RUN58, **_RUN67, **_V15, **_R82, **_R83, **_PINS, **_SLO, **_YARD}
 
 
 def test_live_overrides_are_run_50s_58s_and_67s_cells():
@@ -790,7 +798,7 @@ def test_live_roster_carries_the_moved_nodes_and_the_assignments_the_old_ones():
 
 def test_live_rebake_writes_what_the_roster_already_holds():
     # A re-bake from the files on disk must be a no-op on spots_enriched.json: every placed
-    # spot's node fields, the forty moved included, already read what apply would write.
+    # spot's node fields, the forty-four moved included, already read what apply would write.
     enriched = _real_enriched()
     by_slug = {ap._slug(s["name"]): s for s in enriched}
     rows, problems, held, *_ = ap.build_plan()
