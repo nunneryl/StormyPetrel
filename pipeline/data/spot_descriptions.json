@@ -1998,7 +1998,7 @@
     "written": "2026-12-10"
   },
   "bellows-beach": {
-    "description": "Bellows Beach is an exposed beach break near Waimanalo, Hawaii. Facing east-northeast, it is open to swell from north-northeast to east.\n\nIt works at every stage of the tide. It works best on an east-northeast swell, with an offshore wind from the west-southwest. Wave readings come from the Mokapu Point buoy.\n\nNearby spots: Makapuu Beach Park (7 km), Sandy Beach Oahu (9 km) and Queens Waikiki (16 km).",
+    "description": "Bellows Beach is an exposed beach break near Waimanalo, Hawaii. Facing east-northeast, it is open to swell from north-northeast to east.\n\nIt works at every stage of the tide. It works best on a northeast swell, with an offshore wind from the west-southwest. Wave readings come from the Mokapu Point buoy.\n\nNearby spots: Makapuu Beach Park (7 km), Sandy Beach Oahu (9 km) and Queens Waikiki (16 km).",
     "facts": {
       "name": "Bellows Beach",
       "state": "Hawaii",
@@ -2039,11 +2039,11 @@
           "east"
         ]
       ],
-      "best_swell": "east-northeast",
+      "best_swell": "northeast",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:78689141923a36ef",
-    "written": "2026-12-10"
+    "signature": "v3:a7b3ee8edb700669",
+    "written": "2026-12-14"
   },
   "belmar": {
     "description": "Belmar is an exposed beach break on a sand bottom on the New Jersey coast. The shore faces east-southeast, and swell reaches it from east-northeast to south.\n\nAn east-southeast swell is the one to wait for, and a west-northwest wind is offshore. There's a live cam from Coastal Camera Network, and the nearest buoy is the New York Harbor Entrance buoy.\n\nNearby spots: Avon-by-the-Sea (1 km), Bradley Beach (2 km) and Spring Lake (3 km).",
@@ -8465,7 +8465,7 @@
     "written": "2026-12-14"
   },
   "good-harbor-beach": {
-    "description": "Good Harbor Beach is a sheltered beach break near Gloucester, Massachusetts. The shore faces southeast, and swell reaches it from east round to south.\n\nSwell from the southeast lines it up best; wind from the northwest blows offshore. Wave readings come from the Massachusetts Bay buoy.\n\nNearby spots: Devereaux (23 km) and Plum Island (25 km).",
+    "description": "Good Harbor Beach is a sheltered beach break near Gloucester, Massachusetts. The shore faces southeast, and swell reaches it from east-northeast round to southeast.\n\nSwell from the east-southeast lines it up best; wind from the northwest blows offshore. Wave readings come from the Massachusetts Bay buoy.\n\nNearby spots: Devereaux (23 km) and Plum Island (25 km).",
     "facts": {
       "name": "Good Harbor Beach",
       "state": "Massachusetts",
@@ -8497,15 +8497,15 @@
       "facing": "southeast",
       "window": [
         [
-          "east",
-          "south"
+          "east-northeast",
+          "southeast"
         ]
       ],
-      "best_swell": "southeast",
+      "best_swell": "east-southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:057a6beb91ed99d1",
-    "written": "2026-12-10"
+    "signature": "v3:6234b335a0d98918",
+    "written": "2026-12-14"
   },
   "gordon-pond": {
     "description": "Gordon Pond, near Rehoboth Beach, Delaware, is a beach break over sand. The shore faces east, and swell reaches it from northeast round to south-southeast.\n\nThe swell it wants comes from the east-southeast, and the offshore wind is from the west. The nearest buoy is the Bethany Beach buoy.\n\nNearby spots: Rehoboth Beach (4 km), Dewey Beach (6 km) and Indian River Inlet (16 km).",
@@ -8603,7 +8603,7 @@
     "written": "2026-12-10"
   },
   "green-harbor": {
-    "description": "Green Harbor is a sheltered beach break over a sandy bottom in Massachusetts. Facing south-southeast, it is open to swell from north round to east.\n\nA northeast swell is the one to wait for, and a north-northwest wind is offshore. Aim for the tide between mid and high. The nearest buoy is the Cape Cod Bay buoy.\n\nNearby spots: Scituate (14 km).",
+    "description": "Green Harbor is a sheltered beach break over a sandy bottom in Massachusetts. Facing east, it is open to swell from north round to east.\n\nA northeast swell is the one to wait for, and a west wind is offshore. Aim for the tide between mid and high. The nearest buoy is the Cape Cod Bay buoy.\n\nNearby spots: Scituate (14 km).",
     "facts": {
       "name": "Green Harbor",
       "state": "Massachusetts",
@@ -8629,7 +8629,7 @@
           14
         ]
       ],
-      "facing": "south-southeast",
+      "facing": "east",
       "window": [
         [
           "north",
@@ -8637,9 +8637,9 @@
         ]
       ],
       "best_swell": "northeast",
-      "offshore_wind": "north-northwest"
+      "offshore_wind": "west"
     },
-    "signature": "v3:b805b6b4bbe303ae",
+    "signature": "v3:b0e78838cc8f9205",
     "written": "2026-12-14"
   },
   "grover-beach": {
@@ -11924,7 +11924,7 @@
     "written": "2026-12-10"
   },
   "la-push-first-beach": {
-    "description": "La Push First Beach is a beach break in Washington. It faces west-southwest, with a swell window from south to west-northwest and from northwest round to north-northwest. Between those, the swell window is closed.\n\nWait for swell from the west-southwest and wind from the east-northeast, which is offshore here. The nearest buoy is the Cape Elizabeth buoy, 62 km away.\n\nNearby spots: Rialto Beach (1 km), La Push Second Beach (3 km) and La Push Third Beach (5 km).",
+    "description": "La Push First Beach is a beach break in Washington. The shore faces west-southwest, and swell reaches it from south-southeast to north-northwest.\n\nIt wants a west-southwest swell and an east-northeast wind, which blows offshore. The nearest buoy is the Cape Elizabeth buoy, 62 km away.\n\nNearby spots: Rialto Beach (1 km), La Push Second Beach (3 km) and La Push Third Beach (5 km).",
     "facts": {
       "name": "La Push First Beach",
       "state": "Washington",
@@ -11958,22 +11958,18 @@
       "facing": "west-southwest",
       "window": [
         [
-          "south",
-          "west-northwest"
-        ],
-        [
-          "northwest",
+          "south-southeast",
           "north-northwest"
         ]
       ],
       "best_swell": "west-southwest",
       "offshore_wind": "east-northeast"
     },
-    "signature": "v3:d2691ca0baee733e",
-    "written": "2026-12-10"
+    "signature": "v3:02294400c5ec8166",
+    "written": "2026-12-14"
   },
   "la-push-second-beach": {
-    "description": "La Push Second Beach sits on the Washington coast. Facing southwest, it is open to swell from south-southeast round to northwest.\n\nA southwest swell is the one to wait for, and a northeast wind is offshore. The nearest buoy is the Cape Elizabeth buoy, 60 km away.\n\nNearby spots: La Push Third Beach (3 km), La Push First Beach (3 km) and Rialto Beach (4 km).",
+    "description": "La Push Second Beach sits on the Washington coast. Facing southwest, it is open to swell from south-southeast round to northwest.\n\nA west-southwest swell is the one to wait for, and a northeast wind is offshore. The nearest buoy is the Cape Elizabeth buoy, 60 km away.\n\nNearby spots: La Push Third Beach (3 km), La Push First Beach (3 km) and Rialto Beach (4 km).",
     "facts": {
       "name": "La Push Second Beach",
       "state": "Washington",
@@ -12010,11 +12006,11 @@
           "northwest"
         ]
       ],
-      "best_swell": "southwest",
+      "best_swell": "west-southwest",
       "offshore_wind": "northeast"
     },
-    "signature": "v3:1c07dcdaf9b2fcc0",
-    "written": "2026-12-10"
+    "signature": "v3:c46cb95ff39e9c9f",
+    "written": "2026-12-14"
   },
   "la-push-third-beach": {
     "description": "La Push Third Beach, in Washington, faces south-southwest and takes swell from south round to west.\n\nIt works best on a southwest swell, with an offshore wind from the north-northeast. Wave readings come from the OOI Westport Shelf buoy, 99 km away.\n\nNearby spots: La Push Second Beach (3 km), La Push First Beach (5 km) and Rialto Beach (6 km).",
@@ -13473,7 +13469,7 @@
     "written": "2026-12-10"
   },
   "makapuu-beach-park": {
-    "description": "Makapuu Beach Park is an exposed beach break near Waimanalo Beach, Hawaii. It faces east-northeast, with a swell window from north-northeast to east and from southeast to south. Swell from between those does not get in.\n\nWait for swell from the east and wind from the west-southwest, which is offshore here.\n\nNearby spots: Sandy Beach Oahu (3 km), Bellows Beach (7 km) and Diamond Head Cliffs (17 km).",
+    "description": "Makapuu Beach Park is an exposed beach break near Waimanalo Beach, Hawaii. It faces east-northeast, with a swell window from southeast to south and from north-northwest to east. Swell from between those does not get in.\n\nWait for swell from the east and wind from the west-southwest, which is offshore here.\n\nNearby spots: Sandy Beach Oahu (3 km), Bellows Beach (7 km) and Diamond Head Cliffs (17 km).",
     "facts": {
       "name": "Makapuu Beach Park",
       "state": "Hawaii",
@@ -13503,19 +13499,19 @@
       "facing": "east-northeast",
       "window": [
         [
-          "north-northeast",
-          "east"
-        ],
-        [
           "southeast",
           "south"
+        ],
+        [
+          "north-northwest",
+          "east"
         ]
       ],
       "best_swell": "east",
       "offshore_wind": "west-southwest"
     },
-    "signature": "v3:71514d57971c2939",
-    "written": "2026-12-10"
+    "signature": "v3:2f0792e0ce7082fc",
+    "written": "2026-12-14"
   },
   "malibu-point": {
     "description": "Malibu Point is an exposed point break on a mixed bottom in California. Facing south, it is open to swell from south-southeast to west-southwest.\n\nLook for a south-southwest swell; the offshore wind is from the north. There's a live cam from SwellMagnet, and wave readings come from the Topanga Nearshore buoy.\n\nNearby spots: Malibu Surfrider Beach (1 km), Topanga Beach (9 km) and Chart House (10 km).",
@@ -17616,7 +17612,7 @@
     "written": "2026-12-10"
   },
   "old-orchard-beach": {
-    "description": "Old Orchard Beach is a beach break over a sandy bottom in Maine. It faces east-southeast, with a swell window from northeast round to south-southwest.\n\nIt wants an east-southeast swell and a west-northwest wind, which blows offshore. There's a live cam from Abellona Inn, and the nearest buoy is the Portland buoy.\n\nNearby spots: Pine Point Beach (4 km), Scarborough Beach (6 km) and Higgins Beach (9 km).",
+    "description": "Old Orchard Beach is a beach break over a sandy bottom in Maine. It faces east-southeast, with a swell window from east round to south-southeast.\n\nIt wants an east-southeast swell and a west-northwest wind, which blows offshore. There's a live cam from Abellona Inn, and the nearest buoy is the Portland buoy.\n\nNearby spots: Pine Point Beach (4 km), Scarborough Beach (6 km) and Higgins Beach (9 km).",
     "facts": {
       "name": "Old Orchard Beach",
       "state": "Maine",
@@ -17652,15 +17648,15 @@
       "facing": "east-southeast",
       "window": [
         [
-          "northeast",
-          "south-southwest"
+          "east",
+          "south-southeast"
         ]
       ],
       "best_swell": "east-southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:1fe4937c04530de5",
-    "written": "2026-12-10"
+    "signature": "v3:1a78e616076a1834",
+    "written": "2026-12-14"
   },
   "oregon-inlet": {
     "description": "Oregon Inlet sits in North Carolina. Facing east, it is open to swell from south to southwest and from north round to southeast. Between those, the swell window is closed.\n\nThe best swell here comes from the east; the offshore wind is from the west. Wave readings come from the Oregon Inlet buoy.\n\nNearby spots: North Pea Island (4 km), Outer Banks Fishing Pier (12 km) and Jennettes Pier (15 km).",
@@ -18874,7 +18870,7 @@
     "written": "2026-12-10"
   },
   "pine-point-beach": {
-    "description": "Pine Point Beach is an exposed beach break over a sandy bottom near Scarborough in Maine. It faces south, with a swell window from east round to west-southwest.\n\nLook for a south swell; the offshore wind is from the north. Low to mid tide suits it best. The nearest buoy is the Jeffrey's Ledge buoy, 83 km away.\n\nNearby spots: Scarborough Beach (2 km), Old Orchard Beach (4 km) and Higgins Beach (5 km).",
+    "description": "Pine Point Beach is an exposed beach break over a sandy bottom near Scarborough in Maine. It faces south, with a swell window from east round to south.\n\nLook for a southeast swell; the offshore wind is from the north. Low to mid tide suits it best. The nearest buoy is the Jeffrey's Ledge buoy, 83 km away.\n\nNearby spots: Scarborough Beach (2 km), Old Orchard Beach (4 km) and Higgins Beach (5 km).",
     "facts": {
       "name": "Pine Point Beach",
       "state": "Maine",
@@ -18913,14 +18909,14 @@
       "window": [
         [
           "east",
-          "west-southwest"
+          "south"
         ]
       ],
-      "best_swell": "south",
+      "best_swell": "southeast",
       "offshore_wind": "north"
     },
-    "signature": "v3:875468d4eae2b618",
-    "written": "2026-12-10"
+    "signature": "v3:b06b4898b63084b1",
+    "written": "2026-12-14"
   },
   "pine-trees-hawaii": {
     "description": "Pine Trees is an exposed reef break on a rock bottom in Hawaii. It faces west-southwest, with a swell window from south round to northwest.\n\nThe best swell here comes from the west-southwest; the offshore wind is from the east-northeast.\n\nNearby spots: Banyans (12 km) and Lymans (13 km).",
@@ -20099,7 +20095,7 @@
     "written": "2026-12-10"
   },
   "popham-beach": {
-    "description": "Popham Beach is an exposed beach break on the Maine coast. Facing south-southeast, it is open to swell from east-northeast to southwest.\n\nIt wants a southeast swell and a north-northwest wind, which blows offshore. The nearest buoy is the Jeffrey's Ledge buoy, 109 km away.\n\nNearby spots: Reid State Park (6 km).",
+    "description": "Popham Beach is an exposed beach break on the Maine coast. Facing south-southeast, it is open to swell from east-northeast to south-southwest.\n\nIt wants a southeast swell and a north-northwest wind, which blows offshore. The nearest buoy is the Jeffrey's Ledge buoy, 109 km away.\n\nNearby spots: Reid State Park (6 km).",
     "facts": {
       "name": "Popham Beach",
       "state": "Maine",
@@ -20127,14 +20123,14 @@
       "window": [
         [
           "east-northeast",
-          "southwest"
+          "south-southwest"
         ]
       ],
       "best_swell": "southeast",
       "offshore_wind": "north-northwest"
     },
-    "signature": "v3:705b5d66257f31ae",
-    "written": "2026-12-10"
+    "signature": "v3:dcadb435c8d9a367",
+    "written": "2026-12-14"
   },
   "port-a-beach": {
     "description": "Port A Beach is an exposed beach break near Port Aransas, Texas. Facing southeast, it is open to swell from northeast round to south-southwest.\n\nThe best swell here comes from the southeast; the offshore wind is from the northwest. There's a live cam from Aransas Princess Condos, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Horace Caldwell Pier (4 km), Port Aransas Jetty (5 km) and Mustang Island (6 km).",
@@ -20894,7 +20890,7 @@
     "written": "2026-12-10"
   },
   "reid-state-park": {
-    "description": "Reid State Park is a beach break over a mixed bottom in Maine. It faces southeast, with a swell window from east-northeast to southwest.\n\nWait for swell from the southeast and wind from the northwest, which is offshore here. It works best from mid to high tide. Wave readings come from the Western Maine Shelf buoy, 87 km away.\n\nNearby spots: Popham Beach (6 km).",
+    "description": "Reid State Park is a beach break over a mixed bottom in Maine. It faces southeast, with a swell window from east to south-southwest.\n\nWait for swell from the southeast and wind from the northwest, which is offshore here. It works best from mid to high tide. Wave readings come from the Western Maine Shelf buoy, 87 km away.\n\nNearby spots: Popham Beach (6 km).",
     "facts": {
       "name": "Reid State Park",
       "state": "Maine",
@@ -20922,15 +20918,15 @@
       "facing": "southeast",
       "window": [
         [
-          "east-northeast",
-          "southwest"
+          "east",
+          "south-southwest"
         ]
       ],
       "best_swell": "southeast",
       "offshore_wind": "northwest"
     },
-    "signature": "v3:a96422d6fafae1bc",
-    "written": "2026-12-10"
+    "signature": "v3:f579336287c60f03",
+    "written": "2026-12-14"
   },
   "revere-beach": {
     "description": "Revere Beach is a beach break over a sandy bottom on the Massachusetts coast. Facing east-southeast, it is open to swell from east to east-southeast.\n\nThe swell it wants comes from the east-southeast, and the offshore wind is from the west-northwest. Wave readings come from the Boston buoy.\n\nNearby spots: Nahant Beach (5 km), Winthrop Jetty (6 km) and Lynn Beach (7 km).",
@@ -20979,7 +20975,7 @@
     "written": "2026-12-14"
   },
   "rialto-beach": {
-    "description": "Rialto Beach is in Washington. Facing west, it is open to swell from south to west-northwest and from northwest round to northwest. Swell from between those does not get in.\n\nLook for a west-southwest swell; the offshore wind is from the east. The nearest buoy is the La Perouse Bank buoy, 144 km away.\n\nNearby spots: La Push First Beach (1 km), La Push Second Beach (4 km) and La Push Third Beach (6 km).",
+    "description": "Rialto Beach, in Washington, faces west and takes swell from south round to northwest.\n\nWait for swell from the west-southwest and wind from the east, which is offshore here. Wave readings come from the La Perouse Bank buoy, 144 km away.\n\nNearby spots: La Push First Beach (1 km), La Push Second Beach (4 km) and La Push Third Beach (6 km).",
     "facts": {
       "name": "Rialto Beach",
       "state": "Washington",
@@ -21013,18 +21009,14 @@
       "window": [
         [
           "south",
-          "west-northwest"
-        ],
-        [
-          "northwest",
           "northwest"
         ]
       ],
       "best_swell": "west-southwest",
       "offshore_wind": "east"
     },
-    "signature": "v3:f3088b5c380dfab6",
-    "written": "2026-12-10"
+    "signature": "v3:fea9587cb3376cc1",
+    "written": "2026-12-14"
   },
   "richardson-beach": {
     "description": "Richardson Beach is an exposed reef break over rock in Hawaii. It faces north-northwest, with a swell window from north-northwest round to east-southeast.\n\nWait for swell from the northeast and wind from the south-southeast, which is offshore here. Wave readings come from the Hilo buoy.\n\nNearby spots: Honoli‘i (8 km) and Kolekole Beach Park (20 km).",
@@ -22763,7 +22755,7 @@
     "written": "2026-12-10"
   },
   "scarborough-beach": {
-    "description": "Scarborough Beach is a beach break over a sandy bottom that has both a left and a right on the Maine coast. Facing east-southeast, it is open to swell from northeast round to south-southwest.\n\nSwell from the east-southeast lines it up best; wind from the west-northwest blows offshore. Any tide will do. There's a live cam, and the nearest buoy is the Portland buoy.\n\nNearby spots: Pine Point Beach (2 km), Higgins Beach (3 km) and Old Orchard Beach (6 km).",
+    "description": "Scarborough Beach is a beach break over a sandy bottom that has both a left and a right on the Maine coast. Facing east-southeast, it is open to swell from east round to south.\n\nSwell from the southeast lines it up best; wind from the west-northwest blows offshore. Any tide will do. There's a live cam, and the nearest buoy is the Portland buoy.\n\nNearby spots: Pine Point Beach (2 km), Higgins Beach (3 km) and Old Orchard Beach (6 km).",
     "facts": {
       "name": "Scarborough Beach",
       "state": "Maine",
@@ -22801,15 +22793,15 @@
       "facing": "east-southeast",
       "window": [
         [
-          "northeast",
-          "south-southwest"
+          "east",
+          "south"
         ]
       ],
-      "best_swell": "east-southeast",
+      "best_swell": "southeast",
       "offshore_wind": "west-northwest"
     },
-    "signature": "v3:a86df7e0abaff75c",
-    "written": "2026-12-10"
+    "signature": "v3:bdcbea89e536f4f6",
+    "written": "2026-12-14"
   },
   "scituate": {
     "description": "Scituate, in Massachusetts, is a point break over a rocky bottom. It faces east, with a swell window from north-northeast round to east.\n\nLook for a northeast swell; the offshore wind is from the west. Low to mid tide suits it best. The nearest buoy is the Boston buoy.\n\nNearby spots: Green Harbor (14 km) and Nantasket Beach (14 km).",
@@ -27695,7 +27687,7 @@
     "written": "2026-12-10"
   },
   "tybee-island": {
-    "description": "Tybee Island, on the Georgia coast, is a beach break on a sand bottom. It faces east, with a swell window from east-northeast round to south.\n\nIt works best on an east-southeast swell, with an offshore wind from the west. There's a live cam from Hotel Tybee, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Hilton Head Island (19 km).",
+    "description": "Tybee Island, on the Georgia coast, is a beach break on a sand bottom. It faces east, with a swell window from east-northeast round to south.\n\nIt works best on a southeast swell, with an offshore wind from the west. There's a live cam from Hotel Tybee, and wave readings come from the nearest offshore buoy.\n\nNearby spots: Hilton Head Island (19 km).",
     "facts": {
       "name": "Tybee Island",
       "state": "Georgia",
@@ -27727,11 +27719,11 @@
           "south"
         ]
       ],
-      "best_swell": "east-southeast",
+      "best_swell": "southeast",
       "offshore_wind": "west"
     },
-    "signature": "v3:567beba888ce59cb",
-    "written": "2026-12-10"
+    "signature": "v3:e34659355a00455f",
+    "written": "2026-12-14"
   },
   "upper-trestles": {
     "description": "Upper Trestles is a reef break over cobbles near San Clemente in California. It faces southwest, with a swell window from south-southeast round to west-northwest.\n\nA southwest swell is the one to wait for, and a northeast wind is offshore. Wave readings come from the Green Beach Offshore buoy.\n\nNearby spots: Trestles (1 km), Cottons (1 km) and Lower Trestles (1 km).",
@@ -28263,7 +28255,7 @@
     "written": "2026-12-10"
   },
   "waddell-creek": {
-    "description": "Waddell Creek is an exposed beach break in California. Facing southwest, it is open to swell from south-southeast round to west.\n\nThe best swell here comes from the southwest; the offshore wind is from the northeast. The nearest buoy is the Monterey buoy.\n\nNearby spots: Scotts Creek (7 km), Davenport Landing (12 km) and Pigeon Point (14 km).",
+    "description": "Waddell Creek is an exposed beach break in California. Facing southwest, it is open to swell from south-southeast round to west-northwest.\n\nThe best swell here comes from the southwest; the offshore wind is from the northeast. The nearest buoy is the Monterey buoy.\n\nNearby spots: Scotts Creek (7 km), Davenport Landing (12 km) and Pigeon Point (14 km).",
     "facts": {
       "name": "Waddell Creek",
       "state": "California",
@@ -28299,14 +28291,14 @@
       "window": [
         [
           "south-southeast",
-          "west"
+          "west-northwest"
         ]
       ],
       "best_swell": "southwest",
       "offshore_wind": "northeast"
     },
-    "signature": "v3:1842403ca2780567",
-    "written": "2026-12-10"
+    "signature": "v3:21d9c943ae9e33c8",
+    "written": "2026-12-14"
   },
   "waimea-bay": {
     "description": "Waimea Bay is an exposed reef break on a mixed bottom near Pupukea in Hawaii. Facing west-northwest, it is open to swell from west to north.\n\nA northwest swell is the one to wait for, and an east-southeast wind is offshore. There's a live cam from Explore.org, and the nearest buoy is the Waimea Bay buoy.\n\nNearby spots: Log Cabins (1 km), Chuns Reef (3 km) and Off The Wall (3 km).",

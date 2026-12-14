@@ -136,6 +136,14 @@ SWELL_LOCAL_LANDMASS_KM = 30.0   # the near field: land this close is judged by 
 # SWELL_BLOCKER_AREA_KM2 or it is the spot's OWN coast: its nearest point lies within
 # SWELL_OWN_COAST_KM of the spot. Any other land there is an island, judged by R2.
 SWELL_OWN_COAST_KM = 5.0
+# R0, before R1-R3 (decided 2026-12-14): land under SWELL_SMALL_ISLAND_KM2 whose nearest point is
+# more than SWELL_SMALL_ISLAND_MIN_KM from the spot never blocks or shadows a ray. Swell wraps
+# round a rock or islet: Bodega Rock (0.08 km2, 1.6 km) cut Doran Beach's cast to 201-215,
+# Stratton Island (0.33 km2, 3.7-4.4 km) split Old Orchard Beach's and Pine Point's, Manana
+# Island (0.40 km2, 1.8 km) Makapuu's. Land within 1 km is still the spot's own (a point, a
+# reef islet it breaks on), and bigger islands still block.
+SWELL_SMALL_ISLAND_KM2 = 1.0
+SWELL_SMALL_ISLAND_MIN_KM = 1.0
 # R2 — an island in the near field is judged by its Fresnel number at a 12 s swell,
 # N = w² / (L · r): w its width across the ray, r the distance to the hit, L the deep-water
 # wavelength g·T²/(2π) = 9.81 × 144 / (2π) = 224.83 m. Below N = 1 the island is too small,

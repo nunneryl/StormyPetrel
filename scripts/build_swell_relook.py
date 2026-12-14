@@ -76,7 +76,26 @@ REGRESSIONS = (
     ("sunset-beach-hawaii", 4), ("banyans", 3.5), ("chuns-reef", 3.5),
     ("electric-beach", 2.5), ("kaisers", 1.5),
 )
-GROUP_ORDER = ("run_19", "headland", "hi_pr_regression", "facing_outside")
+# Spots facing outside every arc that were reviewed and accepted as right: the swell reaches them
+# from outside their facing. Shown in their own group, with the reason, not as "facing outside".
+ACCEPTED_FACING_OUTSIDE = {
+    "devereaux": ("Accepted 2026-12-14: a south-facing reef (Marblehead, MA) fed by east swell. "
+                  "Massachusetts Bay closes everything south of about 120 deg (the South Shore and "
+                  "Cape Cod), so its cast window is 65-119; surfnerd: 'The reef draws swell from "
+                  "northeast through southeast, with an east swell the best match', north offshore "
+                  "wind, which fits the facing of 166."),
+}
+# Notes shown with a spot on the page (any group): what was decided about it and why.
+SPOT_NOTES = {
+    "green-harbor": ("Facing set 2026-12-14 from the beach's own geometry, not the guide's text: the "
+                     "east-facing ocean beach just north of the Green Harbor River inlet faces 87 "
+                     "(GSHHG coastline, 85-87 at 50-200 m), offshore wind 267. surf-forecast's pin "
+                     "sits on the inlet and it gives 'offshore wind direction from the Northeast', "
+                     "which contradicts its own northeast best swell (a northeast wind blows onshore "
+                     "over northeast swell), so its offshore text was not used. Window 9-83 and best "
+                     "44 (surf-forecast's northeast) kept: Cape Cod closes the south and east."),
+}
+GROUP_ORDER = ("run_19", "headland", "hi_pr_regression", "facing_outside", "accepted")
 # The roster fields the page draws: the page is stale when any of them changes.
 DRAWN_FIELDS = ("name", "lat", "lng", "region_hint", "is_valid_surf_spot", "orientation_deg",
                 "optimal_swell_dir", "swell_window_arcs")
@@ -107,7 +126,9 @@ def flagged(roster):
     outside = sorted((s for s in rated(roster) if facing_outside(s)),
                      key=lambda s: (s.get("region_hint") or "", s["name"]))
     for s in outside:
-        groups.setdefault(_slugify(s["name"]), []).append("facing_outside")
+        slug = _slugify(s["name"])
+        groups.setdefault(slug, []).append(
+            "accepted" if slug in ACCEPTED_FACING_OUTSIDE else "facing_outside")
     missing = [slug for slug in groups if slug not in by_slug]
     if missing:
         raise SystemExit(f"flagged spots not in the roster: {missing}")
@@ -134,6 +155,8 @@ def spot_record(spot, groups, lost=None):
     return {
         "slug": _slugify(spot["name"]), "name": spot["name"], "state": spot.get("region_hint"),
         "lat": spot["lat"], "lng": spot["lng"], "groups": groups, "lost_deg": lost,
+        "accepted_why": ACCEPTED_FACING_OUTSIDE.get(_slugify(spot["name"])),
+        "note": SPOT_NOTES.get(_slugify(spot["name"])),
         "orientation": ori, "optimal": opt, "arcs": arcs,
         "padded": [[round(a, 3), round(b, 3)] for a, b in padded],
         "geometric": [[round(a, 3), round(b, 3)] for a, b in geometric],
@@ -219,6 +242,7 @@ TEMPLATE = r"""<!doctype html>
         <option value="headland">headlands</option>
         <option value="hi_pr_regression">Hawaii / Puerto Rico regressions</option>
         <option value="facing_outside">facing outside every arc</option>
+        <option value="accepted">accepted: facing outside, reviewed</option>
         <option value="unmarked">not marked yet</option>
       </select>
     </div>
@@ -391,7 +415,9 @@ function render() {
   document.getElementById("meta").textContent = `${s.state || ""} · ${s.slug} · facing ${s.orientation}° · optimal ${s.optimal}°`
     + ` · arcs ${s.arcs.map(a => a.min + "–" + a.max).join(", ") || "none"}`;
   document.getElementById("groups").innerHTML = s.groups.map(g => `<span class="pill">${g.replace(/_/g, " ")}</span>`).join("")
-    + (s.lost_deg != null ? `<span class="sub">lost ${s.lost_deg}° in the recompute</span>` : "");
+    + (s.lost_deg != null ? `<span class="sub">lost ${s.lost_deg}° in the recompute</span>` : "")
+    + (s.accepted_why ? `<div class="sub">${s.accepted_why.replace(/</g, "&lt;")}</div>` : "")
+    + (s.note ? `<div class="sub">${s.note.replace(/</g, "&lt;")}</div>` : "");
   document.getElementById("fns").innerHTML = FN_NAMES.map((n, k) =>
     `<button class="btn ${k === fn ? "on" : ""}" onclick="fn=${k};render()">${n}</button>`).join(" ");
   drawRose(); drawTable(); drawMap();

@@ -1,6 +1,7 @@
 """scripts/build_swell_relook.py: the swell-window answer-key page.
 
-The flagged spots: those facing outside every arc in the committed roster (56 since the repaired
+The flagged spots: those facing outside every arc in the committed roster (55, and Devereaux in its
+own "accepted" group since it was reviewed on 2026-12-14; 56 since the repaired
 GSHHG polygon of 2026-12-14 let 70 East Coast spots be cast, and devereaux (facing 166, cast 65-119)
 and green-harbor (153, cast 9-83, Cape Cod across the south) came out facing outside it; 54 since the facing
 and hand-set window of 2026-12-14 put doran-beach's facing, 180, inside its window 176-315; 55 since
@@ -54,7 +55,8 @@ def test_the_flagged_spots():
     slugs = [B._slugify(s["name"]) for s, _ in flagged]
     assert len(slugs) == len(set(slugs)) == 94
     count = {g: sum(g in groups for _, groups in flagged) for g in B.GROUP_ORDER}
-    assert count == {"run_19": 5, "headland": 6, "hi_pr_regression": 36, "facing_outside": 56}
+    assert count == {"run_19": 5, "headland": 6, "hi_pr_regression": 36, "facing_outside": 55,
+                     "accepted": 1}
     assert "hillsboro-inlet" not in slugs and "topanga-beach" not in slugs
     assert "monterey-beach" not in slugs       # facing 350 inside its hand-set window 270-0
     assert slugs[:5] == ["doran-beach", "carmel-beach", "dillon-beach", "honolua-bay",
@@ -70,7 +72,15 @@ def test_the_flagged_spots():
     assert groups["flemings-beach"] == ["run_19", "hi_pr_regression"]
     assert groups["carmel-beach"] == groups["dillon-beach"] == ["run_19"]
     # cast for the first time on the repaired GSHHG polygon (2026-12-14), facing outside the cast
-    assert groups["devereaux"] == groups["green-harbor"] == ["facing_outside"]
+    assert groups["green-harbor"] == ["facing_outside"]
+    # its facing, 87 (the ocean beach north of the inlet), is just outside 9-83 padded to 7-85,
+    # and the page carries the note on why the guide's offshore text was not used
+    assert set(B.SPOT_NOTES) == {"green-harbor"}
+    rec = next(r for r in B.build_data(_roster()) if r["slug"] == "green-harbor")
+    assert rec["orientation"] == 87.0 and "self" not in rec["note"] and "contradicts" in rec["note"]
+    # reviewed 2026-12-14 and accepted: a south-facing reef fed by east swell (ACCEPTED_FACING_OUTSIDE)
+    assert groups["devereaux"] == ["accepted"]
+    assert set(B.ACCEPTED_FACING_OUTSIDE) == {"devereaux"}
 
 
 def test_a_flagged_slug_missing_from_the_roster_stops_the_build():
