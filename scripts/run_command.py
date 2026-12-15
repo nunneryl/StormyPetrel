@@ -21,8 +21,8 @@ listed: a mode added to sw1-raycast later is refused until it is added here on p
 inputs in ALLOWED_KEYS pass, and each value must match VALUE_RE.
 
 swell-video starts its own workflow (.github/workflows/swell-video.yml, MODE_WORKFLOWS) with its own
-inputs: one of region=, state= or spot= (a slug) and start=YYYY-MM-DD, for example
-`/run swell-video state=new-jersey start=2026-12-19` or `/run swell-video region=socal start=2026-12-19`.
+inputs: one of area=, region=, state= or spot= (a slug) and start=YYYY-MM-DD, for example
+`/run swell-video area=monmouth-county start=2026-12-19` or `/run swell-video region=socal start=2026-12-19`.
 
 --dry-run (or dry-run) anywhere after the mode replies with what WOULD be dispatched and
 dispatches nothing.
@@ -43,7 +43,7 @@ from dataclasses import dataclass, field
 WORKFLOW = "sw1-raycast.yml"
 # Modes that start their own workflow, not sw1-raycast, with their own inputs (no `mode` input).
 MODE_WORKFLOWS = {"swell-video": "swell-video.yml"}
-MODE_KEYS = {"swell-video": {"region": "region", "state": "state", "spot": "spot", "start": "start"}}
+MODE_KEYS = {"swell-video": {"area": "area", "region": "region", "state": "state", "spot": "spot", "start": "start"}}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -137,12 +137,12 @@ def parse(body):
             value = value.lower()
         inputs[name] = value
     if mode == "swell-video":
-        # one of region=, state= or spot=, a slug; and start=, a date
-        given = [k for k in ("region", "state", "spot") if k in inputs]
+        # one of area=, region=, state= or spot=, a slug; and start=, a date
+        given = [k for k in ("area", "region", "state", "spot") if k in inputs]
         if len(given) != 1:
-            raise Rejected("swell-video takes one of region=, state= or spot=, and start=YYYY-MM-DD")
+            raise Rejected("swell-video takes one of area=, region=, state= or spot=, and start=YYYY-MM-DD")
         if not SLUG_RE.match(inputs[given[0]]):
-            raise Rejected("region=, state= or spot= must be a slug, as in /region/<slug> or /spot/<slug>")
+            raise Rejected("area=, region=, state= or spot= must be a slug, as in /region/<slug> or /spot/<slug>")
         if not DATE_RE.match(inputs.get("start", "")):
             raise Rejected("swell-video needs start=YYYY-MM-DD")
     return Command(mode=mode, inputs=inputs, dry_run=dry_run)

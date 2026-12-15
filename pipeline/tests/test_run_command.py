@@ -125,14 +125,17 @@ def test_swell_video_takes_one_target_and_a_start_and_no_mode_input():
         "spot": "manasquan-inlet", "start": "2026-12-19"}
     assert rc.parse("/run swell-video region=socal start=2026-12-19").inputs == {
         "region": "socal", "start": "2026-12-19"}
+    assert rc.parse("/run swell-video area=monmouth-county start=2026-12-19").inputs == {
+        "area": "monmouth-county", "start": "2026-12-19"}
     assert rc.parse("/run star-preview").workflow == "sw1-raycast.yml"
 
 
 @pytest.mark.parametrize("body,why", [
-    ("/run swell-video start=2026-12-19", "one of region=, state= or spot="),
-    ("/run swell-video state=a spot=b start=2026-12-19", "one of region=, state= or spot="),
-    ("/run swell-video region=socal state=b start=2026-12-19", "one of region=, state= or spot="),
+    ("/run swell-video start=2026-12-19", "one of area=, region=, state= or spot="),
+    ("/run swell-video state=a spot=b start=2026-12-19", "one of area=, region=, state= or spot="),
+    ("/run swell-video region=socal state=b start=2026-12-19", "one of area=, region=, state= or spot="),
     ("/run swell-video region=SoCal start=2026-12-19", "must be a slug"),
+    ("/run swell-video area=monmouth-county state=new-jersey start=2026-12-19", "one of area="),
     ("/run swell-video state=New_Jersey start=2026-12-19", "must be a slug"),
     ("/run swell-video state=new-jersey", "start=YYYY-MM-DD"),
     ("/run swell-video state=new-jersey start=19-12-2026", "start=YYYY-MM-DD"),

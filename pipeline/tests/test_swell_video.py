@@ -205,9 +205,9 @@ def _days():
 def _scene(coast=None):
     days = _days()
     dates = V.window_dates(date(2026, 12, 15))
-    spots = [(40.1, -74.03, {"2026-12-15": 3.0, "2026-12-17": 2.0}),
-             (39.7, -74.12, {"2026-12-15": 4.5}),
-             (40.25, -73.99, {})]
+    spots = [(40.1, -74.03, "Deal", {"2026-12-15": (3.0, 3.5), "2026-12-17": (2.0, 2.2)}),
+             (39.7, -74.12, "Harvey Cedars", {"2026-12-15": (4.5, 7.5)}),
+             (40.25, -73.99, "Sea Bright", {})]
     if coast is None:
         coast = V.load_coast("mid_atlantic")
     vo = V.voiceover("New Jersey", days, 0, "state")
@@ -330,24 +330,36 @@ def _d(stars, face, slug):
 
 def test_variety_names_another_spot_within_half_a_star_and_keeps_the_best_day():
     """A tops every day. d2 is the week's best (A, 5 stars): A keeps it and counts as named.
-    d1: B (4.5) ties A (4.5) and is not yet named -> B, with B's own height (4.0 ft).
-    d3: C (3.5) is a star under A (4.5): too far. B (4.0) is within half a star but A and B
-    have each been named once, so the rating decides -> A. Without vary, A every day."""
+    d1: B (4.5, 5.5 ft) ties A (4.5, 5.9 ft), reads the same 5-6 ft and is not yet named -> B,
+    with B's own height. d3: C (3.5) is a star under A (4.5): too far. B (4.0, 5.2 ft, 5-6) is
+    within half a star but A and B have each been named once, so the rating decides -> A.
+    Without vary, A every day."""
     a, b, c = _spot("a"), _spot("b"), _spot("c")
     dates = ["d1", "d2", "d3"]
-    da = {"d1": _d(4.5, 5.0, "a"), "d2": _d(5.0, 8.0, "a"), "d3": _d(4.5, 5.0, "a")}
-    db = {"d1": _d(4.5, 4.0, "b"), "d2": _d(4.5, 7.0, "b"), "d3": _d(4.0, 4.0, "b")}
+    da = {"d1": _d(4.5, 5.9, "a"), "d2": _d(5.0, 8.0, "a"), "d3": _d(4.5, 5.0, "a")}
+    db = {"d1": _d(4.5, 5.5, "b"), "d2": _d(4.5, 7.0, "b"), "d3": _d(4.0, 5.2, "b")}
     dc = {"d1": _d(3.0, 3.0, "c"), "d2": _d(3.0, 3.0, "c"), "d3": _d(3.5, 3.0, "c")}
     members = [(a, da), (b, db), (c, dc)]
     plain = V.plan(members, dates)
     assert [d["slug"] for d in plain] == ["a", "a", "a"]
     varied = V.plan(members, dates, vary=True)
     assert [d["slug"] for d in varied] == ["b", "a", "a"]
-    assert varied[0]["face_ft"] == 4.0                     # B's own day, not A's height
+    assert varied[0]["face_ft"] == 5.5                     # B's own day, not A's height
     assert V.best_index(varied) == V.best_index(plain) == 1
     # a spot more than half a star under is never named
     dc2 = {"d3": _d(3.5, 9.0, "c")}
     assert V.plan([(a, {"d3": _d(4.5, 5.0, "a")}), (c, dc2)], ["d3"], vary=True)[0]["slug"] == "a"
+
+
+def test_variety_never_shrinks_a_bar():
+    """d1: B is within half a star of A (4.0 against 4.5) and not yet named, but reads 4-5 ft
+    where A reads 6-8: no swap, so the bar keeps the day's best size. d2 is the best day (A)."""
+    a, b = _spot("a"), _spot("b")
+    da = {"d1": _d(4.5, 6.5, "a"), "d2": _d(5.0, 8.0, "a")}
+    db = {"d1": _d(4.0, 4.5, "b"), "d2": _d(3.0, 3.0, "b")}
+    days = V.plan([(a, da), (b, db)], ["d1", "d2"], vary=True)
+    assert [d["slug"] for d in days] == ["a", "a"]
+    assert [V.height_range(d["face_ft"]) for d in days] == ["6-8 ft", "8-10 ft"]
 
 
 # --------------------------------------------------------------------------- #
@@ -426,3 +438,87 @@ def test_it_only_reads():
     calls = re.findall(r'\.table\("(\w+)"\)\.(\w+)\(', src)
     assert calls and all(method == "select" for _table, method in calls), calls
     assert ".insert(" not in src and ".upsert(" not in src and ".update(" not in src
+
+
+# --------------------------------------------------------------------------- #
+# Areas and the map's labels                                                   #
+# --------------------------------------------------------------------------- #
+
+def _roster():
+    return json.loads((ROOT / "pipeline" / "spots_enriched.json").read_text())
+
+
+def test_the_areas_are_rated_spots_each_in_one_area_from_the_census_counties():
+    data = json.loads(V.AREA_FILE.read_text())
+    assert data["source"].startswith("US Census Bureau")
+    rated = {V._slug(s["name"]) for s in _roster() if s.get("is_valid_surf_spot") is not False}
+    seen = {}
+    for slug, a in data["areas"].items():
+        assert slug == V._slug(slug) and len(a["spots"]) >= data["min_spots"] >= 3, slug
+        assert a["counties"] and a["state"] and a["name"]
+        for sp in a["spots"]:
+            assert sp in rated, (slug, sp)
+            assert sp not in seen, (sp, seen.get(sp), slug)
+            seen[sp] = slug
+    # the samples' areas, and the hand-split ones
+    areas = data["areas"]
+    assert areas["monmouth-county"]["counties"] == ["Monmouth County"]
+    assert "manasquan-inlet" in areas["monmouth-county"]["spots"]
+    assert "san-onofre" in areas["san-diego-county"]["spots"] and "trestles" in areas["san-diego-county"]["spots"]
+    assert "barnegat-light" in areas["long-beach-island"]["spots"]
+    assert "island-beach-state-park" in areas["ocean-county-north"]["spots"]
+    assert "montauk-point" in areas["hamptons-and-montauk"]["spots"] and "gilgo-beach" in areas["fire-island"]["spots"]
+    assert "duck-pier" in areas["northern-outer-banks"]["spots"] and "rodanthe" in areas["hatteras-and-ocracoke"]["spots"]
+    # every rated spot is in an area or listed as left out
+    assert len(seen) + len(data["not_in_an_area"]) == len(rated)
+
+
+def test_an_area_scope_its_title_caption_and_coastline():
+    name, scope, members = V.scope_spots(_roster(), None, None, None, "monmouth-county")
+    assert (name, scope) == ("Monmouth County", "area") and len(members) == 14
+    with pytest.raises(SystemExit, match="no area"):
+        V.scope_spots(_roster(), None, None, None, "atlantis")
+    rows = {m["slug"]: [dict(_row("2026-12-15T15:00:00Z", 4.0, 5.5), swell_dp=140.0, swell_tp=11.0)]
+            for m in members}
+    scene, cap, vo = V.build(_roster(), rows, None, None, date(2026, 12, 15), area="monmouth-county")
+    assert scene.place == "New Jersey" and scene.scope == "area"
+    assert cap.startswith("Monmouth County, New Jersey this week: Tuesday looks best, 5-6 ft")
+    assert scene.coast and len(scene.map_spots) == 14
+    # the map is zoomed to the area: its box is a few tenths of a degree, not the state's
+    lat0, lat1, lng0, lng1 = scene.box
+    assert lat1 - lat0 < 0.6
+    data = json.loads(V.COAST_FILE.read_text())
+    for slug in V.load_areas():                 # every area's map lies inside its clipped land
+        _, _, ms = V.scope_spots(_roster(), None, None, None, slug)
+        b = V.fit_box([(m["lat"], m["lng"]) for m in ms], pad=0.06, min_span=0.12)
+        c = data["area_boxes"][slug]
+        assert c[0] <= b[0] and b[1] <= c[1] and c[2] <= b[2] and b[3] <= c[3], slug
+        assert data["areas"][slug], slug
+    assert data["area_tolerance_deg"] < data["tolerance_deg"]
+
+
+def test_the_map_names_the_days_top_three_spots():
+    spots = [(0, 0, "A", {"d": (3.0, 3.0)}), (0, 0, "B", {"d": (4.0, 2.0)}),
+             (0, 0, "C", {"d": (4.0, 5.0)}), (0, 0, "D", {"d": (2.0, 9.0)}),
+             (0, 0, "E", {}), (0, 0, "F", {"d": (3.0, 3.0)})]
+    # by rating, then size, then name: C (4, 5 ft), B (4, 2 ft), then A and F tie -> A
+    assert [m[2] for m in V.top_spots(spots, "d")] == ["C", "B", "A"]
+    assert V.top_spots(spots, "x") == []
+    import numpy as np
+    sc = _scene()
+    a = np.asarray(V.frame(sc, V.MAP_DAY0 + 0.6))           # Tuesday: two rated spots, tagged
+    bg = np.array(V._rgb(V.CAPTION_BG))
+    x0, y0, x1, y1 = V.MAP_RECT
+    tags = (a[y0:y1, x0:x1] == bg).all(axis=2).sum()
+    assert tags > 2000                                      # the dark name tags
+    assert V.LABELS == 3
+
+
+def test_the_video_works_without_a_voiceover():
+    """Every scene after the hook carries its line on screen until the end card; the script
+    says it is optional."""
+    keys = [k for k, *_ in V.SEGMENTS]
+    assert set(V.CAPTIONED) == set(keys) - {"hook", "end"}
+    vo = V.voiceover("New Jersey", _days(), 0, "state")
+    text = V.voiceover_text("New Jersey", "this week", V.window_dates(date(2026, 12, 15)), vo)
+    assert "Optional" in text.splitlines()[1] and "without a voiceover" in text.splitlines()[1]

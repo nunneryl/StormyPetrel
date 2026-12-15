@@ -9,6 +9,7 @@ name: swell-video
 # READ-ONLY. It SELECTs spots and forecasts and writes nothing to Supabase or the repository.
 # Started by hand only (Actions -> swell-video -> Run workflow), or from a pull request with
 #   /run swell-video state=new-jersey start=2026-12-19
+#   /run swell-video area=monmouth-county start=2026-12-19
 #   /run swell-video region=socal start=2026-12-19
 #   /run swell-video spot=manasquan-inlet start=2026-12-19
 # (scripts/run_command.py; only the repository owner's comments are obeyed).
@@ -18,16 +19,20 @@ name: swell-video
 on:
   workflow_dispatch:
     inputs:
+      area:
+        description: "A coastal area, about a county (monmouth-county, san-diego-county; pipeline/data/video_areas.json). Give one of area, region, state or spot."
+        type: string
+        required: false
       region:
-        description: "A homepage region (socal, norcal, mid-atlantic, ...). Give one of region, state or spot."
+        description: "A homepage region (socal, norcal, mid-atlantic, ...). Give one of area, region, state or spot."
         type: string
         required: false
       state:
-        description: "A state slug, as in /region/<slug> (new-jersey). Give one of region, state or spot."
+        description: "A state slug, as in /region/<slug> (new-jersey). Give one of area, region, state or spot."
         type: string
         required: false
       spot:
-        description: "A spot slug, as in /spot/<slug>. Give one of region, state or spot."
+        description: "A spot slug, as in /spot/<slug>. Give one of area, region, state or spot."
         type: string
         required: false
       start:
@@ -66,6 +71,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          AREA: ${{ inputs.area }}
           REGION: ${{ inputs.region }}
           STATE: ${{ inputs.state }}
           SPOT: ${{ inputs.spot }}
@@ -74,9 +80,11 @@ jobs:
           set -euo pipefail
           slug='^[a-z0-9]+(-[a-z0-9]+)*$'
           given=0
-          for v in "$REGION" "$STATE" "$SPOT"; do [[ -n "$v" ]] && given=$((given + 1)); done
+          for v in "$AREA" "$REGION" "$STATE" "$SPOT"; do [[ -n "$v" ]] && given=$((given + 1)); done
           if [[ $given -ne 1 ]]; then
-            echo "give one of region, state or spot" >&2; exit 1
+            echo "give one of area, region, state or spot" >&2; exit 1
+          elif [[ -n "$AREA" ]]; then
+            target=(--area "$AREA"); name="$AREA"
           elif [[ -n "$REGION" ]]; then
             target=(--region "$REGION"); name="$REGION"
           elif [[ -n "$STATE" ]]; then
@@ -84,7 +92,7 @@ jobs:
           else
             target=(--spot "$SPOT"); name="$SPOT"
           fi
-          [[ "$name" =~ $slug ]] || { echo "region, state or spot must be a slug" >&2; exit 1; }
+          [[ "$name" =~ $slug ]] || { echo "area, region, state or spot must be a slug" >&2; exit 1; }
           [[ "$START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "start must be YYYY-MM-DD" >&2; exit 1; }
           mkdir -p swell_video
           python -m pipeline.swell_video "${target[@]}" --start "$START" \

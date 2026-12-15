@@ -7,12 +7,16 @@ over it (40-50 words, timed to the scenes, X.voiceover.txt). Nothing reaches the
 the site. Run by hand from the swell-video workflow (or `/run swell-video` on a PR).
 
     python -m pipeline.swell_video --state new-jersey --start 2026-12-19 --out clip.mp4
+    python -m pipeline.swell_video --area monmouth-county --start 2026-12-19 --out clip.mp4
     python -m pipeline.swell_video --region socal --start 2026-12-19 --out clip.mp4
     python -m pipeline.swell_video --spot manasquan-inlet --start 2026-12-19 --out clip.mp4
     python -m pipeline.swell_video --state california --start 2026-12-19 --rows rows.json --out clip.mp4
 
 WHAT EACH DAY IS. The swell bulletins' own rules (pipeline/swell_bulletin.py), so a video says what
 the region page's outlook says:
+  - Areas: about a county of coast each (data/video_areas.json, scripts/build_video_areas.py,
+    from our spots and the Census Bureau's county lines): monmouth-county, long-beach-island,
+    san-diego-county, ... The map zooms to the area's spots.
   - Regions: the homepage's zones (pipeline/daily_report.py REGIONS, by swell_bulletin's
     _in_zone and ZONE_LABELS): northeast, mid-atlantic, southeast, florida, gulf, socal, norcal,
     pacific-northwest, hawaii, puerto-rico.
@@ -22,8 +26,9 @@ the region page's outlook says:
     An hour with no rating or no height is skipped.
   - A region's or a state's day: its best spot day (rating, then height, then slug), as
     scope_days picks it; but a spot already named on another day gives way to one not yet named
-    within half a star of the day's best (plan's vary), so one spot is not named every day. The
-    week's best day always keeps its best spot.
+    within half a star of the day's best and reading in the same size range (plan's vary), so one
+    spot is not named every day and every bar shows the day's true best size. The week's best
+    day always keeps its best spot.
   - The best day: the highest rating, then height, then the earliest (lib/spotWeek.ts' pick).
   - The size: the reading range the site prints for that height (lib/formatting.ts
     fmtHeightRange: 1-2, 2-3, ... 6-8, 8-10 ... ft).
@@ -45,8 +50,10 @@ and Barlow Condensed, SIL Open Font License, pipeline/assets/fonts):
   15-21 s   the best day highlighted: its size range, rating, wind and (for a region or a state)
             the spot
   21-24 s   the site's name, and nothing else (no address, no call to action)
-The voiceover's map, days and best-day lines are burned in as captions, so it reads with the
-sound off; the hook says its line in big type, and the end card stays the name alone.
+The video works with no voiceover: the map, days and best-day lines are burned in as captions,
+the hook says its line in big type, and the end card stays the name alone. The script is an
+optional extra for anyone who wants to record over it. On the map, the day's top three spots
+are named.
 
 Rendered with Pillow (frames drawn at twice the size and scaled down, for smooth edges) and
 stitched with ffmpeg (libx264, yuv420p): free tools only.
@@ -83,6 +90,8 @@ FONT_DIR = Path(__file__).resolve().parent / "assets" / "fonts"
 # The map's land: GSHHG f L1, clipped to each homepage zone and simplified once by
 # scripts/build_video_coastlines.py (the swell-window ray-cast's own shoreline, no map tiles).
 COAST_FILE = Path(__file__).resolve().parent / "data" / "video_coastlines.json"
+# The coastal areas (area=), each about a county of coast (scripts/build_video_areas.py).
+AREA_FILE = Path(__file__).resolve().parent / "data" / "video_areas.json"
 
 # lib/design.ts, as values.
 NAVY = "#0E2C40"
@@ -215,9 +224,10 @@ def plan(members: list[tuple[dict, dict[str, dict]]], dates: list[str],
     """Each date's day for the scope: its best spot day (rating, height, slug), as
     swell_bulletin.scope_days picks it; None when no spot had a rated daylight hour.
 
-    vary (regions and states): a spot already named on another day gives way to one not yet
-    named whose rating is within VARIETY_STARS (half a star) of the day's best, so a video does
-    not name one spot every day. The named spot's own day is shown (its size and wind), never a
+    vary (areas, regions and states): a spot already named on another day gives way to one not
+    yet named whose rating is within VARIETY_STARS (half a star) of the day's best AND whose size
+    reads in the same range (height_range), so a video does not name one spot every day and
+    every bar still shows the day's true best size. The named spot's own day is shown (its size and wind), never a
     mix. The week's best day (best_index on the unvaried days) always keeps its best spot, and
     is counted first, so the pick and the hook are the region's true best."""
     ranked = []
@@ -237,7 +247,9 @@ def plan(members: list[tuple[dict, dict[str, dict]]], dates: list[str],
         if not entries or i == best:
             continue
         floor = entries[0][1]["stars"] - VARIETY_STARS
-        cands = [e for e in entries if e[1]["stars"] >= floor]
+        size = height_range(entries[0][1]["face_ft"])
+        cands = [e for e in entries
+                 if e[1]["stars"] >= floor and height_range(e[1]["face_ft"]) == size]
         pick = min(cands, key=lambda e: (uses.get(e[1]["slug"], 0), -e[1]["stars"],
                                          -e[1]["face_ft"], e[0].get("slug") or ""))
         uses[pick[1]["slug"]] = uses.get(pick[1]["slug"], 0) + 1
@@ -440,7 +452,8 @@ def voiceover_text(name: str, when: str, dates: list[str], vo: list[tuple]) -> s
     n = sum(_words(line) for *_, line in vo)
     mmss = lambda s: f"{round(s) // 60}:{round(s) % 60:02d}"
     out = [f"Voiceover: {name} {when} ({date_line(dates)}). {n} words, {DURATION_S:.0f} s.",
-           "Read it at an easy pace, starting each line as its scene starts.", ""]
+           "Optional: the video's captions carry these lines, so it works without a voiceover.",
+           "To record one, read at an easy pace, starting each line as its scene starts.", ""]
     for scene, a, b, line in vo:
         out.append(f"{mmss(a)}-{mmss(b)}  {SCENE_WORDS[scene]:<9} {line}")
     return "\n".join(out) + "\n"
@@ -476,18 +489,21 @@ def _seg(t: float, a: float, b: float) -> float:
     return _ease((t - a) / (b - a)) if b > a else float(t >= b)
 
 
-# Layout (1x pixels). Everything that matters sits between y 140 and 1600, clear of the
-# overlays short-video apps draw at the top and bottom of the screen.
+# Layout (1x pixels). The map scene fills the screen to y 1590; the bars' panel and the best
+# day's card share the same height; the captions sit at one place below both, above the strip
+# short-video apps cover at the very bottom.
 PANEL = (50, 430, 1030, 1185)
+MAP_PANEL = (30, 420, 1050, 1590)
 CHART_L, CHART_R = 90, 990
 CHART_TOP, CHART_BASE = 545, 960
 COL_W = (CHART_R - CHART_L) / DAYS
 BAR_W = 128
 ARROW_Y, MPH_Y, LEGEND_Y = CHART_BASE + 90, CHART_BASE + 150, CHART_BASE + 200
-MAP_RECT = (50, 580, 1030, 1185)            # the panel's width and foot; rounded below
-MAP_DAY_Y, MAP_SWELL_Y = 490, 546
-CAPTION_Y = 1262
-CARD_Y, CARD_H = 1345, 250
+MAP_RECT = (30, 560, 1050, 1590)            # the map panel's width and foot; rounded below
+MAP_DAY_Y, MAP_SWELL_Y = 470, 526
+CAPTION_Y = 1668
+CARD_Y, CARD_H = 1215, 250
+LABELS = 3                                   # the day's top spots named on the map
 CAPTION_BG = "#07192A"
 LAND = "#2E5C78"
 LAND_EDGE = "#4A7892"
@@ -549,12 +565,13 @@ def zone_of(scope: str, region_key: str | None, members: list[dict]) -> str | No
     return None
 
 
-def load_coast(zone_key: str | None, path: Path = COAST_FILE) -> list[list[list[float]]]:
-    """The zone's land rings, [[lng, lat], ...] each; [] when the file or zone is missing (the
-    map then shows the dots on open water, and says nothing it cannot draw)."""
-    if not zone_key or not path.exists():
+def load_coast(key: str | None, path: Path = COAST_FILE, kind: str = "zones") -> list[list[list[float]]]:
+    """The zone's (or, kind 'areas', the area's) land rings, [[lng, lat], ...] each; [] when the
+    file or key is missing (the map then shows the dots on open water, and says nothing it cannot
+    draw)."""
+    if not key or not path.exists():
         return []
-    return json.loads(path.read_text())["zones"].get(zone_key, [])
+    return json.loads(path.read_text()).get(kind, {}).get(key, [])
 
 
 # --------------------------------------------------------------------------- #
@@ -564,16 +581,17 @@ def load_coast(zone_key: str | None, path: Path = COAST_FILE) -> list[list[list[
 class Scene:
     """Everything a frame needs, computed once."""
 
-    def __init__(self, name, when, dates, days, best, scope, map_spots=(), coast=(), vo=()):
+    def __init__(self, name, when, dates, days, best, scope, map_spots=(), coast=(), vo=(),
+                 place=None):
         self.name, self.when, self.dates, self.days, self.best = name, when, dates, days, best
         self.scope = scope
-        # [(lat, lng, {date: stars})] for each spot on the map
+        self.place = place                    # an area's state, said under its name
+        # [(lat, lng, name, {date: (stars, face_ft)})] for each spot on the map
         self.map_spots = list(map_spots)
         self.coast = list(coast)
         self.vo = list(vo)
         faces = [d["face_ft"] for d in days if d is not None]
         self.top_ft = max(6.0, (max(faces) if faces else 0) * 1.25)
-        self.f_title = _font("BarlowCondensed-Bold.ttf", 118)
         self.f_sub = _font("Barlow-SemiBold.ttf", 54)
         self.f_dates = _font("Barlow-Medium.ttf", 40)
         self.f_size = _font("BarlowCondensed-SemiBold.ttf", 46)
@@ -583,13 +601,17 @@ class Scene:
         self.f_card_big = _font("BarlowCondensed-Bold.ttf", 112)
         self.f_card = _font("Barlow-SemiBold.ttf", 44)
         self.f_brand = _font("BarlowCondensed-Bold.ttf", 120)
+        self.f_label = _font("Barlow-SemiBold.ttf", 32)
+        self.f_title = _fit_font("BarlowCondensed-Bold.ttf", 118, name.upper(), 1000)
         b = None if best is None else days[best]
         self.hook_size = height_range(b["face_ft"]) if b else "No rated surf yet"
         self.hook_day = date.fromisoformat(b["date"]).strftime("%A") if b else ""
         self.f_hook = _fit_font("BarlowCondensed-Bold.ttf", 280, self.hook_size, 960)
         self.f_hook_day = _font("BarlowCondensed-Bold.ttf", 150)
-        pts = [(la, ln) for la, ln, _ in self.map_spots]
-        self.box = fit_box(pts, min_span=0.5 if scope == "spot" else 0.8) if pts else None
+        pts = [(m[0], m[1]) for m in self.map_spots]
+        # an area is zoomed to its spots with a small margin; a region or state shows its coast
+        pad, span = {"area": (0.06, 0.12), "spot": (0.15, 0.5)}.get(scope, (0.15, 0.8))
+        self.box = fit_box(pts, pad=pad, min_span=span) if pts else None
         self._map = None
 
     def map_layer(self):
@@ -722,10 +744,11 @@ def _map(img, draw, scene: Scene, t: float, k: float) -> None:
     if scene.box is not None:
         proj = projector(scene.box)
         dots = []
-        for lat, lng, stars in scene.map_spots:
-            now, before = stars.get(date_i), stars.get(date_p)
+        for lat, lng, _name, by_day in scene.map_spots:
+            now = (by_day.get(date_i) or (None, None))[0]
+            before = (by_day.get(date_p) or (None, None))[0]
             dots.append((now if now is not None else -1, lat, lng, now, before))
-        r = 18 if scene.scope == "spot" else 11
+        r = {"spot": 18, "area": 15}.get(scene.scope, 11)
         for _, lat, lng, now, before in sorted(dots, key=lambda e: e[0]):
             x, y = proj(lat, lng)
             c_now = scale_color(now)[0] if now is not None else None
@@ -739,6 +762,7 @@ def _map(img, draw, scene: Scene, t: float, k: float) -> None:
                 mixed = _mix(base, c_now, turn)
                 col = tuple(round(a + (b - a) * k) for a, b in zip(_rgb(NAVY_CARD), mixed))
             draw.ellipse([(x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS], fill=col)
+        _labels(draw, scene, proj, date_i, r, k * turn)
     dps = [d["swell_dp"] if d and d.get("swell_dp") is not None else None for d in scene.days]
     if dps[i] is not None:
         prev = dps[i - 1] if i > 0 and dps[i - 1] is not None else dps[i]
@@ -751,6 +775,49 @@ def _map(img, draw, scene: Scene, t: float, k: float) -> None:
         tp = day.get("swell_tp") if day else None
         label = f"{cardinal(dps[i])} swell" + (f", {tp:.0f} s" if tp is not None else "")
         _text(draw, (W / 2, MAP_SWELL_Y), label, scene.f_small, _mix(NAVY_CARD, NAVY_SOFT, k))
+
+
+def top_spots(map_spots, d: str, n: int = LABELS) -> list[tuple]:
+    """The day's best *n* spots on the map, by rating, then size, then name."""
+    rated = [m for m in map_spots if m[3].get(d) is not None]
+    rated.sort(key=lambda m: (-m[3][d][0], -m[3][d][1], m[2]))
+    return rated[:n]
+
+
+def _labels(draw, scene: Scene, proj, d: str, r: float, k: float) -> None:
+    """The day's top spots by name: a white ring on the dot and the name on a dark tag beside it,
+    on whichever side keeps it inside the map and clear of the other tags."""
+    if k <= 0:
+        return
+    x0, y0, x1, y1 = MAP_RECT
+    placed = []
+    for lat, lng, name, _ in top_spots(scene.map_spots, d):
+        x, y = proj(lat, lng)
+        draw.ellipse([(x - r - 4) * SS, (y - r - 4) * SS, (x + r + 4) * SS, (y + r + 4) * SS],
+                     outline=_mix(NAVY_CARD, WHITE, k), width=4 * SS)
+        w = scene.f_label.getlength(name) / SS + 28
+        h = 50
+        prefer_left = x > (x0 + x1) / 2
+        spots = []
+        for dy in (0, -58, 58, -116, 116):
+            for side in ((-1, 1) if prefer_left else (1, -1)):
+                lx = x + r + 14 if side > 0 else x - r - 14 - w
+                spots.append((lx, y - h / 2 + dy))
+        box = None
+        for lx, ly in spots:
+            cand = (lx, ly, lx + w, ly + h)
+            inside = x0 + 8 <= cand[0] and cand[2] <= x1 - 8 and y0 + 8 <= cand[1] and cand[3] <= y1 - 8
+            clear = all(cand[2] < b[0] or cand[0] > b[2] or cand[3] < b[1] or cand[1] > b[3] for b in placed)
+            if inside and clear:
+                box = cand
+                break
+        if box is None:
+            continue
+        placed.append(box)
+        draw.rounded_rectangle([box[0] * SS, box[1] * SS, box[2] * SS, box[3] * SS], radius=14 * SS,
+                               fill=_mix(NAVY_CARD, CAPTION_BG, k))
+        _text(draw, ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), name, scene.f_label,
+              _mix(CAPTION_BG, WHITE, k))
 
 
 def _bars(draw, scene: Scene, t: float, main: float) -> float:
@@ -806,7 +873,7 @@ def _bars(draw, scene: Scene, t: float, main: float) -> float:
 
 
 def _card(draw, scene: Scene, hl: float, main: float) -> None:
-    """The best day's card under the caption: day, rating, size, spot and wind."""
+    """The best day's card under the bars: day, rating, size, spot and wind."""
     b = scene.days[scene.best]
     fill, txt = scale_color(b["stars"])
     cy0 = CARD_Y + 40 * (1 - hl)
@@ -835,13 +902,21 @@ def frame(scene: Scene, t: float):
     main = _seg(t, TITLE_AT, TITLE_AT + 0.8) * (1 - end)
     if main > 0:
         _text(d, (W / 2, 200), scene.name.upper(), scene.f_title, _mix(NAVY, WHITE, main))
-        _text(d, (W / 2, 300), scene.when, scene.f_sub, _mix(NAVY, NAVY_SOFT, main))
+        sub = f"{scene.place} · {scene.when}" if scene.place else scene.when
+        _text(d, (W / 2, 300), sub, scene.f_sub, _mix(NAVY, NAVY_SOFT, main))
         _text(d, (W / 2, 362), date_line(scene.dates), scene.f_dates, _mix(NAVY, NAVY_SOFT, main))
-        pa = _seg(t, MAP_AT - 0.4, MAP_AT + 0.2) * (1 - end)
-        d.rounded_rectangle([PANEL[0] * SS, PANEL[1] * SS, PANEL[2] * SS, PANEL[3] * SS],
-                            radius=36 * SS, fill=_mix(NAVY, NAVY_CARD, pa))
-        mk = _seg(t, MAP_AT, MAP_AT + 0.5) * (1 - _seg(t, MAP_OUT, MAP_OUT + 0.35)) * (1 - end)
-        if mk > 0 and t < MAP_OUT + 0.35:
+        # the map's tall panel, then the bars' panel once it has gone
+        out = _seg(t, MAP_OUT, MAP_OUT + 0.35)
+        pm = _seg(t, MAP_AT - 0.4, MAP_AT + 0.2) * (1 - out) * (1 - end)
+        if pm > 0:
+            d.rounded_rectangle([MAP_PANEL[0] * SS, MAP_PANEL[1] * SS, MAP_PANEL[2] * SS,
+                                 MAP_PANEL[3] * SS], radius=36 * SS, fill=_mix(NAVY, NAVY_CARD, pm))
+        pb = _seg(t, MAP_OUT + 0.35, MAP_OUT + 0.55) * (1 - end)
+        if pb > 0:
+            d.rounded_rectangle([PANEL[0] * SS, PANEL[1] * SS, PANEL[2] * SS, PANEL[3] * SS],
+                                radius=36 * SS, fill=_mix(NAVY, NAVY_CARD, pb))
+        mk = _seg(t, MAP_AT, MAP_AT + 0.5) * (1 - out) * (1 - end)
+        if mk > 0:
             _map(img, d, scene, t, mk)
         hl = 0.0
         if t >= BAR_START - 0.3:
@@ -879,13 +954,27 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
 
 
+def load_areas(path: Path = AREA_FILE) -> dict[str, dict]:
+    return json.loads(path.read_text())["areas"]
+
+
 def scope_spots(roster: list[dict], state: str | None, spot: str | None,
-                region: str | None = None) -> tuple[str, str, list[dict]]:
-    """(display name, 'region', 'state' or 'spot', the rated roster spots) for the input slug.
-    A region is a homepage zone by its key with hyphens (socal, mid-atlantic), as swell_bulletin
-    builds it: the roster's region_hint read as the spots table's state."""
+                region: str | None = None, area: str | None = None) -> tuple[str, str, list[dict]]:
+    """(display name, 'area', 'region', 'state' or 'spot', the rated roster spots) for the input
+    slug. A region is a homepage zone by its key with hyphens (socal, mid-atlantic), as
+    swell_bulletin builds it: the roster's region_hint read as the spots table's state. An area
+    is one of data/video_areas.json's, about a county of coast."""
     rated = [dict(s, slug=_slug(s["name"]), state=s.get("region_hint")) for s in roster
              if s.get("is_valid_surf_spot") is not False and s.get("name")]
+    if area:
+        areas = load_areas()
+        if area not in areas:
+            raise SystemExit(f"no area {area!r}; see pipeline/data/video_areas.json")
+        want = set(areas[area]["spots"])
+        members = [s for s in rated if s["slug"] in want]
+        if not members:
+            raise SystemExit(f"no rated spots in area {area!r}")
+        return areas[area]["name"], "area", members
     if region:
         zone = next((z for z in REGIONS if _slug(z.key) == region), None)
         if zone is None:
@@ -945,20 +1034,27 @@ def fetch_rows(client, spots: list[dict], dates: list[str]) -> dict[str, list[di
     return out
 
 
-def build(roster, rows_by_slug, state, spot, start: date, region=None, coast_file: Path = COAST_FILE):
+def build(roster, rows_by_slug, state, spot, start: date, region=None, area=None,
+          coast_file: Path = COAST_FILE):
     """(Scene, caption, voiceover lines) for the scope."""
-    name, scope, members = scope_spots(roster, state, spot, region)
+    name, scope, members = scope_spots(roster, state, spot, region, area)
     dates = window_dates(start)
     pairs = [(s, spot_best_hours(rows_by_slug.get(s["slug"], []), s, dates)) for s in members]
     days = plan(pairs, dates, vary=scope != "spot")
     best = best_index(days)
     _, when = title_for(name, start)
-    map_spots = [(s["lat"], s["lng"], {d: v["stars"] for d, v in sd.items()})
+    map_spots = [(s["lat"], s["lng"], s["name"], {d: (v["stars"], v["face_ft"]) for d, v in sd.items()})
                  for s, sd in pairs if s.get("lat") is not None and s.get("lng") is not None]
-    coast = load_coast(zone_of(scope, _zone_key(region), members), coast_file)
+    if scope == "area":
+        place = members[0].get("region_hint")
+        coast = load_coast(area, coast_file, kind="areas")
+    else:
+        place = None
+        coast = load_coast(zone_of(scope, _zone_key(region), members), coast_file)
+    said = f"{name}, {place}" if place else name          # the caption names the state too
     vo = voiceover(name, days, best, scope)
-    scene = Scene(name, when, dates, days, best, scope, map_spots, coast, vo)
-    return scene, caption(name, when, days, best, scope), vo
+    scene = Scene(name, when, dates, days, best, scope, map_spots, coast, vo, place=place)
+    return scene, caption(said, when, days, best, scope), vo
 
 
 def _zone_key(region: str | None) -> str | None:
@@ -968,6 +1064,8 @@ def _zone_key(region: str | None) -> str | None:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--area", help="a coastal area, about a county (monmouth-county, san-diego-county; "
+                                  "pipeline/data/video_areas.json)")
     g.add_argument("--region", help="a homepage region (socal, norcal, mid-atlantic, ...)")
     g.add_argument("--state", help="a state slug, as in /region/<slug> (new-jersey)")
     g.add_argument("--spot", help="a spot slug, as in /spot/<slug>")
@@ -978,14 +1076,14 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     start = date.fromisoformat(a.start)
     roster = json.loads(Path(a.roster).read_text())
-    _, _, members = scope_spots(roster, a.state, a.spot, a.region)
+    _, _, members = scope_spots(roster, a.state, a.spot, a.region, a.area)
     if a.rows:
         rows = json.loads(Path(a.rows).read_text())
     else:
         from supabase import create_client
         client = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
         rows = fetch_rows(client, members, window_dates(start))
-    scene, cap, vo = build(roster, rows, a.state, a.spot, start, a.region)
+    scene, cap, vo = build(roster, rows, a.state, a.spot, start, a.region, a.area)
     out = Path(a.out)
     render(scene, out)
     out.with_suffix(".txt").write_text(cap + "\n")
