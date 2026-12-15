@@ -41,3 +41,7 @@ geopandas>=0.14,<2
 rtree>=1.1,<2
 scipy>=1.11,<2
 numpy>=1.26,<3
+
+# The swell video (pipeline/swell_video.py): Pillow draws the frames, ffmpeg (a system tool, apt
+# install ffmpeg) stitches them. Free tools only.
+pillow>=10.4,<12

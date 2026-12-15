@@ -102,12 +102,57 @@ def test_owner_check_is_exact():
 def test_whitelist_is_exactly_the_agreed_read_only_modes_and_all_exist_in_sw1_raycast():
     assert set(rc.ALLOWED_MODES) == {"star-preview", "node-preview", "period-preview",
                                      "tide-preview", "validate", "nwps-cells", "best-months",
-                                     "face-validation", "face-swell", "yardstick"}
+                                     "face-validation", "face-swell", "yardstick", "swell-video"}
     text = RAYCAST.read_text()
     options = re.search(r"options:\n((?:\s+- [\w-]+\n)+)", text).group(1)
     declared = set(re.findall(r"- ([\w-]+)", options))
-    assert set(rc.ALLOWED_MODES) <= declared, set(rc.ALLOWED_MODES) - declared
+    raycast_modes = set(rc.ALLOWED_MODES) - set(rc.MODE_WORKFLOWS)
+    assert raycast_modes <= declared, raycast_modes - declared
     assert "full" not in rc.ALLOWED_MODES
+    # a mode with its own workflow: the file exists, starts by hand only, and declares the inputs
+    assert rc.MODE_WORKFLOWS == {"swell-video": "swell-video.yml"}
+    own = (ROOT / ".github" / "workflows" / "swell-video.yml").read_text()
+    assert "on:\n  workflow_dispatch:\n" in own and "push:" not in own and "schedule:" not in own
+    for key in rc.MODE_KEYS["swell-video"].values():
+        assert f"\n      {key}:\n" in own, key
+
+
+def test_swell_video_takes_one_target_and_a_start_and_no_mode_input():
+    cmd = rc.parse("/run swell-video state=new-jersey start=2026-12-19")
+    assert cmd.workflow == "swell-video.yml"
+    assert cmd.inputs == {"state": "new-jersey", "start": "2026-12-19"}
+    assert rc.parse("/run swell-video spot=manasquan-inlet start=2026-12-19").inputs == {
+        "spot": "manasquan-inlet", "start": "2026-12-19"}
+    assert rc.parse("/run swell-video region=socal start=2026-12-19").inputs == {
+        "region": "socal", "start": "2026-12-19"}
+    assert rc.parse("/run star-preview").workflow == "sw1-raycast.yml"
+
+
+@pytest.mark.parametrize("body,why", [
+    ("/run swell-video start=2026-12-19", "one of region=, state= or spot="),
+    ("/run swell-video state=a spot=b start=2026-12-19", "one of region=, state= or spot="),
+    ("/run swell-video region=socal state=b start=2026-12-19", "one of region=, state= or spot="),
+    ("/run swell-video region=SoCal start=2026-12-19", "must be a slug"),
+    ("/run swell-video state=New_Jersey start=2026-12-19", "must be a slug"),
+    ("/run swell-video state=new-jersey", "start=YYYY-MM-DD"),
+    ("/run swell-video state=new-jersey start=19-12-2026", "start=YYYY-MM-DD"),
+    ("/run swell-video state=new-jersey start=2026-12-19 spots=x", "`spots` is not allowed"),
+])
+def test_swell_video_refusals(body, why):
+    with pytest.raises(rc.Rejected, match=re.escape(why)):
+        rc.parse(body)
+
+
+def test_swell_video_dispatches_its_own_workflow_and_names_it():
+    api = FakeApi(dispatch_reply={"workflow_run_id": 1})
+    what, text = rc.handle(_event("/run swell-video state=new-jersey start=2026-12-19"), api, REPO)
+    assert what == "dispatched"
+    [d] = api.posted("/actions/workflows/swell-video.yml/dispatches")
+    assert d["ref"] == "claude/x" and d["inputs"] == {"state": "new-jersey", "start": "2026-12-19"}
+    assert api.posted("/actions/workflows/sw1-raycast.yml/dispatches") == []
+    assert text.startswith("Started swell-video run 96")
+    what, text = rc.handle(_event("/run swell-video spot=deal start=2026-12-19 --dry-run"), FakeApi(), REPO)
+    assert what == "dry-run" and "`swell-video.yml`" in text
 
 
 # --------------------------------------------------------------------------- #

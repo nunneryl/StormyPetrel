@@ -1,4 +1,4 @@
-"""`/run` on a pull request: start a READ-ONLY sw1-raycast run on that PR's head branch.
+"""`/run` on a pull request: start a READ-ONLY sw1-raycast run (or swell-video) on that PR's head branch.
 
 Run by .github/workflows/pr-run-command.yml on issue_comment. A comment on a pull request
 whose first line is, for example,
@@ -20,6 +20,10 @@ pipeline, retention and every mode that writes to Supabase are refused, as is an
 listed: a mode added to sw1-raycast later is refused until it is added here on purpose. Only the
 inputs in ALLOWED_KEYS pass, and each value must match VALUE_RE.
 
+swell-video starts its own workflow (.github/workflows/swell-video.yml, MODE_WORKFLOWS) with its own
+inputs: one of region=, state= or spot= (a slug) and start=YYYY-MM-DD, for example
+`/run swell-video state=new-jersey start=2026-12-19` or `/run swell-video region=socal start=2026-12-19`.
+
 --dry-run (or dry-run) anywhere after the mode replies with what WOULD be dispatched and
 dispatches nothing.
 
@@ -37,13 +41,18 @@ import urllib.request
 from dataclasses import dataclass, field
 
 WORKFLOW = "sw1-raycast.yml"
+# Modes that start their own workflow, not sw1-raycast, with their own inputs (no `mode` input).
+MODE_WORKFLOWS = {"swell-video": "swell-video.yml"}
+MODE_KEYS = {"swell-video": {"region": "region", "state": "state", "spot": "spot", "start": "start"}}
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # The read-only modes of sw1-raycast that /run may start. Each writes nothing but its job log
 # and artifact (the Supabase ones SELECT only). NOT here, on purpose: full (commits a review
 # branch), and any mode not yet reviewed for this list.
 ALLOWED_MODES = ("star-preview", "node-preview", "period-preview", "tide-preview",
                  "validate", "nwps-cells", "best-months", "face-validation", "face-swell",
-                 "yardstick")
+                 "yardstick", "swell-video")
 
 # Comment key -> sw1-raycast input. The full-only inputs (workers, then_enrich, then_preview)
 # are not here, so they are refused.
@@ -71,6 +80,10 @@ class Command:
     mode: str
     inputs: dict = field(default_factory=dict)
     dry_run: bool = False
+
+    @property
+    def workflow(self):
+        return MODE_WORKFLOWS.get(self.mode, WORKFLOW)
 
 
 def first_line(body):
@@ -104,15 +117,16 @@ def parse(body):
         raise Rejected(f"mode `{mode}` is not allowed from a comment; allowed: "
                        f"{', '.join(ALLOWED_MODES)} (the full pipeline, retention and anything "
                        "that writes stay manual)")
-    inputs = {"mode": mode}
+    keys = MODE_KEYS.get(mode, ALLOWED_KEYS)
+    inputs = {} if mode in MODE_WORKFLOWS else {"mode": mode}
     for tok in rest:
         key, sep, value = tok.partition("=")          # the FIRST `=`: spots=a,b=41120
         if not sep or not key:
             raise Rejected(f"`{tok}` is not key=value")
-        name = ALLOWED_KEYS.get(key)
+        name = keys.get(key)
         if name is None:
             raise Rejected(f"input `{key}` is not allowed; allowed: "
-                           f"{', '.join(sorted(set(ALLOWED_KEYS)))}")
+                           f"{', '.join(sorted(set(keys)))}")
         if name in inputs:
             raise Rejected(f"input `{name}` given twice")
         if not VALUE_RE.match(value):
@@ -122,6 +136,15 @@ def parse(body):
                 raise Rejected(f"`{key}` must be true or false")
             value = value.lower()
         inputs[name] = value
+    if mode == "swell-video":
+        # one of region=, state= or spot=, a slug; and start=, a date
+        given = [k for k in ("region", "state", "spot") if k in inputs]
+        if len(given) != 1:
+            raise Rejected("swell-video takes one of region=, state= or spot=, and start=YYYY-MM-DD")
+        if not SLUG_RE.match(inputs[given[0]]):
+            raise Rejected("region=, state= or spot= must be a slug, as in /region/<slug> or /spot/<slug>")
+        if not DATE_RE.match(inputs.get("start", "")):
+            raise Rejected("swell-video needs start=YYYY-MM-DD")
     return Command(mode=mode, inputs=inputs, dry_run=dry_run)
 
 
@@ -151,13 +174,15 @@ class Api:
             return r.status, (json.loads(raw) if raw else None)
 
 
-def dispatch(api, repo, ref, inputs, *, now=time.time, sleep=time.sleep, wait_s=90):
-    """Dispatch sw1-raycast on *ref* and return the run (dict with run_number, html_url).
+def dispatch(api, repo, ref, inputs, *, now=time.time, sleep=time.sleep, wait_s=90,
+             workflow=WORKFLOW):
+    """Dispatch *workflow* (sw1-raycast unless the mode has its own) on *ref* and return the run
+    (dict with run_number, html_url).
 
     Asks GitHub for the run's details in the dispatch response; where that is not offered,
     finds the run by listing the workflow's workflow_dispatch runs on *ref* created since."""
     t0 = now() - 5
-    path = f"/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"
+    path = f"/repos/{repo}/actions/workflows/{workflow}/dispatches"
     try:
         _, data = api.call("POST", path, {"ref": ref, "inputs": inputs,
                                           "return_run_details": True})
@@ -180,7 +205,7 @@ def dispatch(api, repo, ref, inputs, *, now=time.time, sleep=time.sleep, wait_s=
             sleep(5)
     while True:
         try:
-            _, runs = api.call("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs"
+            _, runs = api.call("GET", f"/repos/{repo}/actions/workflows/{workflow}/runs"
                                       f"?event=workflow_dispatch&branch={ref}&per_page=10")
         except urllib.error.HTTPError:
             runs = None
@@ -242,20 +267,23 @@ def handle(event, api, repo, *, dispatcher=dispatch):
     if (head.get("repo") or {}).get("full_name") != repo:
         return reject("the head branch is not in this repository")
     ref = head["ref"]
+    wf = cmd.workflow
+    name = wf.removesuffix(".yml")
     if cmd.dry_run:
-        text = (f"Dry run: would dispatch `{WORKFLOW}` on `{ref}` with `{describe(cmd)}`. "
+        text = (f"Dry run: would dispatch `{wf}` on `{ref}` with `{describe(cmd)}`. "
                 "Nothing was started.")
         react("eyes")
         reply(text)
         return ("dry-run", text)
-    run = dispatcher(api, repo, ref, cmd.inputs)
+    run = (dispatcher(api, repo, ref, cmd.inputs) if wf == WORKFLOW
+           else dispatcher(api, repo, ref, cmd.inputs, workflow=wf))
     react("rocket")
     if run and run.get("run_number") and run.get("html_url"):
-        text = (f"Started sw1-raycast run {run['run_number']} on `{ref}` with "
+        text = (f"Started {name} run {run['run_number']} on `{ref}` with "
                 f"`{describe(cmd)}`: {run['html_url']}")
     else:
-        text = (f"Dispatched sw1-raycast on `{ref}` with `{describe(cmd)}`; its run number was not "
-                f"readable within 90 s: https://github.com/{repo}/actions/workflows/{WORKFLOW}")
+        text = (f"Dispatched {name} on `{ref}` with `{describe(cmd)}`; its run number was not "
+                f"readable within 90 s: https://github.com/{repo}/actions/workflows/{wf}")
     reply(text)
     return ("dispatched", text)
 

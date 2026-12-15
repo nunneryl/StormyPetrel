@@ -1,12 +1,13 @@
 name: pr-run-command
 
 # `/run <mode> key=value ... [--dry-run]` in a pull-request comment starts a READ-ONLY
-# sw1-raycast run on that PR's head branch (scripts/run_command.py has the rules):
+# sw1-raycast run on that PR's head branch, or swell-video's own workflow for that mode
+# (scripts/run_command.py has the rules):
 #
 #   - only a comment whose author_association is OWNER is obeyed; anyone else is ignored silently;
 #   - only the read-only modes in run_command.ALLOWED_MODES (star-preview, node-preview,
 #     period-preview, tide-preview, validate, nwps-cells, best-months, face-validation,
-#     face-swell, yardstick). full, the forecast
+#     face-swell, yardstick, swell-video). full, the forecast
 #     pipeline, retention and anything that writes stay manual;
 #   - it replies to the owner with the run's number and link, or a thumbs-down and the reason.
 #
