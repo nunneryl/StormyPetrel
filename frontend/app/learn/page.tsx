@@ -38,6 +38,21 @@ export default function LearnIndexPage() {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* The glossary: a reference, not an article, so it has no read time and is not in
+            LEARN_ARTICLES (whose read times lib/learnArticles.test.mts recounts). */}
+        <Link
+          href="/learn/glossary"
+          className="group block rounded-xl border border-ink-600 bg-white shadow-card hover:border-cyan-500 transition p-5 flex flex-col"
+        >
+          <div className="text-[10px] uppercase tracking-widest2 text-text-muted">Reference</div>
+          <h2 className="mt-2 text-lg font-bold tracking-tightish text-text-primary group-hover:text-cyan-600">
+            Glossary
+          </h2>
+          <p className="mt-2 text-sm text-text-secondary leading-relaxed flex-1">
+            Every word and number on a forecast here, in plain terms: surf height, period, swell
+            window, offshore, tide preference, the stars, NWPS, buoys and more.
+          </p>
+        </Link>
         {LEARN_ARTICLES.map((a) => (
           <Link
             key={a.slug}

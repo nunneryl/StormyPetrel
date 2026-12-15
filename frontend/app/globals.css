@@ -21,6 +21,10 @@
   --deep-text: #F1F5F9;
 }
 
+/* A link to an anchor (/learn/glossary#swell-window, /spot/x#nearest-buoy) lands with the section
+   clear of the sticky header (SiteNav: 56px, 70px from lg), with a little room above it. */
+html { scroll-padding-top: 80px; }
+
 html, body {
   background: var(--bg);
   color: var(--text);

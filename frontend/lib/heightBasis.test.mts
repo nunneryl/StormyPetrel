@@ -176,7 +176,7 @@ check('the model note says it is a model estimate, uncalibrated, and claims no m
   /model estimate/i.test(HEIGHT_BASIS_NOTE.model) && /not calibrated/i.test(HEIGHT_BASIS_NOTE.model)
   && !/read higher/.test(HEIGHT_BASIS_NOTE.model) && !/measur/i.test(HEIGHT_BASIS_NOTE.model),
   HEIGHT_BASIS_NOTE.model);
-check('the note links to the methodology post', HEIGHT_METHOD_HREF === '/blog/methodology');
+check('the note links to the glossary\'s surf height, which links on to the methodology post', HEIGHT_METHOD_HREF === '/learn/glossary#surf-height');
 check('the map marker is the mark, with the label as its tooltip',
   heightBasisMarkHtml('model').includes('title="Model estimate"') && heightBasisMarkHtml('model').includes('>model</span>')
   && heightBasisMarkHtml('calibrated').includes('>calibrated</span>'), heightBasisMarkHtml('model'));

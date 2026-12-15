@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Spot } from '@/lib/types';
 import { optimalConditionsRows } from '@/lib/spotInfo';
 
@@ -13,7 +14,7 @@ import { optimalConditionsRows } from '@/lib/spotInfo';
 
 export function OptimalConditions({ spot }: { spot: Spot }) {
   return (
-    <div className="rounded-[4px] border border-rule bg-white p-4">
+    <div id="optimal-conditions" className="rounded-[4px] border border-rule bg-white p-4">
       <h3 className="font-cond font-bold text-[17px] leading-tight text-ink2 mb-2">
         Optimal conditions
       </h3>
@@ -27,6 +28,12 @@ export function OptimalConditions({ spot }: { spot: Spot }) {
           </div>
         ))}
       </div>
+      <Link
+        href="/learn/glossary#best-swell-direction"
+        className="tap-44 inline-block mt-2 text-[13px] text-link hover:underline"
+      >
+        What these mean
+      </Link>
     </div>
   );
 }
