@@ -7,6 +7,7 @@ height, a rating or a wind differently from the spot page.
 from __future__ import annotations
 
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -188,33 +189,224 @@ def test_a_region_is_a_homepage_zone_with_its_homepage_label():
     assert V.caption("Southern California", "this week", days, 0, "region").endswith(", at Swamis.")
 
 
-def _scene():
-    days = [{"date": "2026-12-15", "stars": 4.5, "face_ft": 7.5, "wind_dir": 225.0, "wind_mph": 13,
-             "wind_class": "offshore", "spot": "Harvey Cedars"},
+def _days():
+    return [{"date": "2026-12-15", "stars": 4.5, "face_ft": 7.5, "wind_dir": 225.0, "wind_mph": 13,
+             "wind_class": "offshore", "spot": "Harvey Cedars", "slug": "harvey-cedars",
+             "swell_dp": 140.0, "swell_tp": 11.7},
             None,
             {"date": "2026-12-17", "stars": 2.0, "face_ft": 2.2, "wind_dir": 90.0, "wind_mph": 20,
-             "wind_class": "onshore", "spot": "Deal"},
+             "wind_class": "onshore", "spot": "Deal", "slug": "deal", "swell_dp": 135.0, "swell_tp": 9.0},
             {"date": "2026-12-18", "stars": 3.0, "face_ft": 3.3, "wind_dir": 180.0, "wind_mph": 9,
-             "wind_class": "cross", "spot": "Deal"},
+             "wind_class": "cross", "spot": "Deal", "slug": "deal", "swell_dp": 95.0, "swell_tp": 8.0},
             {"date": "2026-12-19", "stars": 0, "face_ft": 0.6, "wind_dir": None, "wind_mph": None,
-             "wind_class": "unknown", "spot": "Deal"}]
-    return V.Scene("New Jersey", "this week", V.window_dates(date(2026, 12, 15)), days, 0, "state")
+             "wind_class": "unknown", "spot": "Deal", "slug": "deal", "swell_dp": 92.0, "swell_tp": 7.0}]
 
 
-@pytest.mark.parametrize("t", [0.0, 1.0, 5.0, 12.0, 17.0, 19.9])
+def _scene(coast=None):
+    days = _days()
+    dates = V.window_dates(date(2026, 12, 15))
+    spots = [(40.1, -74.03, {"2026-12-15": 3.0, "2026-12-17": 2.0}),
+             (39.7, -74.12, {"2026-12-15": 4.5}),
+             (40.25, -73.99, {})]
+    if coast is None:
+        coast = V.load_coast("mid_atlantic")
+    vo = V.voiceover("New Jersey", days, 0, "state")
+    return V.Scene("New Jersey", "this week", dates, days, 0, "state", spots, coast, vo)
+
+
+@pytest.mark.parametrize("t", [0.0, 1.0, 2.6, 3.5, 5.0, 9.5, 12.0, 15.5, 17.0, 21.4, 23.9])
 def test_every_part_of_the_video_draws(t):
     img = V.frame(_scene(), t)
     assert img.size == (V.W, V.H) and img.mode == "RGB"
 
 
-def test_the_end_card_is_the_name_alone_and_the_start_is_empty():
+def _lit(img, ground=(0x0E, 0x2C, 0x40)):
     import numpy as np
-    first = np.asarray(V.frame(_scene(), 0.0))
-    assert (first == np.array([0x0E, 0x2C, 0x40])).all()          # nothing but the navy ground
-    end = np.asarray(V.frame(_scene(), 19.9))
-    lit = np.argwhere((end != np.array([0x0E, 0x2C, 0x40])).any(axis=2))
-    top, bottom = lit[:, 0].min(), lit[:, 0].max()
-    assert 800 < top and bottom < 1120                              # one line of text, mid-screen
+    a = np.asarray(img)
+    return np.argwhere((a != np.array(ground)).any(axis=2))
+
+
+def test_the_first_frame_is_the_hook_and_the_end_card_is_the_name_alone():
+    """Frame 0 shows the best day's size and day, mid-screen, and no title above it; the last
+    shows the site's name alone, one line mid-screen."""
+    first = _lit(V.frame(_scene(), 0.0))
+    assert first[:, 0].min() > 600 and first[:, 0].max() < 1200     # the hook block only
+    sc = _scene()
+    assert (sc.hook_size, sc.hook_day) == ("6-8 ft", "Tuesday")
+    end = _lit(V.frame(_scene(), 23.9))
+    assert 800 < end[:, 0].min() and end[:, 0].max() < 1120
+
+
+def test_the_timeline_fits_and_the_scenes_follow_each_other():
+    assert 20 <= V.DURATION_S <= 25
+    assert V.HOOK_END <= V.TITLE_AT < V.MAP_AT < V.MAP_OUT < V.BAR_START
+    assert V.BAR_START + (V.DAYS - 1) * V.BAR_EVERY + V.BAR_GROW <= V.HIGHLIGHT_AT < V.END_AT
+    assert V.END_AT + 0.8 < V.DURATION_S
+    keys = [k for k, *_ in V.SEGMENTS]
+    assert keys == ["hook", "map", "days", "best", "end"]
+    for (_, a, b), (_, c, _d) in zip(V.SEGMENTS, V.SEGMENTS[1:]):
+        assert a < b <= c                                               # no two lines at once
+    assert V.SEGMENTS[-1][2] <= V.DURATION_S
+
+
+def test_captions_are_burned_in_during_the_map_days_and_best_lines_only():
+    import numpy as np
+    sc = _scene()
+    bg = np.array(V._rgb(V.CAPTION_BG))
+    def box(t):
+        a = np.asarray(V.frame(sc, t))
+        return (a[V.CAPTION_Y - 30:V.CAPTION_Y + 30, 70:90] == bg).all(axis=2).mean()
+    assert box(1.0) == 0 and box(23.0) == 0                             # hook and end: none
+    for t in (6.0, 12.5, 18.0):
+        assert box(t) > 0.9, t
+
+
+# --------------------------------------------------------------------------- #
+# The map                                                                      #
+# --------------------------------------------------------------------------- #
+
+def test_the_map_box_keeps_the_maps_shape_and_projects_its_corners():
+    """Two points 1 degree apart in latitude at 40 N: padded 15% a side (1.3 deg tall), then
+    widened to the rect's shape on an equirectangular map."""
+    rect = (0, 0, 1000, 500)
+    lat0, lat1, lng0, lng1 = V.fit_box([(39.5, -74.0), (40.5, -74.0)], rect=rect, pad=0.15, min_span=0.5)
+    assert lat1 - lat0 == pytest.approx(1.3)
+    k = math.cos(math.radians(40.0))
+    assert (lng1 - lng0) * k == pytest.approx(2.6)                    # twice as wide as tall
+    proj = V.projector((lat0, lat1, lng0, lng1), rect)
+    assert proj(lat1, lng0) == pytest.approx((0, 0)) and proj(lat0, lng1) == pytest.approx((1000, 500))
+    assert proj(40.0, -74.0) == pytest.approx((500, 250))
+
+
+def test_the_coastline_file_is_gshhg_and_covers_every_map():
+    data = json.loads(V.COAST_FILE.read_text())
+    assert data["source"].startswith("GSHHG") and V.COAST_FILE.stat().st_size < 1_500_000
+    roster = json.loads((ROOT / "pipeline" / "spots_enriched.json").read_text())
+    from pipeline.daily_report import REGIONS
+    for z in REGIONS:
+        assert data["zones"][z.key], z.key
+        c0, c1, c2, c3 = data["boxes"][z.key]
+        inside = lambda bx: c0 <= bx[0] and bx[1] <= c1 and c2 <= bx[2] and bx[3] <= c3
+        _, _, members = V.scope_spots(roster, None, None, z.key.replace("_", "-"))
+        pts = [(s["lat"], s["lng"]) for s in members]
+        assert inside(V.fit_box(pts, min_span=0.8)), z.key                 # the zone's map
+        for st in {s["region_hint"] for s in members}:                       # each state's
+            sp = [(s["lat"], s["lng"]) for s in members if s["region_hint"] == st]
+            assert inside(V.fit_box(sp, min_span=0.8)), (z.key, st)
+        for s in members:                                                    # each spot's
+            assert inside(V.fit_box([(s["lat"], s["lng"])], min_span=0.5)), (z.key, s["name"])
+        # and its rings lie in the box
+        assert all(c2 - 1e-3 <= x <= c3 + 1e-3 and c0 - 1e-3 <= y <= c1 + 1e-3
+                   for r in data["zones"][z.key] for x, y in r), z.key
+    assert V.zone_of("state", None, [{"state": "New Jersey"}]) == "mid_atlantic"
+    assert V.zone_of("spot", None, [{"state": "Georgia"}]) == "southeast"
+    assert V.zone_of("region", "socal", []) == "socal"
+    assert V.load_coast(None) == [] and V.load_coast("atlantis") == []
+
+
+def test_a_spots_day_carries_the_swell_the_page_shows():
+    """shown_train: the rated swell partition's direction and period (swell_dp / swell_tp)."""
+    row = dict(_row("2026-12-15T15:00:00Z", 3.0, 3.0), swell_dp=141.26, swell_tp=11.74, dp=100.0, tp=6.0)
+    day = V.spot_best_hours([row], NJ, ["2026-12-15"])["2026-12-15"]
+    assert (day["swell_dp"], day["swell_tp"]) == (141.3, 11.7)
+    row = dict(_row("2026-12-15T15:00:00Z", 3.0, 3.0), dp=100.0, tp=6.0)      # no partition: the row's
+    day = V.spot_best_hours([row], NJ, ["2026-12-15"])["2026-12-15"]
+    assert (day["swell_dp"], day["swell_tp"]) == (100.0, 6.0)
+    for col in ("swell_dp", "swell_tp", "wind_wave_hs", "wind_wave_tp", "wind_wave_dp", "swell_1_hs"):
+        assert col in V.FORECAST_COLS
+
+
+# --------------------------------------------------------------------------- #
+# Spot variety                                                                 #
+# --------------------------------------------------------------------------- #
+
+def _spot(slug):
+    return dict(NJ, name=slug.upper(), slug=slug)
+
+
+def _d(stars, face, slug):
+    return {"stars": stars, "face_ft": face, "slug": slug, "spot": slug.upper()}
+
+
+def test_variety_names_another_spot_within_half_a_star_and_keeps_the_best_day():
+    """A tops every day. d2 is the week's best (A, 5 stars): A keeps it and counts as named.
+    d1: B (4.5) ties A (4.5) and is not yet named -> B, with B's own height (4.0 ft).
+    d3: C (3.5) is a star under A (4.5): too far. B (4.0) is within half a star but A and B
+    have each been named once, so the rating decides -> A. Without vary, A every day."""
+    a, b, c = _spot("a"), _spot("b"), _spot("c")
+    dates = ["d1", "d2", "d3"]
+    da = {"d1": _d(4.5, 5.0, "a"), "d2": _d(5.0, 8.0, "a"), "d3": _d(4.5, 5.0, "a")}
+    db = {"d1": _d(4.5, 4.0, "b"), "d2": _d(4.5, 7.0, "b"), "d3": _d(4.0, 4.0, "b")}
+    dc = {"d1": _d(3.0, 3.0, "c"), "d2": _d(3.0, 3.0, "c"), "d3": _d(3.5, 3.0, "c")}
+    members = [(a, da), (b, db), (c, dc)]
+    plain = V.plan(members, dates)
+    assert [d["slug"] for d in plain] == ["a", "a", "a"]
+    varied = V.plan(members, dates, vary=True)
+    assert [d["slug"] for d in varied] == ["b", "a", "a"]
+    assert varied[0]["face_ft"] == 4.0                     # B's own day, not A's height
+    assert V.best_index(varied) == V.best_index(plain) == 1
+    # a spot more than half a star under is never named
+    dc2 = {"d3": _d(3.5, 9.0, "c")}
+    assert V.plan([(a, {"d3": _d(4.5, 5.0, "a")}), (c, dc2)], ["d3"], vary=True)[0]["slug"] == "a"
+
+
+# --------------------------------------------------------------------------- #
+# The voiceover script                                                         #
+# --------------------------------------------------------------------------- #
+
+def test_spoken_sizes_and_directions():
+    assert V.spoken_range(7.47) == "6 to 8 feet" and V.spoken_range(0.5) == "under a foot"
+    assert V.spoken_range(31.0) == "30 to 35 feet"
+    assert [V.dir_word(d) for d in (0, 22.4, 22.5, 140.0, 111.3, 225.6, 337.6)] == [
+        "north", "north", "north-east", "south-east", "east", "south-west", "north"]
+
+
+HYPE = ("epic", "pumping", "firing", "insane", "massive", "huge", "perfect", "amazing",
+        "incredible", "don't miss", "world-class", "stoked", "must", "!")
+
+
+def test_the_script_is_40_to_50_words_timed_to_the_scenes_and_plain():
+    vo = V.voiceover("New Jersey", _days(), 0, "state")
+    assert [k for k, *_ in vo] == ["hook", "map", "days", "best", "end"]
+    words = sum(len(line.split()) for *_, line in vo)
+    assert 40 <= words <= 50
+    lines = {k: line for k, _a, _b, line in vo}
+    for k, line in lines.items():
+        assert len(line.split()) <= V.MAX_WORDS[k], (k, line)
+        assert not any(h in line.lower() for h in HYPE), line
+        assert "http" not in line and ".surf" not in line
+    assert lines["hook"] == "6 to 8 feet on Tuesday."
+    # the swell: south-east on Tue and Thu (140, 135), east from Fri (95, 92)
+    assert "south-east" in lines["map"] and "east by Friday" in lines["map"]
+    # the size: biggest Tuesday, smallest Saturday (0.6 ft)
+    assert lines["days"].startswith("Biggest Tuesday") and "Saturday" in lines["days"]
+    assert lines["best"].startswith("Tuesday at Harvey Cedars looks best")
+    text = V.voiceover_text("New Jersey", "this week", V.window_dates(date(2026, 12, 15)), vo)
+    assert text.splitlines()[0] == f"Voiceover: New Jersey this week (Tue 15 Dec - Sat 19 Dec). {words} words, 24 s."
+    assert "0:00-0:02  hook" in text and "0:15-0:21  best day" in text
+
+
+@pytest.mark.parametrize("scope,name", [("state", "Southern California"), ("spot", "Manasquan Inlet"),
+                                        ("region", "Northern California and Oregon")])
+def test_the_script_fits_for_long_names_and_every_scope(scope, name):
+    days = _days()
+    days[0] = dict(days[0], spot="San Diego Blacks Beach")
+    vo = V.voiceover(name, days, 0, scope)
+    words = sum(len(line.split()) for *_, line in vo)
+    assert 40 <= words <= 50, [line for *_, line in vo]
+    best = vo[3][3]
+    assert ("San Diego Blacks Beach" in best) == (scope != "spot")
+
+
+def test_the_script_says_what_it_does_not_know():
+    vo = V.voiceover("Deal", [None] * 5, None, "spot")
+    assert vo[0][3] == "No rated surf yet in Deal." and len(vo) == 5
+    days = _days()
+    for d in days:
+        if d:
+            d["swell_dp"] = None
+    lines = {k: line for k, _a, _b, line in V.voiceover("New Jersey", days, 0, "state")}
+    assert "Swell" not in lines["map"]                    # no direction: none claimed
 
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="no ffmpeg")

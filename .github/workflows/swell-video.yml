@@ -1,9 +1,10 @@
 name: swell-video
 
-# A short vertical video (1080x1920 MP4, 20 s, no audio) of a region's, a state's or a spot's next
-# five days,
-# from the published forecast (pipeline/swell_video.py), plus a suggested caption under 150
-# characters. Both are uploaded as the run's artifact; nothing is posted anywhere.
+# A short vertical video (1080x1920 MP4, 24 s, no audio) of a region's, a state's or a spot's next
+# five days, from the published forecast (pipeline/swell_video.py), plus a suggested caption under
+# 150 characters and a 40-50 word voiceover script timed to the scenes. All three are uploaded as
+# the run's artifact; nothing is posted anywhere. The map's coastline is committed
+# (pipeline/data/video_coastlines.json), so no shapefile or map tiles are fetched.
 #
 # READ-ONLY. It SELECTs spots and forecasts and writes nothing to Supabase or the repository.
 # Started by hand only (Actions -> swell-video -> Run workflow), or from a pull request with
@@ -92,9 +93,13 @@ jobs:
             echo "### Swell video: ${name}, from ${START}"
             echo
             echo "Caption: $(cat "swell_video/${name}-${START}.txt")"
+            echo
+            echo '```'
+            cat "swell_video/${name}-${START}.voiceover.txt"
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload the video and its caption
+      - name: Upload the video, its caption and its voiceover script
         uses: actions/upload-artifact@v7
         with:
           name: swell-video-${{ github.run_number }}
