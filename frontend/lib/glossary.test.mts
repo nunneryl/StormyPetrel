@@ -10,13 +10,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUOY_DISPLAY_LIMIT_KM, BUOY_STALE_HOURS } from './buoyDisplay.ts';
 import { HEIGHT_STEPS_FT, fmtHeightRange, msToMph } from './formatting.ts';
-import { EXAMPLE_SPOT, GLOSSARY, GLOSSARY_TERMS, SPOT_ANCHORS, ladderWords } from './glossary.ts';
+import { EXAMPLE_SPOT, GLOSSARY, GLOSSARY_TERMS, SIZE_WORDS, SPOT_ANCHORS, ladderWords } from './glossary.ts';
 import { HAZARD_EVENTS } from './hazardsCore.ts';
 import { HEIGHT_METHOD_HREF } from './heightBasis.ts';
 import { LEARN_ARTICLES } from './learn.ts';
 import { MODEL_RUN_STALE_H } from './modelRunAge.ts';
 import { classifySurface, classifyWind, ratingState, tierFromStars, windQualityLabel } from './ratings.ts';
 import { fmtTidePreference } from './spotInfo.ts';
+import { BUCKET_HINT_FT, SIZE_BUCKETS, SIZE_BUCKET_LABELS } from './surfReport.ts';
 
 const FRONTEND = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -107,6 +108,10 @@ check('FLAT is the 0 verdict and No data is no rating', ratingState(0) === 'flat
 // Tide preference: the words the page prints for each key.
 const prefs = ['low', 'low_mid', 'mid', 'mid_high', 'high', 'all'].map((k) => fmtTidePreference(k).toLowerCase());
 check('tide preference words are the page\'s', prefs.every((p) => text('tide-preference').toLowerCase().includes(p)), prefs.join('|'));
+
+// The surf report card's words, written out in the glossary, are the card's.
+check('the size words are the surf report card\'s, in its order',
+  JSON.stringify(SIZE_WORDS) === JSON.stringify(SIZE_BUCKETS.map((b) => [SIZE_BUCKET_LABELS[b], BUCKET_HINT_FT[b]])));
 
 // Numbers read from the site's own constants.
 check('the buoy limits are the buoy box\'s', text('nearest-buoy').includes(`${BUOY_DISPLAY_LIMIT_KM} km`) && text('nearest-buoy').includes(`${BUOY_STALE_HOURS} hours`));

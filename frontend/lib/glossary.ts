@@ -7,7 +7,8 @@
  * hazard types), so a definition cannot drift from the page. The few written as words (the wind
  * classes, the Conditions bands, the rating words) are checked against the functions that draw
  * them in lib/glossary.test.mts. Every "where" link points at an id the spot page carries
- * (SPOT_ANCHORS, held to the page source by the same test).
+ * (SPOT_ANCHORS, held to the page source by the same test). The surf report card's size words are written out
+ * (SIZE_WORDS) and held to the card's by the test.
  *
  * Import-free apart from the site's own pure helpers, so the test runs on bare Node.
  */
@@ -20,7 +21,6 @@ import {
   DIRECTION_FLOOR, OUTSIDE_FAR_DEG, OUTSIDE_FAR_GAIN, OUTSIDE_NEAR_DEG, OUTSIDE_NEAR_GAIN,
   halfAngleGain,
 } from './ratingRules.ts';
-import { BUCKET_HINT_FT, SIZE_BUCKETS, SIZE_BUCKET_LABELS } from './surfReport.ts';
 
 /** The spot every "On a spot page" link opens: a beach break with a cam, a verified tide
  *  preference and a buoy within range. */
@@ -62,9 +62,20 @@ export function ladderWords(): string {
   return `under ${s[0]}, ${steps.join(', ')}, then 5 ft steps`;
 }
 
-/** "Ankle (under 1 ft), Knee (1–2 ft), ...": the surf report card's words, from lib/surfReport. */
+/** The surf report card's body-height words and their feet, in its order. Written out here, not
+ *  imported: only validation and report-collection code may import the report modules
+ *  (pipeline/tests/test_reports_never_feed_forecasts.py). lib/glossary.test.mts, which may, holds
+ *  this list to the card's own labels and feet. */
+export const SIZE_WORDS: readonly (readonly [string, string])[] = [
+  ['Ankle', 'under 1 ft'], ['Knee', '1–2 ft'], ['Thigh', '2–2.5 ft'], ['Waist', '2.5–3.5 ft'],
+  ['Chest', '3.5–4.5 ft'], ['Shoulder', '4.5–5.5 ft'], ['Head high', '5.5–6.5 ft'],
+  ['Overhead', '6.5–8 ft'], ['Well overhead', '8–10 ft'], ['Double overhead', '10–13 ft'],
+  ['Triple overhead +', '13 ft +'],
+];
+
+/** "Ankle (under 1 ft), Knee (1–2 ft), ...". */
 export function sizeWords(): string {
-  return SIZE_BUCKETS.map((b) => `${SIZE_BUCKET_LABELS[b]} (${BUCKET_HINT_FT[b]})`).join(', ');
+  return SIZE_WORDS.map(([w, ft]) => `${w} (${ft})`).join(', ');
 }
 
 export const GLOSSARY: GlossaryGroup[] = [
