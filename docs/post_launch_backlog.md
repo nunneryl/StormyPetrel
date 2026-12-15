@@ -59,6 +59,15 @@ Everything else waits for the **monthly accuracy batch**, one PR per item, in th
    Check whether the calibration (model height scaled to CDIP) lifts short-period energy into
    heights, and so stars, that the period does not support: compare stars and calibrated height
    against MOP's and the buoys' period at those spots, hour by hour, before changing anything.
+5. **Re-fit the 0.70 surf-height scale** (parked 2026-12-15). The NWS Surf Zone Forecast parser
+   behind the original fit read only the first beach facing in zones that split by facing
+   (usually "Northwest Facing Beaches"), so south-facing spots were scored against the larger
+   north-west range. The facing-aware parser from the yardstick work (#432) reads each facing:
+   re-fit the scale with it, across all offices, and star-preview before adopting.
+6. **The Pacific Northwest and Puerto Rico height gap** (parked 2026-12-15). In yardstick run 104,
+   93% of Pacific Northwest hours and 92% of Puerto Rico hours sat below the NWS Surf Zone
+   Forecast range, far more than any other region. Find out whether it is the sample points, the
+   scale or the NWS ranges before changing anything; it is separate from the California yardstick.
 
 ## NWPS direction trust labels (#192)
 

@@ -1,0 +1,1774 @@
+{
+ "source": "US Census Bureau cartographic boundary file, counties, 2023, 1:500,000 (cb_2023_us_county_500k)",
+ "built_by": "scripts/build_video_areas.py",
+ "min_spots": 3,
+ "not_in_an_area": [
+  "Naples Pier (Collier County, Florida)",
+  "Horseneck Beach (Bristol County, Massachusetts)",
+  "Isla Blanca Park (Cameron County, Texas)",
+  "Matagorda Beach (Matagorda County, Texas)",
+  "South Padre Island (Cameron County, Texas)",
+  "Gasparilla (Charlotte County, Florida)",
+  "Captiva (Lee County, Florida)",
+  "Key West (Monroe County, Florida)",
+  "Blackbeard Island (McIntosh County, Georgia)",
+  "St. Catherines Island (Liberty County, Georgia)",
+  "Tybee Island (Chatham County, Georgia)"
+ ],
+ "areas": {
+  "monmouth-county": {
+   "name": "Monmouth County",
+   "state": "New Jersey",
+   "counties": [
+    "Monmouth County"
+   ],
+   "span_km": 39,
+   "spots": [
+    "sandy-hook",
+    "sea-bright",
+    "monmouth",
+    "pier-village",
+    "long-branch",
+    "deal",
+    "asbury-park",
+    "ocean-grove",
+    "bradley-beach",
+    "avon-by-the-sea",
+    "belmar",
+    "spring-lake",
+    "sea-girt",
+    "manasquan-inlet"
+   ],
+   "labels": [
+    "manasquan-inlet",
+    "asbury-park",
+    "belmar",
+    "sea-bright"
+   ],
+   "labels_basis": "editorial"
+  },
+  "ocean-county-north": {
+   "name": "Ocean County North",
+   "state": "New Jersey",
+   "counties": [
+    "Ocean County"
+   ],
+   "split": "north of Barnegat Inlet (39.8 N)",
+   "span_km": 21,
+   "spots": [
+    "point-pleasant-beach",
+    "bay-head",
+    "mantoloking",
+    "seaside-heights",
+    "seaside-park",
+    "island-beach-state-park"
+   ],
+   "labels": [
+    "point-pleasant-beach",
+    "seaside-heights",
+    "island-beach-state-park"
+   ],
+   "labels_basis": "editorial"
+  },
+  "long-beach-island": {
+   "name": "Long Beach Island",
+   "state": "New Jersey",
+   "counties": [
+    "Ocean County"
+   ],
+   "split": "south of Barnegat Inlet (39.8 N)",
+   "span_km": 29,
+   "spots": [
+    "barnegat-light",
+    "harvey-cedars",
+    "surf-city-nj",
+    "ship-bottom",
+    "long-beach-island",
+    "long-beach-township",
+    "beach-haven",
+    "holyoke",
+    "wooden-jetty"
+   ],
+   "labels": [
+    "barnegat-light",
+    "ship-bottom",
+    "holyoke",
+    "beach-haven"
+   ],
+   "labels_basis": "editorial"
+  },
+  "atlantic-county": {
+   "name": "Atlantic County",
+   "state": "New Jersey",
+   "counties": [
+    "Atlantic County"
+   ],
+   "span_km": 17,
+   "spots": [
+    "brigantine",
+    "seaside-road",
+    "brigantine-jetty",
+    "atlantic-city",
+    "caesars-pier",
+    "ventnor-pier",
+    "margate-pier",
+    "margate",
+    "quincy-ave",
+    "32nd-street"
+   ],
+   "labels": [
+    "brigantine",
+    "atlantic-city",
+    "ventnor-pier",
+    "margate"
+   ],
+   "labels_basis": "editorial"
+  },
+  "cape-may-county": {
+   "name": "Cape May County",
+   "state": "New Jersey",
+   "counties": [
+    "Cape May County"
+   ],
+   "span_km": 50,
+   "spots": [
+    "ocean-city-nj",
+    "south-end",
+    "strathmere",
+    "sea-isle-city",
+    "56th-street",
+    "avalon-jetty",
+    "avalon-nj",
+    "30th-street-pier",
+    "stone-harbor",
+    "north-wildwood",
+    "wildwood",
+    "diamond-beach",
+    "poverty-beach",
+    "the-rocks",
+    "the-cove",
+    "queen-street",
+    "broadway-beach",
+    "grant-street"
+   ],
+   "labels": [
+    "ocean-city-nj",
+    "sea-isle-city",
+    "wildwood",
+    "poverty-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "western-long-island": {
+   "name": "Western Long Island",
+   "state": "New York",
+   "counties": [
+    "Queens County",
+    "Nassau County"
+   ],
+   "span_km": 35,
+   "spots": [
+    "jones-beach",
+    "rockaway-67th-street",
+    "point-lookout",
+    "west-end-long-beach",
+    "lido-beach",
+    "rockaway-beach",
+    "long-beach-ny",
+    "rockaway-90th-street",
+    "breezy-point"
+   ],
+   "labels": [
+    "rockaway-90th-street",
+    "long-beach-ny",
+    "lido-beach",
+    "jones-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "fire-island": {
+   "name": "Fire Island and the South Shore",
+   "state": "New York",
+   "counties": [
+    "Suffolk County"
+   ],
+   "split": "west of Shinnecock Bay (72.6 W)",
+   "span_km": 58,
+   "spots": [
+    "cupsogue-beach",
+    "smith-point-beach",
+    "davis-park",
+    "ocean-bay-park",
+    "saltaire",
+    "fire-island",
+    "robert-moses-state-park",
+    "gilgo-beach"
+   ],
+   "labels": [
+    "gilgo-beach",
+    "robert-moses-state-park",
+    "smith-point-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "hamptons-and-montauk": {
+   "name": "The Hamptons and Montauk",
+   "state": "New York",
+   "counties": [
+    "Suffolk County"
+   ],
+   "split": "east of 72.6 W, from Shinnecock Bay",
+   "span_km": 60,
+   "spots": [
+    "montauk-point",
+    "turtle-cove-montauk",
+    "radars",
+    "ditch-plains",
+    "poles",
+    "terrace",
+    "hither-hills",
+    "main-beach-east-hampton",
+    "georgica-beach",
+    "mecox-beach",
+    "flying-point-beach",
+    "shinnecock-inlet",
+    "ponquogue-beach"
+   ],
+   "labels": [
+    "ditch-plains",
+    "main-beach-east-hampton",
+    "shinnecock-inlet",
+    "montauk-point"
+   ],
+   "labels_basis": "editorial"
+  },
+  "york-county": {
+   "name": "York County",
+   "state": "Maine",
+   "counties": [
+    "York County"
+   ],
+   "span_km": 48,
+   "spots": [
+    "old-orchard-beach",
+    "fortunes-rocks",
+    "gooch-s-beach",
+    "drakes-island",
+    "wells-beach",
+    "crescent-beach",
+    "moody-point",
+    "ogunquit",
+    "short-sands-beach-york",
+    "long-sands-beach",
+    "harbor-beach"
+   ],
+   "labels": [
+    "long-sands-beach",
+    "ogunquit",
+    "gooch-s-beach",
+    "old-orchard-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "cumberland-and-sagadahoc": {
+   "name": "Cumberland and Sagadahoc",
+   "state": "Maine",
+   "counties": [
+    "Cumberland County",
+    "Sagadahoc County"
+   ],
+   "span_km": 55,
+   "spots": [
+    "reid-state-park",
+    "popham-beach",
+    "higgins-beach",
+    "scarborough-beach",
+    "pine-point-beach"
+   ],
+   "labels": [
+    "higgins-beach",
+    "scarborough-beach",
+    "popham-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "rockingham-county": {
+   "name": "Rockingham County",
+   "state": "New Hampshire",
+   "counties": [
+    "Rockingham County"
+   ],
+   "span_km": 14,
+   "spots": [
+    "pirates-cove",
+    "straws-point",
+    "jenness-beach",
+    "north-beach-rye",
+    "fox-hill",
+    "costellos",
+    "the-wall-hampton",
+    "hampton-beach"
+   ],
+   "labels": [
+    "the-wall-hampton",
+    "jenness-beach",
+    "hampton-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "essex-county": {
+   "name": "Essex County",
+   "state": "Massachusetts",
+   "counties": [
+    "Essex County"
+   ],
+   "span_km": 45,
+   "spots": [
+    "salisbury",
+    "plum-island",
+    "good-harbor-beach",
+    "devereaux",
+    "lynn-beach",
+    "nahant-beach"
+   ],
+   "labels": [
+    "good-harbor-beach",
+    "nahant-beach",
+    "plum-island"
+   ],
+   "labels_basis": "editorial"
+  },
+  "boston-and-plymouth": {
+   "name": "Boston and Plymouth County",
+   "state": "Massachusetts",
+   "counties": [
+    "Suffolk County",
+    "Plymouth County"
+   ],
+   "span_km": 47,
+   "spots": [
+    "revere-beach",
+    "winthrop-jetty",
+    "nantasket-beach",
+    "scituate",
+    "green-harbor"
+   ],
+   "labels": [
+    "nantasket-beach",
+    "scituate",
+    "green-harbor"
+   ],
+   "labels_basis": "editorial"
+  },
+  "cape-cod": {
+   "name": "Cape Cod",
+   "state": "Massachusetts",
+   "counties": [
+    "Barnstable County"
+   ],
+   "span_km": 40,
+   "spots": [
+    "marconi-beach",
+    "coast-guard-beach",
+    "nauset-beach",
+    "keyes-beach"
+   ],
+   "labels": [
+    "coast-guard-beach",
+    "nauset-beach",
+    "marconi-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "marthas-vineyard": {
+   "name": "Martha's Vineyard",
+   "state": "Massachusetts",
+   "counties": [
+    "Dukes County"
+   ],
+   "span_km": 20,
+   "spots": [
+    "south-beach-state-park",
+    "long-point",
+    "lucy-vincent",
+    "squibnocket"
+   ],
+   "labels": [
+    "south-beach-state-park",
+    "squibnocket",
+    "lucy-vincent"
+   ],
+   "labels_basis": "editorial"
+  },
+  "nantucket": {
+   "name": "Nantucket",
+   "state": "Massachusetts",
+   "counties": [
+    "Nantucket County"
+   ],
+   "span_km": 19,
+   "spots": [
+    "nantucket-surf",
+    "madaket",
+    "cisco-beach",
+    "nobadeer",
+    "miacomet"
+   ],
+   "labels": [
+    "cisco-beach",
+    "nobadeer",
+    "madaket"
+   ],
+   "labels_basis": "editorial"
+  },
+  "washington-county-ri": {
+   "name": "Washington County",
+   "state": "Rhode Island",
+   "counties": [
+    "Washington County"
+   ],
+   "span_km": 35,
+   "spots": [
+    "narrow-river",
+    "narragansett-beach",
+    "monahans",
+    "scarborough",
+    "east-matunuck-state-beach",
+    "salty-brine",
+    "marys",
+    "matunuck",
+    "deep-hole",
+    "moonstone-beach-ri",
+    "conant-ave",
+    "the-k-s",
+    "pilgrim-ave",
+    "point-judith",
+    "point-judith-south",
+    "charlestown-town-beach",
+    "breachway",
+    "east-beach",
+    "dunes-park",
+    "weekapaug",
+    "misquamicut-state-beach",
+    "black-rock-point"
+   ],
+   "labels": [
+    "narragansett-beach",
+    "point-judith",
+    "matunuck",
+    "misquamicut-state-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "newport-county": {
+   "name": "Newport County",
+   "state": "Rhode Island",
+   "counties": [
+    "Newport County"
+   ],
+   "span_km": 7,
+   "spots": [
+    "third-beach-newport",
+    "first-beach",
+    "second-beach-newport",
+    "ruggles",
+    "baileys-beach"
+   ],
+   "labels": [
+    "second-beach-newport",
+    "ruggles",
+    "first-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "sussex-county": {
+   "name": "Sussex County",
+   "state": "Delaware",
+   "counties": [
+    "Sussex County"
+   ],
+   "span_km": 33,
+   "spots": [
+    "gordon-pond",
+    "rehoboth-beach",
+    "dewey-beach",
+    "indian-river-inlet",
+    "bethany-beach",
+    "fenwick-island"
+   ],
+   "labels": [
+    "indian-river-inlet",
+    "rehoboth-beach",
+    "dewey-beach",
+    "bethany-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "ocean-city-md": {
+   "name": "Ocean City and Assateague",
+   "state": "Maryland",
+   "counties": [
+    "Worcester County"
+   ],
+   "span_km": 15,
+   "spots": [
+    "ocean-city-md-28th-street",
+    "ocean-city-md-inlet",
+    "assateague-island-md"
+   ],
+   "labels": [
+    "ocean-city-md-inlet",
+    "ocean-city-md-28th-street",
+    "assateague-island-md"
+   ],
+   "labels_basis": "editorial"
+  },
+  "virginia-beach": {
+   "name": "Virginia Beach",
+   "state": "Virginia",
+   "counties": [
+    "Virginia Beach city"
+   ],
+   "span_km": 18,
+   "spots": [
+    "north-end-virginia-beach",
+    "virginia-beach-oceanfront",
+    "first-street-jetty-vb",
+    "croatan-beach",
+    "sandbridge-beach"
+   ],
+   "labels": [
+    "first-street-jetty-vb",
+    "croatan-beach",
+    "sandbridge-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "northern-outer-banks": {
+   "name": "Northern Outer Banks",
+   "state": "North Carolina",
+   "counties": [
+    "Dare County",
+    "Currituck County"
+   ],
+   "split": "north of 35.7 N (Pea Island and north)",
+   "span_km": 75,
+   "spots": [
+    "corolla-beach",
+    "duck-pier",
+    "kitty-hawk-pier",
+    "black-pelican",
+    "avalon-pier",
+    "kill-devil-hills",
+    "bath-house",
+    "abalone-street",
+    "nags-head-pier",
+    "jennettes-pier",
+    "outer-banks-fishing-pier",
+    "oregon-inlet",
+    "north-pea-island"
+   ],
+   "labels": [
+    "corolla-beach",
+    "kitty-hawk-pier",
+    "jennettes-pier",
+    "nags-head-pier"
+   ],
+   "labels_basis": "editorial"
+  },
+  "hatteras-and-ocracoke": {
+   "name": "Hatteras Island and Ocracoke",
+   "state": "North Carolina",
+   "counties": [
+    "Dare County",
+    "Hyde County"
+   ],
+   "split": "south of 35.7 N (Hatteras Island)",
+   "span_km": 73,
+   "spots": [
+    "s-turns",
+    "rodanthe",
+    "salvo",
+    "avon-pier",
+    "north-buxton",
+    "cape-hatteras-lighthouse",
+    "frisco-pier",
+    "the-point-buxton",
+    "hatteras-ferry-docks",
+    "ocracoke-beach"
+   ],
+   "labels": [
+    "s-turns",
+    "rodanthe",
+    "cape-hatteras-lighthouse",
+    "ocracoke-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "carteret-and-onslow": {
+   "name": "Carteret and Onslow",
+   "state": "North Carolina",
+   "counties": [
+    "Carteret County",
+    "Onslow County"
+   ],
+   "span_km": 64,
+   "spots": [
+    "atlantic-beach-nc",
+    "emerald-isle",
+    "seaview-pier"
+   ],
+   "labels": [
+    "atlantic-beach-nc",
+    "emerald-isle",
+    "seaview-pier"
+   ],
+   "labels_basis": "editorial"
+  },
+  "wilmington-and-topsail": {
+   "name": "Wilmington and Topsail",
+   "state": "North Carolina",
+   "counties": [
+    "Pender County",
+    "New Hanover County"
+   ],
+   "span_km": 61,
+   "spots": [
+    "surf-city-nc",
+    "jolly-roger-pier",
+    "topsail-beach",
+    "wrightsville-beach",
+    "wrightsville-beach-south",
+    "carolina-beach-pier",
+    "carolina-beach",
+    "kure-beach",
+    "fort-fisher"
+   ],
+   "labels": [
+    "surf-city-nc",
+    "wrightsville-beach",
+    "carolina-beach",
+    "kure-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "brunswick-county": {
+   "name": "Brunswick County",
+   "state": "North Carolina",
+   "counties": [
+    "Brunswick County"
+   ],
+   "span_km": 39,
+   "spots": [
+    "holden-beach",
+    "oak-island-pier",
+    "ocean-isle-beach",
+    "sunset-beach-nc"
+   ],
+   "labels": [
+    "oak-island-pier",
+    "holden-beach",
+    "ocean-isle-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "grand-strand": {
+   "name": "Grand Strand",
+   "state": "South Carolina",
+   "counties": [
+    "Horry County",
+    "Georgetown County"
+   ],
+   "span_km": 93,
+   "spots": [
+    "cherry-grove-pier",
+    "myrtle-beach-state-park",
+    "surfside-beach-sc",
+    "garden-city-pier",
+    "pawleys-island",
+    "south-island"
+   ],
+   "labels": [
+    "cherry-grove-pier",
+    "garden-city-pier",
+    "pawleys-island"
+   ],
+   "labels_basis": "editorial"
+  },
+  "charleston-county": {
+   "name": "Charleston County",
+   "state": "South Carolina",
+   "counties": [
+    "Charleston County"
+   ],
+   "span_km": 47,
+   "spots": [
+    "dewees-island",
+    "wild-dunes",
+    "isle-of-palms",
+    "windjammer",
+    "berts-bar",
+    "folly-beach-washout",
+    "folly-beach-pier",
+    "kiawah-island-beach"
+   ],
+   "labels": [
+    "isle-of-palms",
+    "folly-beach-washout",
+    "folly-beach-pier"
+   ],
+   "labels_basis": "editorial"
+  },
+  "beaufort-and-edisto": {
+   "name": "Beaufort and Edisto",
+   "state": "South Carolina",
+   "counties": [
+    "Beaufort County",
+    "Colleton County"
+   ],
+   "span_km": 56,
+   "spots": [
+    "edisto-beach",
+    "hunting-island",
+    "fripp-island",
+    "hilton-head-island"
+   ],
+   "labels": [
+    "edisto-beach",
+    "hunting-island",
+    "hilton-head-island"
+   ],
+   "labels_basis": "editorial"
+  },
+  "glynn-county": {
+   "name": "Glynn County",
+   "state": "Georgia",
+   "counties": [
+    "Glynn County"
+   ],
+   "span_km": 18,
+   "spots": [
+    "sea-island",
+    "st-simons-island",
+    "jekyll-island"
+   ],
+   "labels": [
+    "sea-island",
+    "st-simons-island",
+    "jekyll-island"
+   ],
+   "labels_basis": "editorial"
+  },
+  "northeast-florida": {
+   "name": "Northeast Florida",
+   "state": "Florida",
+   "counties": [
+    "Nassau County",
+    "Duval County",
+    "St. Johns County"
+   ],
+   "span_km": 112,
+   "spots": [
+    "fort-clinch",
+    "amelia-island",
+    "mayport-poles",
+    "atlantic-beach",
+    "atlantic-blvd",
+    "jacksonville-beach-pier",
+    "ponte-vedra-beach",
+    "vilano-beach",
+    "st-augustine-beach-pier",
+    "a-street",
+    "matanzas-inlet"
+   ],
+   "labels": [
+    "mayport-poles",
+    "jacksonville-beach-pier",
+    "vilano-beach",
+    "st-augustine-beach-pier"
+   ],
+   "labels_basis": "editorial"
+  },
+  "flagler-and-volusia": {
+   "name": "Flagler and Volusia",
+   "state": "Florida",
+   "counties": [
+    "Flagler County",
+    "Volusia County"
+   ],
+   "span_km": 77,
+   "spots": [
+    "marineland",
+    "flagler-beach-pier",
+    "daytona-beach",
+    "wilbur-by-the-sea",
+    "ponce-inlet",
+    "new-smyrna-beach-inlet",
+    "flagler-ave"
+   ],
+   "labels": [
+    "flagler-beach-pier",
+    "daytona-beach",
+    "ponce-inlet",
+    "new-smyrna-beach-inlet"
+   ],
+   "labels_basis": "editorial"
+  },
+  "brevard-county": {
+   "name": "Brevard County",
+   "state": "Florida",
+   "counties": [
+    "Brevard County"
+   ],
+   "span_km": 101,
+   "spots": [
+    "playalinda-beach",
+    "jetty-park-cocoa-beach",
+    "cocoa-beach-pier",
+    "lori-wilson-park",
+    "16th-street-south",
+    "patrick-air-force-base-beach",
+    "satellite-beach",
+    "pelican-beach",
+    "canova-beach-park",
+    "indialantic",
+    "ocean-ave",
+    "spessard",
+    "monster-hole",
+    "sebastian-inlet",
+    "north-jetty"
+   ],
+   "labels": [
+    "playalinda-beach",
+    "cocoa-beach-pier",
+    "spessard",
+    "sebastian-inlet"
+   ],
+   "labels_basis": "editorial"
+  },
+  "treasure-coast": {
+   "name": "Treasure Coast",
+   "state": "Florida",
+   "counties": [
+    "Indian River County",
+    "St. Lucie County",
+    "Martin County"
+   ],
+   "span_km": 76,
+   "spots": [
+    "vero-pier",
+    "fort-pierce-inlet",
+    "jensen-beach",
+    "bathtub-beach",
+    "hobe-beach"
+   ],
+   "labels": [
+    "vero-pier",
+    "fort-pierce-inlet",
+    "jensen-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "palm-beach-county": {
+   "name": "Palm Beach County",
+   "state": "Florida",
+   "counties": [
+    "Palm Beach County"
+   ],
+   "span_km": 68,
+   "spots": [
+    "jupiter-inlet",
+    "juno-beach-pier",
+    "ocean-reef-park",
+    "palm-beach",
+    "lake-worth-pier",
+    "boynton-beach-inlet",
+    "delray-beach",
+    "palmetto-pavilion",
+    "boca-raton-inlet"
+   ],
+   "labels": [
+    "jupiter-inlet",
+    "juno-beach-pier",
+    "lake-worth-pier",
+    "boynton-beach-inlet"
+   ],
+   "labels_basis": "editorial"
+  },
+  "broward-and-miami-dade": {
+   "name": "Broward and Miami-Dade",
+   "state": "Florida",
+   "counties": [
+    "Broward County",
+    "Miami-Dade County"
+   ],
+   "span_km": 61,
+   "spots": [
+    "deerfield-beach-pier",
+    "hillsboro-beach",
+    "hillsboro-inlet",
+    "pompano-beach-pier",
+    "commercial-pier",
+    "fort-lauderdale-beach",
+    "spoils",
+    "dania-beach-pier",
+    "sunny-isles",
+    "haulover-inlet",
+    "south-beach-miami"
+   ],
+   "labels": [
+    "pompano-beach-pier",
+    "fort-lauderdale-beach",
+    "haulover-inlet",
+    "south-beach-miami"
+   ],
+   "labels_basis": "editorial"
+  },
+  "pinellas-county": {
+   "name": "Pinellas County",
+   "state": "Florida",
+   "counties": [
+    "Pinellas County"
+   ],
+   "span_km": 20,
+   "spots": [
+    "indian-rocks-beach",
+    "redington-pier",
+    "madeira-beach",
+    "treasure-island-fl",
+    "st-pete-beach"
+   ],
+   "labels": [
+    "indian-rocks-beach",
+    "madeira-beach",
+    "st-pete-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "manatee-and-sarasota": {
+   "name": "Manatee and Sarasota",
+   "state": "Florida",
+   "counties": [
+    "Manatee County",
+    "Sarasota County"
+   ],
+   "span_km": 73,
+   "spots": [
+    "spring-ave",
+    "twin-piers",
+    "whitney-beach",
+    "coolidge",
+    "siesta-key",
+    "venice-beach-fl",
+    "englewood"
+   ],
+   "labels": [
+    "twin-piers",
+    "siesta-key",
+    "venice-beach-fl"
+   ],
+   "labels_basis": "editorial"
+  },
+  "pensacola-to-destin": {
+   "name": "Pensacola to Destin",
+   "state": "Florida",
+   "counties": [
+    "Escambia County",
+    "Santa Rosa County",
+    "Okaloosa County"
+   ],
+   "span_km": 61,
+   "spots": [
+    "okaloosa-island-pier",
+    "destin-jetty",
+    "navarre-beach",
+    "pensacola-beach"
+   ],
+   "labels": [
+    "pensacola-beach",
+    "navarre-beach",
+    "destin-jetty"
+   ],
+   "labels_basis": "editorial"
+  },
+  "bay-and-gulf-counties": {
+   "name": "Bay and Gulf Counties",
+   "state": "Florida",
+   "counties": [
+    "Bay County",
+    "Gulf County"
+   ],
+   "span_km": 78,
+   "spots": [
+    "panama-city-beach-pier",
+    "st-andrews-park",
+    "mexico-beach",
+    "cape-san-blas"
+   ],
+   "labels": [
+    "panama-city-beach-pier",
+    "st-andrews-park",
+    "cape-san-blas"
+   ],
+   "labels_basis": "editorial"
+  },
+  "galveston": {
+   "name": "Galveston",
+   "state": "Texas",
+   "counties": [
+    "Galveston County",
+    "Brazoria County"
+   ],
+   "span_km": 60,
+   "spots": [
+    "galveston-seawall",
+    "61st-street-galveston",
+    "surfside-beach-tx"
+   ],
+   "labels": [
+    "galveston-seawall",
+    "61st-street-galveston",
+    "surfside-beach-tx"
+   ],
+   "labels_basis": "editorial"
+  },
+  "corpus-christi": {
+   "name": "Corpus Christi and Port Aransas",
+   "state": "Texas",
+   "counties": [
+    "Nueces County"
+   ],
+   "span_km": 33,
+   "spots": [
+    "port-aransas-jetty",
+    "horace-caldwell-pier",
+    "port-a-beach",
+    "mustang-island",
+    "jp-luby-surf-park",
+    "bob-hall-pier"
+   ],
+   "labels": [
+    "port-aransas-jetty",
+    "horace-caldwell-pier",
+    "bob-hall-pier"
+   ],
+   "labels_basis": "editorial"
+  },
+  "humboldt-and-del-norte": {
+   "name": "Humboldt and Del Norte",
+   "state": "California",
+   "counties": [
+    "Humboldt County",
+    "Del Norte County"
+   ],
+   "span_km": 191,
+   "spots": [
+    "crescent-city-beach",
+    "agate-beach",
+    "trinidad-state-beach",
+    "moonstone-beach-humboldt",
+    "humboldt-bay-jetty",
+    "shelter-cove"
+   ],
+   "labels": [
+    "trinidad-state-beach",
+    "humboldt-bay-jetty",
+    "shelter-cove"
+   ],
+   "labels_basis": "editorial"
+  },
+  "mendocino-county": {
+   "name": "Mendocino County",
+   "state": "California",
+   "counties": [
+    "Mendocino County"
+   ],
+   "span_km": 82,
+   "spots": [
+    "westport",
+    "ten-mile-beach",
+    "mackerricher",
+    "jug-handle",
+    "caspar",
+    "mendocino",
+    "point-arena"
+   ],
+   "labels": [
+    "ten-mile-beach",
+    "caspar",
+    "point-arena"
+   ],
+   "labels_basis": "editorial"
+  },
+  "sonoma-and-marin": {
+   "name": "Sonoma and Marin",
+   "state": "California",
+   "counties": [
+    "Sonoma County",
+    "Marin County"
+   ],
+   "span_km": 86,
+   "spots": [
+    "jenner-beach",
+    "salmon-creek-beach",
+    "doran-beach",
+    "dillon-beach",
+    "point-reyes-north",
+    "bolinas",
+    "stinson-beach",
+    "cronkhite"
+   ],
+   "labels": [
+    "salmon-creek-beach",
+    "dillon-beach",
+    "bolinas",
+    "stinson-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "san-francisco-and-san-mateo": {
+   "name": "San Francisco and San Mateo",
+   "state": "California",
+   "counties": [
+    "San Francisco County",
+    "San Mateo County"
+   ],
+   "span_km": 70,
+   "spots": [
+    "fort-point",
+    "north-ocean-beach",
+    "ocean-beach-sf",
+    "south-ocean-beach",
+    "sharp-park",
+    "rockaway-beach-pacifica",
+    "pacifica-linda-mar",
+    "pedro-point",
+    "montara-state-beach",
+    "half-moon-bay-jetty",
+    "mavericks-california",
+    "half-moon-bay",
+    "pescadero",
+    "pigeon-point"
+   ],
+   "labels": [
+    "fort-point",
+    "ocean-beach-sf",
+    "pacifica-linda-mar",
+    "mavericks-california"
+   ],
+   "labels_basis": "editorial"
+  },
+  "santa-cruz-county": {
+   "name": "Santa Cruz County",
+   "state": "California",
+   "counties": [
+    "Santa Cruz County"
+   ],
+   "span_km": 43,
+   "spots": [
+    "waddell-creek",
+    "scotts-creek",
+    "davenport-landing",
+    "new-brighton-reef",
+    "toes-over",
+    "4-mile",
+    "3-mile",
+    "cowell-s-beach-children-s-surfing-area",
+    "the-hook",
+    "38th-avenue",
+    "second-peak",
+    "first-peak",
+    "wind-and-sea",
+    "pleasure-point",
+    "sewer-peak",
+    "steamer-lane",
+    "mitchell-s-cove",
+    "natural-bridges",
+    "manresa-state-beach"
+   ],
+   "labels": [
+    "steamer-lane",
+    "cowell-s-beach-children-s-surfing-area",
+    "the-hook",
+    "pleasure-point"
+   ],
+   "labels_basis": "editorial"
+  },
+  "monterey-county": {
+   "name": "Monterey County",
+   "state": "California",
+   "counties": [
+    "Monterey County"
+   ],
+   "span_km": 102,
+   "spots": [
+    "moss-landing",
+    "marina-state-beach",
+    "boneyard",
+    "lovers-point",
+    "asilomar-state-beach",
+    "mole-point",
+    "monterey-beach",
+    "carmel-beach",
+    "andrew-molera-state-park",
+    "sand-dollar-beach"
+   ],
+   "labels": [
+    "moss-landing",
+    "lovers-point",
+    "asilomar-state-beach",
+    "carmel-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "san-luis-obispo-county": {
+   "name": "San Luis Obispo County",
+   "state": "California",
+   "counties": [
+    "San Luis Obispo County"
+   ],
+   "span_km": 84,
+   "spots": [
+    "piedras-blancas",
+    "san-simeon",
+    "cayucos-pier",
+    "morro-rock",
+    "cable-landing",
+    "avila-beach",
+    "shell-beach-north",
+    "shell-beach",
+    "pismo-beach-pier",
+    "grover-beach"
+   ],
+   "labels": [
+    "cayucos-pier",
+    "morro-rock",
+    "shell-beach",
+    "pismo-beach-pier"
+   ],
+   "labels_basis": "editorial"
+  },
+  "santa-barbara-county": {
+   "name": "Santa Barbara County",
+   "state": "California",
+   "counties": [
+    "Santa Barbara County"
+   ],
+   "span_km": 109,
+   "spots": [
+    "surf-beach-vandenberg",
+    "jalama-beach",
+    "refugio-state-beach",
+    "el-capitan-state-beach",
+    "rockpile",
+    "miramar",
+    "hammonds",
+    "devereux",
+    "campus-point-ucsb",
+    "sandspit",
+    "leadbetter-beach",
+    "mesa-lane",
+    "carpinteria-state-beach",
+    "tarpits",
+    "rincon"
+   ],
+   "labels": [
+    "jalama-beach",
+    "sandspit",
+    "leadbetter-beach",
+    "rincon"
+   ],
+   "labels_basis": "editorial"
+  },
+  "ventura-county": {
+   "name": "Ventura County",
+   "state": "California",
+   "counties": [
+    "Ventura County"
+   ],
+   "span_km": 56,
+   "spots": [
+    "mussel-shoals",
+    "faria-beach",
+    "mondos",
+    "pitas-point",
+    "emma-wood-state-beach",
+    "c-street-ventura",
+    "ventura-point",
+    "ventura-harbor",
+    "oxnard-beach",
+    "silver-strand",
+    "port-hueneme",
+    "county-line"
+   ],
+   "labels": [
+    "mondos",
+    "c-street-ventura",
+    "silver-strand",
+    "county-line"
+   ],
+   "labels_basis": "editorial"
+  },
+  "los-angeles-county": {
+   "name": "Los Angeles County",
+   "state": "California",
+   "counties": [
+    "Los Angeles County"
+   ],
+   "span_km": 71,
+   "spots": [
+    "leo-carrillo-state-beach",
+    "chart-house",
+    "sunset-point",
+    "topanga-beach",
+    "will-rogers",
+    "malibu-point",
+    "malibu-surfrider-beach",
+    "santa-monica-beach",
+    "zuma-beach",
+    "santa-monica-pier",
+    "point-dume",
+    "venice-beach-breakwater",
+    "venice-beach-pier",
+    "dockweiler-beach",
+    "shitpipe",
+    "el-porto",
+    "bruce-s-beach",
+    "manhattan-beach-pier",
+    "hermosa-beach-california",
+    "hermosa-beach-pier",
+    "redondo-breakwater",
+    "redondo-beach-california",
+    "torrance-beach",
+    "rat-beach",
+    "haggarty-s",
+    "palos-verdes-cove",
+    "lunada-bay",
+    "cabrillo-beach",
+    "white-point"
+   ],
+   "labels": [
+    "zuma-beach",
+    "malibu-surfrider-beach",
+    "venice-beach-breakwater",
+    "el-porto"
+   ],
+   "labels_basis": "editorial"
+  },
+  "orange-county": {
+   "name": "Orange County",
+   "state": "California",
+   "counties": [
+    "Orange County"
+   ],
+   "span_km": 62,
+   "spots": [
+    "seal-beach-jetty",
+    "seal-beach-pier",
+    "surfside-jetty",
+    "surfside-california",
+    "bolsa-chica-state-beach",
+    "huntington-cliffs",
+    "huntington-beach-pier",
+    "huntington-beach-california",
+    "river-jetties",
+    "newport-jetties",
+    "blackies",
+    "newport-point",
+    "newport-beach-california",
+    "the-wedge",
+    "corona-del-mar",
+    "crystal-cove",
+    "rockpile-laguna",
+    "thalia-street",
+    "brooks-street",
+    "salt-creek",
+    "strands-beach",
+    "dana-point-california",
+    "doheny-state-beach",
+    "the-pier-beach",
+    "t-street-beach",
+    "san-clemente-beach",
+    "cottons"
+   ],
+   "labels": [
+    "huntington-beach-pier",
+    "the-wedge",
+    "salt-creek",
+    "t-street-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "san-diego-county": {
+   "name": "San Diego County",
+   "state": "California",
+   "counties": [
+    "San Diego County"
+   ],
+   "span_km": 102,
+   "spots": [
+    "upper-trestles",
+    "trestles",
+    "lower-trestles",
+    "middles",
+    "church",
+    "san-onofre",
+    "trails",
+    "oceanside-harbor",
+    "oceanside-pier",
+    "carlsbad-state-beach",
+    "tamarack",
+    "stone-steps",
+    "ponto-beach",
+    "leucadia",
+    "moonlight-beach",
+    "d-street-encinitas",
+    "swamis",
+    "pipes",
+    "san-elijo-state-beach",
+    "cardiff-reef",
+    "seaside-reef",
+    "solana-beach",
+    "del-mar-beach",
+    "15th-street-del-mar",
+    "torrey-pines-state-beach",
+    "san-diego-blacks-beach",
+    "scripps-pier",
+    "la-jolla-shores",
+    "windansea-beach",
+    "bird-rock",
+    "pb-point",
+    "tourmaline",
+    "law-street",
+    "pacific-beach",
+    "mission-beach",
+    "avalanches",
+    "ocean-beach-pier-sd",
+    "sunset-cliffs",
+    "garbage-beach",
+    "coronado-shores",
+    "imperial-beach-california",
+    "imperial-beach-pier",
+    "tijuana-slough"
+   ],
+   "labels": [
+    "trestles",
+    "oceanside-pier",
+    "swamis",
+    "san-diego-blacks-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "north-oregon-coast": {
+   "name": "North Oregon Coast",
+   "state": "Oregon",
+   "counties": [
+    "Clatsop County",
+    "Tillamook County"
+   ],
+   "span_km": 86,
+   "spots": [
+    "seaside-cove",
+    "indian-beach-ecola",
+    "cannon-beach",
+    "short-sands-beach-oswald-west",
+    "cape-kiwanda",
+    "pacific-city-beach"
+   ],
+   "labels": [
+    "seaside-cove",
+    "cannon-beach",
+    "short-sands-beach-oswald-west",
+    "pacific-city-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "central-oregon-coast": {
+   "name": "Central Oregon Coast",
+   "state": "Oregon",
+   "counties": [
+    "Lincoln County",
+    "Lane County"
+   ],
+   "span_km": 112,
+   "spots": [
+    "roads-end",
+    "lincoln-city-beach",
+    "nelscott-reef",
+    "otter-rock",
+    "agate-beach-newport",
+    "nye-beach",
+    "south-beach-newport",
+    "florence-south-jetty"
+   ],
+   "labels": [
+    "lincoln-city-beach",
+    "otter-rock",
+    "agate-beach-newport",
+    "florence-south-jetty"
+   ],
+   "labels_basis": "editorial"
+  },
+  "south-oregon-coast": {
+   "name": "South Oregon Coast",
+   "state": "Oregon",
+   "counties": [
+    "Coos County",
+    "Curry County"
+   ],
+   "span_km": 145,
+   "spots": [
+    "bastendorff-beach",
+    "whiskey-run-beach",
+    "bandon-beach",
+    "hubbard-creek",
+    "gold-beach",
+    "brookings-beach"
+   ],
+   "labels": [
+    "bastendorff-beach",
+    "bandon-beach",
+    "gold-beach",
+    "brookings-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "olympic-coast": {
+   "name": "Olympic Coast",
+   "state": "Washington",
+   "counties": [
+    "Clallam County",
+    "Jefferson County"
+   ],
+   "span_km": 86,
+   "spots": [
+    "hobuck-beach",
+    "shi-shi-beach",
+    "rialto-beach",
+    "la-push-first-beach",
+    "la-push-second-beach",
+    "la-push-third-beach",
+    "kalaloch-beach"
+   ],
+   "labels": [
+    "hobuck-beach",
+    "la-push-first-beach",
+    "kalaloch-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "grays-harbor-and-pacific": {
+   "name": "Grays Harbor and Pacific",
+   "state": "Washington",
+   "counties": [
+    "Grays Harbor County",
+    "Pacific County"
+   ],
+   "span_km": 104,
+   "spots": [
+    "pacific-beach-wa",
+    "ocean-shores",
+    "westport-jetty",
+    "westport-light-state-park",
+    "tokeland",
+    "long-beach-wa",
+    "cape-disappointment"
+   ],
+   "labels": [
+    "ocean-shores",
+    "westport-jetty",
+    "long-beach-wa",
+    "cape-disappointment"
+   ],
+   "labels_basis": "editorial"
+  },
+  "kauai": {
+   "name": "Kauai",
+   "state": "Hawaii",
+   "counties": [
+    "Kauai County"
+   ],
+   "span_km": 47,
+   "spots": [
+    "tunnels-beach",
+    "hanalei-bay",
+    "anahola-bay",
+    "polihale-beach",
+    "pakala",
+    "kiahuna-beach",
+    "poipu-beach"
+   ],
+   "labels": [
+    "hanalei-bay",
+    "tunnels-beach",
+    "polihale-beach",
+    "poipu-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "oahu": {
+   "name": "Oahu",
+   "state": "Hawaii",
+   "counties": [
+    "Honolulu County"
+   ],
+   "span_km": 66,
+   "spots": [
+    "turtle-bay",
+    "velzyland",
+    "sunset-beach-hawaii",
+    "rocky-point",
+    "p-p-kea-hawaii",
+    "ehukai-beach-park",
+    "banzai-pipeline",
+    "backdoor-pipeline",
+    "off-the-wall",
+    "log-cabins",
+    "waimea-bay",
+    "chuns-reef",
+    "laniakea",
+    "puaena-point",
+    "haleiwa-ali-i-beach",
+    "yokohama-bay",
+    "keaau-beach",
+    "makaha",
+    "bellows-beach",
+    "electric-beach",
+    "makapuu-beach-park",
+    "white-plains-beach",
+    "barbers-point",
+    "sandy-beach-oahu",
+    "bombora",
+    "ala-moana-bowls",
+    "kaisers",
+    "canoes-waikiki",
+    "queens-waikiki",
+    "publics-waikiki",
+    "diamond-head-cliffs"
+   ],
+   "labels": [
+    "banzai-pipeline",
+    "sunset-beach-hawaii",
+    "makaha",
+    "queens-waikiki"
+   ],
+   "labels_basis": "editorial"
+  },
+  "maui": {
+   "name": "Maui",
+   "state": "Hawaii",
+   "counties": [
+    "Maui County"
+   ],
+   "span_km": 47,
+   "spots": [
+    "honolua-bay",
+    "flemings-beach",
+    "peahi-jaws",
+    "ho-okipa",
+    "kanaha-beach",
+    "lahaina-breakwall",
+    "launiupoko",
+    "thousand-peaks-maui",
+    "big-beach-makena"
+   ],
+   "labels": [
+    "honolua-bay",
+    "peahi-jaws",
+    "ho-okipa",
+    "lahaina-breakwall"
+   ],
+   "labels_basis": "editorial"
+  },
+  "hawaii-island": {
+   "name": "Hawaii Island",
+   "state": "Hawaii",
+   "counties": [
+    "Hawaii County"
+   ],
+   "span_km": 108,
+   "spots": [
+    "hapuna-beach",
+    "suicide-s",
+    "kolekole-beach-park",
+    "honoli-i",
+    "richardson-beach",
+    "pine-trees-hawaii",
+    "banyans",
+    "lymans"
+   ],
+   "labels": [
+    "pine-trees-hawaii",
+    "banyans",
+    "honoli-i",
+    "hapuna-beach"
+   ],
+   "labels_basis": "editorial"
+  },
+  "northwest-puerto-rico": {
+   "name": "Northwest Puerto Rico",
+   "state": "Puerto Rico",
+   "counties": [
+    "Rincón Municipio",
+    "Aguadilla Municipio",
+    "Isabela Municipio",
+    "Quebradillas Municipio"
+   ],
+   "span_km": 36,
+   "spots": [
+    "jobos-beach-isabela",
+    "shacks-beach",
+    "surfers-beach-aguadilla",
+    "table-tops-aguadilla",
+    "middles-isabela",
+    "playa-guajataca",
+    "wilderness",
+    "gas-chambers-aguadilla",
+    "crash-boat-beach",
+    "antonio-s",
+    "sandy-beach",
+    "pools",
+    "rincon-domes",
+    "indicators",
+    "maria-s",
+    "steps-beach-rincon",
+    "tres-palmas",
+    "dogmans-rincon"
+   ],
+   "labels": [
+    "jobos-beach-isabela",
+    "wilderness",
+    "rincon-domes",
+    "tres-palmas"
+   ],
+   "labels_basis": "editorial"
+  },
+  "san-juan-and-north-coast": {
+   "name": "San Juan and the North Coast",
+   "state": "Puerto Rico",
+   "counties": [
+    "Manatí Municipio",
+    "Dorado Municipio",
+    "San Juan Municipio",
+    "Loíza Municipio",
+    "Carolina Municipio",
+    "Luquillo Municipio"
+   ],
+   "span_km": 86,
+   "spots": [
+    "playa-manati",
+    "playa-kikita",
+    "fiji",
+    "aviones",
+    "pine-grove-beach",
+    "la-pared-luquillo"
+   ],
+   "labels": [
+    "pine-grove-beach",
+    "aviones",
+    "la-pared-luquillo"
+   ],
+   "labels_basis": "editorial"
+  }
+ }
+}

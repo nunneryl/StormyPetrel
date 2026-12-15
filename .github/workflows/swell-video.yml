@@ -1,0 +1,115 @@
+name: swell-video
+
+# A short vertical video (1080x1920 MP4, 24 s, no audio) of a region's, a state's or a spot's next
+# five days, from the published forecast (pipeline/swell_video.py), plus a suggested caption under
+# 150 characters and a 40-50 word voiceover script timed to the scenes. All three are uploaded as
+# the run's artifact; nothing is posted anywhere. The map's coastline is committed
+# (pipeline/data/video_coastlines.json), so no shapefile or map tiles are fetched.
+#
+# READ-ONLY. It SELECTs spots and forecasts and writes nothing to Supabase or the repository.
+# Started by hand only (Actions -> swell-video -> Run workflow), or from a pull request with
+#   /run swell-video state=new-jersey start=2026-12-19
+#   /run swell-video area=monmouth-county start=2026-12-19
+#   /run swell-video region=socal start=2026-12-19
+#   /run swell-video spot=manasquan-inlet start=2026-12-19
+# (scripts/run_command.py; only the repository owner's comments are obeyed).
+#
+# Free tools only: Pillow draws the frames, ffmpeg stitches them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: "A coastal area, about a county (monmouth-county, san-diego-county; pipeline/data/video_areas.json). Give one of area, region, state or spot."
+        type: string
+        required: false
+      region:
+        description: "A homepage region (socal, norcal, mid-atlantic, ...). Give one of area, region, state or spot."
+        type: string
+        required: false
+      state:
+        description: "A state slug, as in /region/<slug> (new-jersey). Give one of area, region, state or spot."
+        type: string
+        required: false
+      spot:
+        description: "A spot slug, as in /spot/<slug>. Give one of area, region, state or spot."
+        type: string
+        required: false
+      start:
+        description: "The first local day, YYYY-MM-DD (five days from it)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: swell video (read-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install ffmpeg
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          ffmpeg -version | head -1
+
+      - name: Install Python dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Render the video (SELECT only)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          AREA: ${{ inputs.area }}
+          REGION: ${{ inputs.region }}
+          STATE: ${{ inputs.state }}
+          SPOT: ${{ inputs.spot }}
+          START: ${{ inputs.start }}
+        run: |
+          set -euo pipefail
+          slug='^[a-z0-9]+(-[a-z0-9]+)*$'
+          given=0
+          for v in "$AREA" "$REGION" "$STATE" "$SPOT"; do [[ -n "$v" ]] && given=$((given + 1)); done
+          if [[ $given -ne 1 ]]; then
+            echo "give one of area, region, state or spot" >&2; exit 1
+          elif [[ -n "$AREA" ]]; then
+            target=(--area "$AREA"); name="$AREA"
+          elif [[ -n "$REGION" ]]; then
+            target=(--region "$REGION"); name="$REGION"
+          elif [[ -n "$STATE" ]]; then
+            target=(--state "$STATE"); name="$STATE"
+          else
+            target=(--spot "$SPOT"); name="$SPOT"
+          fi
+          [[ "$name" =~ $slug ]] || { echo "area, region, state or spot must be a slug" >&2; exit 1; }
+          [[ "$START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "start must be YYYY-MM-DD" >&2; exit 1; }
+          mkdir -p swell_video
+          python -m pipeline.swell_video "${target[@]}" --start "$START" \
+            --out "swell_video/${name}-${START}.mp4"
+          {
+            echo "### Swell video: ${name}, from ${START}"
+            echo
+            echo "Caption: $(cat "swell_video/${name}-${START}.txt")"
+            echo
+            echo '```'
+            cat "swell_video/${name}-${START}.voiceover.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the video, its caption and its voiceover script
+        uses: actions/upload-artifact@v7
+        with:
+          name: swell-video-${{ github.run_number }}
+          path: swell_video/
+          if-no-files-found: error
