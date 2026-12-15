@@ -37,23 +37,27 @@ the region page's outlook says:
   - The rating word and the bar's colour: lib/ratings.ts tierFromStars and lib/design.ts SCALE.
   - The swell: the train the spot page shows for that hour (forecast/shown_period.shown_train),
     its direction and period.
-  - The map: each spot's dot in the colour of its own best daylight rating that day, on the
-    zone's coastline from GSHHG (data/video_coastlines.json, scripts/build_video_coastlines.py;
-    no map tiles), with the named spot's swell coming in as an arrow.
+  - The map: each spot's dot in the colour of its own best daylight rating that day and sized by
+    that hour's surf height on one fixed scale (dot_radius), cross-fading between days over MAP_FADE (0.3 s), on the
+    coastline from GSHHG (data/video_coastlines.json, scripts/build_video_coastlines.py; no map
+    tiles), with the named spot's swell coming in as an arrow. Above it a day strip (Tue Wed ...)
+    with the current day picked out; below it the rating scale (Poor, Fair, Good, Epic) and the
+    dot sizes. The area's best-known spots are named for the whole map scene (map_labels; an
+    area's own "labels" in data/video_areas.json), placed clear of every dot and of each other.
 
 WHAT IT SHOWS, 24 s at 30 frames a second, on the site's colours (lib/design.ts) and fonts (Barlow
 and Barlow Condensed, SIL Open Font License, pipeline/assets/fonts):
    0-2.4 s  the hook: the best day's size and day in big type ("6-8 ft", "Tuesday")
    2.4-3 s  the title ("New Jersey this weekend") and the dates, which stay on top
-   3-9.8 s  the map, a day at a time (1.2 s each): dots in that day's ratings, the swell arrow
+   3-9.8 s  the map, a day at a time (1.2 s each): dots in that day's ratings and sizes, the
+            day strip, the swell arrow, the best-known spots named, the legend
    9.8-15 s the five days' bars rising one by one, each with its size, day and wind arrow
   15-21 s   the best day highlighted: its size range, rating, wind and (for a region or a state)
             the spot
   21-24 s   the site's name, and nothing else (no address, no call to action)
 The video works with no voiceover: the map, days and best-day lines are burned in as captions,
 the hook says its line in big type, and the end card stays the name alone. The script is an
-optional extra for anyone who wants to record over it. On the map, the day's top three spots
-are named.
+optional extra for anyone who wants to record over it.
 
 Rendered with Pillow (frames drawn at twice the size and scaled down, for smooth edges) and
 stitched with ffmpeg (libx264, yuv420p): free tools only.
@@ -499,11 +503,17 @@ CHART_TOP, CHART_BASE = 545, 960
 COL_W = (CHART_R - CHART_L) / DAYS
 BAR_W = 128
 ARROW_Y, MPH_Y, LEGEND_Y = CHART_BASE + 90, CHART_BASE + 150, CHART_BASE + 200
-MAP_RECT = (30, 560, 1050, 1590)            # the map panel's width and foot; rounded below
-MAP_DAY_Y, MAP_SWELL_Y = 470, 526
+MAP_RECT = (30, 586, 1050, 1515)            # the map panel's width; the legend below it
+MAP_STRIP_Y, MAP_SWELL_Y = 474, 548          # the day strip and the swell, above the map
+MAP_LEGEND_Y = 1553
+STRIP_STEP = 170
 CAPTION_Y = 1668
 CARD_Y, CARD_H = 1215, 250
-LABELS = 3                                   # the day's top spots named on the map
+LABELS = 4                                   # at most, the best-known spots named on the map
+# A dot's radius, smallest (flat) to largest (the week's biggest height on the map), by scope.
+DOT_R = {"area": (6.0, 26.0), "spot": (12.0, 34.0), "default": (4.0, 16.0)}
+DOT_FULL_FT = 10.0                           # a dot is at its largest from this surf height up
+MAP_FADE = 0.3                               # seconds each day's colours and sizes cross-fade
 CAPTION_BG = "#07192A"
 LAND = "#2E5C78"
 LAND_EDGE = "#4A7892"
@@ -582,7 +592,7 @@ class Scene:
     """Everything a frame needs, computed once."""
 
     def __init__(self, name, when, dates, days, best, scope, map_spots=(), coast=(), vo=(),
-                 place=None):
+                 place=None, labels=()):
         self.name, self.when, self.dates, self.days, self.best = name, when, dates, days, best
         self.scope = scope
         self.place = place                    # an area's state, said under its name
@@ -613,6 +623,14 @@ class Scene:
         pad, span = {"area": (0.06, 0.12), "spot": (0.15, 0.5)}.get(scope, (0.15, 0.8))
         self.box = fit_box(pts, pad=pad, min_span=span) if pts else None
         self._map = None
+        # the best-known spots named on the map, by name, fixed for the whole map scene
+        self.labels = list(labels)[:LABELS]
+        self._label_boxes = None
+
+    def label_boxes(self):
+        if self._label_boxes is None:
+            self._label_boxes = place_labels(self)
+        return self._label_boxes
 
     def map_layer(self):
         """The land on the panel's colour, at 2x, drawn once."""
@@ -725,8 +743,75 @@ def _hook(draw, scene: Scene, k: float) -> None:
     _text(draw, (W / 2, 1130), scene.name, scene.f_sub, _mix(NAVY, NAVY_SOFT, k))
 
 
+def dot_radius(face, scope: str) -> float:
+    """A dot's radius from that day's surf height, on one fixed scale for every video so a small
+    dot always means small surf: DOT_R's smallest at flat, rising in step with the height to its
+    largest at DOT_FULL_FT (10 ft) and above. No height: the smallest."""
+    rmin, rmax = DOT_R.get(scope, DOT_R["default"])
+    if face is None:
+        return rmin
+    return rmin + (rmax - rmin) * min(max(face, 0.0) / DOT_FULL_FT, 1.0)
+
+
+def _dot_state(scene: Scene, by_day: dict, d: str | None):
+    """(colour, radius) of a dot on date *d*: the rating's colour and the height's size; a faint
+    small dot with nothing rated."""
+    v = by_day.get(d) if d else None
+    if v is None or v[0] is None:
+        return _rgb(_mix_hex(NAVY_CARD, NAVY_SOFT, 0.35)), DOT_R.get(scene.scope, DOT_R["default"])[0] * 0.8
+    return _rgb(scale_color(v[0])[0]), dot_radius(v[1], scene.scope)
+
+
+def _mix_hex(a: str, b: str, t: float) -> str:
+    return "#" + "".join(f"{c:02X}" for c in _mix(a, b, t))
+
+
+def place_labels(scene: Scene) -> list[tuple]:
+    """[(name, dot x, dot y, dot radius, tag box)] for the scene's fixed labels, placed once for the
+    whole map scene: beside the dot where that is clear, else stepped up or down (with a leader),
+    never over another tag, any dot at its largest that week, or the map's edge."""
+    if scene.box is None:
+        return []
+    x0, y0, x1, y1 = MAP_RECT
+    proj = projector(scene.box)
+    dots = []
+    for lat, lng, name, by_day in scene.map_spots:
+        x, y = proj(lat, lng)
+        r = max([_dot_state(scene, by_day, d)[1] for d in scene.dates] or [0])
+        dots.append((name, x, y, r))
+    obstacles = [(x - r - 4, y - r - 4, x + r + 4, y + r + 4) for _, x, y, r in dots]
+    placed = []
+    h = 50
+    for want in scene.labels:
+        hit = next((d for d in dots if d[0] == want), None)
+        if hit is None:
+            continue
+        name, x, y, r = hit
+        w = scene.f_label.getlength(name) / SS + 28
+        sides = (-1, 1) if x > (x0 + x1) / 2 else (1, -1)
+        cands = []
+        for dy in (0, -64, 64, -128, 128, -192, 192, -256, 256):
+            for side in sides:
+                lx = x + r + 14 if side > 0 else x - r - 14 - w
+                cands.append((lx, y - h / 2 + dy))
+        box = None
+        for lx, ly in cands:
+            c = (lx, ly, lx + w, ly + h)
+            inside = x0 + 10 <= c[0] and c[2] <= x1 - 10 and y0 + 10 <= c[1] and c[3] <= y1 - 10
+            clear = all(c[2] < b[0] or c[0] > b[2] or c[3] < b[1] or c[1] > b[3]
+                        for b in obstacles + [p[4] for p in placed])
+            if inside and clear:
+                box = c
+                break
+        if box is not None:
+            placed.append((name, x, y, r, box))
+    return placed
+
+
 def _map(img, draw, scene: Scene, t: float, k: float) -> None:
-    """The coastline, each spot's dot in that day's rating colour, the day and its swell."""
+    """The coastline; each spot's dot, its colour the day's rating and its size the day's surf
+    height, cross-fading between days; the fixed labels; the day strip, the swell and the
+    legend."""
     from PIL import Image
     x0, y0, x1, y1 = MAP_RECT
     region = img.crop((x0 * SS, y0 * SS, x1 * SS, y1 * SS))
@@ -734,39 +819,39 @@ def _map(img, draw, scene: Scene, t: float, k: float) -> None:
               scene.map_mask_and_layer()[0])
     p = min(max((t - MAP_DAY0) / MAP_DAY, 0.0), DAYS - 1e-6)
     i = int(p)
-    turn = _seg((p - i) * MAP_DAY, 0, 0.35) if i > 0 else 1.0     # each day's change, eased
+    f = _seg((p - i) * MAP_DAY, 0, MAP_FADE) if i > 0 else 1.0     # each day's cross-fade
     date_i, date_p = scene.dates[i], scene.dates[max(i - 1, 0)]
-    day = scene.days[i]
-    # the day and its swell
-    dd = date.fromisoformat(date_i)
-    _text(draw, (W / 2, MAP_DAY_Y), f"{dd.strftime('%A')} {dd.day} {dd.strftime('%b')}", scene.f_day,
-          _mix(NAVY_CARD, WHITE, k))
+    _day_strip(draw, scene, i, f, k)
     if scene.box is not None:
         proj = projector(scene.box)
         dots = []
-        for lat, lng, _name, by_day in scene.map_spots:
-            now = (by_day.get(date_i) or (None, None))[0]
-            before = (by_day.get(date_p) or (None, None))[0]
-            dots.append((now if now is not None else -1, lat, lng, now, before))
-        r = {"spot": 18, "area": 15}.get(scene.scope, 11)
-        for _, lat, lng, now, before in sorted(dots, key=lambda e: e[0]):
+        for lat, lng, name, by_day in scene.map_spots:
+            c1, r1 = _dot_state(scene, by_day, date_i)
+            c0, r0 = _dot_state(scene, by_day, date_p) if i > 0 else (c1, r1)
+            col = tuple(round(a + (b - a) * f) for a, b in zip(c0, c1))
+            r = r0 + (r1 - r0) * f
             x, y = proj(lat, lng)
-            c_now = scale_color(now)[0] if now is not None else None
-            c_bef = scale_color(before)[0] if before is not None else None
-            ring = _mix(NAVY_CARD, NAVY, k)
+            dots.append((r, x, y, col))
+        ring = _mix(NAVY_CARD, NAVY, k)
+        for r, x, y, col in sorted(dots, key=lambda e: e[0]):            # the big ones on top
             draw.ellipse([(x - r - 3) * SS, (y - r - 3) * SS, (x + r + 3) * SS, (y + r + 3) * SS], fill=ring)
-            if c_now is None:
-                col = _mix(NAVY_CARD, NAVY_SOFT, 0.35 * k)
-            else:
-                base = c_bef or c_now
-                mixed = _mix(base, c_now, turn)
-                col = tuple(round(a + (b - a) * k) for a, b in zip(_rgb(NAVY_CARD), mixed))
-            draw.ellipse([(x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS], fill=col)
-        _labels(draw, scene, proj, date_i, r, k * turn)
+            c = tuple(round(a + (b - a) * k) for a, b in zip(_rgb(NAVY_CARD), col))
+            draw.ellipse([(x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS], fill=c)
+        for name, x, y, r, box in scene.label_boxes():
+            # the leader, when the tag sits above or below the dot, then the tag
+            cy = (box[1] + box[3]) / 2
+            if abs(cy - y) > 1:
+                ex = box[0] if box[0] > x else box[2]
+                draw.line([x * SS, y * SS, ex * SS, cy * SS], fill=_mix(NAVY_CARD, WHITE, 0.8 * k),
+                          width=2 * SS)
+            draw.rounded_rectangle([box[0] * SS, box[1] * SS, box[2] * SS, box[3] * SS], radius=14 * SS,
+                                   fill=_mix(NAVY_CARD, CAPTION_BG, k))
+            _text(draw, ((box[0] + box[2]) / 2, cy), name, scene.f_label, _mix(CAPTION_BG, WHITE, k))
     dps = [d["swell_dp"] if d and d.get("swell_dp") is not None else None for d in scene.days]
+    day = scene.days[i]
     if dps[i] is not None:
         prev = dps[i - 1] if i > 0 and dps[i - 1] is not None else dps[i]
-        ang = _angle_lerp(prev, dps[i], turn)
+        ang = _angle_lerp(prev, dps[i], f)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         reach = 0.38 * min(x1 - x0, y1 - y0)
         a = math.radians(ang)
@@ -775,49 +860,43 @@ def _map(img, draw, scene: Scene, t: float, k: float) -> None:
         tp = day.get("swell_tp") if day else None
         label = f"{cardinal(dps[i])} swell" + (f", {tp:.0f} s" if tp is not None else "")
         _text(draw, (W / 2, MAP_SWELL_Y), label, scene.f_small, _mix(NAVY_CARD, NAVY_SOFT, k))
+    _map_legend(draw, scene, k)
 
 
-def top_spots(map_spots, d: str, n: int = LABELS) -> list[tuple]:
-    """The day's best *n* spots on the map, by rating, then size, then name."""
-    rated = [m for m in map_spots if m[3].get(d) is not None]
-    rated.sort(key=lambda m: (-m[3][d][0], -m[3][d][1], m[2]))
-    return rated[:n]
+def _day_strip(draw, scene: Scene, i: int, f: float, k: float) -> None:
+    """'Tue Wed Thu Fri Sat' above the map, a white pill sliding onto the current day."""
+    xs = [W / 2 + (j - (DAYS - 1) / 2) * STRIP_STEP for j in range(DAYS)]
+    px = xs[i] if i == 0 else xs[i - 1] + (xs[i] - xs[i - 1]) * f
+    draw.rounded_rectangle([(px - 66) * SS, (MAP_STRIP_Y - 30) * SS, (px + 66) * SS, (MAP_STRIP_Y + 30) * SS],
+                           radius=30 * SS, fill=_mix(NAVY_CARD, WHITE, k))
+    for j, d in enumerate(scene.dates):
+        on = max(0.0, 1 - abs(xs[j] - px) / STRIP_STEP)          # how far the pill covers it
+        ink = _mix(NAVY_SOFT, NAVY, on)
+        col = tuple(round(a + (b - a) * k) for a, b in zip(_rgb(NAVY_CARD), ink))
+        _text(draw, (xs[j], MAP_STRIP_Y), date.fromisoformat(d).strftime("%a"), scene.f_day, col)
 
 
-def _labels(draw, scene: Scene, proj, d: str, r: float, k: float) -> None:
-    """The day's top spots by name: a white ring on the dot and the name on a dark tag beside it,
-    on whichever side keeps it inside the map and clear of the other tags."""
-    if k <= 0:
-        return
-    x0, y0, x1, y1 = MAP_RECT
-    placed = []
-    for lat, lng, name, _ in top_spots(scene.map_spots, d):
-        x, y = proj(lat, lng)
-        draw.ellipse([(x - r - 4) * SS, (y - r - 4) * SS, (x + r + 4) * SS, (y + r + 4) * SS],
-                     outline=_mix(NAVY_CARD, WHITE, k), width=4 * SS)
-        w = scene.f_label.getlength(name) / SS + 28
-        h = 50
-        prefer_left = x > (x0 + x1) / 2
-        spots = []
-        for dy in (0, -58, 58, -116, 116):
-            for side in ((-1, 1) if prefer_left else (1, -1)):
-                lx = x + r + 14 if side > 0 else x - r - 14 - w
-                spots.append((lx, y - h / 2 + dy))
-        box = None
-        for lx, ly in spots:
-            cand = (lx, ly, lx + w, ly + h)
-            inside = x0 + 8 <= cand[0] and cand[2] <= x1 - 8 and y0 + 8 <= cand[1] and cand[3] <= y1 - 8
-            clear = all(cand[2] < b[0] or cand[0] > b[2] or cand[3] < b[1] or cand[1] > b[3] for b in placed)
-            if inside and clear:
-                box = cand
-                break
-        if box is None:
-            continue
-        placed.append(box)
-        draw.rounded_rectangle([box[0] * SS, box[1] * SS, box[2] * SS, box[3] * SS], radius=14 * SS,
-                               fill=_mix(NAVY_CARD, CAPTION_BG, k))
-        _text(draw, ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), name, scene.f_label,
-              _mix(CAPTION_BG, WHITE, k))
+def _map_legend(draw, scene: Scene, k: float) -> None:
+    """Under the map: the rating scale's swatches, then what a dot's size means."""
+    items = [("Poor", SCALE["poor"]), ("Fair", SCALE["fair"]), ("Good", SCALE["good"]),
+             ("Epic", SCALE["epic"])]
+    f = scene.f_small
+    widths = [28 + 10 + f.getlength(w) / SS for w, _ in items]
+    size_w = 14 + 8 + 28 + 10 + f.getlength("bigger dot, bigger surf") / SS
+    gap = 30
+    total = sum(widths) + gap * (len(items) - 1) + 50 + size_w
+    x = W / 2 - total / 2
+    y = MAP_LEGEND_Y
+    soft = _mix(NAVY_CARD, NAVY_SOFT, k)
+    for (word, colour), w in zip(items, widths):
+        draw.ellipse([x * SS, (y - 14) * SS, (x + 28) * SS, (y + 14) * SS], fill=_mix(NAVY_CARD, colour, k))
+        _text(draw, (x + 38, y), word, f, soft, anchor="lm")
+        x += w + gap
+    x += 50 - gap
+    for r in (7, 14):
+        draw.ellipse([x * SS, (y - r) * SS, (x + 2 * r) * SS, (y + r) * SS], fill=soft)
+        x += 2 * r + 8
+    _text(draw, (x + 2, y), "bigger dot, bigger surf", f, soft, anchor="lm")
 
 
 def _bars(draw, scene: Scene, t: float, main: float) -> float:
@@ -1053,8 +1132,34 @@ def build(roster, rows_by_slug, state, spot, start: date, region=None, area=None
         coast = load_coast(zone_of(scope, _zone_key(region), members), coast_file)
     said = f"{name}, {place}" if place else name          # the caption names the state too
     vo = voiceover(name, days, best, scope)
-    scene = Scene(name, when, dates, days, best, scope, map_spots, coast, vo, place=place)
+    labels = map_labels(scope, area, members)
+    scene = Scene(name, when, dates, days, best, scope, map_spots, coast, vo, place=place,
+                  labels=labels)
     return scene, caption(said, when, days, best, scope), vo
+
+
+def map_labels(scope: str, area: str | None, members: list[dict]) -> list[str]:
+    """The names the map shows, fixed for its scene: an area's own best-known spots
+    (data/video_areas.json "labels"); for a state or region, the best-known spot of each area in
+    it, LABELS of them spread as far apart as they go (each next the one farthest from those
+    already chosen, from the first area's); for a spot, itself."""
+    by_slug = {m["slug"]: m for m in members}
+    if scope == "spot":
+        return [members[0]["name"]] if members else []
+    areas = load_areas()
+    if scope == "area":
+        return [by_slug[s]["name"] for s in areas[area].get("labels", []) if s in by_slug][:LABELS]
+    firsts = [by_slug[a["labels"][0]] for a in areas.values()
+              if a.get("labels") and a["labels"][0] in by_slug]
+    if not firsts:
+        return []
+    chosen = [firsts[0]]
+    dist = lambda a, b: math.hypot(a["lat"] - b["lat"],
+                                   (a["lng"] - b["lng"]) * math.cos(math.radians(a["lat"])))
+    while len(chosen) < min(LABELS, len(firsts)):
+        rest = [c for c in firsts if c not in chosen]
+        chosen.append(max(rest, key=lambda c: min(dist(c, x) for x in chosen)))
+    return [c["name"] for c in chosen]
 
 
 def _zone_key(region: str | None) -> str | None:

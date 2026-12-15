@@ -17,6 +17,10 @@ in the file ("not_in_an_area"), and a video can still be made for their state or
 areas cover 15-80 km of coast; a few thin stretches run longer (Humboldt and Del Norte, the south
 Oregon coast), because their counties hold one or two spots each.
 
+THE LABELS. Each area also names 3 or 4 of its best-known breaks ("labels"), shown on its map
+for the whole map scene: AREA_LABELS, picked by hand, or with --impressions FILE (a Search Console
+"Pages" export) the area's most-searched spot pages. "labels_basis" says which.
+
 The file lists each area's spots by slug, so the video needs no county data at run time. Re-run
 when spots are added (test_swell_video checks that every area's spots are rated roster spots and
 that no spot is in two areas).
@@ -145,6 +149,109 @@ AREAS = [
 ]
 MIN_SPOTS = 3
 
+# THE MAP'S LABELS: each area's best-known breaks, named on its map for the whole map scene.
+# Chosen by hand from the breaks surf guides lead with for the area, 3 or 4 each, spread along
+# its coast where the area allows. A Search Console "Pages" export (--impressions) replaces them
+# with each area's most-searched spot pages, where the export holds 3 or more of its spots.
+AREA_LABELS = {
+    "monmouth-county": ["manasquan-inlet", "asbury-park", "belmar", "sea-bright"],
+    "ocean-county-north": ["point-pleasant-beach", "seaside-heights", "island-beach-state-park"],
+    "long-beach-island": ["barnegat-light", "ship-bottom", "holyoke", "beach-haven"],
+    "atlantic-county": ["brigantine", "atlantic-city", "ventnor-pier", "margate"],
+    "cape-may-county": ["ocean-city-nj", "sea-isle-city", "wildwood", "poverty-beach"],
+    "western-long-island": ["rockaway-90th-street", "long-beach-ny", "lido-beach", "jones-beach"],
+    "fire-island": ["gilgo-beach", "robert-moses-state-park", "smith-point-beach"],
+    "hamptons-and-montauk": ["ditch-plains", "main-beach-east-hampton", "shinnecock-inlet", "montauk-point"],
+    "york-county": ["long-sands-beach", "ogunquit", "gooch-s-beach", "old-orchard-beach"],
+    "cumberland-and-sagadahoc": ["higgins-beach", "scarborough-beach", "popham-beach"],
+    "rockingham-county": ["the-wall-hampton", "jenness-beach", "hampton-beach"],
+    "essex-county": ["good-harbor-beach", "nahant-beach", "plum-island"],
+    "boston-and-plymouth": ["nantasket-beach", "scituate", "green-harbor"],
+    "cape-cod": ["coast-guard-beach", "nauset-beach", "marconi-beach"],
+    "marthas-vineyard": ["south-beach-state-park", "squibnocket", "lucy-vincent"],
+    "nantucket": ["cisco-beach", "nobadeer", "madaket"],
+    "washington-county-ri": ["narragansett-beach", "point-judith", "matunuck", "misquamicut-state-beach"],
+    "newport-county": ["second-beach-newport", "ruggles", "first-beach"],
+    "sussex-county": ["indian-river-inlet", "rehoboth-beach", "dewey-beach", "bethany-beach"],
+    "ocean-city-md": ["ocean-city-md-inlet", "ocean-city-md-28th-street", "assateague-island-md"],
+    "virginia-beach": ["first-street-jetty-vb", "croatan-beach", "sandbridge-beach"],
+    "northern-outer-banks": ["corolla-beach", "kitty-hawk-pier", "jennettes-pier", "nags-head-pier"],
+    "hatteras-and-ocracoke": ["s-turns", "rodanthe", "cape-hatteras-lighthouse", "ocracoke-beach"],
+    "carteret-and-onslow": ["atlantic-beach-nc", "emerald-isle", "seaview-pier"],
+    "wilmington-and-topsail": ["surf-city-nc", "wrightsville-beach", "carolina-beach", "kure-beach"],
+    "brunswick-county": ["oak-island-pier", "holden-beach", "ocean-isle-beach"],
+    "grand-strand": ["cherry-grove-pier", "garden-city-pier", "pawleys-island"],
+    "charleston-county": ["isle-of-palms", "folly-beach-washout", "folly-beach-pier"],
+    "beaufort-and-edisto": ["edisto-beach", "hunting-island", "hilton-head-island"],
+    "glynn-county": ["sea-island", "st-simons-island", "jekyll-island"],
+    "northeast-florida": ["mayport-poles", "jacksonville-beach-pier", "vilano-beach", "st-augustine-beach-pier"],
+    "flagler-and-volusia": ["flagler-beach-pier", "daytona-beach", "ponce-inlet", "new-smyrna-beach-inlet"],
+    "brevard-county": ["playalinda-beach", "cocoa-beach-pier", "spessard", "sebastian-inlet"],
+    "treasure-coast": ["vero-pier", "fort-pierce-inlet", "jensen-beach"],
+    "palm-beach-county": ["jupiter-inlet", "juno-beach-pier", "lake-worth-pier", "boynton-beach-inlet"],
+    "broward-and-miami-dade": ["pompano-beach-pier", "fort-lauderdale-beach", "haulover-inlet", "south-beach-miami"],
+    "pinellas-county": ["indian-rocks-beach", "madeira-beach", "st-pete-beach"],
+    "manatee-and-sarasota": ["twin-piers", "siesta-key", "venice-beach-fl"],
+    "pensacola-to-destin": ["pensacola-beach", "navarre-beach", "destin-jetty"],
+    "bay-and-gulf-counties": ["panama-city-beach-pier", "st-andrews-park", "cape-san-blas"],
+    "galveston": ["galveston-seawall", "61st-street-galveston", "surfside-beach-tx"],
+    "corpus-christi": ["port-aransas-jetty", "horace-caldwell-pier", "bob-hall-pier"],
+    "humboldt-and-del-norte": ["trinidad-state-beach", "humboldt-bay-jetty", "shelter-cove"],
+    "mendocino-county": ["ten-mile-beach", "caspar", "point-arena"],
+    "sonoma-and-marin": ["salmon-creek-beach", "dillon-beach", "bolinas", "stinson-beach"],
+    "san-francisco-and-san-mateo": ["fort-point", "ocean-beach-sf", "pacifica-linda-mar", "mavericks-california"],
+    "santa-cruz-county": ["steamer-lane", "cowell-s-beach-children-s-surfing-area", "the-hook", "pleasure-point"],
+    "monterey-county": ["moss-landing", "lovers-point", "asilomar-state-beach", "carmel-beach"],
+    "san-luis-obispo-county": ["cayucos-pier", "morro-rock", "shell-beach", "pismo-beach-pier"],
+    "santa-barbara-county": ["jalama-beach", "sandspit", "leadbetter-beach", "rincon"],
+    "ventura-county": ["mondos", "c-street-ventura", "silver-strand", "county-line"],
+    "los-angeles-county": ["zuma-beach", "malibu-surfrider-beach", "venice-beach-breakwater", "el-porto"],
+    "orange-county": ["huntington-beach-pier", "the-wedge", "salt-creek", "t-street-beach"],
+    "san-diego-county": ["trestles", "oceanside-pier", "swamis", "san-diego-blacks-beach"],
+    "north-oregon-coast": ["seaside-cove", "cannon-beach", "short-sands-beach-oswald-west", "pacific-city-beach"],
+    "central-oregon-coast": ["lincoln-city-beach", "otter-rock", "agate-beach-newport", "florence-south-jetty"],
+    "south-oregon-coast": ["bastendorff-beach", "bandon-beach", "gold-beach", "brookings-beach"],
+    "olympic-coast": ["hobuck-beach", "la-push-first-beach", "kalaloch-beach"],
+    "grays-harbor-and-pacific": ["ocean-shores", "westport-jetty", "long-beach-wa", "cape-disappointment"],
+    "kauai": ["hanalei-bay", "tunnels-beach", "polihale-beach", "poipu-beach"],
+    "oahu": ["banzai-pipeline", "sunset-beach-hawaii", "makaha", "queens-waikiki"],
+    "maui": ["honolua-bay", "peahi-jaws", "ho-okipa", "lahaina-breakwall"],
+    "hawaii-island": ["pine-trees-hawaii", "banyans", "honoli-i", "hapuna-beach"],
+    "northwest-puerto-rico": ["jobos-beach-isabela", "wilderness", "rincon-domes", "tres-palmas"],
+    "san-juan-and-north-coast": ["pine-grove-beach", "aviones", "la-pared-luquillo"],
+}
+MAX_LABELS = 4
+
+
+def impressions_by_slug(path: Path) -> dict[str, int]:
+    """{spot slug: impressions} from a Search Console "Pages" CSV export (Top pages, Clicks,
+    Impressions, ...): every /spot/<slug> page."""
+    import csv
+    import re
+    out = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            page = row.get("Top pages") or row.get("Page") or ""
+            m = re.search(r"/spot/([a-z0-9-]+)/?$", page)
+            if m:
+                n = int(str(row.get("Impressions", "0")).replace(",", "") or 0)
+                out[m.group(1)] = out.get(m.group(1), 0) + n
+    return out
+
+
+def labels_for(slug: str, spots: list[str], impressions: dict[str, int] | None) -> tuple[list[str], str]:
+    """(the area's map labels, their basis): the most-searched spot pages where the export holds 3
+    or more of the area's spots, else AREA_LABELS."""
+    if impressions:
+        seen = sorted((s for s in spots if impressions.get(s)), key=lambda s: (-impressions[s], s))
+        if len(seen) >= 3:
+            return seen[:MAX_LABELS], "search console impressions"
+    picks = AREA_LABELS[slug]
+    bad = [s for s in picks if s not in spots]
+    if bad:
+        raise SystemExit(f"{slug}: labels not in the area: {bad}")
+    return picks[:MAX_LABELS], "editorial"
+
 
 def span_km(spots: list[dict]) -> float:
     """The longest distance between two of the spots, in km: the coast the area covers."""
@@ -181,7 +288,10 @@ def counties_of(spots: list[dict], shp: Path) -> dict[str, tuple[str, str]]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--counties", default=str(DEFAULT_COUNTIES))
+    ap.add_argument("--impressions", default=None,
+                    help="a Search Console Pages export (CSV); labels each area's most-searched spots")
     a = ap.parse_args(argv)
+    impressions = impressions_by_slug(Path(a.impressions)) if a.impressions else None
     roster = json.loads((REPO / "pipeline" / "spots_enriched.json").read_text())
     rated = [dict(s, slug=_slug(s["name"])) for s in roster
              if s.get("is_valid_surf_spot") is not False and s.get("name")]
@@ -198,9 +308,11 @@ def main(argv=None) -> int:
                 raise SystemExit(f"{s['slug']} is in {used[s['slug']]} and {slug}")
             used[s["slug"]] = slug
         spots.sort(key=lambda s: (-s["lat"], s["lng"]))
+        labels, basis = labels_for(slug, [s["slug"] for s in spots], impressions)
         areas[slug] = {"name": name, "state": state, "counties": counties,
                        **({"split": note} if note else {}),
-                       "span_km": round(span_km(spots)), "spots": [s["slug"] for s in spots]}
+                       "span_km": round(span_km(spots)), "spots": [s["slug"] for s in spots],
+                       "labels": labels, "labels_basis": basis}
         print(f"{slug:30s} {state:15s} {len(spots):3d} spots {areas[slug]['span_km']:4d} km")
     left = [f"{s['name']} ({county[s['slug']][1]}, {county[s['slug']][0]})" for s in rated
             if s["slug"] not in used]

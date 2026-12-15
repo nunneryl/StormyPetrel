@@ -497,21 +497,101 @@ def test_an_area_scope_its_title_caption_and_coastline():
     assert data["area_tolerance_deg"] < data["tolerance_deg"]
 
 
-def test_the_map_names_the_days_top_three_spots():
-    spots = [(0, 0, "A", {"d": (3.0, 3.0)}), (0, 0, "B", {"d": (4.0, 2.0)}),
-             (0, 0, "C", {"d": (4.0, 5.0)}), (0, 0, "D", {"d": (2.0, 9.0)}),
-             (0, 0, "E", {}), (0, 0, "F", {"d": (3.0, 3.0)})]
-    # by rating, then size, then name: C (4, 5 ft), B (4, 2 ft), then A and F tie -> A
-    assert [m[2] for m in V.top_spots(spots, "d")] == ["C", "B", "A"]
-    assert V.top_spots(spots, "x") == []
+def test_dot_size_follows_the_days_surf_height_on_one_scale():
+    """Area dots run 6 to 26 px: flat 6, 5 ft halfway (16), 10 ft and over 26; no height 6.
+    The scale is fixed, so a small dot always means small surf."""
+    assert V.dot_radius(0.0, "area") == 6.0
+    assert V.dot_radius(5.0, "area") == pytest.approx(16.0)
+    assert V.dot_radius(10.0, "area") == V.dot_radius(14.0, "area") == 26.0
+    assert V.dot_radius(None, "area") == 6.0
+    assert V.dot_radius(5.0, "state") == pytest.approx(10.0)          # 4 + 12 * 0.5
+
+
+def _area_scene(area, face_by_day=None):
+    roster = _roster()
+    _, _, members = V.scope_spots(roster, None, None, None, area)
+    face_by_day = face_by_day or {"2026-12-15": 2.0, "2026-12-16": 9.0}
+    rows = {m["slug"]: [dict(_row(f"{d}T20:00:00Z", 3.0, f),
+                             swell_dp=200.0, swell_tp=12.0) for d, f in face_by_day.items()]
+            for m in members}
+    return V.build(roster, rows, None, None, date(2026, 12, 15), area=area)[0]
+
+
+def test_the_map_names_the_areas_best_known_spots_for_the_whole_scene():
+    data = json.loads(V.AREA_FILE.read_text())["areas"]
+    for slug, a in data.items():
+        assert 3 <= len(a["labels"]) <= V.LABELS and set(a["labels"]) <= set(a["spots"]), slug
+        assert a["labels_basis"] in ("editorial", "search console impressions"), slug
+    assert data["monmouth-county"]["labels"] == ["manasquan-inlet", "asbury-park", "belmar", "sea-bright"]
+    assert data["san-diego-county"]["labels"] == ["trestles", "oceanside-pier", "swamis",
+                                                 "san-diego-blacks-beach"]
+    for area in ("monmouth-county", "san-diego-county", "oahu", "los-angeles-county"):
+        sc = _area_scene(area)
+        boxes = sc.label_boxes()
+        names = {V._slug(m[2]): m[2] for m in sc.map_spots}
+        assert sc.labels == [names[x] for x in data[area]["labels"]], area     # the file's picks
+        assert [b[0] for b in boxes] == sc.labels, area        # every label placed, in order
+        x0, y0, x1, y1 = V.MAP_RECT
+        proj = V.projector(sc.box)
+        dots = []
+        for lat, lng, _n, by_day in sc.map_spots:
+            x, y = proj(lat, lng)
+            r = max(V._dot_state(sc, by_day, d)[1] for d in sc.dates)
+            dots.append((x - r, y - r, x + r, y + r))
+        for i, (_n, _x, _y, _r, b) in enumerate(boxes):
+            assert x0 <= b[0] and b[2] <= x1 and y0 <= b[1] and b[3] <= y1, area
+            for d in dots:                                     # never over a dot at its largest
+                assert b[2] < d[0] or b[0] > d[2] or b[3] < d[1] or b[1] > d[3], (area, _n)
+            for _m, _p, _q, _s, c in boxes[i + 1:]:            # nor over another tag
+                assert b[2] < c[0] or b[0] > c[2] or b[3] < c[1] or b[1] > c[3], (area, _n, _m)
+    # a state names the best-known spot of each of its areas, at most LABELS, spread out
+    nj = V.map_labels("state", None, V.scope_spots(_roster(), "new-jersey", None)[2])
+    assert len(nj) == 4 and nj[0] == "Manasquan Inlet"
+    assert set(nj) <= {"Manasquan Inlet", "Point Pleasant Beach", "Barnegat Light", "Brigantine",
+                       "Ocean City NJ"}
+    assert V.map_labels("spot", None, [{"name": "Deal", "slug": "deal"}]) == ["Deal"]
+
+
+def test_the_day_strip_moves_and_the_dots_cross_fade():
+    """The pill sits on Tuesday, then slides to Wednesday over MAP_FADE. Every spot reads 3 stars
+    (Fair) at 2 ft on Tuesday and 9 ft on Wednesday: a dot is 10 px (6 + 20 x 0.2) on Tuesday and
+    24 px (6 + 20 x 0.9) once the fade is done, and in between during it."""
     import numpy as np
-    sc = _scene()
-    a = np.asarray(V.frame(sc, V.MAP_DAY0 + 0.6))           # Tuesday: two rated spots, tagged
-    bg = np.array(V._rgb(V.CAPTION_BG))
-    x0, y0, x1, y1 = V.MAP_RECT
-    tags = (a[y0:y1, x0:x1] == bg).all(axis=2).sum()
-    assert tags > 2000                                      # the dark name tags
-    assert V.LABELS == 3
+    sc = _area_scene("monmouth-county")
+    xs = [V.W / 2 + (j - 2) * V.STRIP_STEP for j in range(V.DAYS)]
+    white = np.array([255, 255, 255])
+    def pill_at(t):
+        a = np.asarray(V.frame(sc, t))
+        row = a[V.MAP_STRIP_Y - 26]                            # the pill's top edge, under no text
+        return [x for x in xs if (row[int(x)] == white).all()]
+    assert pill_at(V.MAP_DAY0 + 0.6) == [xs[0]]
+    assert pill_at(V.MAP_DAY0 + V.MAP_DAY + V.MAP_FADE + 0.2) == [xs[1]]
+    assert 0.2 <= V.MAP_FADE <= 0.4
+    m = sc.map_spots[0][3]
+    r0, r1 = V._dot_state(sc, m, "2026-12-15")[1], V._dot_state(sc, m, "2026-12-16")[1]
+    assert (r0, r1) == (pytest.approx(10.0), pytest.approx(24.0))
+    # measure the loneliest dot's width in Fair's colour, across its centre
+    proj = V.projector(sc.box)
+    pts = [proj(m[0], m[1]) for m in sc.map_spots]
+    x, y = max(pts, key=lambda p: min(math.dist(p, q) for q in pts if q is not p))
+    fair = np.array(V._rgb(V.SCALE["fair"]))
+    def width(t):
+        row = np.asarray(V.frame(sc, t))[round(y), round(x) - 40:round(x) + 41]
+        return int((np.abs(row.astype(int) - fair).sum(axis=1) < 12).sum())
+    w0 = width(V.MAP_DAY0 + 0.6)
+    w_mid = width(V.MAP_DAY0 + V.MAP_DAY + V.MAP_FADE / 4)     # eased: 58% of the way
+    w1 = width(V.MAP_DAY0 + V.MAP_DAY + V.MAP_FADE + 0.2)
+    assert abs(w0 - 20) <= 2 and abs(w1 - 48) <= 2, (w0, w1)
+    assert w0 + 4 < w_mid < w1 - 4, (w0, w_mid, w1)
+
+
+def test_the_legend_shows_the_sites_rating_scale():
+    import numpy as np
+    sc = _area_scene("monmouth-county")
+    a = np.asarray(V.frame(sc, V.MAP_DAY0 + 0.6))
+    row = a[V.MAP_LEGEND_Y - 4:V.MAP_LEGEND_Y + 5].reshape(-1, 3)
+    for key in ("poor", "fair", "good", "epic"):
+        assert (row == np.array(V._rgb(V.SCALE[key]))).all(axis=1).any(), key
 
 
 def test_the_video_works_without_a_voiceover():
