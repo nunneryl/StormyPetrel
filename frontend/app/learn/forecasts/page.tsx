@@ -234,8 +234,9 @@ export default function ForecastsArticle() {
           For California, the <strong>CDIP MOP</strong> system at Scripps
           does this at very high resolution (100m × 100m grid), using actual
           buoy measurements as the starting point rather than just modeled
-          wind. We use it to check our California heights, and at many
-          California spots to calibrate them.
+          wind. We don&rsquo;t use it to set our heights. Every week we
+          compare our height with it at 137 California spots: a spot that
+          runs well away from it points us at a setup to check and fix.
         </p>
 
         <SubHeading>Layer 4: Wind, tide and the spot</SubHeading>

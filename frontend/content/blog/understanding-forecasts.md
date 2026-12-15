@@ -12,7 +12,7 @@ If you're newer to surfing and the forecast page looks like alphabet soup, this 
 
 The number you usually see on a forecast — say, **3 ft** — is *significant wave height (Hs)*: roughly the average height of the largest third of waves in a given window. The wave you actually ride at the beach is the *face* — measured from trough to crest as it breaks. Face is taller than Hs, by roughly 1.3–1.6× depending on bottom contour and period.
 
-So the **Surf height** on this site is not the offshore Hs: it's our estimate of the breaking wave at the spot, shown as a range in feet (say **3–4 ft**). Each one is labelled with how it was made: calibrated to CDIP's nearshore model at many California spots, a model estimate elsewhere. We chose feet over words like "knee to thigh" because feet are less ambiguous. The [methodology post](/blog/methodology) has the details.
+So the **Surf height** on this site is not the offshore Hs: it's our estimate of the breaking wave at the spot, shown as a range in feet (say **3–4 ft**). Each one is labelled with how it was made, and every spot now uses the same formula, so the label reads "Model estimate" everywhere. We chose feet over words like "knee to thigh" because feet are less ambiguous. The [methodology post](/blog/methodology) has the details.
 
 ## 2. Period is more important than height
 
