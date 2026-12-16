@@ -1,14 +1,7 @@
 'use client';
 
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ReferenceLine,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { useRef } from 'react';
+import { useNearRecharts } from './useNearRecharts';
 import type { Forecast } from '@/lib/types';
 import { msToMph } from '@/lib/formatting';
 import { fmtDayTimeTick } from '@/lib/spotTime';
@@ -64,12 +57,15 @@ export function WindChart({
 }) {
   const data = buildSeries(forecasts, offshoreDeg ?? null);
   const scrubT = useScrubTime();
+  const box = useRef<HTMLDivElement>(null);
+  const R = useNearRecharts(box);
   const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
 
   return (
-    <div className="h-48 w-full relative">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 16, right: 12, bottom: 0, left: 0 }}>
+    <div ref={box} className="h-48 w-full relative">
+      {R && (
+      <R.ResponsiveContainer width="100%" height="100%">
+        <R.AreaChart data={data} margin={{ top: 16, right: 12, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id="wind-fill-off" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={FILL.offshore} stopOpacity={0.4} />
@@ -84,8 +80,8 @@ export function WindChart({
               <stop offset="100%" stopColor={FILL.onshore} stopOpacity={0.04} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
-          <XAxis
+          <R.CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
+          <R.XAxis
             dataKey="t"
             type="number"
             scale="time"
@@ -97,7 +93,7 @@ export function WindChart({
             tickLine={false}
             minTickGap={48}
           />
-          <YAxis
+          <R.YAxis
             stroke="#94A3B8"
             tick={{ fill: '#475569', fontSize: 10 }}
             tickFormatter={(v) => `${v}`}
@@ -105,7 +101,7 @@ export function WindChart({
             axisLine={false}
             tickLine={false}
           />
-          <Area
+          <R.Area
             type="monotone"
             dataKey="mph"
             stroke="#15803D"
@@ -127,9 +123,10 @@ export function WindChart({
             })()}
             isAnimationActive={false}
           />
-          {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
-        </AreaChart>
-      </ResponsiveContainer>
+          {scrubT !== null && <R.ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
+        </R.AreaChart>
+      </R.ResponsiveContainer>
+)}
       <ScrubLayer id="wind" domain={domain} plotLeft={32} plotRight={12} label="Wind speed chart" />
     </div>
   );

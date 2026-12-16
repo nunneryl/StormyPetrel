@@ -35,7 +35,12 @@ export function StarRating({
   showScore = false,
   className = '',
   tone,
+  compact = false,
 }: {
+  /** Draw the five stars as ONE svg instead of five or six (same size, gap and colours). For lists
+   *  with a rating on every row (/cams, the region list), where the separate svgs were most of
+   *  each row's markup. */
+  compact?: boolean;
   /** Star colours for a cell filled with a rating colour (the forecast table): ink or white
    *  stars, so they read on every step of the scale. Gold on grey otherwise. */
   tone?: 'ink' | 'white';
@@ -79,6 +84,17 @@ export function StarRating({
 
   const rounded = Math.round(s * 2) / 2;
 
+  if (compact && !showScore) {
+    return (
+      <span
+        className={`inline-flex items-center ${className}`}
+        aria-label={`${rounded} out of 5 stars`}
+      >
+        <CompactStars rounded={rounded} size={px} gap={Math.max(1, px / 12)} filled={filled} empty={empty} />
+      </span>
+    );
+  }
+
   return (
     <span
       className={`inline-flex items-center ${className}`}
@@ -121,6 +137,35 @@ function Star({ fill, size, filled, empty }: { fill: 0 | 0.5 | 1; size: number; 
         <StarSvg size={size} color={filled} />
       </span>
     </span>
+  );
+}
+
+const STAR_PATH = 'M12 2 L14.6 8.6 L21.6 9.2 L16.3 13.8 L18 20.6 L12 16.9 L6 20.6 L7.7 13.8 L2.4 9.2 L9.4 8.6 Z';
+
+/** The five stars in one svg, laid out as the separate ones are: *size* square, *gap* apart, a
+ *  half star as the empty star with the left half of a filled one over it (a nested svg half as
+ *  wide, which clips to its box). */
+function CompactStars({ rounded, size, gap, filled, empty }: { rounded: number; size: number; gap: number; filled: string; empty: string }) {
+  const w = 5 * size + 4 * gap;
+  const k = size / 24;
+  return (
+    <svg width={w} height={size} viewBox={`0 0 ${w} ${size}`} style={{ display: 'block' }} aria-hidden>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const fill = Math.max(0, Math.min(1, rounded - i));
+        const x = i * (size + gap);
+        if (fill > 0 && fill < 1) {
+          return (
+            <g key={i}>
+              <path d={STAR_PATH} fill={empty} transform={`translate(${x} 0) scale(${k})`} />
+              <svg x={x} y={0} width={size / 2} height={size} viewBox="0 0 12 24">
+                <path d={STAR_PATH} fill={filled} />
+              </svg>
+            </g>
+          );
+        }
+        return <path key={i} d={STAR_PATH} fill={fill >= 1 ? filled : empty} transform={`translate(${x} 0) scale(${k})`} />;
+      })}
+    </svg>
   );
 }
 

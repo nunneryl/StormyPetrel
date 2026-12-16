@@ -1,14 +1,7 @@
 'use client';
 
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ReferenceLine,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { useRef } from 'react';
+import { useNearRecharts } from './useNearRecharts';
 import type { Forecast } from '@/lib/types';
 import { metersToFeet } from '@/lib/formatting';
 import { fmtDayTimeTick } from '@/lib/spotTime';
@@ -88,14 +81,17 @@ export function SwellChart({
 }) {
   const data = buildSeries(forecasts);
   const scrubT = useScrubTime();
+  const box = useRef<HTMLDivElement>(null);
+  const R = useNearRecharts(box);
   const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
   const tickLabel = (ms: number) => fmtDayTimeTick(new Date(ms).toISOString(), timeZone);
 
   return (
     <>
-      <div className="h-48 w-full relative">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+      <div ref={box} className="h-48 w-full relative">
+        {R && (
+        <R.ResponsiveContainer width="100%" height="100%">
+          <R.AreaChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
             <defs>
               {/* ws-fill went with the partition stack - nothing references a
                   wind-sea gradient now. */}
@@ -104,8 +100,8 @@ export function SwellChart({
                 <stop offset="100%" stopColor={COLOR.face} stopOpacity={0.03} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
-            <XAxis
+            <R.CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
+            <R.XAxis
               dataKey="t"
               type="number"
               scale="time"
@@ -117,7 +113,7 @@ export function SwellChart({
               tickLine={false}
               minTickGap={48}
             />
-            <YAxis
+            <R.YAxis
               stroke="#94A3B8"
               tick={{ fill: '#475569', fontSize: 10 }}
               tickFormatter={(v) => `${v}ft`}
@@ -144,7 +140,7 @@ export function SwellChart({
                 rows buildSeries produces, so renaming it would break the binding
                 rather than relabel the series. With the legend gone it is the
                 tooltip that prints it. */}
-            <Area
+            <R.Area
               type="monotone"
               dataKey="face"
               name={LABEL.face}
@@ -153,11 +149,12 @@ export function SwellChart({
               fill="url(#face-fill)"
               isAnimationActive={false}
             />
-            {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
+            {scrubT !== null && <R.ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
             {/* No <Legend>. A one-entry legend reading "Surf height" under a card
                 already titled "Surf height (ft)" is the same word twice. */}
-          </AreaChart>
-        </ResponsiveContainer>
+          </R.AreaChart>
+        </R.ResponsiveContainer>
+)}
         <ScrubLayer id="surf" domain={domain} plotLeft={42} plotRight={12} label={`${HEADLINE_HEIGHT_LABEL} chart`} />
       </div>
       {/* The old copy said "The range shown above it spans the uncertainty in that

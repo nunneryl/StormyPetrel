@@ -1,5 +1,6 @@
 import { RegionOutlook } from '@/components/SwellBulletin';
 import { RegionHazards } from '@/components/Hazards';
+import regionIntros from '@/data/region_intros.json';
 import { BreadcrumbLd } from '@/components/StructuredData';
 import { fetchHazards } from '@/lib/hazards';
 import { forState } from '@/lib/hazardsCore';
@@ -72,6 +73,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
+const REGION_INTROS: Record<string, string> = regionIntros;
+
 export default async function RegionPage({ params }: { params: Promise<Params> }) {
   const { state: slug } = await params;
   const [spots, sparksMap, camSlugs] = await Promise.all([
@@ -123,6 +126,13 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
           {stateLabel}: wave height, swell period and direction, wind and tide, each hour rated from
           one to five stars. Pick a spot for its full forecast, buoy readings and tide chart.
         </p>
+        {/* A short facts-only intro where the page was thin (pipeline/region_intros.py writes it from
+            the spots' own facts and checks it; frontend/data/region_intros.json holds the text). */}
+        {REGION_INTROS[stateLabel] && (
+          <p className="mt-2 max-w-3xl text-ink2-muted text-[15px] leading-relaxed" data-region-intro>
+            {REGION_INTROS[stateLabel]}
+          </p>
+        )}
       </header>
 
       <RegionHazards hazards={stateHazards} nowMs={nowMs} tz={spotTimeZone(inState[0])} />

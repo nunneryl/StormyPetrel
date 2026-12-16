@@ -1,15 +1,7 @@
 'use client';
 
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ReferenceDot,
-  ReferenceLine,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { useRef } from 'react';
+import { useNearRecharts } from './useNearRecharts';
 import type { Forecast } from '@/lib/types';
 import { fmtClock, fmtDayTimeTick } from '@/lib/spotTime';
 import { SCRUB_LINE, ScrubLayer, useScrubTime } from './ChartScrub';
@@ -55,6 +47,8 @@ export function TideChart({
   timingOnlyCaption?: string;
 }) {
   const scrubT = useScrubTime();
+  const box = useRef<HTMLDivElement>(null);
+  const R = useNearRecharts(box);
   if (timingOnlyCaption !== undefined) {
     return <TimingOnlyChart forecasts={forecasts} timeZone={timeZone} caption={timingOnlyCaption} scrubT={scrubT} />;
   }
@@ -69,17 +63,18 @@ export function TideChart({
 
   const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
   return (
-    <div className="h-48 w-full relative">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 16, right: 12, bottom: 0, left: 0 }}>
+    <div ref={box} className="h-48 w-full relative">
+      {R && (
+      <R.ResponsiveContainer width="100%" height="100%">
+        <R.AreaChart data={data} margin={{ top: 16, right: 12, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id="tide-fill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#14B8A6" stopOpacity={0.5} />
               <stop offset="100%" stopColor="#14B8A6" stopOpacity={0.04} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
-          <XAxis
+          <R.CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
+          <R.XAxis
             dataKey="t"
             type="number"
             scale="time"
@@ -91,7 +86,7 @@ export function TideChart({
             tickLine={false}
             minTickGap={48}
           />
-          <YAxis
+          <R.YAxis
             stroke="#94A3B8"
             tick={{ fill: '#475569', fontSize: 10 }}
             tickFormatter={(v) => `${v}ft`}
@@ -99,7 +94,7 @@ export function TideChart({
             axisLine={false}
             tickLine={false}
           />
-          <Area
+          <R.Area
             type="monotone"
             dataKey="level"
             stroke="#14B8A6"
@@ -107,9 +102,10 @@ export function TideChart({
             fill="url(#tide-fill)"
             isAnimationActive={false}
           />
-          {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
-        </AreaChart>
-      </ResponsiveContainer>
+          {scrubT !== null && <R.ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
+        </R.AreaChart>
+      </R.ResponsiveContainer>
+)}
       <ScrubLayer id="tide" domain={domain} plotLeft={42} plotRight={12} label="Tide chart" />
     </div>
   );
@@ -118,6 +114,8 @@ export function TideChart({
 /** The tide's position between its predicted low and high, with the high and low times on it.
  *  No feet anywhere: the station is too far away for its height to be this spot's. */
 function TimingOnlyChart({ forecasts, timeZone, caption, scrubT }: { forecasts: Forecast[]; timeZone: string; caption: string; scrubT: number | null }) {
+  const box = useRef<HTMLDivElement>(null);
+  const R = useNearRecharts(box);
   const data = timingSeries(forecasts);
   const domain: [number, number] | null = data.length > 1 ? [data[0].t, data[data.length - 1].t] : null;
   const turns = tideTurns(data);
@@ -128,17 +126,18 @@ function TimingOnlyChart({ forecasts, timeZone, caption, scrubT }: { forecasts: 
           No tide times for these hours.
         </div>
       ) : (
-        <div className="h-48 w-full relative">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 22, right: 16, bottom: 0, left: 0 }}>
+        <div ref={box} className="h-48 w-full relative">
+          {R && (
+          <R.ResponsiveContainer width="100%" height="100%">
+            <R.AreaChart data={data} margin={{ top: 22, right: 16, bottom: 0, left: 0 }}>
               <defs>
                 <linearGradient id="tide-timing-fill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#14B8A6" stopOpacity={0.35} />
                   <stop offset="100%" stopColor="#14B8A6" stopOpacity={0.04} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
-              <XAxis
+              <R.CartesianGrid strokeDasharray="2 4" stroke="#E2E8F0" vertical={false} />
+              <R.XAxis
                 dataKey="t"
                 type="number"
                 scale="time"
@@ -150,7 +149,7 @@ function TimingOnlyChart({ forecasts, timeZone, caption, scrubT }: { forecasts: 
                 tickLine={false}
                 minTickGap={48}
               />
-              <YAxis
+              <R.YAxis
                 domain={[-0.32, 1.18]}
                 ticks={[0, 1]}
                 tickFormatter={(v) => (v === 1 ? 'High' : 'Low')}
@@ -160,7 +159,7 @@ function TimingOnlyChart({ forecasts, timeZone, caption, scrubT }: { forecasts: 
                 axisLine={false}
                 tickLine={false}
               />
-              <Area
+              <R.Area
                 type="monotone"
                 dataKey="norm"
                 stroke="#14B8A6"
@@ -169,7 +168,7 @@ function TimingOnlyChart({ forecasts, timeZone, caption, scrubT }: { forecasts: 
                 isAnimationActive={false}
               />
               {turns.map((turn) => (
-                <ReferenceDot
+                <R.ReferenceDot
                   key={turn.t}
                   x={turn.t}
                   y={turn.norm}
@@ -185,9 +184,10 @@ function TimingOnlyChart({ forecasts, timeZone, caption, scrubT }: { forecasts: 
                   }}
                 />
               ))}
-              {scrubT !== null && <ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
-            </AreaChart>
-          </ResponsiveContainer>
+              {scrubT !== null && <R.ReferenceLine x={scrubT} stroke={SCRUB_LINE} strokeWidth={1} ifOverflow="discard" />}
+            </R.AreaChart>
+          </R.ResponsiveContainer>
+)}
           <ScrubLayer id="tide" domain={domain} plotLeft={34} plotRight={16} label="Tide times chart" />
         </div>
       )}

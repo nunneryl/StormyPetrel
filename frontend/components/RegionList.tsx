@@ -102,7 +102,7 @@ export function RegionList({
                         {s.name}
                         <CamBadge hasCam={camSet.has(s.slug)} size={12} />
                       </span>
-                      <StarRating score={s.stars} size="sm" />
+                      <StarRating score={s.stars} size="sm" compact />
                       {s.breakLabel && (
                         <span className="text-xs text-ink2-muted">
                           {s.breakLabel}

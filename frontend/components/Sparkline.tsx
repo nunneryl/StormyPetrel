@@ -1,6 +1,10 @@
-'use client';
+import { sparkPaths } from '@/lib/sparkline';
 
-import { Area, AreaChart, ResponsiveContainer } from 'recharts';
+// The region list's sparkline, drawn as plain SVG with the geometry recharts drew (lib/sparkline.ts),
+// so the region page no longer loads the charts library for it. The box is 100 units wide and
+// stretched to the container (preserveAspectRatio none): the monotone curve keeps its shape under
+// that stretch, and the stroke keeps its 1.5 px width (non-scaling-stroke).
+const VIEW_W = 100;
 
 export function Sparkline({
   values,
@@ -13,27 +17,29 @@ export function Sparkline({
   height?: number;
   className?: string;
 }) {
-  const data = values.map((v, i) => ({ i, v }));
+  const { line, area } = sparkPaths(values, VIEW_W, height);
+  const id = `spark-${color.replace('#', '')}`;
   return (
     <div className={className} style={{ height, width: '100%' }}>
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
+      {line && (
+        <svg
+          width="100%"
+          height={height}
+          viewBox={`0 0 ${VIEW_W} ${height}`}
+          preserveAspectRatio="none"
+          style={{ display: 'block' }}
+          aria-hidden="true"
+        >
           <defs>
-            <linearGradient id={`spark-${color.replace('#', '')}`} x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={color} stopOpacity={0.6} />
               <stop offset="100%" stopColor={color} stopOpacity={0.05} />
             </linearGradient>
           </defs>
-          <Area
-            type="monotone"
-            dataKey="v"
-            stroke={color}
-            strokeWidth={1.5}
-            fill={`url(#spark-${color.replace('#', '')})`}
-            isAnimationActive={false}
-          />
-        </AreaChart>
-      </ResponsiveContainer>
+          <path d={area} fill={`url(#${id})`} fillOpacity={0.6} stroke="none" />
+          <path d={line} fill="none" stroke={color} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+        </svg>
+      )}
     </div>
   );
 }
