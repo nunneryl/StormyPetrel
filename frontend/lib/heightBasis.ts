@@ -147,11 +147,14 @@ export const HEIGHT_BASIS_MARK: Record<HeightBasis, string> = {
 export const HEIGHT_BASIS_NOTE: Record<HeightBasis, string> = {
   calibrated: "Scaled so its typical height matches CDIP's nearshore height at this spot.",
   cdip: "CDIP's own nearshore height for this hour.",
-  model: "A model estimate, not calibrated against CDIP's nearshore height.",
+  // Since #432 every spot's height comes from one formula, so the line just names the basis and
+  // the link explains it (the glossary's surf height entry).
+  model: 'Model estimate.',
 };
 
-/** Where the note links: the post that explains all three. */
-export const HEIGHT_METHOD_HREF = '/blog/methodology';
+/** Where the note links: the glossary's entry for the surf height, which says how it is made in a
+ *  few lines and links on to the methodology post for the full method. */
+export const HEIGHT_METHOD_HREF = '/learn/glossary#surf-height';
 export const HEIGHT_METHOD_LINK_TEXT = 'How our heights work';
 
 /** Text colour of the marker: calibrated and CDIP heights share CDIP's scale, a model estimate

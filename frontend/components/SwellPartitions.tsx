@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useCurrentHour } from './CurrentHour';
 import { SwellCompass } from './SwellCompass';
 import { SwellWindowCompass } from './SwellWindowCompass';
@@ -48,7 +50,7 @@ export function SwellPartitions({
   const caption = compassCaption(optimalDeg, windowArcs);
 
   return (
-    <section className="rounded-[4px] border border-rule bg-white">
+    <section id="swell-breakdown" className="rounded-[4px] border border-rule bg-white">
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
         <h3 className="font-cond font-bold text-[17px] leading-tight text-ink2">
           Swell breakdown
@@ -125,7 +127,12 @@ export function SwellPartitions({
             </div>
           )}
           {/* What the two columns measure: they come from two models (lib/swellBreakdown.ts). */}
-          <p className="pt-2 text-[11px] leading-snug text-text-muted">{breakdownNote(forecast)}</p>
+          <p className="pt-2 text-[11px] leading-snug text-text-muted">
+            {breakdownNote(forecast)}{' '}
+            <Link href="/learn/glossary#swell-breakdown" className="text-link hover:underline whitespace-nowrap">
+              What these rows mean
+            </Link>
+          </p>
         </div>
       </div>
     </section>

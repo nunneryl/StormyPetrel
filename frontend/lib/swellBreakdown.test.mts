@@ -186,7 +186,8 @@ check('no chop_ratio, or not a fraction: the energy line',
 {
   const HERE = dirname(fileURLToPath(import.meta.url));
   const comp = readFileSync(join(dirname(HERE), 'components/SwellPartitions.tsx'), 'utf8');
-  check('the breakdown prints the line for its hour', comp.includes('{breakdownNote(forecast)}</p>'));
+  // The line opens its paragraph; the glossary link may follow it.
+  check('the breakdown prints the line for its hour', /<p[^>]*>\s*\{breakdownNote\(forecast\)\}/.test(comp));
   check('the line sits after the rows, inside the card',
     comp.indexOf('{breakdownNote(forecast)}') > comp.indexOf('sharePercent(c.share)')
     && comp.indexOf('{breakdownNote(forecast)}') < comp.indexOf('</section>'));

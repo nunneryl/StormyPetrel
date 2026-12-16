@@ -172,11 +172,11 @@ check('the compact marks', HEIGHT_BASIS_MARK.calibrated === 'calibrated'
   JSON.stringify(HEIGHT_BASIS_MARK));
 // It no longer says the height "can read higher" than CDIP's: at an uncalibrated spot's NWPS hours
 // the model estimate is the surf height, scaled to 0.70, which reads lower than the old one did.
-check('the model note says it is a model estimate, uncalibrated, and claims no measurement',
-  /model estimate/i.test(HEIGHT_BASIS_NOTE.model) && /not calibrated/i.test(HEIGHT_BASIS_NOTE.model)
+check('the model note names the basis and claims no measurement',
+  /model estimate/i.test(HEIGHT_BASIS_NOTE.model)
   && !/read higher/.test(HEIGHT_BASIS_NOTE.model) && !/measur/i.test(HEIGHT_BASIS_NOTE.model),
   HEIGHT_BASIS_NOTE.model);
-check('the note links to the methodology post', HEIGHT_METHOD_HREF === '/blog/methodology');
+check('the note links to the glossary\'s surf height, which links on to the methodology post', HEIGHT_METHOD_HREF === '/learn/glossary#surf-height');
 check('the map marker is the mark, with the label as its tooltip',
   heightBasisMarkHtml('model').includes('title="Model estimate"') && heightBasisMarkHtml('model').includes('>model</span>')
   && heightBasisMarkHtml('calibrated').includes('>calibrated</span>'), heightBasisMarkHtml('model'));
@@ -224,9 +224,11 @@ function tally(fileName: string, source: string): Tally {
         }
       }
     }
-    // The spot page prints the full label rather than the mark.
+    // The spot page prints the full label rather than the mark. A day chip names the mark in its
+    // own accessible name and tooltip ("Sat: 3-4ft model, poor"), since its legend line says only
+    // "Surf height in feet".
     if (ts.isElementAccessExpression(n) && ts.isIdentifier(n.expression)
-        && n.expression.text === 'HEIGHT_BASIS_LABEL') {
+        && (n.expression.text === 'HEIGHT_BASIS_LABEL' || n.expression.text === 'HEIGHT_BASIS_MARK')) {
       out.marks += 1;
       if (isLiteral(n.argumentExpression)) out.literalBasis.push(`${fileName}:${line(n)}`);
     }
@@ -390,8 +392,8 @@ check('the headline height is called "Surf height"', HEADLINE_HEIGHT_LABEL === '
   HEADLINE_HEIGHT_LABEL);
 check('...and "Surf (ft)" at the head of a column', HEADLINE_HEIGHT_COLUMN === 'Surf (ft)',
   HEADLINE_HEIGHT_COLUMN);
-check("the model note compares with CDIP's nearshore height, by that name",
-  HEIGHT_BASIS_NOTE.model === "A model estimate, not calibrated against CDIP's nearshore height.",
+check('the model note is the two words, and the link explains them',
+  HEIGHT_BASIS_NOTE.model === 'Model estimate.',
   HEIGHT_BASIS_NOTE.model);
 // Every place that names the headline height reads the constant, never a literal.
 for (const [rel, use] of [

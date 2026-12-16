@@ -22,6 +22,7 @@ import { ModelRunAge } from '@/components/ModelRunAge';
 import { OptimalConditions } from '@/components/OptimalConditions';
 import { CamSection } from '@/components/CamEmbed';
 import { WeekStrip } from '@/components/WeekStrip';
+import { DescriptionMore } from '@/components/DescriptionMore';
 import { daysFromRows, weekStrip } from '@/lib/spotWeek';
 import { SurfReportProvider, SurfReportPanel } from '@/components/SurfReport';
 import { degToCardinal, fmtSec, msToMph } from '@/lib/formatting';
@@ -346,7 +347,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Header */}
-      <header className="flex items-start justify-between gap-4 flex-wrap">
+      <header id="rating" className="flex items-start justify-between gap-4 flex-wrap">
         <div className="min-w-0">
           <div className="text-[14px] text-ink2-muted">
             {(() => {
@@ -392,23 +393,29 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           when the column is still null so unprocessed spots don't show a gap. The names in the
           "Nearby spots" line link to those spots' pages (lib/spotDescription); the page lists
           nearby spots nowhere else. */}
-      {spot.description && (
-        <div className="text-ink2-muted text-[16px] leading-relaxed max-w-4xl space-y-3" data-spot-description>
-          {descriptionParagraphs(spot.description, nearbySpots, spot.slug).map((parts, j) => (
-            <p key={j}>
-              {parts.map((part, i) =>
-                part.slug ? (
-                  <Link key={i} href={`/spot/${part.slug}`} className="text-link hover:underline">
-                    {part.text}
-                  </Link>
-                ) : (
-                  part.text
-                ),
-              )}
-            </p>
-          ))}
-        </div>
-      )}
+      {/* On a phone the first paragraph only, the rest behind "More" (components/DescriptionMore),
+          so the tiles reach the first screen; from sm up, all of it, as before. */}
+      {spot.description && (() => {
+        const paras = descriptionParagraphs(spot.description, nearbySpots, spot.slug).map((parts, j) => (
+          <p key={j}>
+            {parts.map((part, i) =>
+              part.slug ? (
+                <Link key={i} href={`/spot/${part.slug}`} className="text-link hover:underline">
+                  {part.text}
+                </Link>
+              ) : (
+                part.text
+              ),
+            )}
+          </p>
+        ));
+        return (
+          <div className="text-ink2-muted text-[16px] leading-relaxed max-w-4xl space-y-3" data-spot-description>
+            {paras[0]}
+            {paras.length > 1 && <DescriptionMore>{paras.slice(1)}</DescriptionMore>}
+          </div>
+        );
+      })()}
 
       {/* ON A PHONE THE CAM COMES AFTER THE FORECAST. The tiles and the surf-report card come first,
           the card right under the numbers it asks about; a 16:9 cam and its caption, about 280 px
@@ -423,7 +430,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
               cams is empty so the section disappears cleanly. */}
           <CamSection cams={cams} spotName={spot.name} timeZone={timeZone} nearby={camNearby} />
         </div>
-        <div className="order-1 lg:order-2 space-y-6" data-forecast-block>
+        <div id="conditions" className="order-1 lg:order-2 space-y-6" data-forecast-block>
 
           {/* Hero tiles + the surf-report control. The provider is a client component taking a
               SERVER subtree as children, which is what keeps CurrentConditions (and this page)
@@ -490,10 +497,11 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
             no Hazards row: the column is unreviewed on all 648 spots, an em dash
             would read as "no hazards here", and a populated row is a guess. See
             spotInfoRows' comment before adding it back. */}
-        <InfoBlock title="Spot info">
+        <InfoBlock id="spot-info" title="Spot info">
           {spotInfoRows(spot).map((r) => (
             <Row key={r.label} k={r.label} v={r.value} />
           ))}
+          <LearnLink href="/learn/glossary#spot-facts">What these mean</LearnLink>
         </InfoBlock>
 
         <OptimalConditions spot={spot} />
@@ -501,7 +509,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         {/* What the box says comes from lib/buoyDisplay: the distance always, no reading past
             BUOY_DISPLAY_LIMIT_KM, and only a wave reading from the last 24 hours, from the main
             buoy or else a fallback buoy, labelled. */}
-        <InfoBlock title="Nearest buoy">
+        <InfoBlock id="nearest-buoy" title="Nearest buoy">
           {buoyShown.kind === 'none' ? (
             <div className="text-text-muted text-sm">No nearby buoy.</div>
           ) : buoyShown.kind === 'far' ? (
@@ -533,6 +541,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
               <NdbcLink id={buoyShown.id} />
             </>
           )}
+          <LearnLink href="/learn/buoys">Reading a buoy</LearnLink>
         </InfoBlock>
       </section>
 
@@ -540,9 +549,9 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           the same rule as the homepage strips: lib/spotWeek.ts daysFromRows), right above the
           hour-by-hour grid, which defaults to the next 48 hours with an in-grid expand button.
           After the 48-hour charts and the info cards. */}
-      <section className="space-y-3" data-spot-forecast>
+      <section id="forecast" className="space-y-3" data-spot-forecast>
         <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">{`${CLAIMED_FORECAST_LABEL} forecast`}</h2>
-        <WeekStrip days={weekDays} ariaLabel="Best surf each day" />
+        <WeekStrip days={weekDays} ariaLabel="Best surf each day" ratingsHref="/learn/glossary#rating" />
         {/* The compact 5-day chart (components/ForecastChart, lib/forecastChart.ts); the
             hour-by-hour table stays in the page behind "Show table". */}
         <ForecastChart data={forecastChart} />
@@ -558,6 +567,9 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         <div className="flex items-center gap-3">
           <Link href="/map" className="tap-44 text-link hover:underline">
             Back to map
+          </Link>
+          <Link href="/learn/glossary" className="tap-44 text-link hover:underline">
+            What the terms mean
           </Link>
           {spot.state && (
             <Link
@@ -618,13 +630,25 @@ function ChartCard({ title, children }: { title: string; children: React.ReactNo
   );
 }
 
-function InfoBlock({ title, children }: { title: string; children: React.ReactNode }) {
+function InfoBlock({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-[4px] border border-rule bg-white p-4">
+    <div id={id} className="rounded-[4px] border border-rule bg-white p-4">
       <h3 className="font-cond font-bold text-[17px] leading-tight text-ink2 mb-2">
         {title}
       </h3>
       <div className="space-y-1.5">{children}</div>
+    </div>
+  );
+}
+
+/** A small text link to the Learn page that explains a card: the card's last line, nothing more
+ *  (lib/glossary.ts SPOT_ANCHORS are the ids the glossary links back to). */
+function LearnLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <Link href={href} className="tap-44 inline-block mt-1 text-[13px] text-link hover:underline">
+        {children}
+      </Link>
     </div>
   );
 }

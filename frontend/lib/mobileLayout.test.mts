@@ -45,8 +45,16 @@ check('...each at least 44 px tall', controls.every((c) => c.includes('min-h-[44
 const page = read('app/spot/[slug]/page.tsx');
 check('on a phone the cam comes after the tiles and the card (order-2), above them from lg (lg:order-1)',
   page.includes('<div className="order-2 lg:order-1 empty:hidden" data-cam-block>')
-  && page.includes('<div className="order-1 lg:order-2 space-y-6" data-forecast-block>'));
+  && page.includes('<div id="conditions" className="order-1 lg:order-2 space-y-6" data-forecast-block>'));
 check('...one cam section', (page.match(/<CamSection /g) ?? []).length === 1);
+// The description on a phone: the first paragraph, the rest behind "More"; from sm up, all of it.
+const more = read('components/DescriptionMore.tsx');
+check('the description shows its first paragraph, then the rest through DescriptionMore',
+  page.includes('{paras[0]}') && page.includes('<DescriptionMore>{paras.slice(1)}</DescriptionMore>'));
+check('...hidden below sm until opened, never hidden from sm up', more.includes("open ? '' : 'max-sm:hidden'")
+  && !/(^|[\s"'`{])sm:hidden[^\n]*data-description-more/.test(more));
+check('...with a 44 px "More" button that only a phone sees, and says whether it is open',
+  /className="sm:hidden tap-44[^"]*"/.test(more) && more.includes('aria-expanded={open}') && more.includes("{open ? 'Less' : 'More'}"));
 const camAt = page.indexOf('<CamSection ');
 const cardAt = page.indexOf('<SurfReportPanel />');
 check('the cam and the card are in their own blocks', page.indexOf('data-cam-block') < camAt
