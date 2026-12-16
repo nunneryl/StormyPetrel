@@ -92,7 +92,7 @@ const pages = walk(join(FRONTEND, 'app'))
   .filter((p) => p.endsWith('/page.tsx') || p === 'app/sitemap.ts')
   .sort();
 // 22 since /privacy and /terms; 23 with /admin/errors; 24 with /my-spots; 25 with /learn/glossary.
-check('every page is found (27 pages and the sitemap)', pages.length === 28, String(pages.length));
+check('every page is found (28 pages and the sitemap)', pages.length === 29, String(pages.length));
 // THE ONE EXCEPTION: /admin/errors must show site_errors as it is now. It is behind basic auth
 // (middleware.ts) and read rarely, by one person, so a per-request render costs nothing.
 const DYNAMIC_PAGES = ['app/admin/errors/page.tsx'];

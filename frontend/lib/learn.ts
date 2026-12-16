@@ -27,6 +27,20 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     readTime: '4 min read',
   },
   {
+    slug: 'surf-height-vs-buoy-height',
+    title: 'Surf Height vs Buoy Height',
+    description:
+      'Why the surf height on a spot page and the nearest buoy rarely match: one is the waves breaking at the spot, the other is every wave out at sea where the buoy floats.',
+    readTime: '4 min read',
+  },
+  {
+    slug: 'forecasts',
+    title: 'Where Our Numbers Come From',
+    description:
+      'The NOAA models and measurements behind every wave height, wind, tide and buoy reading on the site, how often they update, how a rating is made from them, and how we check them.',
+    readTime: '5 min read',
+  },
+  {
     slug: 'swell-period',
     title: 'Understanding Swell Period',
     description:
@@ -60,13 +74,6 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'What WVHT, DPD, APD, and MWD actually mean (and which ones our buoy box shows), why the gap between DPD and APD is the most useful single diagnostic, why you should read two buoys, and how to calculate lead time from a deep-water station.',
     readTime: '9 min read',
-  },
-  {
-    slug: 'forecasts',
-    title: 'How a Surf Forecast Actually Works',
-    description:
-      'A surf forecast is a stack of nested models: weather → global wave → nearshore wave model → wind, tide and the spot → star rating. How each layer works, what our stars mean, and why accuracy drops off after three days.',
-    readTime: '8 min read',
   },
 ];
 

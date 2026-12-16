@@ -108,7 +108,7 @@ export default function HowToReadASpotPage() {
               (&ldquo;3-4ft&rdquo;), with the swell&rsquo;s period under it. It&rsquo;s labelled{' '}
               <Link href="/learn/glossary#model-estimate" className="text-link hover:underline">Model estimate</Link>:
               it comes from wave models, not from anyone at the beach.{' '}
-              <Link href="/learn/glossary#hs" className="text-link hover:underline">Why it isn&rsquo;t the buoy&rsquo;s number</Link>.
+              <Link href="/learn/surf-height-vs-buoy-height" className="text-link hover:underline">Why it isn&rsquo;t the buoy&rsquo;s number</Link>.
             </li>
             <li>
               <strong>Swell</strong>: where the main swell comes from, as a compass point and in

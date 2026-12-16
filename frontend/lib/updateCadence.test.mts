@@ -75,8 +75,6 @@ const CADENCE: RegExp[] = [
 
 // True statements about the MODELS, allowed by exact phrase. Each must keep matching.
 const MODEL_FACTS: { file: string; phrase: string; why: string }[] = [
-  { file: 'app/learn/forecasts/page.tsx', phrase: 'run on supercomputers four times a day',
-    why: 'GFS and ECMWF run cycles, not our updates' },
   { file: 'app/learn/forecasts/page.tsx', phrase: 'a 3-km model NOAA runs every hour',
     why: "HRRR's own cycle" },
   { file: 'app/learn/buoys/page.tsx', phrase: 'Every half hour or hour, it sends a summary',
