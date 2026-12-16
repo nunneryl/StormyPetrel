@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GLOSSARY } from '@/lib/glossary';
 import { siteUrl } from '@/lib/site-url';
+import { BreadcrumbLd } from '@/components/StructuredData';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -11,7 +12,7 @@ export const dynamic = 'force-static';
 
 const TITLE = 'Surf forecast glossary';
 const DESCRIPTION =
-  'Plain definitions of every term on a Stormy Petrel forecast: surf height, period, swell window, offshore wind, tide preference, the star rating, NWPS, buoys and more.';
+  'Plain definitions of every term on a Stormy Petrel forecast: surf height, period, swell window, offshore wind, tide, the star rating, buoys and more.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
@@ -46,6 +47,7 @@ export default function GlossaryPage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <BreadcrumbLd crumbs={[{ name: 'Learn', path: '/learn' }, { name: TITLE, path: '/learn/glossary' }]} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

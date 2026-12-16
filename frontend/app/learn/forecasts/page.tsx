@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { ForecastPipelineDiagram } from '@/components/learn/ForecastPipelineDiagram';
 import { ForecastSkillCurve } from '@/components/learn/ForecastSkillCurve';
 import { BUOY_DISPLAY_LIMIT_KM, BUOY_STALE_HOURS } from '@/lib/buoyDisplay';
 import { CDIP_HOMEPAGE } from '@/lib/cdipCredit';
 import { CLAIMED_FORECAST_DAYS } from '@/lib/forecastClaim';
 import { BUOY_UPDATES, FORECAST_UPDATES } from '@/lib/updateCadence';
-import { siteUrl } from '@/lib/site-url';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -20,7 +20,7 @@ export const dynamic = 'force-static';
 // from", "Where the wave height comes from" and "Wind" sections, in plain words.
 const TITLE = 'Where Our Numbers Come From';
 const DESCRIPTION =
-  'The NOAA models and measurements behind every wave height, wind, tide and buoy reading on Stormy Petrel, how often they update, how a rating is made from them, and how we check them.';
+  'The NOAA models and measurements behind every wave height, wind, tide and buoy reading on Stormy Petrel, how a rating is made, and how we check them.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
@@ -31,25 +31,10 @@ export const metadata: Metadata = {
 };
 
 export default function ForecastsArticle() {
-  const base = siteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: TITLE,
-    description: DESCRIPTION,
-    url: `${base}/learn/forecasts`,
-    isPartOf: { '@type': 'WebSite', name: 'Stormy Petrel', url: base },
-    author: { '@type': 'Organization', name: 'Stormy Petrel' },
-    publisher: { '@type': 'Organization', name: 'Stormy Petrel', url: base },
-  };
 
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <LearnJsonLd slug="forecasts" description={DESCRIPTION} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

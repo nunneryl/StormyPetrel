@@ -5,6 +5,7 @@ import { fetchReportIndex, oldestIndexedReportDate } from '@/lib/reports';
 import { siteUrl } from '@/lib/site-url';
 import { listPosts } from '@/lib/blog';
 import { LEARN_ARTICLES } from '@/lib/learn';
+import { PAGE_UPDATED } from '@/lib/pageDates';
 
 const SITE_URL = siteUrl();
 
@@ -18,6 +19,13 @@ export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  // Fixed pages carry the date their text last changed (lib/pageDates.ts, lib/learn.ts, the
+  // posts' frontmatter); pages that move with the forecast carry the build time.
+  const day = (iso: string) => new Date(`${iso}T00:00:00Z`);
+  const posts = listPosts();
+  const postUpdated = (p: { date: string; updated?: string }) => p.updated ?? p.date;
+  const newest = (isos: string[]) => isos.reduce((a, b) => (b > a ? b : a));
+  const learnUpdated = newest([...LEARN_ARTICLES.map((a) => a.updated), PAGE_UPDATED.glossary]);
 
   const staticEntries: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: now, changeFrequency: 'hourly', priority: 1.0 },
@@ -26,24 +34,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/cams`, lastModified: now, changeFrequency: 'daily', priority: 0.6 },
     { url: `${SITE_URL}/accuracy`, lastModified: now, changeFrequency: 'daily', priority: 0.5 },
     { url: `${SITE_URL}/reports`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.5 },
-    { url: `${SITE_URL}/learn`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE_URL}/learn/glossary`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/blog`, lastModified: day(newest(posts.map(postUpdated))), changeFrequency: 'weekly', priority: 0.5 },
+    { url: `${SITE_URL}/learn`, lastModified: day(learnUpdated), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/learn/glossary`, lastModified: day(PAGE_UPDATED.glossary), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/about`, lastModified: day(PAGE_UPDATED.about), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/privacy`, lastModified: day(PAGE_UPDATED.privacy), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/terms`, lastModified: day(PAGE_UPDATED.terms), changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   const learnEntries: MetadataRoute.Sitemap = LEARN_ARTICLES.map((a) => ({
     url: `${SITE_URL}/learn/${a.slug}`,
-    lastModified: now,
+    lastModified: day(a.updated),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
 
-  const blogEntries: MetadataRoute.Sitemap = listPosts().map((p) => ({
+  const blogEntries: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${SITE_URL}/blog/${p.slug}`,
-    lastModified: new Date(p.date),
+    lastModified: day(postUpdated(p)),
     changeFrequency: 'monthly',
     priority: 0.5,
   }));

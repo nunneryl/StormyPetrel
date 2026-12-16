@@ -22,6 +22,7 @@ import { topRated } from '@/lib/ratings';
 import { scaleFor } from '@/lib/design';
 import { prePaintScript } from '@/lib/mySpots';
 import { STATE_ABBR } from '@/lib/swellBulletin';
+import { ldJson, siteJsonLd } from '@/lib/structuredData';
 
 export const revalidate = 900;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -107,6 +108,9 @@ export default async function HomePage() {
   return (
     <div className="font-barlow bg-ground text-ink2">
       <HazardBar hazards={hazards} nowMs={nowMs} tzByState={tzByState} />
+
+      {/* WebSite + Organization: the site name and logo Google shows (lib/structuredData.ts). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(siteJsonLd()) }} />
 
       {/* Decides the band's side before it paints (lib/mySpots.ts prePaintScript). */}
       <script dangerouslySetInnerHTML={{ __html: prePaintScript() }} />

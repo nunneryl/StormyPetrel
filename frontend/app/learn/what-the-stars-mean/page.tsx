@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { RatingBuilder } from '@/components/learn/RatingBuilder';
 import {
   BEACH_SIZE_POINTS, CLOSEOUT_START_FT, QUALITY_WEIGHTS, SIZE_POINTS, WIND_CAP_BLOWN_OUT,
@@ -9,7 +10,6 @@ import {
   WIND_CAP_UNSURFABLE, WIND_CAP_UNSURFABLE_KT, WIND_CAP_UNSURFABLE_OFFSHORE, ktToMph,
 } from '@/lib/ratingRules';
 import { msToMph } from '@/lib/formatting';
-import { siteUrl } from '@/lib/site-url';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -19,7 +19,7 @@ export const dynamic = 'force-static';
 
 const TITLE = 'What the Stars Mean';
 const DESCRIPTION =
-  'How each hour on a Stormy Petrel forecast gets its star rating: wave size first, then wind, chop, period and tide, with the caps strong wind puts on it. Build a rating yourself with the same rules.';
+  'How each hour on a Stormy Petrel forecast gets its star rating: wave size first, then wind, chop, period and tide. Build a rating with the same rules.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
@@ -37,25 +37,10 @@ const sizeRows = SIZE_POINTS.filter(([ft]) => ft >= 1 && ft <= 10);
 const beachRows = BEACH_SIZE_POINTS.filter(([ft]) => ft >= CLOSEOUT_START_FT && ft <= 20);
 
 export default function WhatTheStarsMean() {
-  const base = siteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: TITLE,
-    description: DESCRIPTION,
-    url: `${base}/learn/what-the-stars-mean`,
-    isPartOf: { '@type': 'WebSite', name: 'Stormy Petrel', url: base },
-    author: { '@type': 'Organization', name: 'Stormy Petrel' },
-    publisher: { '@type': 'Organization', name: 'Stormy Petrel', url: base },
-  };
 
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <LearnJsonLd slug="what-the-stars-mean" description={DESCRIPTION} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

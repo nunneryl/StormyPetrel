@@ -13,6 +13,9 @@ export type BlogFrontmatter = {
   title: string;
   description: string;
   date: string; // ISO yyyy-mm-dd
+  /** When the post last changed in substance (ISO yyyy-mm-dd); the sitemap's lastmod. Absent
+   *  for a post never revised since *date*. */
+  updated?: string;
   author?: string;
   /** Optional category tag — surfaced as a pill on /blog and as a filter. */
   tag?: string;

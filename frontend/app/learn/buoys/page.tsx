@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { BuoyReportDecoder } from '@/components/learn/BuoyReportDecoder';
 import { SeaStateTriad } from '@/components/learn/SeaStateTriad';
 import { BuoyMap } from '@/components/learn/BuoyMap';
-import { siteUrl } from '@/lib/site-url';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -13,7 +13,7 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 const DESCRIPTION =
-  'How to read an NDBC buoy report the way a forecaster does. What WVHT, DPD, APD, and MWD actually mean, why the gap between DPD and APD is the most useful single diagnostic, why you should always read two buoys, and how to calculate lead time from a deep-water station.';
+  "How to read an NDBC buoy report: what WVHT, DPD, APD and MWD mean, why the gap between DPD and APD matters, and how to time a swell's arrival.";
 
 export const metadata: Metadata = {
   title: { absolute: 'How to Read a Buoy Report | Stormy Petrel' },
@@ -32,25 +32,10 @@ export const metadata: Metadata = {
 };
 
 export default function BuoysArticle() {
-  const base = siteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'How to Read a Buoy Report',
-    description: DESCRIPTION,
-    url: `${base}/learn/buoys`,
-    isPartOf: { '@type': 'WebSite', name: 'Stormy Petrel', url: base },
-    author: { '@type': 'Organization', name: 'Stormy Petrel' },
-    publisher: { '@type': 'Organization', name: 'Stormy Petrel', url: base },
-  };
 
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <LearnJsonLd slug="buoys" description={DESCRIPTION} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

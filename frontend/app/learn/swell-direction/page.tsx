@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { SwellDirectionMap } from '@/components/learn/SwellDirectionMap';
 import { PointVsBay } from '@/components/learn/PointVsBay';
 import { LEARN_SPOT_PRESETS } from '@/lib/learn-spots';
@@ -11,10 +12,12 @@ export const revalidate = 86400;
 // page on every request.
 export const dynamic = 'force-static';
 
+const DESCRIPTION =
+  'Why two spots ten miles apart get different waves. Interactive tools show how swell direction and the way a coast faces decide what your spot gets.';
+
 export const metadata: Metadata = {
   title: { absolute: 'Why Swell Direction Matters | Stormy Petrel' },
-  description:
-    'Learn why two spots ten miles apart get completely different waves. Interactive tools show how swell direction and coastal orientation determine what your spot receives.',
+  description: DESCRIPTION,
   alternates: { canonical: '/learn/swell-direction' },
   openGraph: {
     title: 'Why Swell Direction Matters | Stormy Petrel',
@@ -30,6 +33,7 @@ export const metadata: Metadata = {
 export default function SwellDirectionArticle() {
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
+      <LearnJsonLd slug="swell-direction" description={DESCRIPTION} />
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">
           ← All guides

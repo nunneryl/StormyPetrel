@@ -66,9 +66,9 @@ for (const fn of ['fetchSpotBySlug', 'fetchSpotsBySlug', 'fetchAllSpots', 'fetch
   check(`${fn} reads past the Data Cache`, all[fn] === 'fresh', String(all[fn]));
 }
 const CACHED = ['fetchLatestForecastPerSpot', 'fetchSparklineData', 'fetchLatestReports',
-  'fetchReportsForDate', 'fetchReportIndex', 'fetchReport'];
+  'fetchReportsForDate', 'fetchReportIndex', 'fetchReport', 'fetchAdjacentReportDates'];
 const cachedNow = Object.keys(all).filter((k) => all[k] === 'cached').sort();
-check('the cached reads are exactly the six listed', JSON.stringify(cachedNow) === JSON.stringify([...CACHED].sort()),
+check('the cached reads are exactly the seven listed', JSON.stringify(cachedNow) === JSON.stringify([...CACHED].sort()),
   cachedNow.join(', '));
 const queries = read('lib/queries.ts');
 for (const fn of ['fetchLatestForecastPerSpot', 'fetchSparklineData']) {

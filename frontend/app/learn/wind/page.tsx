@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { WindDirectionMap } from '@/components/learn/WindDirectionMap';
 import { SeaBreezeCycle } from '@/components/learn/SeaBreezeCycle';
-import { siteUrl } from '@/lib/site-url';
 import { FORECAST_UPDATES } from '@/lib/updateCadence';
 import {
   ktToMph, WIND_CAP_BLOWN_OUT, WIND_CAP_BLOWN_OUT_MS, WIND_CAP_CROSS, WIND_CAP_NO_ALLOWANCE_ABOVE_KT,
@@ -26,7 +26,7 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 const DESCRIPTION =
-  'Why offshore wind makes good waves and onshore ruins them, the daily sea breeze cycle, regional winds like Santa Anas and trades, and how to read a wind forecast.';
+  'Why offshore wind makes good waves and onshore ruins them, the daily sea breeze, regional winds like Santa Anas and trades, and how to read a wind forecast.';
 
 export const metadata: Metadata = {
   title: { absolute: 'How Wind Makes or Breaks a Surf Session | Stormy Petrel' },
@@ -45,25 +45,10 @@ export const metadata: Metadata = {
 };
 
 export default function WindArticle() {
-  const base = siteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'How Wind Makes or Breaks a Surf Session',
-    description: DESCRIPTION,
-    url: `${base}/learn/wind`,
-    isPartOf: { '@type': 'WebSite', name: 'Stormy Petrel', url: base },
-    author: { '@type': 'Organization', name: 'Stormy Petrel' },
-    publisher: { '@type': 'Organization', name: 'Stormy Petrel', url: base },
-  };
 
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <LearnJsonLd slug="wind" description={DESCRIPTION} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

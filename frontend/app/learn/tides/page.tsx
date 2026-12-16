@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { TideBreakerVisualizer } from '@/components/learn/TideBreakerVisualizer';
 import { BreakTypeTideWindows } from '@/components/learn/BreakTypeTideWindows';
 import { TideSessionWindow } from '@/components/learn/TideSessionWindow';
-import { siteUrl } from '@/lib/site-url';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -13,7 +13,7 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 const DESCRIPTION =
-  'How tide moves the depth at your break — and why a foot of swing reshapes the wave. Why reef breaks like mid tide, points are forgiving, beach breaks want incoming mid, and jetties often want low to mid. Plus how the rule of twelfths governs your session window.';
+  'How tide changes the depth at your break and the shape of the wave: what reefs, points, beach breaks and jetties tend to like, and the rule of twelfths.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Tides and Surfing: Why Depth Changes Everything | Stormy Petrel' },
@@ -32,25 +32,10 @@ export const metadata: Metadata = {
 };
 
 export default function TidesArticle() {
-  const base = siteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'Tides and Surfing: Why Depth Changes Everything',
-    description: DESCRIPTION,
-    url: `${base}/learn/tides`,
-    isPartOf: { '@type': 'WebSite', name: 'Stormy Petrel', url: base },
-    author: { '@type': 'Organization', name: 'Stormy Petrel' },
-    publisher: { '@type': 'Organization', name: 'Stormy Petrel', url: base },
-  };
 
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <LearnJsonLd slug="tides" description={DESCRIPTION} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

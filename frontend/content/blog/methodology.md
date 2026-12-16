@@ -2,6 +2,7 @@
 title: 'How our forecasts work'
 description: 'Where our data comes from and how the star rating is built, in plain terms.'
 date: '2026-04-29'
+updated: '2026-12-11'
 author: 'Stormy Petrel'
 tag: 'methodology'
 ---
