@@ -22,7 +22,7 @@ import {
 import type { Spot } from '@/lib/types';
 import {
   classifySurface, surfaceTextClass, chopLabel,
-  classifyWind, windQualityClass, windQualityLabel,
+  classifyWind, windQualityClass, windQualityLongLabel,
 } from '@/lib/ratings';
 import {
   degToCardinal,
@@ -144,7 +144,7 @@ export function CurrentConditions({
         badge={
           wQ !== 'unknown' && (
             <span className={`px-1.5 py-0.5 rounded-[3px] text-[12px] font-semibold ${windQualityClass(wQ)}`}>
-              {windQualityLabel(wQ)}
+              {windQualityLongLabel(wQ)}
             </span>
           )
         }

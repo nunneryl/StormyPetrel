@@ -1,7 +1,6 @@
 import { scaleFor } from '@/lib/design';
 import { fmtHeightRange } from '@/lib/formatting';
 import { HEIGHT_BASIS_MARK, type HeightBasis } from '@/lib/heightBasis';
-import { HeightBasisMark } from '../HeightBasisMark';
 
 /**
  * A day's chip: its height and its rating's word on the rating's colour (lib/design.ts: never
@@ -46,19 +45,17 @@ export function DayChip({ label, stars, ft, basis, wide = false }: {
   );
 }
 
-/** Under a strip: the chips' unit and the basis of their heights, from the days shown. */
-export function StripLegend({ bases, className = 'mt-2' }: { bases: readonly (HeightBasis | null)[]; className?: string }) {
-  const shown = [...new Set(bases.filter((b): b is HeightBasis => b !== null))];
-  if (shown.length === 0) return null;
+/** Under a strip: the chips' unit, shown when any chip has a height. Every height is a model
+ *  estimate since #432, so the line no longer repeats the basis; `children` (the spot page's
+ *  "What the ratings mean") follows it on the same line. */
+export function StripLegend({ bases, className = 'mt-2', children }: {
+  bases: readonly (HeightBasis | null)[]; className?: string; children?: React.ReactNode;
+}) {
+  if (!bases.some((b) => b !== null)) return null;
   return (
-    <p className={`${className} text-[12px] leading-[18px] flex flex-wrap items-center gap-x-1.5 text-ink2-muted`}>
-      <span>Face height in feet:</span>
-      {shown.map((b, i) => (
-        <span key={b} className="inline-flex items-center gap-1.5">
-          {i > 0 && <span aria-hidden>·</span>}
-          <HeightBasisMark basis={b} />
-        </span>
-      ))}
+    <p className={`${className} text-[12px] leading-[18px] flex flex-wrap items-center gap-x-3 text-ink2-muted`}>
+      <span>Surf height in feet</span>
+      {children}
     </p>
   );
 }

@@ -112,12 +112,6 @@ export const GLOSSARY: GlossaryGroup[] = [
         where: onSpot(SPOT_ANCHORS.forecast),
       },
       {
-        id: 'face-height',
-        term: 'Face height',
-        text: 'Another name for surf height, used on the day chips: the front of the breaking wave, in feet.',
-        where: onSpot(SPOT_ANCHORS.forecast),
-      },
-      {
         id: 'model-estimate',
         term: HEIGHT_BASIS_LABEL.model,
         text:
@@ -235,12 +229,13 @@ export const GLOSSARY: GlossaryGroup[] = [
       },
       {
         id: 'offshore',
-        term: 'Offshore, cross-off, cross, cross-on, onshore',
+        term: 'Offshore, cross-offshore, cross, cross-onshore, onshore',
         text:
           'How the wind lines up with the spot. Offshore blows from the land out to sea and holds the ' +
           'waves up; onshore blows in from the sea and knocks them down. We measure the angle from the ' +
-          'spot\'s straight-offshore direction: under 30° is offshore, 30-60° cross-off, 60-120° ' +
-          'cross, 120-150° cross-on, 150° and more onshore.',
+          'spot\'s straight-offshore direction: under 30° is offshore, 30-60° cross-offshore, ' +
+          '60-120° cross, 120-150° cross-onshore, 150° and more onshore. The table and chart, short ' +
+          'on room, say cross-off and cross-on.',
         where: onSpot(SPOT_ANCHORS.conditions),
         more: { label: 'How wind makes or breaks a session', href: '/learn/wind' },
       },

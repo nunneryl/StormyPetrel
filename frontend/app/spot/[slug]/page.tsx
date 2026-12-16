@@ -22,6 +22,7 @@ import { ModelRunAge } from '@/components/ModelRunAge';
 import { OptimalConditions } from '@/components/OptimalConditions';
 import { CamSection } from '@/components/CamEmbed';
 import { WeekStrip } from '@/components/WeekStrip';
+import { DescriptionMore } from '@/components/DescriptionMore';
 import { daysFromRows, weekStrip } from '@/lib/spotWeek';
 import { SurfReportProvider, SurfReportPanel } from '@/components/SurfReport';
 import { degToCardinal, fmtSec, msToMph } from '@/lib/formatting';
@@ -392,23 +393,29 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           when the column is still null so unprocessed spots don't show a gap. The names in the
           "Nearby spots" line link to those spots' pages (lib/spotDescription); the page lists
           nearby spots nowhere else. */}
-      {spot.description && (
-        <div className="text-ink2-muted text-[16px] leading-relaxed max-w-4xl space-y-3" data-spot-description>
-          {descriptionParagraphs(spot.description, nearbySpots, spot.slug).map((parts, j) => (
-            <p key={j}>
-              {parts.map((part, i) =>
-                part.slug ? (
-                  <Link key={i} href={`/spot/${part.slug}`} className="text-link hover:underline">
-                    {part.text}
-                  </Link>
-                ) : (
-                  part.text
-                ),
-              )}
-            </p>
-          ))}
-        </div>
-      )}
+      {/* On a phone the first paragraph only, the rest behind "More" (components/DescriptionMore),
+          so the tiles reach the first screen; from sm up, all of it, as before. */}
+      {spot.description && (() => {
+        const paras = descriptionParagraphs(spot.description, nearbySpots, spot.slug).map((parts, j) => (
+          <p key={j}>
+            {parts.map((part, i) =>
+              part.slug ? (
+                <Link key={i} href={`/spot/${part.slug}`} className="text-link hover:underline">
+                  {part.text}
+                </Link>
+              ) : (
+                part.text
+              ),
+            )}
+          </p>
+        ));
+        return (
+          <div className="text-ink2-muted text-[16px] leading-relaxed max-w-4xl space-y-3" data-spot-description>
+            {paras[0]}
+            {paras.length > 1 && <DescriptionMore>{paras.slice(1)}</DescriptionMore>}
+          </div>
+        );
+      })()}
 
       {/* ON A PHONE THE CAM COMES AFTER THE FORECAST. The tiles and the surf-report card come first,
           the card right under the numbers it asks about; a 16:9 cam and its caption, about 280 px
@@ -544,14 +551,13 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           After the 48-hour charts and the info cards. */}
       <section id="forecast" className="space-y-3" data-spot-forecast>
         <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">{`${CLAIMED_FORECAST_LABEL} forecast`}</h2>
-        <WeekStrip days={weekDays} ariaLabel="Best surf each day" />
+        <WeekStrip days={weekDays} ariaLabel="Best surf each day" ratingsHref="/learn/glossary#rating" />
         {/* The compact 5-day chart (components/ForecastChart, lib/forecastChart.ts); the
             hour-by-hour table stays in the page behind "Show table". */}
         <ForecastChart data={forecastChart} />
         <ForecastTableToggle>
           <ForecastGrid forecasts={upcoming} offshoreDeg={spot.offshore_wind_deg} windowArcs={spot.swell_window_arcs} facingDeg={spot.orientation_deg} timeZone={timeZone} />
         </ForecastTableToggle>
-        <LearnLink href="/learn/glossary#rating">What the ratings mean</LearnLink>
       </section>
 
       </div>

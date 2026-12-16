@@ -137,6 +137,12 @@ export function classifyWind(
   return 'onshore';
 }
 
+/** The wind tile's badge: the class in full ("cross-offshore"). The table, chart, map and saved
+ *  spots keep windQualityLabel's short words, where the space is a few characters wide. */
+export function windQualityLongLabel(q: WindQuality): string {
+  return q === 'unknown' ? '' : q;
+}
+
 export function windQualityLabel(q: WindQuality): string {
   switch (q) {
     case 'offshore':       return 'offshore';

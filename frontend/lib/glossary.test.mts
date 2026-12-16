@@ -15,7 +15,7 @@ import { HAZARD_EVENTS } from './hazardsCore.ts';
 import { HEIGHT_METHOD_HREF } from './heightBasis.ts';
 import { LEARN_ARTICLES } from './learn.ts';
 import { MODEL_RUN_STALE_H } from './modelRunAge.ts';
-import { classifySurface, classifyWind, ratingState, tierFromStars, windQualityLabel } from './ratings.ts';
+import { classifySurface, classifyWind, ratingState, tierFromStars, windQualityLabel, windQualityLongLabel } from './ratings.ts';
 import { fmtTidePreference } from './spotInfo.ts';
 import { BUCKET_HINT_FT, SIZE_BUCKETS, SIZE_BUCKET_LABELS } from './surfReport.ts';
 
@@ -65,7 +65,7 @@ for (const t of GLOSSARY_TERMS) {
 
 // ---- links in: the spot page points at real entries --------------------------------------------
 const linkedIn = [...spotSources.matchAll(/\/learn\/glossary#([a-z0-9-]+)/g)].map((m) => m[1]);
-check('the spot page links into the glossary', linkedIn.length >= 4, String(linkedIn.length));
+check('the spot page links into the glossary', linkedIn.length >= 3, String(linkedIn.length));
 for (const a of linkedIn) check(`the spot page's #${a} is a glossary entry`, ids.includes(a));
 const [, heightHash] = HEIGHT_METHOD_HREF.split('#');
 check('the height note opens the surf height entry', HEIGHT_METHOD_HREF.startsWith('/learn/glossary#') && ids.includes(heightHash));
@@ -80,11 +80,14 @@ check('4.0 ft reads 4-5, as the glossary says', fmtHeightRange(4.0) === '4-5ft' 
 
 // Wind classes: the boundaries in the text are classifyWind's, with the page's words.
 const off = 270;
-const at = (d: number) => windQualityLabel(classifyWind(off + d, off));
-check('wind classes: under 30° offshore, 30-60 cross-off, 60-120 cross, 120-150 cross-on, 150+ onshore',
-  at(29) === 'offshore' && at(30) === 'cross-off' && at(59) === 'cross-off' && at(60) === 'cross'
-  && at(119) === 'cross' && at(120) === 'cross-on' && at(149) === 'cross-on' && at(150) === 'onshore'
-  && text('offshore').includes('under 30° is offshore, 30-60° cross-off, 60-120° cross, 120-150° cross-on, 150° and more onshore'));
+const at = (d: number) => windQualityLongLabel(classifyWind(off + d, off));
+const short = (d: number) => windQualityLabel(classifyWind(off + d, off));
+check('wind classes: under 30° offshore, 30-60 cross-offshore, 60-120 cross, 120-150 cross-onshore, 150+ onshore',
+  at(29) === 'offshore' && at(30) === 'cross-offshore' && at(59) === 'cross-offshore' && at(60) === 'cross'
+  && at(119) === 'cross' && at(120) === 'cross-onshore' && at(149) === 'cross-onshore' && at(150) === 'onshore'
+  && text('offshore').includes('under 30° is offshore, 30-60° cross-offshore, 60-120° cross, 120-150° cross-onshore, 150° and more onshore'));
+check('...and the table\'s short words', short(45) === 'cross-off' && short(135) === 'cross-on'
+  && text('offshore').includes('say cross-off and cross-on'));
 
 // Conditions: classifySurface's bands, in the mph the text gives.
 const surf = (d: number, ms: number) => classifySurface(off + d, ms, off);

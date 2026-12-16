@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { Spot } from '@/lib/types';
 import { optimalConditionsRows } from '@/lib/spotInfo';
 
@@ -28,12 +27,6 @@ export function OptimalConditions({ spot }: { spot: Spot }) {
           </div>
         ))}
       </div>
-      <Link
-        href="/learn/glossary#best-swell-direction"
-        className="tap-44 inline-block mt-2 text-[13px] text-link hover:underline"
-      >
-        What these mean
-      </Link>
     </div>
   );
 }

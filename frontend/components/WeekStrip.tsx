@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { HeightBasis } from '@/lib/heightBasis';
 import { DayChip, StripLegend } from './home/DayChip';
 
@@ -9,7 +10,11 @@ import { DayChip, StripLegend } from './home/DayChip';
  */
 export type WeekStripDay = { key: string; label: string; stars: number | null; ft: number | null; basis: HeightBasis | null };
 
-export function WeekStrip({ days, ariaLabel }: { days: readonly WeekStripDay[]; ariaLabel: string }) {
+export function WeekStrip({ days, ariaLabel, ratingsHref }: {
+  days: readonly WeekStripDay[]; ariaLabel: string;
+  /** The spot page's "What the ratings mean", on the legend line. */
+  ratingsHref?: string;
+}) {
   if (days.length === 0) return null;
   return (
     <div data-week-strip>
@@ -21,7 +26,13 @@ export function WeekStrip({ days, ariaLabel }: { days: readonly WeekStripDay[]; 
           </li>
         ))}
       </ol>
-      <StripLegend bases={days.map((d) => d.basis)} />
+      <StripLegend bases={days.map((d) => d.basis)}>
+        {ratingsHref && (
+          <Link href={ratingsHref} className="tap-44 text-link hover:underline">
+            What the ratings mean
+          </Link>
+        )}
+      </StripLegend>
     </div>
   );
 }
