@@ -13,6 +13,20 @@ export type LearnArticle = {
 
 export const LEARN_ARTICLES: LearnArticle[] = [
   {
+    slug: 'how-to-read-a-spot-page',
+    title: 'How to Read a Spot Page',
+    description:
+      'A walk down a spot page, top to bottom: the rating, the five tiles, the swell breakdown, the charts, the spot\'s own needs, the nearest buoy and the hour-by-hour forecast.',
+    readTime: '4 min read',
+  },
+  {
+    slug: 'what-the-stars-mean',
+    title: 'What the Stars Mean',
+    description:
+      'How each hour gets its rating: wave size first, then wind, chop, period and tide, with the caps strong wind puts on it. Build a rating yourself with the same rules.',
+    readTime: '4 min read',
+  },
+  {
     slug: 'swell-period',
     title: 'Understanding Swell Period',
     description:

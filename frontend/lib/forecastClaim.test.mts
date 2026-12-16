@@ -162,7 +162,7 @@ const MUST_COVER = [
   'app/spot/[slug]/page.tsx',
   'components/ForecastGrid.tsx',
   'components/CurrentConditions.tsx',
-  'content/blog/understanding-forecasts.md',
+  'content/blog/methodology.md',
   'lib/forecastClaim.ts',
 ];
 check('every known copy site is in the scan',

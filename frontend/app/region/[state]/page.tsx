@@ -162,6 +162,13 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
 
       {/* Slim items, not spot rows and forecast rows (lib/listSpot.ts). */}
       <RegionList spots={inState.map(toListSpot)} sparks={sparks} camSlugs={camSlugArr} />
+
+      {/* The next step for a first visit: how to read what's above (lib/glossary, Learn plan). */}
+      <p className="text-[14px] text-ink2-muted">
+        <Link href="/learn/how-to-read-a-spot-page" className="tap-44 text-link hover:underline">
+          How to read these forecasts →
+        </Link>
+      </p>
     </div>
     </div>
   );

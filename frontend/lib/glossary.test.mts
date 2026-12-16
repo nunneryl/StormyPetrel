@@ -65,7 +65,8 @@ for (const t of GLOSSARY_TERMS) {
 
 // ---- links in: the spot page points at real entries --------------------------------------------
 const linkedIn = [...spotSources.matchAll(/\/learn\/glossary#([a-z0-9-]+)/g)].map((m) => m[1]);
-check('the spot page links into the glossary', linkedIn.length >= 3, String(linkedIn.length));
+check('the spot page links into the glossary', linkedIn.length >= 2, String(linkedIn.length));
+check('the spot page sends the ratings link to the stars guide', spotSources.includes('ratingsHref="/learn/what-the-stars-mean"'));
 for (const a of linkedIn) check(`the spot page's #${a} is a glossary entry`, ids.includes(a));
 const [, heightHash] = HEIGHT_METHOD_HREF.split('#');
 check('the height note opens the surf height entry', HEIGHT_METHOD_HREF.startsWith('/learn/glossary#') && ids.includes(heightHash));

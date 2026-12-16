@@ -85,7 +85,35 @@ for (const rel of ['components/learn/ForecastPipelineDiagram.tsx', 'lib/learn.ts
   check(`${rel}: no human step`, !/human|forecaster|LOTUS/i.test(read(rel).replace(/no human step/i, '')));
 }
 check('the skill curve stops at the 5-day forecast', /dayMax = 5;/.test(read('components/learn/ForecastSkillCurve.tsx')));
-check('the blog primer no longer says "3 ft face"', !read('content/blog/understanding-forecasts.md').includes('3 ft face'));
+// The old blog primer is retired: gone from the blog, and its URL a 308 to the spot-page guide.
+check('the blog primer is retired', !existsSync(join(FRONTEND, 'content/blog/understanding-forecasts.md')));
+check('...and redirects permanently to How to Read a Spot Page',
+  /source: '\/blog\/understanding-forecasts', destination: '\/learn\/how-to-read-a-spot-page', permanent: true/
+    .test(read('next.config.js')));
+
+// The two start-here pages.
+const howTo = read('app/learn/how-to-read-a-spot-page/page.tsx');
+const mapSrc = read('components/learn/SpotPageMap.tsx');
+const sectionCount = (mapSrc.match(/\{ n: \d+, id: '/g) ?? []).length;
+check('the spot-page guide has a section for every block of its map',
+  sectionCount === 10 && Array.from({ length: sectionCount }, (_, i) => `<Section n={${i + 1}}>`).every((t) => howTo.includes(t)));
+check('the map runs in the phone\'s order: tiles, surf report and swell breakdown before the cam',
+  mapSrc.indexOf("'the-tiles'") < mapSrc.indexOf("'the-surf-report'")
+  && mapSrc.indexOf("'the-surf-report'") < mapSrc.indexOf("'the-swell-breakdown'")
+  && mapSrc.indexOf("'the-swell-breakdown'") < mapSrc.indexOf("'the-cam'"));
+const starsPage = read('app/learn/what-the-stars-mean/page.tsx');
+check('the stars page reads its numbers from the rating rules, and carries the builder',
+  starsPage.includes("from '@/lib/ratingRules'") && starsPage.includes('<RatingBuilder />')
+  && starsPage.includes('SIZE_POINTS') && starsPage.includes('WIND_CAP_ONSHORE'));
+check('the builder rates with ratingRules.rate', read('components/learn/RatingBuilder.tsx').includes('rate({'));
+const index = read('app/learn/page.tsx');
+check('the Learn index starts with the two guides, then the glossary, then the topics',
+  index.indexOf('LEARN_ARTICLES.slice(0, 2)') < index.indexOf('href="/learn/glossary"')
+  && index.indexOf('href="/learn/glossary"') < index.indexOf('LEARN_ARTICLES.slice(2)')
+  && LEARN_ARTICLES[0].slug === 'how-to-read-a-spot-page' && LEARN_ARTICLES[1].slug === 'what-the-stars-mean');
+check('the spot page links to both guides', read('app/spot/[slug]/page.tsx').includes('href="/learn/how-to-read-a-spot-page"')
+  && read('app/spot/[slug]/page.tsx').includes('ratingsHref="/learn/what-the-stars-mean"'));
+check('the region page ends on the spot-page guide', read('app/region/[state]/page.tsx').includes('href="/learn/how-to-read-a-spot-page"'));
 
 if (failures) {
   console.log(`\n${failures} failure(s)`);

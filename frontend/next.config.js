@@ -25,6 +25,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/blog/about', destination: '/about', permanent: true },
+      // The old forecasts primer, retired for the Learn pages (docs/learn_audit.md).
+      { source: '/blog/understanding-forecasts', destination: '/learn/how-to-read-a-spot-page', permanent: true },
       { source: '/spot/trees', destination: '/spot/3-mile', permanent: true },
       { source: '/spot/little-wind-an-sea', destination: '/spot/wind-and-sea', permanent: true },
       { source: '/spot/p-b-boys-club', destination: '/spot/palm-beach', permanent: true },

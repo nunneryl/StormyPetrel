@@ -85,7 +85,7 @@ check('each table sits in a box that scrolls on its own, reachable by keyboard a
 // --------------------------------------------------------------------------- //
 // 2 — nothing but the tables changed, in any post                             //
 // --------------------------------------------------------------------------- //
-for (const slug of ['methodology', 'understanding-forecasts']) {
+for (const slug of ['methodology']) {
   const { content } = matter(fillCopyTokens(readFileSync(join(FRONTEND, 'content/blog', `${slug}.md`), 'utf8')));
   const before = await commonmark(content);
   const after = (await getPost(slug))?.contentHtml ?? '';
