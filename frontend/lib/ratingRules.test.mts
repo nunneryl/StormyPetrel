@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   directionalGain, KT_TO_MS, ktToMph, windStarCap, WIND_CAP_BLOWN_OUT, WIND_CAP_BLOWN_OUT_MS,
-  WIND_CAP_CROSS, WIND_CAP_ONSHORE,
+  WIND_CAP_CROSS, WIND_CAP_ONSHORE, QUALITY_WEIGHTS, rate, roundHalfEven,
 } from './ratingRules.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -37,6 +37,19 @@ check('onshore ladder', JSON.stringify(WIND_CAP_ONSHORE) === '[[13,3],[15,2],[20
 check('cross-shore ladder', JSON.stringify(WIND_CAP_CROSS) === '[[13,3],[15,2.5],[20,1.5]]');
 check('blown out at 6 m/s, 2.5', WIND_CAP_BLOWN_OUT_MS === 6 && WIND_CAP_BLOWN_OUT === 2.5);
 check('knots to mph', ktToMph(10) === 12 && ktToMph(13) === 15 && ktToMph(25) === 29);
+
+// The whole rating: each "composite" case through rate(), as the pipeline test runs it through
+// interpret.composite_stars.
+for (const c of cases.composite) {
+  const r = rate({
+    faceFt: c.face, periodS: c.period, windDir: c.wind_dir, windSpeedMs: c.wind_mph / 2.23694,
+    offshoreDeg: c.offshore, chopRatio: c.chop, tideNorm: c.tide_norm, tidePreference: c.pref, sandBeach: c.beach,
+  });
+  check(`rating: ${c.name} -> ${c.stars}`, r.stars === c.stars, `got ${r.stars} (raw ${r.raw.toFixed(3)}, cap ${r.cap})`);
+}
+check('Python rounding: exact halves go to the even neighbour',
+  roundHalfEven(4.5) === 4 && roundHalfEven(5.5) === 6 && roundHalfEven(4.4) === 4 && roundHalfEven(4.6) === 5);
+check('the quality weights sum to 1', Math.abs(Object.values(QUALITY_WEIGHTS).reduce((a, b) => a + b, 0) - 1) < 1e-12);
 
 if (failures) {
   console.log(`\n${failures} failure(s)`);

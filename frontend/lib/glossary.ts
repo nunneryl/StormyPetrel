@@ -301,7 +301,7 @@ export const GLOSSARY: GlossaryGroup[] = [
           'where we know it, the tide; strong or onshore wind caps it. The words: Poor (1-1.5), ' +
           'Poor to fair (2), Fair (2.5-3), Fair to good (3.5), Good (4), Good to epic (4.5), Epic (5).',
         where: onSpot(SPOT_ANCHORS.rating),
-        more: { label: 'The full method', href: '/blog/methodology' },
+        more: { label: 'What the stars mean', href: '/learn/what-the-stars-mean' },
       },
       {
         id: 'flat',
@@ -461,7 +461,7 @@ export const GLOSSARY: GlossaryGroup[] = [
         term: 'Surf hazard warnings',
         text:
           'National Weather Service High Surf Warnings, High Surf Advisories and Rip Current ' +
-          'Statements for the stretch of coast a spot is on, shown while one is active.',
+          'Statements for the stretch of coast, shown on that region\'s page while one is active.',
       },
       {
         id: 'bias',

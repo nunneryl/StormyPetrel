@@ -38,6 +38,28 @@ export default function LearnIndexPage() {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Start here: how to read a spot page and what the stars mean, then the glossary, then
+            the topic articles. */}
+        {LEARN_ARTICLES.slice(0, 2).map((a) => (
+          <Link
+            key={a.slug}
+            href={`/learn/${a.slug}`}
+            className="group block rounded-xl border border-ink-600 bg-white shadow-card hover:border-cyan-500 transition p-5 flex flex-col"
+          >
+            <div className="text-[10px] uppercase tracking-widest2 text-text-muted">
+              {a.readTime}
+            </div>
+            <h2 className="mt-2 text-lg font-bold tracking-tightish text-text-primary group-hover:text-cyan-600">
+              {a.title}
+            </h2>
+            <p className="mt-2 text-sm text-text-secondary leading-relaxed flex-1">
+              {a.description}
+            </p>
+            <span className="mt-4 text-xs font-bold text-cyan-600 group-hover:underline">
+              Read →
+            </span>
+          </Link>
+        ))}
         {/* The glossary: a reference, not an article, so it has no read time and is not in
             LEARN_ARTICLES (whose read times lib/learnArticles.test.mts recounts). */}
         <Link
@@ -53,7 +75,7 @@ export default function LearnIndexPage() {
             window, offshore, tide preference, the stars, NWPS, buoys and more.
           </p>
         </Link>
-        {LEARN_ARTICLES.map((a) => (
+        {LEARN_ARTICLES.slice(2).map((a) => (
           <Link
             key={a.slug}
             href={`/learn/${a.slug}`}

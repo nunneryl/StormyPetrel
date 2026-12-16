@@ -551,7 +551,7 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
           After the 48-hour charts and the info cards. */}
       <section id="forecast" className="space-y-3" data-spot-forecast>
         <h2 className="font-cond font-bold text-[24px] sm:text-[28px] leading-tight text-ink2">{`${CLAIMED_FORECAST_LABEL} forecast`}</h2>
-        <WeekStrip days={weekDays} ariaLabel="Best surf each day" ratingsHref="/learn/glossary#rating" />
+        <WeekStrip days={weekDays} ariaLabel="Best surf each day" ratingsHref="/learn/what-the-stars-mean" />
         {/* The compact 5-day chart (components/ForecastChart, lib/forecastChart.ts); the
             hour-by-hour table stays in the page behind "Show table". */}
         <ForecastChart data={forecastChart} />
@@ -567,6 +567,9 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         <div className="flex items-center gap-3">
           <Link href="/map" className="tap-44 text-link hover:underline">
             Back to map
+          </Link>
+          <Link href="/learn/how-to-read-a-spot-page" className="tap-44 text-link hover:underline">
+            How to read this page
           </Link>
           <Link href="/learn/glossary" className="tap-44 text-link hover:underline">
             What the terms mean
