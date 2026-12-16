@@ -1,0 +1,13 @@
+{
+  "_comment": "Worked examples for /learn/surf-height-vs-buoy-height, computed by pipeline/forecast/surf_height.py (typical_face_ft and surf_face_ft). pipeline/tests/test_surf_height_examples.py recomputes every row and checks the constants, so the page cannot drift from the formula.",
+  "depth_m": 10,
+  "gamma": 0.78,
+  "scale": 0.7,
+  "examples": [
+    { "hs_m": 1.0, "period_s": 6, "breaking_ft": 4.08, "surf_ft": 2.86 },
+    { "hs_m": 1.0, "period_s": 8, "breaking_ft": 4.45, "surf_ft": 3.11 },
+    { "hs_m": 1.0, "period_s": 12, "breaking_ft": 4.72, "surf_ft": 3.31 },
+    { "hs_m": 1.0, "period_s": 16, "breaking_ft": 4.82, "surf_ft": 3.38 },
+    { "hs_m": 2.0, "period_s": 12, "breaking_ft": 8.29, "surf_ft": 5.80 }
+  ]
+}

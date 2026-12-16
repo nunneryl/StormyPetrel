@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LEARN_ARTICLES } from './learn.ts';
+import { LEARN_ARTICLES, getLearnArticle } from './learn.ts';
 
 const FRONTEND = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -114,6 +114,16 @@ check('the Learn index starts with the two guides, then the glossary, then the t
 check('the spot page links to both guides', read('app/spot/[slug]/page.tsx').includes('href="/learn/how-to-read-a-spot-page"')
   && read('app/spot/[slug]/page.tsx').includes('ratingsHref="/learn/what-the-stars-mean"'));
 check('the region page ends on the spot-page guide', read('app/region/[state]/page.tsx').includes('href="/learn/how-to-read-a-spot-page"'));
+
+// Surf height vs buoy height, and the numbers article it pairs with.
+const surfPage = read('app/learn/surf-height-vs-buoy-height/page.tsx');
+check('the surf height page prints the formula\'s own examples (held to it by test_surf_height_examples.py)',
+  surfPage.includes("from '@/lib/surfHeightExamples.json'") && surfPage.includes('<BuoyToBreakDiagram />'));
+check('the spot-page guide sends "Why it isn\'t the buoy\'s number" to it',
+  howTo.includes('href="/learn/surf-height-vs-buoy-height"'));
+check('the numbers article keeps its URL under its new title',
+  getLearnArticle('forecasts')?.title === 'Where Our Numbers Come From' && forecasts.includes("getLearnArticle('forecasts')"));
+check('the numbers article credits CDIP', forecasts.includes('CDIP_HOMEPAGE'));
 
 if (failures) {
   console.log(`\n${failures} failure(s)`);

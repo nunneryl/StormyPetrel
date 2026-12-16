@@ -118,6 +118,7 @@ export const GLOSSARY: GlossaryGroup[] = [
           'The label beside every surf height. The number comes from wave models and the formula ' +
           'above, not from anyone measuring the waves at the spot.',
         where: onSpot(SPOT_ANCHORS.conditions),
+        more: { label: 'Surf height vs buoy height', href: '/learn/surf-height-vs-buoy-height' },
       },
       {
         id: 'size-words',
@@ -410,6 +411,7 @@ export const GLOSSARY: GlossaryGroup[] = [
         text:
           'NOAA\'s High-Resolution Rapid Refresh, a 3 km weather model of the lower 48 states. Our wind ' +
           'for the first 48 hours there.',
+        more: { label: 'Where our numbers come from', href: '/learn/forecasts' },
       },
       {
         id: 'cdip-mop',
@@ -417,6 +419,7 @@ export const GLOSSARY: GlossaryGroup[] = [
         text:
           'Scripps\' detailed wave model of the California coast. We don\'t use it to set our heights; ' +
           'we compare our California heights with it every week to catch a spot whose setup is off.',
+        more: { label: 'Where our numbers come from', href: '/learn/forecasts' },
       },
       {
         id: 'nearest-buoy',
@@ -436,7 +439,7 @@ export const GLOSSARY: GlossaryGroup[] = [
           'Significant wave height at the buoy: roughly the average of the biggest third of the ' +
           'waves, out at sea and not yet breaking.',
         where: onSpot(SPOT_ANCHORS.buoy),
-        more: { label: 'How to read a buoy report', href: '/learn/buoys' },
+        more: { label: 'Why it isn\'t the surf height', href: '/learn/surf-height-vs-buoy-height' },
       },
       {
         id: 'tp',
