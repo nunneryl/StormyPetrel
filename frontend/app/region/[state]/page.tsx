@@ -1,5 +1,6 @@
 import { RegionOutlook } from '@/components/SwellBulletin';
 import { RegionHazards } from '@/components/Hazards';
+import { BreadcrumbLd } from '@/components/StructuredData';
 import { fetchHazards } from '@/lib/hazards';
 import { forState } from '@/lib/hazardsCore';
 import { spotTimeZone } from '@/lib/spotTime';
@@ -112,6 +113,7 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
     <div className="bg-ground font-barlow text-ink2">
     <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-6 sm:py-7 space-y-7">
       <header>
+        <BreadcrumbLd crumbs={[{ name: 'Regions', path: '/regions' }, { name: stateLabel, path: `/region/${slug}` }]} />
         <div className="text-[14px] text-ink2-muted">Region</div>
         <h1 className="font-cond font-bold text-[32px] sm:text-[40px] leading-tight text-ink2">
           {stateLabel} Surf Report &amp; Forecast

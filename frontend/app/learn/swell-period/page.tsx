@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { PeriodThresholds } from '@/components/learn/PeriodThresholds';
 import { BreakerComparison } from '@/components/learn/BreakerComparison';
 import { SpectrumViewer } from '@/components/learn/SpectrumViewer';
@@ -11,10 +12,12 @@ export const revalidate = 86400;
 // page on every request.
 export const dynamic = 'force-static';
 
+const DESCRIPTION =
+  'Learn why swell period matters more than wave height. Interactive tools show how a 3ft swell at 16 seconds breaks the same size as a 5ft swell at 8 seconds.';
+
 export const metadata: Metadata = {
   title: { absolute: 'Understanding Swell Period | Stormy Petrel' },
-  description:
-    'Learn why swell period matters more than wave height. Interactive tools show how a 3ft swell at 16 seconds breaks the same size as a 5ft swell at 8 seconds.',
+  description: DESCRIPTION,
   alternates: { canonical: '/learn/swell-period' },
   openGraph: {
     title: 'Understanding Swell Period | Stormy Petrel',
@@ -27,6 +30,7 @@ export const metadata: Metadata = {
 export default function SwellPeriodArticle() {
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
+      <LearnJsonLd slug="swell-period" description={DESCRIPTION} />
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">
           ← All guides

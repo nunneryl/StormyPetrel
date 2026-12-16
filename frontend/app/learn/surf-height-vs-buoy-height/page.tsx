@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { BuoyToBreakDiagram } from '@/components/learn/BuoyToBreakDiagram';
 import { BUOY_DISPLAY_LIMIT_KM, BUOY_STALE_HOURS } from '@/lib/buoyDisplay';
 import { HEADLINE_HEIGHT_LABEL, HEIGHT_BASIS_LABEL } from '@/lib/heightBasis';
 import EXAMPLES from '@/lib/surfHeightExamples.json';
-import { siteUrl } from '@/lib/site-url';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -15,7 +15,7 @@ export const dynamic = 'force-static';
 
 const TITLE = 'Surf Height vs Buoy Height';
 const DESCRIPTION =
-  'Why the surf height on a spot page and the nearest buoy’s wave height rarely match: one is the waves breaking at the spot, the other is every wave out at sea where the buoy floats.';
+  'Why the surf height on a spot page and the nearest buoy rarely match: one is the waves breaking at the spot, the other every wave out at sea.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
@@ -34,25 +34,10 @@ const TWO_M = EXAMPLES.examples.find((e) => e.hs_m === 2);
 const PCT = Math.round(EXAMPLES.scale * 100);
 
 export default function SurfHeightVsBuoyHeight() {
-  const base = siteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: TITLE,
-    description: DESCRIPTION,
-    url: `${base}/learn/surf-height-vs-buoy-height`,
-    isPartOf: { '@type': 'WebSite', name: 'Stormy Petrel', url: base },
-    author: { '@type': 'Organization', name: 'Stormy Petrel' },
-    publisher: { '@type': 'Organization', name: 'Stormy Petrel', url: base },
-  };
 
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <LearnJsonLd slug="surf-height-vs-buoy-height" description={DESCRIPTION} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

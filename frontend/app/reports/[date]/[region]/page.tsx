@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
-  addDays,
+  fetchAdjacentReportDates,
   fetchReport,
-  isAfterToday,
   prettyDate,
+  shortDate,
   REGION_TIME_ZONE,
   REGION_TITLE_PREFIX,
-  todayIso,
   truncateAt, reportRobots } from '@/lib/reports';
 import { HeightBasisMark } from '@/components/HeightBasisMark';
 import { StarRating } from '@/components/StarRating';
@@ -48,7 +47,9 @@ export async function generateMetadata({
   const prefix =
     REGION_TITLE_PREFIX[report.region] ??
     `${report.region_label} Surf Report`;
-  const title = `${prefix} — ${dateLabel} | Stormy Petrel`;
+  // The short date keeps the title near what a search result shows (it was 80-87 characters
+  // with the weekday and full month); the page's own heading keeps the long date.
+  const title = `${prefix} — ${shortDate(report.report_date)} | Stormy Petrel`;
   const description = truncateAt(report.summary, 150);
   return {
     title: { absolute: title },
@@ -78,13 +79,13 @@ export default async function ReportPage({
     REGION_TITLE_PREFIX[report.region] ??
     `${report.region_label} Surf Report`;
 
-  // Day-to-day navigation within the same region. "Next day" hides
-  // when we'd be pointing past today; if it equals today, point at
-  // /reports/[today]/[region] still (which is the canonical URL for
-  // today's report — the /reports list isn't region-specific).
-  const prevDate = addDays(report.report_date, -1);
-  const nextDate = addDays(report.report_date, 1);
-  const nextIsAhead = isAfterToday(nextDate);
+  // Day-to-day navigation within the same region, to the nearest report that exists on each
+  // side: some days have none, and date ± 1 linked to a 404 there. A side with no report shows
+  // the same label as plain text, as "Next day" always has on the newest report.
+  const { prev: prevDate, next: nextDate } = await fetchAdjacentReportDates(
+    report.report_date,
+    report.region,
+  );
 
   // Structured data — Article schema, so Google can surface this as a
   // news-style result for "east coast surf report today" etc.
@@ -144,13 +145,17 @@ export default async function ReportPage({
       </header>
 
       <nav className="flex items-center justify-between gap-3 text-sm border-y border-ink-600 py-2">
-        <Link
-          href={`/reports/${prevDate}/${report.region}`}
-          className="text-text-secondary hover:text-cyan-600 transition"
-        >
-          ← Previous day
-        </Link>
-        {nextIsAhead ? (
+        {prevDate ? (
+          <Link
+            href={`/reports/${prevDate}/${report.region}`}
+            className="text-text-secondary hover:text-cyan-600 transition"
+          >
+            ← Previous day
+          </Link>
+        ) : (
+          <span className="text-text-muted">← Previous day</span>
+        )}
+        {!nextDate ? (
           <span className="text-text-muted">Next day →</span>
         ) : (
           <Link

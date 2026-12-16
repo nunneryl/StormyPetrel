@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { regionSlug } from '@/lib/regionSlug';
+import { BreadcrumbLd } from '@/components/StructuredData';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { supabaseUncached } from '@/lib/supabase';
@@ -345,6 +346,13 @@ export default async function SpotPage({ params }: { params: Promise<Params> }) 
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbLd
+        crumbs={[
+          { name: 'Regions', path: '/regions' },
+          ...(spot.state ? [{ name: spot.state, path: `/region/${regionSlug(spot.state)}` }] : []),
+          { name: spot.name, path: `/spot/${spot.slug}` },
+        ]}
       />
       {/* Header */}
       <header id="rating" className="flex items-start justify-between gap-4 flex-wrap">

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLearnArticle } from '@/lib/learn';
+import { LearnJsonLd } from '@/components/StructuredData';
 import { SpotPageMap, SPOT_PAGE_SECTIONS } from '@/components/learn/SpotPageMap';
 import { BUOY_DISPLAY_LIMIT_KM, BUOY_STALE_HOURS } from '@/lib/buoyDisplay';
 import { CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
-import { siteUrl } from '@/lib/site-url';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -14,7 +14,7 @@ export const dynamic = 'force-static';
 
 const TITLE = 'How to Read a Spot Page';
 const DESCRIPTION =
-  'A walk down a Stormy Petrel spot page, top to bottom: the rating, the five tiles, the swell breakdown, the charts, the spot\'s own needs, the nearest buoy and the hour-by-hour forecast.';
+  'A walk down a Stormy Petrel spot page, top to bottom: the rating, the five tiles, the swell breakdown, the charts, the nearest buoy and the forecast.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
@@ -29,25 +29,10 @@ const EX = '/spot/manasquan-inlet';
 const heading = (n: number) => SPOT_PAGE_SECTIONS[n - 1];
 
 export default function HowToReadASpotPage() {
-  const base = siteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: TITLE,
-    description: DESCRIPTION,
-    url: `${base}/learn/how-to-read-a-spot-page`,
-    isPartOf: { '@type': 'WebSite', name: 'Stormy Petrel', url: base },
-    author: { '@type': 'Organization', name: 'Stormy Petrel' },
-    publisher: { '@type': 'Organization', name: 'Stormy Petrel', url: base },
-  };
 
   return (
     <article className="mx-auto max-w-[720px] px-4 sm:px-6 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <LearnJsonLd slug="how-to-read-a-spot-page" description={DESCRIPTION} />
 
       <nav className="mb-4 text-xs text-text-muted">
         <Link href="/learn" className="hover:text-cyan-600">

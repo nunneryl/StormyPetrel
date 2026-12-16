@@ -9,6 +9,11 @@ export type LearnArticle = {
   description: string;
   /** Plain "8 min read" string; displayed on the index card. */
   readTime: string;
+  /** First published and last changed in substance ("YYYY-MM-DD", from git history): the Article
+   *  JSON-LD's datePublished / dateModified and the sitemap's lastmod. Change *updated* when the
+   *  article's text changes, not for code-only edits. lib/structuredData.test.mts checks them. */
+  published: string;
+  updated: string;
 };
 
 export const LEARN_ARTICLES: LearnArticle[] = [
@@ -18,6 +23,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'A walk down a spot page, top to bottom: the rating, the five tiles, the swell breakdown, the charts, the spot\'s own needs, the nearest buoy and the hour-by-hour forecast.',
     readTime: '4 min read',
+    published: '2026-12-16',
+    updated: '2026-12-16',
   },
   {
     slug: 'what-the-stars-mean',
@@ -25,6 +32,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'How each hour gets its rating: wave size first, then wind, chop, period and tide, with the caps strong wind puts on it. Build a rating yourself with the same rules.',
     readTime: '4 min read',
+    published: '2026-12-16',
+    updated: '2026-12-16',
   },
   {
     slug: 'surf-height-vs-buoy-height',
@@ -32,6 +41,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'Why the surf height on a spot page and the nearest buoy rarely match: one is the waves breaking at the spot, the other is every wave out at sea where the buoy floats.',
     readTime: '4 min read',
+    published: '2026-12-16',
+    updated: '2026-12-16',
   },
   {
     slug: 'forecasts',
@@ -39,6 +50,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'The NOAA models and measurements behind every wave height, wind, tide and buoy reading on the site, how often they update, how a rating is made from them, and how we check them.',
     readTime: '5 min read',
+    published: '2026-05-26',
+    updated: '2026-12-16',
   },
   {
     slug: 'swell-period',
@@ -46,6 +59,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'Why the period of a swell, the Tp on a buoy report, matters more than its height — and how to read it like a local.',
     readTime: '6 min read',
+    published: '2026-05-19',
+    updated: '2026-11-29',
   },
   {
     slug: 'swell-direction',
@@ -53,6 +68,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'The reason two spots ten miles apart get completely different waves. Interactive maps show how a spot\'s best swell direction and swell window decide what your beach receives, with the same numbers our ratings use.',
     readTime: '6 min read',
+    published: '2026-05-19',
+    updated: '2026-11-29',
   },
   {
     slug: 'wind',
@@ -60,6 +77,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'Why offshore wind makes good waves and onshore ruins them, how strong wind caps our star ratings, the daily sea breeze cycle, regional winds like Santa Anas and trades, and how to read a wind forecast.',
     readTime: '8 min read',
+    published: '2026-05-21',
+    updated: '2026-12-13',
   },
   {
     slug: 'tides',
@@ -67,6 +86,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'How tide moves the depth at your break — and why a foot of swing reshapes the wave. Why reefs like mid tide, points are forgiving, beach breaks want incoming mid, and jetties often want low to mid.',
     readTime: '7 min read',
+    published: '2026-05-24',
+    updated: '2026-11-29',
   },
   {
     slug: 'buoys',
@@ -74,6 +95,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     description:
       'What WVHT, DPD, APD, and MWD actually mean (and which ones our buoy box shows), why the gap between DPD and APD is the most useful single diagnostic, why you should read two buoys, and how to calculate lead time from a deep-water station.',
     readTime: '9 min read',
+    published: '2026-05-25',
+    updated: '2026-11-29',
   },
 ];
 

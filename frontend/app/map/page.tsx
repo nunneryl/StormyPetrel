@@ -46,6 +46,9 @@ export default async function MapPage() {
   const camSlugArr = Array.from(camSlugs);
   return (
     <div className="relative">
+      {/* The page's heading, for screen readers and search engines: the map fills the screen and
+          has no visible title, so it is visually hidden (sr-only) and moves nothing. */}
+      <h1 className="sr-only">Surf spot map: {RATED_SPOT_COUNT} US spots</h1>
       {/* Top-left: spot count chip. z-[1100] keeps it above Leaflet's
           internal panes (which max out around z-index 1000). */}
       <div className="absolute z-[1100] top-3 left-3 rounded-md border border-ink-600 bg-white/90 backdrop-blur-sm px-2.5 py-1.5 shadow-card">

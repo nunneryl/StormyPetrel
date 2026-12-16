@@ -100,13 +100,15 @@ export default async function RootLayout({
         </SpotSearchListProvider>
 
         {/* Google Analytics (gtag.js), on the production site only (lib/analytics.ts): previews,
-            local builds and CI render no tag. afterInteractive defers injection until hydration
-            finishes so it never blocks first paint. */}
+            local builds and CI render no tag. gtag.js (about 180 KiB) loads once the page is idle
+            (lazyOnload), so it no longer competes with the page's own scripts on a phone; the
+            small inline snippet still runs after hydration and queues the page view, which gtag.js
+            sends when it arrives. */}
         {analyticsEnabled() && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
             <Script id="google-analytics" strategy="afterInteractive">
               {`

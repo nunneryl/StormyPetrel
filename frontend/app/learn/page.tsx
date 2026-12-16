@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LEARN_ARTICLES } from '@/lib/learn';
+import { BreadcrumbLd } from '@/components/StructuredData';
 
 export const revalidate = 3600;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function LearnIndexPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10 sm:py-14">
+      <BreadcrumbLd crumbs={[{ name: 'Learn', path: '/learn' }]} />
       <header className="mb-8 sm:mb-10 max-w-[700px]">
         <div className="text-[11px] uppercase tracking-widest2 text-text-secondary">
           Learn

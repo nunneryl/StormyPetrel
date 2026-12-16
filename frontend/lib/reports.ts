@@ -192,6 +192,43 @@ export async function fetchReport(
   return (data as DailyReport | null) ?? null;
 }
 
+/**
+ * The region's nearest published report dates either side of *date*, or null where there is
+ * none. Reports skip days now and then (none was written on 2026-12-01 or 2026-12-09), so the
+ * report page's "Previous day" and "Next day" links follow these instead of date ± 1, which
+ * pointed at a 404 at every gap.
+ */
+export async function fetchAdjacentReportDates(
+  date: string,
+  region: string,
+): Promise<{ prev: string | null; next: string | null }> {
+  const side = async (before: boolean): Promise<string | null> => {
+    const q = supabase.from('daily_reports').select('report_date').eq('region', region);
+    const { data, error } = await (before ? q.lt('report_date', date) : q.gt('report_date', date))
+      .order('report_date', { ascending: !before })
+      .limit(1);
+    if (error) {
+      // eslint-disable-next-line no-console
+      console.error('fetchAdjacentReportDates', error);
+      return null;
+    }
+    const row = (data ?? [])[0] as { report_date?: string } | undefined;
+    return row?.report_date ?? null;
+  };
+  const [prev, next] = await Promise.all([side(true), side(false)]);
+  return { prev, next };
+}
+
+/** Short date label like "Dec 16, 2026", for page titles that have to fit a search result. */
+export function shortDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+}
+
 /** Returns ISO YYYY-MM-DD `dayOffset` days from today (UTC). */
 function isoDateOffset(dayOffset: number): string {
   const d = new Date();
