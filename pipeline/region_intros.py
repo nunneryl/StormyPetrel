@@ -23,22 +23,23 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from .descriptions import (_DIR, _INTERNAL, _MARKETING, _UNSOURCED, _BREAK_WORDS, _BOTTOM_WORDS,
+from .descriptions import (_DIR, deg_to_word, _INTERNAL, _MARKETING, _UNSOURCED, _BREAK_WORDS, _BOTTOM_WORDS,
                            default_context, description_payload, spot_fields)
 
 ROOT = Path(__file__).resolve().parent
 STORED = ROOT / "data" / "region_intros.json"
 FRONTEND = ROOT.parent / "frontend" / "data" / "region_intros.json"
 ROSTER = ROOT / "spots_enriched.json"
-FACTS_VERSION = "r1"
-MAX_WORDS = 70
+FACTS_VERSION = "r2"
+MAX_WORDS = 80
 NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
                 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen",
                 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen",
                 19: "nineteen", 20: "twenty"}
 # Words that may open a sentence, beyond the facts' own names.
 STARTERS = frozenset("""a all and as at between both every five four from half in its it most nine
-of on one seven six some ten that the their there these they three two wave each eight""".split())
+of on one seven six some ten that the their there these they three two wave each eight swell for
+offshore""".split())
 
 
 def _places(slug, ctx):
@@ -46,10 +47,34 @@ def _places(slug, ctx):
     return t.get("place") or t.get("name_place")
 
 
+def _arc_words(degs):
+    """The ends of the smallest arc holding every bearing in *degs*, as compass words, clockwise."""
+    ds = sorted(float(d) % 360 for d in degs)
+    if not ds:
+        return None
+    gaps = [((ds[(i + 1) % len(ds)] - ds[i]) % 360 or (360 if len(ds) == 1 else 0), i) for i in range(len(ds))]
+    _gap, i = max(gaps)
+    return [deg_to_word(ds[(i + 1) % len(ds)]), deg_to_word(ds[i])]
+
+
+def _window_all(spots):
+    """The swell directions every spot's window is open to, as [from, to] compass words, or None
+    when the windows share none or one is split (a window in two parts, or across north)."""
+    lo, hi = -1.0, 999.0
+    for s in spots:
+        arcs = [a for a in (s.get("swell_window_arcs") or []) if isinstance(a, dict)
+                and a.get("min") is not None and a.get("max") is not None]
+        if len(arcs) != 1 or float(arcs[0]["min"]) > float(arcs[0]["max"]):
+            return None
+        lo, hi = max(lo, float(arcs[0]["min"])), min(hi, float(arcs[0]["max"]))
+    return [deg_to_word(lo), deg_to_word(hi)] if spots and lo < hi else None
+
+
 def region_facts(state, roster=None, ctx=None):
     """What a region's intro may state: its spots (as the site names them, north to south), the
-    Census places they are in, the ways they face, their stated break types, the buoys they read
-    and how many have a cam. Counts are of the state's active spots."""
+    Census places they are in, the ways they face, their stated break types (sourced ones only),
+    the swell directions every spot's window is open to, their offshore winds, their nearest wave
+    buoys and how many have a cam. The only count an intro may state is the number of spots."""
     ctx = ctx or default_context()
     roster = roster if roster is not None else json.loads(ROSTER.read_text())
     spots = sorted((s for s in roster if s.get("region_hint") == state
@@ -71,25 +96,35 @@ def region_facts(state, roster=None, ctx=None):
         "places": places,
         "facing": dict(Counter(p["facing"] for p in pays if p.get("facing")).most_common()),
         "breaks": dict(Counter(p["break_type"] for p in pays if p.get("break_type")).most_common()),
+        # Which spots hold each break type other than beach, so "a reef break at Costellos" is
+        # checked against the spot, not just the type.
+        "break_spots": {k: [p["name"] for p in pays if p.get("break_type") == k]
+                        for k in sorted({p.get("break_type") for p in pays} - {None, "beach"})},
         "buoys": dict(buoys.most_common()),
-        "buoy_count": len(buoys),
+        "window_all": _window_all(spots),
+        "offshore": dict(Counter(p["offshore_wind"] for p in pays if p.get("offshore_wind")).most_common()),
+        "offshore_range": _arc_words([s["offshore_wind_deg"] for s in spots if s.get("offshore_wind_deg") is not None]),
         "cams": sum(1 for p in pays if p.get("cam")),
     }
 
 
 def signature(facts):
     blob = json.dumps({"v": FACTS_VERSION, "facts": facts}, sort_keys=True, separators=(",", ":"))
-    return "r1:" + hashlib.sha1(blob.encode()).hexdigest()[:16]
+    return FACTS_VERSION + ":" + hashlib.sha1(blob.encode()).hexdigest()[:16]
 
 
 def _allowed_numbers(f):
-    counts = {f["spots"], f["cams"], f["buoy_count"], *f["facing"].values(), *f["breaks"].values(),
-              *f["buoys"].values()}
-    out = set()
-    for n in counts:
-        out |= {str(n), NUMBER_WORDS.get(n, str(n))}
-    # "all", "most", "half" and the like say counts in words and need no allowance.
-    return out
+    # Only the state's total: a part count ("three are beach breaks") invites a sum that does not
+    # come to the total when some spots have no sourced break type. "Mostly", "plus" and the
+    # like say it in words instead.
+    n = f["spots"]
+    return {str(n), NUMBER_WORDS.get(n, str(n))}
+
+
+def _allowed_directions(f):
+    words = set(f["facing"]) | set(f["offshore"]) | set(f.get("offshore_range") or [])
+    words |= set(f.get("window_all") or [])
+    return words
 
 
 def _allowed_names(f):
@@ -104,11 +139,26 @@ def _allowed_names(f):
 def check_region_text(text, f):
     """Every way *text* says something its facts *f* do not ([] passes): a name, number or
     direction not in them, a break type no spot has, a bottom (the facts hold none), an internal
-    or marketing word, a claim no fact holds, or more than three sentences or MAX_WORDS words."""
+    or marketing word, a claim no fact holds, a count other than the state's total, a buoy not
+    named as the nearest wave buoy, or other than 3-4 sentences or over MAX_WORDS words."""
     problems = []
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", (text or "").strip()) if s]
-    if not 2 <= len(sentences) <= 3:
-        problems.append(f"{len(sentences)} sentences, not 2 or 3")
+    if not 3 <= len(sentences) <= 4:
+        problems.append(f"{len(sentences)} sentences, not 3 or 4")
+    for s in sentences:
+        if re.search(r"\bbuoys?\b", s, re.I) and not re.search(r"\bnearest wave buoys?\b", s, re.I):
+            problems.append("a buoy not named as the nearest wave buoy")
+    name = r"[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*"
+    for m in re.finditer(r"\b(point|reef|jetty|rivermouth) breaks? at (" + name + r"(?:(?:, | and )" + name + r")*)",
+                         text or ""):
+        kind = m.group(1)
+        held = set(f.get("break_spots", {}).get(kind, []))
+        held |= {re.sub(r"\s+(?:MD|VB|WA|NH|DE|GA|VA)$", "", n) for n in held}
+        for n in re.split(r", | and ", m.group(2)):
+            if n not in held:
+                problems.append(f"{n} is not a sourced {kind} break")
+    if re.search(r"\breads?\b", text or "", re.I):
+        problems.append("'reads': say the nearest wave buoy is")
     words = len(re.findall(r"[A-Za-z0-9'’-]+", text or ""))
     if words > MAX_WORDS:
         problems.append(f"{words} words, over {MAX_WORDS}")
@@ -125,7 +175,7 @@ def check_region_text(text, f):
             problems.append(f"a number not in its facts: {n}")
     for m in _DIR.finditer(masked):
         word = (m.group(1) + (m.group(2) or "")).lower()
-        if word not in f["facing"]:
+        if word not in _allowed_directions(f):
             problems.append(f"a direction not in its facts: {m.group(0)}")
     for m in re.finditer(r"(^|[.!?:;]\s+)?\b([A-Z][\w'’-]*)", masked):
         start = m.group(1) is not None or m.start(2) == 0
