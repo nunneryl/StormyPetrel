@@ -155,7 +155,11 @@ check('the comparison is dated and lists its sources', /const AS_OF = '\d{1,2} \
 check('...shows no images or logos', !/<img|<Image|<svg|\.png|\.svg/.test(alt.split('const SOURCES')[1] ?? alt));
 check('...says it is not affiliated', alt.includes('not\n          affiliated with Surfline') || /not affiliated with Surfline/.test(alt.replace(/\s+/g, ' ')));
 check('...quotes no price', !/\$\d/.test(alt));
-check('...is linked from the footer', read('components/SiteFooter.tsx').includes("href: '/learn/surfline-alternative'"));
+check('...is linked from the About page, not the site-wide footer',
+  read('app/about/page.tsx').includes('href="/learn/surfline-alternative"')
+  && !read('components/SiteFooter.tsx').includes('/learn/surfline-alternative'));
+check('...sources the Magicseaweed line to its own app listing', alt.includes('apps.apple.com/us/app/-/id322103952')
+  && alt.includes('has joined Surfline and is no longer being supported'));
 
 if (failures) {
   console.log(`\n${failures} failure(s)`);

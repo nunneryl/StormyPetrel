@@ -13,14 +13,15 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 
 // A FACTUAL COMPARISON, DATED. Every statement about Surfline quotes or follows a source listed at
-// the foot of the page (Surfline's own App Store listing, Wikipedia), read on AS_OF. No logos, no
+// the foot of the page (Surfline's own App Store listing, Wikipedia, and the MSW Surf Forecast
+// listing for Magicseaweed), read on AS_OF. No logos, no
 // screenshots, no prices (the listings disagree by region), nothing that implies an affiliation.
 // Every statement about Stormy Petrel follows the code: RATED_SPOT_COUNT, CLAIMED_FORECAST_DAYS,
 // NOAA_SOURCES, /accuracy, /cams, lib/mySpots (saved in the browser, no account).
 const TITLE = 'A Free Surfline Alternative';
 const AS_OF = '18 December 2026';
 const DESCRIPTION =
-  'Stormy Petrel is a free US surf forecast with no ads and no paywall. What it offers, what Surfline offers that it does not, and which suits you.';
+  'Stormy Petrel is a free US surf forecast with no ads and no paywall. How it compares with Surfline and Magicseaweed, and which suits you.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
@@ -36,6 +37,10 @@ const SOURCES = [
     href: 'https://apps.apple.com/us/app/surfline-wave-surf-reports/id393782096',
   },
   { label: 'Surfline, Wikipedia', href: 'https://en.wikipedia.org/wiki/Surfline' },
+  {
+    label: 'MSW Surf Forecast, Apple App Store listing (seller: Surfline/Wavetrak)',
+    href: 'https://apps.apple.com/us/app/-/id322103952',
+  },
 ];
 
 export default function SurflineAlternative() {
@@ -126,7 +131,9 @@ export default function SurflineAlternative() {
           <li>
             <strong>A long history and the whole world.</strong> Surfline started in 1985 as a
             pay-per-call telephone surf report, and in 2017 it bought Magicseaweed, a UK-based
-            surf forecasting company. Its cams cover surf around the world; we cover the US only.
+            surf forecasting company. Magicseaweed has since shut down as a separate service: its
+            app listing says it &ldquo;has joined Surfline and is no longer being supported&rdquo;.
+            Surfline&rsquo;s cams cover surf around the world; we cover the US only.
           </li>
         </ul>
 
