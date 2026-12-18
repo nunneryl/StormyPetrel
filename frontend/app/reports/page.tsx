@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ReportCard } from '@/components/ReportCard';
 import { addDays, fetchLatestReports, todayIso } from '@/lib/reports';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 1800;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description:
     'Daily AI-written surf reports for every US region. Conditions, top spots, and the next 2-3 days for the East Coast, West Coast, Gulf, Hawaii, and Puerto Rico.',
   alternates: { canonical: '/reports' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: "Today's Surf Reports — Every US Region | Stormy Petrel",
     description:
       'Daily AI-written surf reports for every US region. Conditions, top spots, and the next 2-3 days.',

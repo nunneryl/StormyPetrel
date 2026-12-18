@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { regionSlug } from '@/lib/regionSlug';
 import type { Metadata } from 'next';
 import { fetchAllSpots } from '@/lib/queries';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 3600;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   description:
     'Surf forecasts organized by state. Find spots in California, Hawaii, Florida, New Jersey, and 20+ more states.',
   alternates: { canonical: '/regions' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'Browse Surf Forecasts by Region | Stormy Petrel',
     description:
       'Surf forecasts organized by state. Find spots in California, Hawaii, Florida, New Jersey, and 20+ more states.',

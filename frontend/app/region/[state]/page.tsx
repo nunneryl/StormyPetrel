@@ -20,6 +20,7 @@ import { HeightBasisMark } from '@/components/HeightBasisMark';
 import { CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
 import Link from 'next/link';
 import { scaleFor } from '@/lib/design';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 3600;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -68,8 +69,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: { absolute: title },
     description,
     alternates: { canonical: `/region/${slug}` },
-    openGraph: { title, description, type: 'website' },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { images: SHARE_IMAGES, title, description, type: 'website' },
+    twitter: { images: SHARE_TWITTER_IMAGES, card: 'summary_large_image', title, description },
   };
 }
 

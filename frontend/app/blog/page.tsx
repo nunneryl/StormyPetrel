@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { allTags, listPosts } from '@/lib/blog';
 import { BlogIndex } from '@/components/BlogIndex';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
 // spots past the Data Cache (lib/queries.ts fetchAllSpots), which would otherwise render this
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Articles about surf forecasting methodology, understanding swell and wind, and how Stormy Petrel works.',
   alternates: { canonical: '/blog' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'Blog — Surf Forecasting & Methodology | Stormy Petrel',
     description:
       'Articles about surf forecasting methodology, understanding swell and wind, and how Stormy Petrel works.',

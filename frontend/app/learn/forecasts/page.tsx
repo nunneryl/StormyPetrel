@@ -8,6 +8,7 @@ import { BUOY_DISPLAY_LIMIT_KM, BUOY_STALE_HOURS } from '@/lib/buoyDisplay';
 import { CDIP_HOMEPAGE } from '@/lib/cdipCredit';
 import { CLAIMED_FORECAST_DAYS } from '@/lib/forecastClaim';
 import { BUOY_UPDATES, FORECAST_UPDATES } from '@/lib/updateCadence';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -26,8 +27,8 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/forecasts' },
-  openGraph: { title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
-  twitter: { card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
+  openGraph: { images: SHARE_IMAGES, title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
+  twitter: { images: SHARE_TWITTER_IMAGES, card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
 };
 
 export default function ForecastsArticle() {

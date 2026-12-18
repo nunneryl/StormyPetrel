@@ -5,6 +5,7 @@ import { LearnJsonLd } from '@/components/StructuredData';
 import { TideBreakerVisualizer } from '@/components/learn/TideBreakerVisualizer';
 import { BreakTypeTideWindows } from '@/components/learn/BreakTypeTideWindows';
 import { TideSessionWindow } from '@/components/learn/TideSessionWindow';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
   title: { absolute: 'Tides and Surfing: Why Depth Changes Everything | Stormy Petrel' },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/tides' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'Tides and Surfing: Why Depth Changes Everything | Stormy Petrel',
     description: DESCRIPTION,
     type: 'article',
   },
-  twitter: {
+  twitter: { images: SHARE_TWITTER_IMAGES,
     card: 'summary_large_image',
     title: 'Tides and Surfing: Why Depth Changes Everything | Stormy Petrel',
     description: DESCRIPTION,

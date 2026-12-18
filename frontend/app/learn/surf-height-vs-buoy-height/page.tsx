@@ -6,6 +6,7 @@ import { BuoyToBreakDiagram } from '@/components/learn/BuoyToBreakDiagram';
 import { BUOY_DISPLAY_LIMIT_KM, BUOY_STALE_HOURS } from '@/lib/buoyDisplay';
 import { HEADLINE_HEIGHT_LABEL, HEIGHT_BASIS_LABEL } from '@/lib/heightBasis';
 import EXAMPLES from '@/lib/surfHeightExamples.json';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/surf-height-vs-buoy-height' },
-  openGraph: { title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
-  twitter: { card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
+  openGraph: { images: SHARE_IMAGES, title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
+  twitter: { images: SHARE_TWITTER_IMAGES, card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
 };
 
 // The worked examples are pipeline/forecast/surf_height.py's own output, held to it by

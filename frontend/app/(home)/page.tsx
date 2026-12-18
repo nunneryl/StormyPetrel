@@ -23,6 +23,7 @@ import { scaleFor } from '@/lib/design';
 import { prePaintScript } from '@/lib/mySpots';
 import { STATE_ABBR } from '@/lib/swellBulletin';
 import { ldJson, siteJsonLd } from '@/lib/structuredData';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 900;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   description:
     `Free surf forecasts with wave height, swell direction, wind, and tide. No paywall. Built on NOAA ${NOAA_SOURCES} data.`,
   alternates: { canonical: '/' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: `Stormy Petrel — Free Surf Forecasts for ${RATED_SPOT_COUNT} US Spots`,
     description:
       `Free surf forecasts with wave height, swell direction, wind, and tide. No paywall. Built on NOAA ${NOAA_SOURCES} data.`,

@@ -10,6 +10,7 @@ import {
   WIND_CAP_UNSURFABLE, WIND_CAP_UNSURFABLE_KT, WIND_CAP_UNSURFABLE_OFFSHORE, ktToMph,
 } from '@/lib/ratingRules';
 import { msToMph } from '@/lib/formatting';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/what-the-stars-mean' },
-  openGraph: { title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
-  twitter: { card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
+  openGraph: { images: SHARE_IMAGES, title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
+  twitter: { images: SHARE_TWITTER_IMAGES, card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
 };
 
 // Every number below is read from lib/ratingRules.ts, the copy of the pipeline's rating rules

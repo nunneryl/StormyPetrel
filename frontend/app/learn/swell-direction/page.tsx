@@ -5,6 +5,7 @@ import { LearnJsonLd } from '@/components/StructuredData';
 import { SwellDirectionMap } from '@/components/learn/SwellDirectionMap';
 import { PointVsBay } from '@/components/learn/PointVsBay';
 import { LEARN_SPOT_PRESETS } from '@/lib/learn-spots';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Why Swell Direction Matters | Stormy Petrel' },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/swell-direction' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'Why Swell Direction Matters | Stormy Petrel',
     description:
       'The reason two spots ten miles apart get completely different waves.',

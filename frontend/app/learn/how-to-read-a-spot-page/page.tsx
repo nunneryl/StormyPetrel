@@ -5,6 +5,7 @@ import { LearnJsonLd } from '@/components/StructuredData';
 import { SpotPageMap, SPOT_PAGE_SECTIONS } from '@/components/learn/SpotPageMap';
 import { BUOY_DISPLAY_LIMIT_KM, BUOY_STALE_HOURS } from '@/lib/buoyDisplay';
 import { CLAIMED_FORECAST_LABEL } from '@/lib/forecastClaim';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/how-to-read-a-spot-page' },
-  openGraph: { title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
-  twitter: { card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
+  openGraph: { images: SHARE_IMAGES, title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
+  twitter: { images: SHARE_TWITTER_IMAGES, card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
 };
 
 // The worked example: the spot the glossary's "See it on a spot page" links open.

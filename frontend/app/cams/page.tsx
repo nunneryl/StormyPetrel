@@ -4,6 +4,7 @@ import { camCardFields, camCounts } from '@/lib/cam-utils';
 import { fetchSpotsWithLatest } from '@/lib/queries';
 import { heightBasis } from '@/lib/heightBasis';
 import { CamsBrowser, type CamRow } from '@/components/CamsBrowser';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 900;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   description:
     'Live surf cams across the US, by state: the Atlantic, Gulf, Pacific, Hawaii and Puerto Rico. Each cam links to its owner, beside the spot\'s free surf forecast.',
   alternates: { canonical: '/cams' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'Live Surf Cams Across the US | Stormy Petrel',
     description:
       'Live surf cams across the US, by state, each beside its spot\'s free surf forecast.',
