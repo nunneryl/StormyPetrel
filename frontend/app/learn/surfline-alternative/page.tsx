@@ -113,29 +113,13 @@ export default function SurflineAlternative() {
           </li>
         </ul>
 
-        <SectionHeading>What Surfline offers that we don&rsquo;t</SectionHeading>
-        <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
-          <li>
-            <strong>Human forecasters.</strong> Surfline describes &ldquo;an expert in-house
-            forecast team&rdquo; and region-specific outlooks. Our forecast has no forecaster: it
-            comes straight from the models.
-          </li>
-          <li>
-            <strong>Its own cams.</strong> Surfline describes &ldquo;an exclusive global network of
-            advanced live surf cams&rdquo;, with &ldquo;1,000+ ad-free cams&rdquo; and cam rewind
-            for Premium members. We don&rsquo;t run any cams; we link to other people&rsquo;s.
-          </li>
-          <li>
-            <strong>Longer forecasts.</strong> Premium includes extended forecasts out to 16 days. Ours stops at {CLAIMED_FORECAST_DAYS} days.
-          </li>
-          <li>
-            <strong>A long history and the whole world.</strong> Surfline started in 1985 as a
-            pay-per-call telephone surf report, and in 2017 it bought Magicseaweed, a UK-based
-            surf forecasting company. Magicseaweed has since shut down as a separate service: its
-            app listing says it &ldquo;has joined Surfline and is no longer being supported&rdquo;.
-            Surfline&rsquo;s cams cover surf around the world; we cover the US only.
-          </li>
-        </ul>
+        <SectionHeading>Surfline and Magicseaweed</SectionHeading>
+        <p>
+          Surfline started in 1985 as a pay-per-call telephone surf report, and in 2017 it bought
+          Magicseaweed, a UK-based surf forecasting company. Magicseaweed has since shut down as a
+          separate service: its app listing says it
+          &ldquo;has joined Surfline and is no longer being supported&rdquo;.
+        </p>
 
         <SectionHeading>How the two are paid for</SectionHeading>
         <p>
