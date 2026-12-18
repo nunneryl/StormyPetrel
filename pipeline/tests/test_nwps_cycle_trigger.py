@@ -277,6 +277,9 @@ def test_ci_gives_the_python_job_a_postgres_and_its_url():
     text = yaml_code(open(TESTS_YML, encoding="utf-8").read())
     python_job = text.split("\n  python:", 1)[1].split("\n  frontend:", 1)[0]
     assert re.search(r"^\s+services:\s*$", python_job, re.M), "no services block in the python job"
-    assert re.search(r"^\s+image:\s*postgres:\d+", python_job, re.M), "no postgres service image"
+    # From the public ECR mirror of the official image, not Docker Hub, which refused GitHub's
+    # runners on PR #448.
+    assert re.search(r"^\s+image:\s*public\.ecr\.aws/docker/library/postgres:\d+", python_job, re.M), (
+        "no postgres service image from the ECR mirror")
     assert re.search(r"^\s+TEST_DATABASE_URL:\s*postgresql://", python_job, re.M), (
         "the python job does not hand TEST_DATABASE_URL to the suite")

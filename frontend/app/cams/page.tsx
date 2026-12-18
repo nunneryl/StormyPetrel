@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { fetchAllActiveCams } from '@/lib/cams';
-import { camCounts } from '@/lib/cam-utils';
+import { camCardFields, camCounts } from '@/lib/cam-utils';
 import { fetchSpotsWithLatest } from '@/lib/queries';
 import { heightBasis } from '@/lib/heightBasis';
 import { CamsBrowser, type CamRow } from '@/components/CamsBrowser';
@@ -46,7 +46,7 @@ export default async function CamsPage() {
     const s = spotBySlug.get(slug);
     return {
       slug,
-      cams: [...list].sort((a, b) => a.id - b.id),
+      cams: [...list].sort((a, b) => a.id - b.id).map(camCardFields),
       spot: s
         ? {
             slug: s.slug,

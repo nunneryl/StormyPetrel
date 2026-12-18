@@ -60,7 +60,8 @@ check('keyboard: focusable slider, arrows, Page Up/Down, Home/End, Escape',
 for (const [file, id] of [['components/SwellChart.tsx', 'surf'], ['components/WindChart.tsx', 'wind'], ['components/TideChart.tsx', 'tide']] as const) {
   const c = read(file);
   check(`${file}: a line at the picked hour and the hit area over the plot`,
-    c.includes('<ReferenceLine x={scrubT} stroke={SCRUB_LINE}') && c.includes(`<ScrubLayer id="${id}"`) && !/<Tooltip\s/.test(c));
+    // R. is recharts, loaded near the screen (components/useNearRecharts.ts).
+    c.includes('<R.ReferenceLine x={scrubT} stroke={SCRUB_LINE}') && c.includes(`<ScrubLayer id="${id}"`) && !/<(?:R\.)?Tooltip\s/.test(c));
 }
 const grid = read('components/ForecastGrid.tsx');
 check('the table highlights the picked hour\'s row with a background only',

@@ -45,6 +45,24 @@ export type Cam = {
   is_down: boolean | null;
 };
 
+/** What /cams sends to the browser for each cam: only the fields its cards and search read (the
+ *  name, the provider badge, the owner credit and link, the offline flag). The full row carried the
+ *  daily check's columns and the embed fields too, about a third of the page. */
+export type CamCardFields = Pick<Cam, 'id' | 'cam_name' | 'provider' | 'iframe_url' | 'attribution' | 'attribution_url' | 'is_down'>;
+
+/** A cam row cut down to CamCardFields. */
+export function camCardFields(c: Cam): CamCardFields {
+  return {
+    id: c.id,
+    cam_name: c.cam_name,
+    provider: c.provider,
+    iframe_url: c.iframe_url,
+    attribution: c.attribution,
+    attribution_url: c.attribution_url,
+    is_down: c.is_down,
+  };
+}
+
 export const CAM_SELECT =
   'id, spot_slug, cam_name, provider, channel_id, iframe_url, resolved_video_id, embed_url, attribution, attribution_url, display_mode, status, last_resolved_at, last_checked_at, check_state, check_detail, fail_streak, failing_since, last_ok_at, is_down';
 
@@ -82,7 +100,7 @@ export function providerLabel(p: CamProvider): string {
  *  the iframe_url IS the cam's first-party page (better target than
  *  the generic surfchex.com root in attribution_url); everyone else
  *  uses attribution_url directly. */
-export function camWatchUrl(cam: Cam): string | null {
+export function camWatchUrl(cam: Pick<Cam, 'provider' | 'iframe_url' | 'attribution_url'>): string | null {
   if (cam.provider === 'surfchex' && cam.iframe_url) return cam.iframe_url;
   return cam.attribution_url ?? cam.iframe_url ?? null;
 }
@@ -93,7 +111,7 @@ export function camWatchUrl(cam: Cam): string | null {
  * rate limit or a reset connection is "unknown" and never makes a cam down. A down cam is never hidden: the spot page
  * shows it as "Offline right now".
  */
-export function isCamDown(cam: Cam): boolean {
+export function isCamDown(cam: Pick<Cam, 'is_down'>): boolean {
   return cam.is_down === true;
 }
 
@@ -139,12 +157,12 @@ export function nearestWorkingCamSpots(
 }
 
 /** Who runs the cam, for the credit line: the seed's attribution, else the provider label. */
-export function camOwner(cam: Cam): string {
+export function camOwner(cam: Pick<Cam, 'attribution' | 'provider'>): string {
   return cam.attribution?.trim() || providerLabel(cam.provider);
 }
 
 /** The credit every cam carries, e.g. "Live cam from Playa Bowls". */
-export function camCredit(cam: Cam): string {
+export function camCredit(cam: Pick<Cam, 'attribution' | 'provider'>): string {
   return `Live cam from ${camOwner(cam)}`;
 }
 

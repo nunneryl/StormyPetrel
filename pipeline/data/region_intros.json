@@ -1,0 +1,321 @@
+{
+  "_comment": [
+    "Facts-only intros for the thin region pages (pipeline/region_intros.py). Each text was written from its facts and passes check_region_text; pipeline/tests/test_region_intros.py fails when a state's facts change, so the text is rewritten only then. The frontend reads frontend/data/region_intros.json (python -m pipeline.region_intros --write)."
+  ],
+  "Maryland": {
+    "text": "Maryland has three spots, in Ocean City and on Assateague Island, all beach breaks facing east-southeast. Swell from between north-northeast and south reaches all three, and the offshore wind is west-northwest. The nearest wave buoy is the Bethany Beach buoy.",
+    "facts": {
+      "state": "Maryland",
+      "spots": 3,
+      "names": [
+        "Ocean City MD 28th Street",
+        "Ocean City MD Inlet",
+        "Assateague Island MD"
+      ],
+      "places": [
+        "Ocean City"
+      ],
+      "facing": {
+        "east-southeast": 3
+      },
+      "breaks": {
+        "beach": 3
+      },
+      "break_spots": {},
+      "buoys": {
+        "Bethany Beach": 3
+      },
+      "window_all": [
+        "north-northeast",
+        "south"
+      ],
+      "offshore": {
+        "west-northwest": 3
+      },
+      "offshore_range": [
+        "west-northwest",
+        "west-northwest"
+      ],
+      "cams": 2
+    },
+    "signature": "r2:9102168f71dceb42",
+    "written": "2026-12-18"
+  },
+  "Virginia": {
+    "text": "Virginia has five spots, all in Virginia Beach or at Sandbridge Beach, and all are beach breaks facing east to east-northeast. Swell from between north-northeast and south-southeast reaches all five, and the offshore wind is west to west-southwest. The nearest wave buoy is Cape Henry.",
+    "facts": {
+      "state": "Virginia",
+      "spots": 5,
+      "names": [
+        "North End Virginia Beach",
+        "Virginia Beach Oceanfront",
+        "First Street Jetty VB",
+        "Croatan Beach",
+        "Sandbridge Beach"
+      ],
+      "places": [
+        "Virginia Beach"
+      ],
+      "facing": {
+        "east-northeast": 3,
+        "east": 2
+      },
+      "breaks": {
+        "beach": 5
+      },
+      "break_spots": {},
+      "buoys": {
+        "Cape Henry": 5
+      },
+      "window_all": [
+        "north-northeast",
+        "south-southeast"
+      ],
+      "offshore": {
+        "west-southwest": 3,
+        "west": 2
+      },
+      "offshore_range": [
+        "west-southwest",
+        "west"
+      ],
+      "cams": 3
+    },
+    "signature": "r2:c0bf096b1f48e6ec",
+    "written": "2026-12-18"
+  },
+  "Georgia": {
+    "text": "Georgia has six spots, from Tybee Island down the coast to Jekyll Island, all beach breaks facing between east and southeast. Swell from between east-northeast and south reaches all six, and the offshore wind is between west and northwest. For most of them the nearest wave buoy is Grays Reef or Offshore Fernandina Beach.",
+    "facts": {
+      "state": "Georgia",
+      "spots": 6,
+      "names": [
+        "Tybee Island",
+        "St. Catherines Island",
+        "Blackbeard Island",
+        "Sea Island",
+        "St Simons Island",
+        "Jekyll Island"
+      ],
+      "places": [
+        "Tybee Island",
+        "St. Simons",
+        "Jekyll Island"
+      ],
+      "facing": {
+        "east-southeast": 3,
+        "southeast": 2,
+        "east": 1
+      },
+      "breaks": {
+        "beach": 6
+      },
+      "break_spots": {},
+      "buoys": {
+        "Grays Reef": 3,
+        "Offshore Fernandina Beach": 2
+      },
+      "window_all": [
+        "east-northeast",
+        "south"
+      ],
+      "offshore": {
+        "west-northwest": 3,
+        "northwest": 2,
+        "west": 1
+      },
+      "offshore_range": [
+        "west",
+        "northwest"
+      ],
+      "cams": 2
+    },
+    "signature": "r2:a9c047e254173db9",
+    "written": "2026-12-18"
+  },
+  "Delaware": {
+    "text": "Delaware has six spots, from Gordon Pond near Rehoboth Beach to Fenwick Island, and most face east. They are mostly beach breaks, plus a jetty break at Indian River Inlet. Swell from between northeast and south-southeast reaches all six, and the offshore wind is mostly west. For all but Indian River Inlet the nearest wave buoy is the Bethany Beach buoy.",
+    "facts": {
+      "state": "Delaware",
+      "spots": 6,
+      "names": [
+        "Gordon Pond",
+        "Rehoboth Beach",
+        "Dewey Beach",
+        "Indian River Inlet",
+        "Bethany Beach",
+        "Fenwick Island"
+      ],
+      "places": [
+        "Rehoboth Beach",
+        "Dewey Beach",
+        "Bethany Beach",
+        "Fenwick Island"
+      ],
+      "facing": {
+        "east": 5,
+        "east-northeast": 1
+      },
+      "breaks": {
+        "beach": 4,
+        "jetty": 1
+      },
+      "break_spots": {
+        "jetty": [
+          "Indian River Inlet"
+        ]
+      },
+      "buoys": {
+        "Bethany Beach": 5
+      },
+      "window_all": [
+        "northeast",
+        "south-southeast"
+      ],
+      "offshore": {
+        "west": 5,
+        "west-southwest": 1
+      },
+      "offshore_range": [
+        "west-southwest",
+        "west"
+      ],
+      "cams": 3
+    },
+    "signature": "r2:3b079204eb7547a7",
+    "written": "2026-12-18"
+  },
+  "New Hampshire": {
+    "text": "New Hampshire has eight spots, from Pirates Cove in Rye to Hampton Beach, facing between east and southeast. They are mostly beach breaks, plus point breaks at Straws Point and Fox Hill and a reef break at Costellos. Swell from between northeast and southeast reaches all eight, and the offshore wind is between west and northwest. The nearest wave buoy is Western Maine Shelf.",
+    "facts": {
+      "state": "New Hampshire",
+      "spots": 8,
+      "names": [
+        "Pirates Cove",
+        "Straws Point",
+        "Jenness Beach",
+        "North Beach Rye",
+        "Fox Hill",
+        "Costellos",
+        "The Wall Hampton",
+        "Hampton Beach"
+      ],
+      "places": [
+        "Rye",
+        "North Hampton",
+        "Hampton",
+        "Hampton Beach"
+      ],
+      "facing": {
+        "east-southeast": 5,
+        "east": 2,
+        "southeast": 1
+      },
+      "breaks": {
+        "beach": 3,
+        "point": 2,
+        "reef": 1
+      },
+      "break_spots": {
+        "point": [
+          "Straws Point",
+          "Fox Hill"
+        ],
+        "reef": [
+          "Costellos"
+        ]
+      },
+      "buoys": {
+        "Western Maine Shelf": 8
+      },
+      "window_all": [
+        "northeast",
+        "southeast"
+      ],
+      "offshore": {
+        "west-northwest": 5,
+        "west": 2,
+        "northwest": 1
+      },
+      "offshore_range": [
+        "west",
+        "northwest"
+      ],
+      "cams": 3
+    },
+    "signature": "r2:2d99a9910f32edd1",
+    "written": "2026-12-18"
+  },
+  "Washington": {
+    "text": "Washington has 14 spots, from Hobuck Beach to Cape Disappointment, most facing west or west-southwest. They are mostly beach breaks, plus jetty breaks at Ocean Shores and Westport Jetty. Swell from between southwest and west reaches all of them, and the offshore wind is from between north-northeast and east-southeast, most often east. The nearest wave buoys range from La Perouse Bank to Clatsop Spit.",
+    "facts": {
+      "state": "Washington",
+      "spots": 14,
+      "names": [
+        "Hobuck Beach",
+        "Shi Shi Beach",
+        "Rialto Beach",
+        "La Push First Beach",
+        "La Push Second Beach",
+        "La Push Third Beach",
+        "Kalaloch Beach",
+        "Pacific Beach WA",
+        "Ocean Shores",
+        "Westport Jetty",
+        "Westport Light State Park",
+        "Tokeland",
+        "Long Beach WA",
+        "Cape Disappointment"
+      ],
+      "places": [
+        "Pacific Beach",
+        "Ocean Shores",
+        "Westport",
+        "Tokeland",
+        "Long Beach"
+      ],
+      "facing": {
+        "west": 6,
+        "west-southwest": 5,
+        "west-northwest": 1,
+        "southwest": 1,
+        "south-southwest": 1
+      },
+      "breaks": {
+        "beach": 6,
+        "jetty": 2
+      },
+      "break_spots": {
+        "jetty": [
+          "Ocean Shores",
+          "Westport Jetty"
+        ]
+      },
+      "buoys": {
+        "Cape Elizabeth": 3,
+        "Grays Harbor": 3,
+        "La Perouse Bank": 2,
+        "OOI Westport Shelf": 2,
+        "Clatsop Spit": 2
+      },
+      "window_all": [
+        "southwest",
+        "west"
+      ],
+      "offshore": {
+        "east": 6,
+        "east-northeast": 5,
+        "east-southeast": 1,
+        "northeast": 1,
+        "north-northeast": 1
+      },
+      "offshore_range": [
+        "north-northeast",
+        "east-southeast"
+      ],
+      "cams": 2
+    },
+    "signature": "r2:6b193a3aa80cab8a",
+    "written": "2026-12-18"
+  }
+}

@@ -6,7 +6,7 @@ import Link from 'next/link';
 // '@/lib/cams' — that file pulls in the Supabase client and would
 // drag the server SDK into the browser bundle. Import pure types +
 // helpers from '@/lib/cam-utils' instead.
-import type { Cam } from '@/lib/cam-utils';
+import type { CamCardFields } from '@/lib/cam-utils';
 import {
   camCredit,
   camWatchUrl,
@@ -47,7 +47,7 @@ export type CamSpot = {
 export type CamRow = {
   spot: CamSpot | null;
   slug: string;
-  cams: Cam[];
+  cams: CamCardFields[];
 };
 
 const OTHER = REGION_OTHER;
@@ -232,7 +232,7 @@ function RatingSwellRow({
   if (stars === null && faceFt === null) return null;
   return (
     <div className="flex items-center gap-2 text-xs">
-      {stars !== null && <StarRating score={stars} size="xs" />}
+      {stars !== null && <StarRating score={stars} size="xs" compact />}
       {faceFt !== null && (
         <span className="font-bold text-text-primary tabular-nums">
           {fmtHeightRange(faceFt)}

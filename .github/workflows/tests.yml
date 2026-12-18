@@ -73,7 +73,9 @@ jobs:
     # it refuses to skip, so losing this service turns the check red rather than quiet.
     services:
       postgres:
-        image: postgres:16
+        # Pulled from the public ECR mirror of the Docker official image, not Docker Hub: Docker Hub
+        # refused the pull from GitHub's runners on PR #448 ("too many failed login attempts").
+        image: public.ecr.aws/docker/library/postgres:16
         env:
           POSTGRES_PASSWORD: postgres
         ports:
