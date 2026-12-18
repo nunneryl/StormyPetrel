@@ -10,6 +10,7 @@ import {
   WIND_CAP_OFFSHORE_STRONG, WIND_CAP_OFFSHORE_STRONG_KT, WIND_CAP_ONSHORE, WIND_CAP_PERIOD_BASE_S,
   WIND_CAP_UNSURFABLE, WIND_CAP_UNSURFABLE_KT, WIND_CAP_UNSURFABLE_OFFSHORE,
 } from '@/lib/ratingRules';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 // Wind on this site is shown in mph (lib/formatting fmtMph); the ladder's sources speak in knots,
 // so each speed is given as mph with the knots beside it.
@@ -32,12 +33,12 @@ export const metadata: Metadata = {
   title: { absolute: 'How Wind Makes or Breaks a Surf Session | Stormy Petrel' },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/wind' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'How Wind Makes or Breaks a Surf Session | Stormy Petrel',
     description: DESCRIPTION,
     type: 'article',
   },
-  twitter: {
+  twitter: { images: SHARE_TWITTER_IMAGES,
     card: 'summary_large_image',
     title: 'How Wind Makes or Breaks a Surf Session | Stormy Petrel',
     description: DESCRIPTION,

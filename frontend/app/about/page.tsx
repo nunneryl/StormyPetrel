@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BUOY_UPDATES, FORECAST_UPDATES } from '@/lib/updateCadence';
 import { mailtoHref } from '@/lib/contact';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400; // 24h — content is essentially static
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   description:
     'Stormy Petrel is a free surf forecast site built on public NOAA data. No paywall, no premium tier.',
   alternates: { canonical: '/about' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'About | Stormy Petrel',
     description:
       'Stormy Petrel is a free surf forecast site built on public NOAA data. No paywall, no premium tier.',

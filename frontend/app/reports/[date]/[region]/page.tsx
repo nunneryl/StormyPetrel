@@ -16,6 +16,7 @@ import { ShareButton } from '@/components/ShareButton';
 import { siteUrl } from '@/lib/site-url';
 import { storedHeightBasis } from '@/lib/heightBasis';
 import { FALLBACK_TIME_ZONE, fmtStamp } from '@/lib/spotTime';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 1800;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -57,8 +58,8 @@ export async function generateMetadata({
     alternates: { canonical: `/reports/${report.report_date}/${report.region}` },
     // Older than REPORT_INDEX_DAYS: still served, noindex,follow, and out of the sitemap.
     robots: reportRobots(report.report_date),
-    openGraph: { title, description, type: 'article' },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { images: SHARE_IMAGES, title, description, type: 'article' },
+    twitter: { images: SHARE_TWITTER_IMAGES, card: 'summary_large_image', title, description },
   };
 }
 

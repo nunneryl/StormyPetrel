@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { adjacentPosts, getPost, listPosts } from '@/lib/blog';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
 // spots past the Data Cache (lib/queries.ts fetchAllSpots), which would otherwise render this
@@ -26,13 +27,13 @@ export async function generateMetadata({
     title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
+    openGraph: { images: SHARE_IMAGES,
       type: 'article',
       title: post.title,
       description: post.description,
       publishedTime: post.date,
     },
-    twitter: {
+    twitter: { images: SHARE_TWITTER_IMAGES,
       card: 'summary_large_image',
       title: post.title,
       description: post.description,

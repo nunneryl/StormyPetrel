@@ -5,6 +5,7 @@ import { SpotMap } from '@/components/SpotMap';
 import { toListSpot } from '@/lib/listSpot';
 import { pinStyle } from '@/lib/ratings';
 import { RATED_SPOT_COUNT } from '@/lib/siteDescription';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 900;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   description:
     `Interactive map of ${RATED_SPOT_COUNT} US surf spots with live ratings, wave height, and conditions. Find the best surf near you.`,
   alternates: { canonical: '/map' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: `Surf Spot Map — ${RATED_SPOT_COUNT} US Spots | Stormy Petrel`,
     description:
       `Interactive map of ${RATED_SPOT_COUNT} US surf spots with live ratings, wave height, and conditions. Find the best surf near you.`,

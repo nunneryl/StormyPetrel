@@ -5,6 +5,7 @@ import { LearnJsonLd } from '@/components/StructuredData';
 import { BuoyReportDecoder } from '@/components/learn/BuoyReportDecoder';
 import { SeaStateTriad } from '@/components/learn/SeaStateTriad';
 import { BuoyMap } from '@/components/learn/BuoyMap';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
   title: { absolute: 'How to Read a Buoy Report | Stormy Petrel' },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/buoys' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'How to Read a Buoy Report | Stormy Petrel',
     description: DESCRIPTION,
     type: 'article',
   },
-  twitter: {
+  twitter: { images: SHARE_TWITTER_IMAGES,
     card: 'summary_large_image',
     title: 'How to Read a Buoy Report | Stormy Petrel',
     description: DESCRIPTION,

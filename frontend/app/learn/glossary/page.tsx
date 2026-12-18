@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { GLOSSARY } from '@/lib/glossary';
 import { siteUrl } from '@/lib/site-url';
 import { BreadcrumbLd } from '@/components/StructuredData';
+import { SHARE_IMAGES, SHARE_TWITTER_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/glossary' },
-  openGraph: { title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
-  twitter: { card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
+  openGraph: { images: SHARE_IMAGES, title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION, type: 'article' },
+  twitter: { images: SHARE_TWITTER_IMAGES, card: 'summary_large_image', title: `${TITLE} | Stormy Petrel`, description: DESCRIPTION },
 };
 
 // Every term is a DefinedTerm with its own anchor, so a spot page (or a search result) can point

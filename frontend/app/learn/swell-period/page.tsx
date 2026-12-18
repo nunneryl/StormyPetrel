@@ -5,6 +5,7 @@ import { LearnJsonLd } from '@/components/StructuredData';
 import { PeriodThresholds } from '@/components/learn/PeriodThresholds';
 import { BreakerComparison } from '@/components/learn/BreakerComparison';
 import { SpectrumViewer } from '@/components/learn/SpectrumViewer';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 86400;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Understanding Swell Period | Stormy Petrel' },
   description: DESCRIPTION,
   alternates: { canonical: '/learn/swell-period' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'Understanding Swell Period | Stormy Petrel',
     description:
       'Why swell period, the Tp or DPD on a buoy report, matters more than wave height.',

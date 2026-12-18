@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LEARN_ARTICLES } from '@/lib/learn';
 import { BreadcrumbLd } from '@/components/StructuredData';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 3600;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   description:
     'Guides that help you understand what the surf forecast numbers mean and why they matter — swell period, wind quality, tides, and more.',
   alternates: { canonical: '/learn' },
-  openGraph: {
+  openGraph: { images: SHARE_IMAGES,
     title: 'Learn to read the forecast | Stormy Petrel',
     description:
       'Guides that help you understand what the surf forecast numbers mean and why they matter.',

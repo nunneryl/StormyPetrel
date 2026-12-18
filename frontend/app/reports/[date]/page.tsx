@@ -7,6 +7,7 @@ import {
   isAfterToday,
   prettyDate,
   todayIso, reportRobots } from '@/lib/reports';
+import { SHARE_IMAGES } from '@/lib/shareImage';
 
 export const revalidate = 1800;
 // Static, and regenerated on the revalidate period where there is one: the root layout reads the
@@ -35,7 +36,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/reports/${date}` },
     robots: reportRobots(date),
-    openGraph: { title, description, type: 'website' },
+    openGraph: { images: SHARE_IMAGES, title, description, type: 'website' },
   };
 }
 
