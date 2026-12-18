@@ -19,12 +19,12 @@ export type LearnArticle = {
 export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: 'how-to-read-a-spot-page',
-    title: 'How to Read a Spot Page',
+    title: 'How to Read a Surf Forecast',
     description:
       'A walk down a spot page, top to bottom: the rating, the five tiles, the swell breakdown, the charts, the spot\'s own needs, the nearest buoy and the hour-by-hour forecast.',
     readTime: '4 min read',
     published: '2026-12-16',
-    updated: '2026-12-16',
+    updated: '2026-12-18',
   },
   {
     slug: 'what-the-stars-mean',
@@ -34,6 +34,24 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     readTime: '4 min read',
     published: '2026-12-16',
     updated: '2026-12-16',
+  },
+  {
+    slug: 'best-tide-for-surfing',
+    title: "What's the Best Tide for Surfing?",
+    description:
+      'It depends on the spot. How tide changes a break, what the spots with a verified tide preference like, and how much the tide moves a rating.',
+    readTime: '2 min read',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+  },
+  {
+    slug: 'beginner-wave-size',
+    title: 'What Size Waves Are Good for Beginners?',
+    description:
+      'Knee to waist high, clean, and over sand. How that looks on a spot page, and why a low star rating can still be a good day to learn.',
+    readTime: '2 min read',
+    published: '2026-12-18',
+    updated: '2026-12-18',
   },
   {
     slug: 'surf-height-vs-buoy-height',

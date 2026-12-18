@@ -151,7 +151,7 @@ export default function SurflineAlternative() {
         </ul>
         <p>
           Nothing stops you using both. If you&rsquo;re new to reading a forecast,{' '}
-          <Link href="/learn/how-to-read-a-spot-page" className="text-link hover:underline">how to read a spot page</Link>{' '}
+          <Link href="/learn/how-to-read-a-spot-page" className="text-link hover:underline">How to read a surf forecast</Link>{' '}
           is a good place to start.
         </p>
 
