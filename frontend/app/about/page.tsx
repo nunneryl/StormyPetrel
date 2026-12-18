@@ -83,6 +83,13 @@ export default function AboutPage() {
           </Link>
         </p>
 
+        <p>
+          Wondering how we compare with Surfline?{' '}
+          <Link href="/learn/surfline-alternative" className="text-cyan-600 hover:underline">
+            Here&rsquo;s a straight comparison.
+          </Link>
+        </p>
+
         <h2 className="pt-4 text-xl sm:text-2xl font-bold tracking-tightish text-text-primary">
           How it works
         </h2>

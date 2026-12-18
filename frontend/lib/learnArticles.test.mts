@@ -148,6 +148,18 @@ check('the beginner page reads the size words, the size credit and the rater',
 check('the spot-page guide is titled for search, at its old URL',
   getLearnArticle('how-to-read-a-spot-page')?.title === 'How to Read a Surf Forecast'
   && read('app/learn/how-to-read-a-spot-page/page.tsx').includes("const TITLE = 'How to Read a Surf Forecast'"));
+// The Surfline comparison: dated, sourced, no images, no affiliation, linked from the footer.
+const alt = read('app/learn/surfline-alternative/page.tsx');
+check('the comparison is dated and lists its sources', /const AS_OF = '\d{1,2} \w+ \d{4}'/.test(alt)
+  && alt.includes('apps.apple.com/us/app/surfline-wave-surf-reports') && alt.includes('en.wikipedia.org/wiki/Surfline'));
+check('...shows no images or logos', !/<img|<Image|<svg|\.png|\.svg/.test(alt.split('const SOURCES')[1] ?? alt));
+check('...says it is not affiliated', alt.includes('not\n          affiliated with Surfline') || /not affiliated with Surfline/.test(alt.replace(/\s+/g, ' ')));
+check('...quotes no price', !/\$\d/.test(alt));
+check('...is linked from the About page, not the site-wide footer',
+  read('app/about/page.tsx').includes('href="/learn/surfline-alternative"')
+  && !read('components/SiteFooter.tsx').includes('/learn/surfline-alternative'));
+check('...sources the Magicseaweed line to its own app listing', alt.includes('apps.apple.com/us/app/-/id322103952')
+  && alt.includes('has joined Surfline and is no longer being supported'));
 
 if (failures) {
   console.log(`\n${failures} failure(s)`);
