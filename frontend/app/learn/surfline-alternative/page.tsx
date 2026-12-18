@@ -61,8 +61,7 @@ export default function SurflineAlternative() {
           {TITLE}
         </h1>
         <p className="mt-3 text-base sm:text-lg text-text-secondary leading-relaxed">
-          What Stormy Petrel gives you for free, what Surfline offers that we don&rsquo;t, and how to
-          pick. As of {AS_OF}.
+          What Stormy Petrel gives you for free, a little history, and how to pick. As of {AS_OF}.
         </p>
       </header>
 
@@ -132,8 +131,7 @@ export default function SurflineAlternative() {
         <SectionHeading>Which suits you</SectionHeading>
         <ul className="list-disc pl-6 space-y-2 marker:text-text-muted">
           <li>
-            <strong>Surfline</strong>, if you want a forecaster&rsquo;s read on the swell, cams you
-            can rewind, forecasts further ahead than ours, or spots outside the US.
+            <strong>Surfline</strong>, if you surf outside the US.
           </li>
           <li>
             <strong>Stormy Petrel</strong>, if you want a free US forecast with no ads, whose
