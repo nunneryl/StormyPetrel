@@ -125,6 +125,15 @@ check('the numbers article keeps its URL under its new title',
   getLearnArticle('forecasts')?.title === 'Where Our Numbers Come From' && forecasts.includes("getLearnArticle('forecasts')"));
 check('the numbers article credits CDIP', forecasts.includes('CDIP_HOMEPAGE'));
 
+// The Surfline comparison: dated, sourced, no images, no affiliation, linked from the footer.
+const alt = read('app/learn/surfline-alternative/page.tsx');
+check('the comparison is dated and lists its sources', /const AS_OF = '\d{1,2} \w+ \d{4}'/.test(alt)
+  && alt.includes('apps.apple.com/us/app/surfline-wave-surf-reports') && alt.includes('en.wikipedia.org/wiki/Surfline'));
+check('...shows no images or logos', !/<img|<Image|<svg|\.png|\.svg/.test(alt.split('const SOURCES')[1] ?? alt));
+check('...says it is not affiliated', alt.includes('not\n          affiliated with Surfline') || /not affiliated with Surfline/.test(alt.replace(/\s+/g, ' ')));
+check('...quotes no price', !/\$\d/.test(alt));
+check('...is linked from the footer', read('components/SiteFooter.tsx').includes("href: '/learn/surfline-alternative'"));
+
 if (failures) {
   console.log(`\n${failures} failure(s)`);
   process.exit(1);

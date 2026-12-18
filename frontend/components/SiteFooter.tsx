@@ -12,6 +12,7 @@ const FOOT_LINKS = [
   { href: '/about', label: 'About' },
   { href: '/blog/methodology', label: 'How forecasts work' },
   { href: '/accuracy', label: 'Forecast accuracy' },
+  { href: '/learn/surfline-alternative', label: 'Free Surfline alternative' },
   { href: '/blog', label: 'Blog' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },

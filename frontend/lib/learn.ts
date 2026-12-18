@@ -98,6 +98,15 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     published: '2026-05-25',
     updated: '2026-11-29',
   },
+  {
+    slug: 'surfline-alternative',
+    title: 'A Free Surfline Alternative',
+    description:
+      'What Stormy Petrel offers for free, with no ads and no paywall, what Surfline offers that it does not, and which suits you. Dated and sourced.',
+    readTime: '2 min read',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+  },
 ];
 
 export function getLearnArticle(slug: string): LearnArticle | null {
