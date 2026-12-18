@@ -228,7 +228,7 @@ export default function WhatTheStarsMean() {
 
         <SectionHeading>Keep reading</SectionHeading>
         <ul className="list-disc pl-6 space-y-1">
-          <li><Link href="/learn/how-to-read-a-spot-page" className="text-link hover:underline">How to read a spot page</Link></li>
+          <li><Link href="/learn/how-to-read-a-spot-page" className="text-link hover:underline">How to read a surf forecast</Link></li>
           <li><Link href="/learn/glossary" className="text-link hover:underline">Glossary</Link></li>
           <li><Link href="/blog/methodology" className="text-link hover:underline">The full method, with the numbers behind it</Link></li>
         </ul>

@@ -125,6 +125,30 @@ check('the numbers article keeps its URL under its new title',
   getLearnArticle('forecasts')?.title === 'Where Our Numbers Come From' && forecasts.includes("getLearnArticle('forecasts')"));
 check('the numbers article credits CDIP', forecasts.includes('CDIP_HOMEPAGE'));
 
+// The two short guides, held to the roster and the rating rules.
+const tidePage = read('app/learn/best-tide-for-surfing/page.tsx');
+const fullRoster = JSON.parse(readFileSync(join(FRONTEND, '..', 'pipeline', 'spots_enriched.json'), 'utf8')) as
+  { is_valid_surf_spot?: boolean; tide_preference?: string | null; tide_preference_source?: string | null }[];
+const TRUSTED = ['reviewed', 'researched', 'scraped'];
+const LABEL: Record<string, string> = { all: 'All tides', low_mid: 'Low to mid', mid: 'Mid', mid_high: 'Mid to high', low: 'Low', high: 'High' };
+const counted: Record<string, number> = {};
+for (const r of fullRoster) {
+  if (r.is_valid_surf_spot === false || !r.tide_preference || !TRUSTED.includes(r.tide_preference_source ?? '')) continue;
+  const l = LABEL[r.tide_preference];
+  if (l) counted[l] = (counted[l] ?? 0) + 1;
+}
+const stated = Object.fromEntries([...tidePage.matchAll(/\['([A-Za-z ]+)', (\d+)\]/g)].map((m) => [m[1], Number(m[2])]));
+check('the tide table matches the roster\'s verified preferences', JSON.stringify(Object.keys(counted).sort().map((k) => [k, counted[k]]))
+  === JSON.stringify(Object.keys(stated).sort().map((k) => [k, stated[k]])), JSON.stringify({ counted, stated }));
+check('the tide page reads its rule from the rating rules', tidePage.includes("from '@/lib/ratingRules'") && tidePage.includes('tideMultiplier(')
+  && tidePage.includes('QUALITY_WEIGHTS.tide'));
+const beginner = read('app/learn/beginner-wave-size/page.tsx');
+check('the beginner page reads the size words, the size credit and the rater',
+  beginner.includes("SIZE_WORDS } from '@/lib/glossary'") && beginner.includes('SIZE_POINTS') && beginner.includes('rate({'));
+check('the spot-page guide is titled for search, at its old URL',
+  getLearnArticle('how-to-read-a-spot-page')?.title === 'How to Read a Surf Forecast'
+  && read('app/learn/how-to-read-a-spot-page/page.tsx').includes("const TITLE = 'How to Read a Surf Forecast'"));
+
 if (failures) {
   console.log(`\n${failures} failure(s)`);
   process.exit(1);
