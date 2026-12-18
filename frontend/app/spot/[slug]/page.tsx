@@ -44,7 +44,7 @@ import { CDIP_HOMEPAGE, showsCdipCredit } from '@/lib/cdipCredit';
 import { tideTimingOnly, timingOnlyCaption } from '@/lib/tideTiming';
 import { descriptionParagraphs, nearbyBox, NEARBY_LEAD } from '@/lib/spotDescription';
 import { withDisplayName } from '@/lib/spotName';
-import { spotDescription, spotTitle, todaySummary } from '@/lib/seoMeta';
+import { spotDescription, spotTitle } from '@/lib/seoMeta';
 
 export const revalidate = 3600;
 
@@ -73,12 +73,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const spot = await fetchSpotBySlug(slug);
   if (!spot) return { title: 'Spot not found' };
-  // Built from the same rows the page renders (lib/seoMeta.ts): today's daylight range and best
-  // rating, in the spot's own time zone. No rated daylight hour today: the title and description
-  // fall back to the forecast wording with no numbers.
-  const today = todaySummary(await loadForecasts(spot.id), spotTimeZone(spot), Date.now());
-  const title = spotTitle(spot.name, today);
-  const description = spotDescription(spot.name, spot.state, today);
+  // lib/seoMeta.ts: "<Spot> Surf Report & 5-Day Forecast | Stormy Petrel" and a plain-words
+  // description that names the live cam only when the spot has one.
+  const cams = await fetchCamsForSpot(spot.slug);
+  const title = spotTitle(spot.name);
+  const description = spotDescription(spot.name, spot.state, { hasCam: cams.length > 0 });
   return {
     title: { absolute: title },
     description,
