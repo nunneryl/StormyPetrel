@@ -13,9 +13,11 @@ export const revalidate = 86400;
 // page on every request.
 export const dynamic = 'force-static';
 
-const TITLE = 'How to Read a Spot Page';
+// Retitled from "How to Read a Spot Page" on 2026-12-18 for search ("how to read a surf
+// forecast"); the URL is unchanged, so nothing redirects.
+const TITLE = 'How to Read a Surf Forecast';
 const DESCRIPTION =
-  'A walk down a Stormy Petrel spot page, top to bottom: the rating, the five tiles, the swell breakdown, the charts, the nearest buoy and the forecast.';
+  'How to read a surf forecast on a Stormy Petrel spot page: the rating, surf height, wind, tide, the swell breakdown, the charts and the hour-by-hour forecast.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Stormy Petrel` },
@@ -49,7 +51,7 @@ export default function HowToReadASpotPage() {
           {TITLE}
         </h1>
         <p className="mt-3 text-base sm:text-lg text-text-secondary leading-relaxed">
-          Every spot has a page like{' '}
+          On Stormy Petrel a surf forecast is a spot page, and every spot has one like{' '}
           <Link href="/spot/manasquan-inlet" className="text-link hover:underline">Manasquan Inlet</Link>&rsquo;s.
           Here&rsquo;s what each part tells you, top to bottom.
         </p>
