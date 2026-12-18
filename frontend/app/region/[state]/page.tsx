@@ -55,16 +55,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   // slug and a count-less description, so the page still ships valid metadata.
   let pretty = slug.split('-').map((w) => (w ? w[0].toUpperCase() + w.slice(1) : '')).join(' ');
   let count = 0;
+  let camSpots = 0;
   try {
-    const spots = await fetchAllSpots();
+    const [spots, camSlugs] = await Promise.all([fetchAllSpots(), fetchCamSlugSet()]);
     pretty = stateFor(slug, spots) ?? pretty;
-    count = spots.filter((s) => s.state && regionSlug(s.state) === slug).length;
+    const inState = spots.filter((s) => s.state && regionSlug(s.state) === slug);
+    count = inState.length;
+    camSpots = inState.filter((s) => camSlugs.has(s.slug)).length;
   } catch {
     // ignore: the fallbacks above stand
   }
 
   const title = regionTitle(pretty);
-  const description = regionDescription(pretty, count);
+  const description = regionDescription(pretty, count, camSpots);
   return {
     title: { absolute: title },
     description,

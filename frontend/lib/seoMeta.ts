@@ -1,156 +1,73 @@
 /**
- * SEARCH TITLES AND DESCRIPTIONS for spot and region pages, built from the page's own forecast.
+ * SEARCH TITLES AND DESCRIPTIONS for spot and region pages.
  *
- * WHY. Search Console (6 months to 2026-11-29) showed spot pages with thousands of impressions and
- * almost no clicks: the title was "<Spot> Surf Forecast — Wave Height, Swell & Wind | Stormy
- * Petrel", about 85 characters, cut off in results and saying nothing about today. Searchers type
- * "<spot> surf report"; the title now leads with that and today's size.
+ * WHY (2026-12-18). Search Console shows spot pages such as Malibu Surfrider, Rockaway Beach and
+ * Carlsbad State Beach at positions 7-13, where the snippet has to win the click. The titles
+ * carried today's size ("<Spot> Surf Report Today: 2-5 ft · 5-Day Forecast"), which Google can
+ * show for days after it stops being true, and the descriptions were a run of numbers. They now
+ * say what the page is and what it costs, in plain words.
  *
  * THE RULES.
- *  - Title: the first of these that fits in TITLE_MAX characters:
- *      "<Spot> Surf Report Today: <range> · <N>-Day Forecast | Stormy Petrel"
- *      "<Spot> Surf Report Today: <range> · <N>-Day Forecast"
- *      "<Spot> Surf Report Today: <range> | Stormy Petrel"
- *      "<Spot> Surf Report Today: <range>"
- *    and with no rated daylight hour today, the same ladder without the range
- *    ("<Spot> Surf Report & <N>-Day Forecast | Stormy Petrel" ...). The last rung is used even if
- *    it is long: a title is never cut mid-name.
- *  - <range> is TODAY's daylight surf height (DAY_FROM to DAY_TO local, the spot's own zone) on
- *    the page's height ladder (lib/formatting HEIGHT_STEPS_FT), so the title and the page agree:
- *    one step ("3-4 ft"), or the lowest step's bottom to the highest step's top ("4-6 ft").
- *  - Description: today's range, the day's best rating and the swell at that hour; never "now"
- *    (Google can show a cached description for days) and no cadence claim (lib/updateCadence).
- *  - The forecast length comes from CLAIMED_FORECAST_LABEL (lib/forecastClaim), never a literal.
+ *  - Title: the first of these that fits in TITLE_MAX characters; the last is used even if long,
+ *    so a name is never cut:
+ *      "<Name> Surf Report & <N>-Day Forecast | Stormy Petrel"
+ *      "<Name> Surf Report & <N>-Day Forecast"
+ *      "<Name> Surf Report & Forecast"
+ *      "<Name> Surf Report"
+ *    The same ladder for a spot and for a region (the state).
+ *  - Spot description: "Free surf report and <N>-day forecast for <Spot>, <State>: surf height,
+ *    wind, tide and a live cam. No ads, no paywall." The cam only when the spot has one; the state
+ *    only when the name does not already hold it. No numbers, so it cannot go stale, and no
+ *    cadence claim (lib/updateCadence).
+ *  - The forecast length comes from CLAIMED_FORECAST_LABEL / CLAIMED_FORECAST_DAYS, never a literal.
  */
-import { HEIGHT_STEPS_FT, degToCardinal } from './formatting.ts';
 import { CLAIMED_FORECAST_DAYS, CLAIMED_FORECAST_LABEL } from './forecastClaim.ts';
-import { tierFromStars } from './ratings.ts';
-import { dayKey, localHour } from './spotTime.ts';
+import { STATE_ABBR } from './swellBulletin.ts';
 
 export const TITLE_MAX = 60;
 export const BRAND = 'Stormy Petrel';
-/** Daylight, local: 6am through the 6pm hour. */
-export const DAY_FROM = 6;
-export const DAY_TO = 18;
-
 const FORECAST = `${CLAIMED_FORECAST_DAYS}-Day Forecast`;
-
-export type MetaRow = {
-  valid_time: string;
-  face_ft?: number | null;
-  stars?: number | null;
-  tp?: number | null;
-  dp?: number | null;
-  swell_tp?: number | null;
-  swell_dp?: number | null;
-};
-
-export type Today = {
-  range: string;         // "4-6 ft"
-  stars: number;         // the best rating in today's daylight hours
-  tier: string;          // "fair"
-  periodS: number | null;
-  dir: string | null;    // "WNW"
-};
-
-/** The height ladder step a face height falls in, as [low, high] feet (boundary goes up). */
-export function stepOf(ft: number): [number, number] {
-  const s = HEIGHT_STEPS_FT;
-  if (ft < s[0]) return [0, s[0]];
-  const top = s[s.length - 1];
-  if (ft >= top) {
-    const lo = top + 5 * Math.floor((ft - top) / 5);
-    return [lo, lo + 5];
-  }
-  let i = 0;
-  while (ft >= s[i + 1]) i++;
-  return [s[i], s[i + 1]];
-}
-
-/** The range string for a day's lowest and highest face heights. */
-export function dayRange(minFt: number, maxFt: number): string {
-  const [lo] = stepOf(minFt);
-  const [, hi] = stepOf(maxFt);
-  if (hi <= HEIGHT_STEPS_FT[0]) return `under ${HEIGHT_STEPS_FT[0]} ft`;
-  if (lo === 0) return `up to ${hi} ft`;
-  return `${lo}-${hi} ft`;
-}
-
-/** Today's daylight summary for a spot, or null when no daylight hour today has a height. */
-export function todaySummary(rows: readonly MetaRow[], tz: string, nowMs: number): Today | null {
-  const today = dayKey(new Date(nowMs).toISOString(), tz);
-  const day = rows.filter((r) => {
-    if (r.face_ft === null || r.face_ft === undefined || !Number.isFinite(r.face_ft)) return false;
-    if (dayKey(r.valid_time, tz) !== today) return false;
-    const h = localHour(r.valid_time, tz);
-    return h >= DAY_FROM && h <= DAY_TO;
-  });
-  if (day.length === 0) return null;
-  const faces = day.map((r) => r.face_ft as number);
-  const rated = day.filter((r) => r.stars !== null && r.stars !== undefined && Number.isFinite(r.stars));
-  if (rated.length === 0) return null;
-  const best = rated.reduce((a, b) => ((b.stars as number) > (a.stars as number) ? b : a));
-  const stars = best.stars as number;
-  const tp = best.swell_tp ?? best.tp ?? null;
-  const dp = best.swell_dp ?? best.dp ?? null;
-  return {
-    range: dayRange(Math.min(...faces), Math.max(...faces)),
-    stars,
-    tier: tierFromStars(stars).label.toLowerCase(),
-    periodS: tp === null ? null : Math.round(tp),
-    dir: dp === null ? null : degToCardinal(dp),
-  };
-}
 
 function firstFitting(candidates: string[]): string {
   return candidates.find((c) => c.length <= TITLE_MAX) ?? candidates[candidates.length - 1];
 }
 
-export function spotTitle(name: string, today: Pick<Today, 'range'> | null): string {
-  if (!today) {
-    return firstFitting([
-      `${name} Surf Report & ${FORECAST} | ${BRAND}`,
-      `${name} Surf Report & ${FORECAST}`,
-      `${name} Surf Report & Forecast`,
-      `${name} Surf Report`,
-    ]);
-  }
-  const head = `${name} Surf Report Today: ${today.range}`;
+/** The title ladder (see the header) for a spot's or a state's name. */
+function reportTitle(name: string): string {
   return firstFitting([
-    `${head} · ${FORECAST} | ${BRAND}`,
-    `${head} · ${FORECAST}`,
-    `${head} | ${BRAND}`,
-    head,
+    `${name} Surf Report & ${FORECAST} | ${BRAND}`,
+    `${name} Surf Report & ${FORECAST}`,
+    `${name} Surf Report & Forecast`,
+    `${name} Surf Report`,
   ]);
 }
 
-const TAIL = `Free hour-by-hour ${CLAIMED_FORECAST_LABEL} surf forecast.`;
-
-export function spotDescription(name: string, state: string | null | undefined, today: Today | null): string {
-  const where = state ? `${name}, ${state}` : name;
-  if (!today) {
-    return `${where}: ${TAIL.replace(/\.$/, '')} with wave height, swell, wind and tide, from NOAA's wave models.`;
-  }
-  const rating = today.stars <= 0 ? 'flat' : `${today.tier} (${fmtStars(today.stars)}/5) at best`;
-  const swell = today.periodS !== null && today.dir
-    ? ` ${today.periodS}s ${today.dir} swell.`
-    : '';
-  return `${where} surf today: ${today.range}, ${rating}.${swell} ${TAIL} Wind, tide and buoys.`;
+export function spotTitle(name: string): string {
+  return reportTitle(name);
 }
 
-function fmtStars(s: number): string {
-  return Number.isInteger(s) ? String(s) : s.toFixed(1);
+/** "Rockaway Beach, New York", or the name alone when it already holds the state, by name or by
+ *  its two-letter code ("Surf City NC"), or there is none. */
+function where(name: string, state: string | null | undefined): string {
+  if (!state) return name;
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const named = new RegExp(`(?<![\\w])${esc(state)}(?![\\w])`, 'i').test(name);
+  const code = STATE_ABBR[state];
+  const coded = code ? new RegExp(`(?<![\\w])${code}(?![\\w])`).test(name) : false;
+  return named || coded ? name : `${name}, ${state}`;
+}
+
+export function spotDescription(name: string, state: string | null | undefined, opts: { hasCam: boolean }): string {
+  const what = opts.hasCam ? 'surf height, wind, tide and a live cam' : 'surf height, wind and tide';
+  return `Free surf report and ${CLAIMED_FORECAST_LABEL} forecast for ${where(name, state)}: ${what}. No ads, no paywall.`;
 }
 
 export function regionTitle(stateLabel: string): string {
-  return firstFitting([
-    `${stateLabel} Surf Report & ${FORECAST} | ${BRAND}`,
-    `${stateLabel} Surf Report & ${FORECAST}`,
-    `${stateLabel} Surf Report`,
-  ]);
+  return reportTitle(stateLabel);
 }
 
-export function regionDescription(stateLabel: string, spotCount: number): string {
-  const spots = spotCount > 0 ? `${spotCount} spots` : 'every spot';
-  return `${stateLabel} surf report: ${TAIL.replace(/^Free /, 'free ').replace(/\.$/, '')}s for ${spots}, with wave height, swell, wind, tide and live buoys.`;
+export function regionDescription(stateLabel: string, spotCount: number, camSpots = 0): string {
+  const spots = spotCount > 0 ? `${spotCount} ${stateLabel} spots` : `every ${stateLabel} spot`;
+  const what = camSpots > 0 ? 'surf height, wind, tide and live cams' : 'surf height, wind and tide';
+  return `Free surf report and ${CLAIMED_FORECAST_LABEL} forecast for ${spots}: ${what}. No ads, no paywall.`;
 }
